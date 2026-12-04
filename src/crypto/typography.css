@@ -1,0 +1,13 @@
+/* WiseTicks brand sans, with hierarchy and aligned numerals. Crypto only. */
+.crypto-workspace{
+  --cn-font-cjk:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC";
+  --cn-font-ui:Inter,-apple-system,BlinkMacSystemFont,var(--cn-font-cjk),sans-serif;
+  --cn-font-heading:var(--cn-font-ui);
+  --cn-font-news:var(--cn-font-ui);
+  --cn-font-number:var(--cn-font-ui);
+  font-family:var(--cn-font-ui);
+}
+.crypto-workspace :is(.cn-feed-header h1,.cn-market-heading h1,.wt-panel-header h2,.cn-channel-heading h2,.cn-day h2){font-family:var(--cn-font-heading);letter-spacing:-.02em}
+.crypto-workspace :is(.cn-tickers,.cn-story time,.cn-channel-time,.cn-coin,.cm-stats dd,.cm-metric-line>span,.cm-breadth,.cm-table td,.ca-table td,.co-relative-row strong,.ci-number){font-family:var(--cn-font-number);font-variant-numeric:tabular-nums lining-nums;letter-spacing:0}
+.crypto-workspace :is(.cm-main-value,.cm-liq-total strong,.cm-sentiment>strong){font-family:var(--cn-font-heading);font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums lining-nums}
+.crypto-workspace :is(.cn-story-title,.cn-excerpt){font-family:var(--cn-font-news)}

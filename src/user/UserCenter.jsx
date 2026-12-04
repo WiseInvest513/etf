@@ -70,8 +70,8 @@ function scoreFunds(funds) {
   }));
 }
 
-export default function UserCenter({ user, onClose, onLogout, favorites, allFunds, onToggleFavorite, localPreview = false }) {
-  const [active, setActive] = useState("overview");
+export default function UserCenter({ user, onClose, onLogout, favorites, allFunds, onToggleFavorite, localPreview = false, initialTab = "overview" }) {
+  const [active, setActive] = useState(initialTab);
   const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
   const [compareCodes, setCompareCodes] = useState([]);
@@ -163,9 +163,9 @@ export default function UserCenter({ user, onClose, onLogout, favorites, allFund
               <div><span>Wise ID</span><strong>{user.wiseUserId || "—"}</strong><small>同一 Wise ID 可用于 Wise 生态内的产品</small></div>
               <div><span>登录邮箱</span><strong>{user.email}</strong><small>{user.emailVerified ? "邮箱已通过 Wise ID 验证" : "邮箱验证状态待确认"}</small></div>
               <div><span>会员等级</span><strong>{membership}</strong><small>会员权益以 Wise ID 返回的实时状态为准</small></div>
-              <div><span>会话状态</span><strong>{localPreview ? "仅本机开发预览" : "当前设备已安全登录"}</strong><small>{localPreview ? "未创建真实登录会话" : "Wise ETF 不保存你的密码"}</small></div>
+              <div><span>会话状态</span><strong>{localPreview ? "仅本机开发预览" : "当前设备已安全登录"}</strong><small>{localPreview ? "未创建真实登录会话" : "WiseTicks 不保存你的密码"}</small></div>
             </section>
-            <section className="uc-security-tip"><div><Icon name="shield" size={22}/></div><p><strong>由 Wise ID 保护登录</strong><span>Wise ETF 不再单独创建或保存密码。若需管理账号资料或登录安全，请前往 Wise ID。</span></p></section>
+            <section className="uc-security-tip"><div><Icon name="shield" size={22}/></div><p><strong>由 Wise ID 保护登录</strong><span>WiseTicks 不再单独创建或保存密码。若需管理账号资料或登录安全，请前往 Wise ID。</span></p></section>
             {!localPreview && <a className="uc-wise-id-link" href={withMainSiteAttribution("https://www.wise-invest.org/account", typeof window === "undefined" ? "/user" : `${window.location.pathname}${window.location.search}`)} target="_blank" rel="noreferrer">前往 Wise ID 管理账号</a>}
             <button className="uc-logout-button" onClick={localPreview ? onClose : onLogout}><Icon name="logout"/>{localPreview ? "关闭个人中心" : "退出当前账号"}</button>
           </>}

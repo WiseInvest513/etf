@@ -24,6 +24,8 @@ import {
 import { datedDailyText, formatAsOf, formatEtfDaily, formatFundDaily, snapshotByCode } from "../src/seo/daily-snapshot.js";
 import { loadDailySnapshot } from "./load-daily-snapshot.mjs";
 import { buildSitemapXml, writeSitemap } from "./generate_sitemap.mjs";
+import { PLATFORM_PAGE_META } from "../src/platform/platform-model.js";
+import { LEGACY_ROUTES } from "../src/navigation/legacy-routes.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -95,7 +97,7 @@ const fallbackStyle = `<style>
 </style>`;
 
 function siteNav() {
-  return `<nav><a href="/">WiseETF</a><a href="/guide">怎么买</a><a href="/today/qdii-limits">今日额度</a><a href="/today/etf-premium">今日溢价</a><a href="/onchain">链上美股</a></nav>`;
+  return `<nav><a href="/">WiseTicks</a><a href="/guide">怎么买</a><a href="/tools?view=query&amp;kind=funds">今日额度</a><a href="/etf?sort=premium&amp;direction=desc">今日溢价</a><a href="/onchain">链上美股</a></nav>`;
 }
 
 function tutorialLinks() {
@@ -118,7 +120,7 @@ function dailyForProduct(product) {
 function productFallback(product) {
   const snapshotData = product.static_snapshot || {};
   const route = productRoute(product);
-  const todayRoute = product.product_type === "etf" ? "/today/etf-premium" : "/today/qdii-limits";
+  const todayRoute = product.product_type === "etf" ? "/etf?sort=premium&amp;direction=desc" : "/tools?view=query&amp;kind=funds";
   const todayLabel = product.product_type === "etf" ? "查看今日溢价" : "查看今日申购额度";
   const daily = dailyForProduct(product);
   return `${fallbackStyle}<main class="seo-fallback">
@@ -139,7 +141,7 @@ function productFallback(product) {
 const todayPages = Object.entries(TODAY_PAGE_META).map(([kind, meta]) => ({
   ...meta,
   kind,
-  title: `${meta.title} - WiseETF`,
+  title: `${meta.title} - WiseTicks`,
   heading: meta.title,
   lead: meta.description,
   faqs: TODAY_FAQS[kind],
@@ -186,7 +188,7 @@ function websiteStructured(name, description, url) {
     name,
     description,
     url,
-    isPartOf: { "@type": "WebSite", name: "WiseETF", url: origin },
+    isPartOf: { "@type": "WebSite", name: "WiseTicks", url: origin },
   };
 }
 
@@ -200,7 +202,7 @@ for (const product of catalog.products) {
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "WiseETF", item: origin },
+        { "@type": "ListItem", position: 1, name: "WiseTicks", item: origin },
         { "@type": "ListItem", position: 2, name: categoryLabel(product) },
         { "@type": "ListItem", position: 3, name: product.name, item: url },
       ],
@@ -225,7 +227,7 @@ for (const page of categoryPages) {
     name: page.heading,
     description: page.description,
     url,
-    isPartOf: { "@type": "WebSite", name: "WiseETF", url: origin },
+    isPartOf: { "@type": "WebSite", name: "WiseTicks", url: origin },
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: page.products.length,
@@ -253,10 +255,10 @@ for (const page of todayPages) {
   const structured = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: page.title.replace(" - WiseETF", ""),
+    name: page.title.replace(" - WiseTicks", ""),
     description: page.description,
     url,
-    isPartOf: { "@type": "WebSite", name: "WiseETF", url: origin },
+    isPartOf: { "@type": "WebSite", name: "WiseTicks", url: origin },
     mainEntity: faqStructuredData(page.faqs),
   };
   const asOf = page.kind === "limits" ? fundAsOf : etfAsOf;
@@ -281,7 +283,7 @@ for (const page of todayPages) {
 for (const page of decisionPages) {
   const url = `${origin}${page.path}`;
   const structured = websiteStructured(page.heading, page.description, url);
-  const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">ON-EXCHANGE OR OFF-EXCHANGE</span><h1>${escapeHtml(page.heading)}</h1><p class="lead">${escapeHtml(page.lead)}</p></section><section class="grid"><div class="card"><small>场外第一步</small><b>先看能否申购</b></div><div class="card"><small>场内第一步</small><b>先看是否溢价</b></div><div class="card"><small>长期持有</small><b>比较费率与误差</b></div><div class="card"><small>交易体验</small><b>检查成交与账户</b></div></section><p class="note">交互页面加载后读取 WiseETF 每日只读快照。动态数据不可用时只展示待确认，不使用目录旧值冒充今日额度或溢价。</p><div class="links"><a href="${page.path}">打开场内外选择器</a><a href="/guide">三种购买路径对比</a><a href="/nasdaq">比较纳指产品</a><a href="/sp500">比较标普500产品</a></div>${tutorialLinks()}</main>`;
+  const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">ON-EXCHANGE OR OFF-EXCHANGE</span><h1>${escapeHtml(page.heading)}</h1><p class="lead">${escapeHtml(page.lead)}</p></section><section class="grid"><div class="card"><small>场外第一步</small><b>先看能否申购</b></div><div class="card"><small>场内第一步</small><b>先看是否溢价</b></div><div class="card"><small>长期持有</small><b>比较费率与误差</b></div><div class="card"><small>交易体验</small><b>检查成交与账户</b></div></section><p class="note">交互页面加载后读取 WiseTicks 每日只读快照。动态数据不可用时只展示待确认，不使用目录旧值冒充今日额度或溢价。</p><div class="links"><a href="${page.path}">打开场内外选择器</a><a href="/guide">三种购买路径对比</a><a href="/nasdaq">比较纳指产品</a><a href="/sp500">比较标普500产品</a></div>${tutorialLinks()}</main>`;
   let html = replaceHead(template, {
     title: page.title,
     description: page.description,
@@ -312,7 +314,7 @@ const guideMethods = [
 {
   const url = `${origin}${GUIDE_SEO.path}`;
   const cards = guideMethods.map((item) => `<div class="card"><small>购买路径</small><b>${escapeHtml(item.title)}</b><p class="lead" style="margin:12px 0 0;font-size:14px">${escapeHtml(item.detail)}</p></div>`).join("");
-  const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">HOW TO BUY</span><h1>${escapeHtml(GUIDE_SEO.heading)}</h1><p class="lead">${escapeHtml(GUIDE_SEO.lead)}</p></section><section class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${cards}</section><p class="note">额度、溢价和产品状态以带日期的当日快照为准。选好路径后，再去今日工具页核对数字，或打开场内外选择器做筛选。</p><div class="links"><a href="/today/qdii-limits">查看今日额度</a><a href="/today/etf-premium">查看今日溢价</a><a href="/chooser">打开场内外选择器</a><a href="/onchain">比较链上美股</a></div>${tutorialLinks()}</main>`;
+  const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">HOW TO BUY</span><h1>${escapeHtml(GUIDE_SEO.heading)}</h1><p class="lead">${escapeHtml(GUIDE_SEO.lead)}</p></section><section class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${cards}</section><p class="note">额度、溢价和产品状态以带日期的当日快照为准。选好路径后，再去今日工具页核对数字，或打开场内外选择器做筛选。</p><div class="links"><a href="/tools?view=query&amp;kind=funds">查看今日额度</a><a href="/etf?sort=premium&amp;direction=desc">查看今日溢价</a><a href="/chooser">打开场内外选择器</a><a href="/onchain">比较链上美股</a></div>${tutorialLinks()}</main>`;
   let html = replaceHead(template, {
     title: GUIDE_SEO.title,
     description: GUIDE_SEO.description,
@@ -325,7 +327,7 @@ const guideMethods = [
 
 {
   const url = `${origin}${ONCHAIN_SEO.path}`;
-  const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">TOKENIZED US STOCKS</span><h1>${escapeHtml(ONCHAIN_SEO.heading)}</h1><p class="lead">${escapeHtml(ONCHAIN_SEO.lead)}</p></section><section class="grid"><div class="card"><small>场外 QDII</small><b>先看额度</b></div><div class="card"><small>场内 ETF</small><b>先看溢价</b></div><div class="card"><small>链上现货</small><b>先看产品结构</b></div><div class="card"><small>开户准备</small><b>先看主站教程</b></div></section><p class="note">链上路径适合已经理解稳定币和交易平台规则的人。若你主要在国内账户配置纳指或标普500，可先回到三种购买方式对比，并核对今日额度和溢价。</p><div class="links"><a href="/guide">三种购买路径对比</a><a href="/today/qdii-limits">今日额度</a><a href="/today/etf-premium">今日溢价</a><a href="https://www.wise-invest.org/articles/crypto/k3RVVcw4" rel="noopener noreferrer">Bitget 教程</a><a href="https://www.wise-invest.org/articles/crypto/GaM38JYk" rel="noopener noreferrer">币安教程</a></div>${tutorialLinks()}</main>`;
+  const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">TOKENIZED US STOCKS</span><h1>${escapeHtml(ONCHAIN_SEO.heading)}</h1><p class="lead">${escapeHtml(ONCHAIN_SEO.lead)}</p></section><section class="grid"><div class="card"><small>场外 QDII</small><b>先看额度</b></div><div class="card"><small>场内 ETF</small><b>先看溢价</b></div><div class="card"><small>链上现货</small><b>先看产品结构</b></div><div class="card"><small>开户准备</small><b>先看主站教程</b></div></section><p class="note">链上路径适合已经理解稳定币和交易平台规则的人。若你主要在国内账户配置纳指或标普500，可先回到三种购买方式对比，并核对今日额度和溢价。</p><div class="links"><a href="/guide">三种购买路径对比</a><a href="/tools?view=query&amp;kind=funds">今日额度</a><a href="/etf?sort=premium&amp;direction=desc">今日溢价</a><a href="https://www.wise-invest.org/articles/crypto/k3RVVcw4" rel="noopener noreferrer">Bitget 教程</a><a href="https://www.wise-invest.org/articles/crypto/GaM38JYk" rel="noopener noreferrer">币安教程</a></div>${tutorialLinks()}</main>`;
   let html = replaceHead(template, {
     title: ONCHAIN_SEO.title,
     description: ONCHAIN_SEO.description,
@@ -340,19 +342,19 @@ const guideMethods = [
   const url = `${origin}/`;
   const fundRows = (snapshot.funds.data || []).slice(0, 8).map((row) => {
     const product = catalog.products.find((item) => String(item.code) === String(row.code));
-    const href = product ? productRoute(product) : "/today/qdii-limits";
+    const href = product ? productRoute(product) : "/tools?view=query&amp;kind=funds";
     return `<a href="${href}">${escapeHtml(row.name || row.code)} · ${escapeHtml(datedDailyText(formatFundDaily(row)))}</a>`;
   }).join("");
   const etfRows = (snapshot.etfs.data || []).slice(0, 8).map((row) => {
     const product = catalog.products.find((item) => String(item.code) === String(row.code));
-    const href = product ? productRoute(product) : "/today/etf-premium";
+    const href = product ? productRoute(product) : "/etf?sort=premium&amp;direction=desc";
     return `<a href="${href}">${escapeHtml(row.name || row.code)} · ${escapeHtml(datedDailyText(formatEtfDaily(row)))}</a>`;
   }).join("");
   const homeAsOf = fundAsOf || etfAsOf;
   const dailyIntro = snapshot.ok
     ? `今日快照已写入静态页${homeAsOf ? `，数据日期 ${homeAsOf}` : ""}。若某个产品没有当日数字，会显示“待确认”。`
     : "今日快照暂时不可用，额度和溢价显示为“待确认”，不会用目录旧值代替。";
-  const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">WISEETF${homeAsOf ? ` · ${escapeHtml(homeAsOf)}` : ""}</span><h1>${escapeHtml(HOME_SEO.heading)}</h1><p class="lead">${escapeHtml(HOME_SEO.lead)}</p></section><p class="note">${escapeHtml(dailyIntro)}</p><h2>今日申购额度</h2><div class="links">${fundRows || "<span>待确认</span>"}<a href="/today/qdii-limits">打开今日额度</a></div><h2>今日场内溢价</h2><div class="links">${etfRows || "<span>待确认</span>"}<a href="/today/etf-premium">打开今日溢价</a></div><div class="links"><a href="/guide">纳指和标普500怎么买</a><a href="/chooser">场内还是场外</a><a href="/nasdaq">纳指基金对比</a><a href="/sp500">标普500基金对比</a></div>${tutorialLinks()}</main>`;
+  const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">WISETICKS${homeAsOf ? ` · ${escapeHtml(homeAsOf)}` : ""}</span><h1>${escapeHtml(HOME_SEO.heading)}</h1><p class="lead">${escapeHtml(HOME_SEO.lead)}</p></section><p class="note">${escapeHtml(dailyIntro)}</p><h2>今日申购额度</h2><div class="links">${fundRows || "<span>待确认</span>"}<a href="/tools?view=query&amp;kind=funds">打开今日额度</a></div><h2>今日场内溢价</h2><div class="links">${etfRows || "<span>待确认</span>"}<a href="/etf?sort=premium&amp;direction=desc">打开今日溢价</a></div><div class="links"><a href="/guide">纳指和标普500怎么买</a><a href="/chooser">场内还是场外</a><a href="/nasdaq">纳指基金对比</a><a href="/sp500">标普500基金对比</a></div>${tutorialLinks()}</main>`;
   let html = replaceHead(template, {
     title: HOME_SEO.title,
     description: HOME_SEO.description,
@@ -363,8 +365,24 @@ const guideMethods = [
   await writeRoute("/", withFallback(html, fallback));
 }
 
+for (const page of PLATFORM_PAGE_META) {
+  const url=`${origin}${page.path}`;
+  const fallback=`${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><h1>${escapeHtml(page.heading)}</h1><p class="lead">${escapeHtml(page.description)}</p></section><div class="links"><a href="/nasdaq">ETF 数据</a><a href="/indices">指数与汇率</a><a href="/crypto">加密行情与快讯</a><a href="/tools">投资工具</a><a href="/learn">学习路线</a></div></main>`;
+  const html=replaceHead(template,{title:page.title,description:page.description,url,structured:websiteStructured(page.heading,page.description,url),marker:'data-wiseticks-platform="true"',robots:page.robots});
+  await writeRoute(page.path,withFallback(html,fallback));
+}
+
+for (const {source,destination} of LEGACY_ROUTES) {
+  const canonicalPath=destination.split('?')[0];
+  const html=withFallback(replaceHead(template,{
+    title:'功能已合并 - WiseTicks',description:'这个旧页面已合并到现有查询、工具或学习页面，继续查看当前版本。',
+    url:`${origin}${canonicalPath}`,structured:null,marker:'',robots:'noindex,follow',
+  }),`${fallbackStyle}<main class="seo-fallback"><h1>功能已合并</h1><p>原有查询和学习入口已整理到当前页面。</p><a href="${escapeHtml(destination)}">打开合并后的页面 →</a></main>`);
+  await writeRoute(source,html);
+}
+
 for (const page of PRIVATE_SEO_PAGES) {
-  const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">WISEETF</span><h1>${escapeHtml(page.heading)}</h1><p class="lead">${escapeHtml(page.lead)}</p></section><div class="links"><a href="/">回到首页</a><a href="/today/qdii-limits">今日额度</a><a href="/today/etf-premium">今日溢价</a></div></main>`;
+  const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">WISETICKS</span><h1>${escapeHtml(page.heading)}</h1><p class="lead">${escapeHtml(page.lead)}</p></section><div class="links"><a href="/">回到首页</a><a href="/tools?view=query&amp;kind=funds">今日额度</a><a href="/etf?sort=premium&amp;direction=desc">今日溢价</a></div></main>`;
   let html = replaceHead(template, {
     title: page.title,
     description: page.description,
@@ -378,10 +396,10 @@ for (const page of PRIVATE_SEO_PAGES) {
 }
 
 {
-  const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">404</span><h1>页面不存在</h1><p class="lead">这个地址没有对应的页面。请回到首页，或从今日额度和今日溢价继续查看公开数据。</p></section><div class="links"><a href="/">回到首页</a><a href="/guide">怎么买</a><a href="/today/qdii-limits">今日额度</a><a href="/today/etf-premium">今日溢价</a></div></main>`;
+  const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">404</span><h1>页面不存在</h1><p class="lead">这个地址没有对应的页面。请回到首页，或从今日额度和今日溢价继续查看公开数据。</p></section><div class="links"><a href="/">回到首页</a><a href="/guide">怎么买</a><a href="/tools?view=query&amp;kind=funds">今日额度</a><a href="/etf?sort=premium&amp;direction=desc">今日溢价</a></div></main>`;
   let html = replaceHead(template, {
-    title: "页面不存在 - WiseETF",
-    description: "这个地址在 WiseETF 上不存在。请回到首页或今日工具页查看公开数据。",
+    title: "页面不存在 - WiseTicks",
+    description: "这个地址在 WiseTicks 上不存在。请回到首页或今日工具页查看公开数据。",
     url: "",
     structured: null,
     marker: "",

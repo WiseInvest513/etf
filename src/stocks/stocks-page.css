@@ -1,0 +1,31 @@
+.wt-dialog.stocks-availability-dialog {
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  width:min(424px,calc(100vw - 32px));
+  padding:32px;
+  border-color:var(--wt-ui-border,#e1e7f1);
+  border-radius:var(--wt-panel-radius,18px);
+  box-shadow:0 24px 80px #1b263f24;
+}
+.stocks-availability-dialog::backdrop { background:#1b263f40; backdrop-filter:blur(3px); }
+.stocks-notice-brand { order:-1; display:flex; align-items:center; gap:9px; margin-bottom:24px; font-size:13px; font-weight:700; letter-spacing:.04em; }
+.stocks-notice-brand img { flex:none; }
+.stocks-notice-section { margin-left:3px; padding-left:12px; border-left:1px solid var(--wt-ui-border,#e1e7f1); color:var(--wt-ui-muted,#74839f); font-weight:400; letter-spacing:0; }
+.stocks-availability-dialog .wt-dialog-header { margin:0 0 12px; }
+.stocks-availability-dialog .wt-dialog-header h2 { margin:0; color:var(--wt-ui-text,#1b263f); font-size:24px; font-weight:650; line-height:1.4; letter-spacing:-.025em; }
+.stocks-notice-title:focus { outline:none; }
+.stocks-availability-dialog .wt-dialog-header .wt-icon-button { position:absolute; top:14px; right:14px; display:grid; place-items:center; width:36px; height:36px; padding:0; border:0; border-radius:var(--wt-control-radius,9px); background:transparent; color:var(--wt-ui-muted,#74839f); font:inherit; font-size:25px; line-height:1; cursor:pointer; }
+.stocks-availability-dialog .wt-dialog-header .wt-icon-button:hover { background:var(--wt-ui-bg,#f4f6fa); color:var(--wt-ui-text,#1b263f); }
+.stocks-availability-dialog .stocks-notice-description { margin:0; color:var(--wt-muted,#66748c); font-size:var(--wt-font-body,16px); line-height:1.8; }
+.stocks-availability-dialog .wt-button-row { margin-top:26px; }
+.stocks-availability-dialog .wt-button.wt-primary { width:100%; min-height:46px; justify-content:center; gap:10px; border:0; border-radius:var(--wt-control-radius,9px); background:var(--wt-ui-accent,#4164ed); color:#fff; font:inherit; font-size:var(--wt-font-control,16px); font-weight:600; cursor:pointer; transition:filter .15s; }
+.stocks-availability-dialog .wt-button.wt-primary:hover { filter:brightness(.96); }
+.stocks-availability-dialog button:focus-visible { outline:2px solid #a9b9f5; outline-offset:3px; }
+@media (max-width:760px) {
+  .wt-dialog.stocks-availability-dialog { padding:28px 24px 24px; }
+  .stocks-availability-dialog .wt-dialog-header h2 { font-size:22px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .stocks-availability-dialog .wt-button.wt-primary { transition:none; }
+}

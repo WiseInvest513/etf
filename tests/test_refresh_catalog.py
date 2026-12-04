@@ -17,7 +17,18 @@ CATALOG_PATH = ROOT / "catalog" / "products.v1.json"
 
 
 def _catalog():
-    return load_catalog(CATALOG_PATH)
+    # These scenarios use an August test clock. Keep their dates independent
+    # of the real catalog's quarterly/daily metadata refreshes.
+    catalog = load_catalog(CATALOG_PATH)
+    catalog["metadata_as_of"] = "2026-08-20"
+    for product in catalog["products"]:
+        product["metadata_as_of"] = "2026-06-30"
+        snapshot = product["static_snapshot"]
+        snapshot["scale_as_of"] = "2026-06-30"
+        snapshot["metadata_fetched_at"] = "2026-08-20"
+        if snapshot.get("track_error_as_of"):
+            snapshot["track_error_as_of"] = "2026-08-18"
+    return catalog
 
 
 def _successful_update(product):

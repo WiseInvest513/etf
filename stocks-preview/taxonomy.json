@@ -1,0 +1,2380 @@
+{
+  "version": 1,
+  "status": "classification_draft",
+  "updated": "2026-11-25",
+  "name": "Ticks 美股大方向、赛道与产品目录",
+  "scope": "现有重点与候选观察池的产品类别、服务及代表系列；不是各企业全部 SKU 清单，也不是标准行业分类。",
+  "classification_rule": "一个主分类用于列表去重，其他业务保留跨赛道标签。产品类别、公司业务占比、项目商业化阶段分别记录。",
+  "evidence_note": "观察池来自历史日报配置；代表产品参考各赛道附带的公司官方页面。候选主体、证券映射与具体项目状态在正式接入前进一步核验，不将此目录当作全部产品已经量产的声明。",
+  "major_directions": [
+    {
+      "id": "semiconductors",
+      "label": "AI 与半导体",
+      "sectors": [
+        "ai_chip",
+        "foundry_equipment",
+        "memory"
+      ]
+    },
+    {
+      "id": "ai_infrastructure",
+      "label": "数据中心与 AI 基础设施",
+      "sectors": [
+        "servers_compute",
+        "optical_network",
+        "power_equipment"
+      ]
+    },
+    {
+      "id": "energy",
+      "label": "能源与电力",
+      "sectors": [
+        "utilities",
+        "nuclear_fuel",
+        "storage_power"
+      ]
+    },
+    {
+      "id": "platform_software",
+      "label": "科技平台与软件",
+      "sectors": [
+        "platform_cloud",
+        "data_ai_software",
+        "cybersecurity",
+        "business_software"
+      ]
+    },
+    {
+      "id": "robotics",
+      "label": "机器人与自动化",
+      "sectors": [
+        "robotics"
+      ]
+    },
+    {
+      "id": "space_defense",
+      "label": "航空航天与国防",
+      "sectors": [
+        "commercial_space",
+        "defense_aerospace"
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "id": "ai_chip",
+      "label": "AI 芯片与 ASIC",
+      "primary_symbols": [
+        "NVDA",
+        "AMD",
+        "AVGO",
+        "MRVL"
+      ],
+      "candidate_symbols": [
+        "ARM",
+        "QCOM"
+      ],
+      "original_modules": [
+        "AI 算力与 ASIC"
+      ],
+      "major_direction_id": "semiconductors",
+      "sources": [
+        {
+          "title": "NVIDIA 数据中心",
+          "url": "https://www.nvidia.com/en-us/data-center/"
+        },
+        {
+          "title": "AMD Instinct",
+          "url": "https://www.amd.com/en/products/accelerators/instinct.html"
+        },
+        {
+          "title": "Broadcom 定制芯片",
+          "url": "https://www.broadcom.com/products/custom-silicon"
+        }
+      ],
+      "products": [
+        {
+          "id": "ai_chip_1",
+          "label": "训练与推理 GPU",
+          "company_symbols": [
+            "NVDA",
+            "AMD"
+          ],
+          "examples_and_scope": "NVIDIA 数据中心 GPU、AMD Instinct"
+        },
+        {
+          "id": "ai_chip_2",
+          "label": "服务器 CPU",
+          "company_symbols": [
+            "AMD",
+            "NVDA",
+            "INTC"
+          ],
+          "examples_and_scope": "EPYC、Grace、Xeon；INTC 跨标签关联"
+        },
+        {
+          "id": "ai_chip_3",
+          "label": "定制 AI 加速器与 ASIC",
+          "company_symbols": [
+            "AVGO",
+            "MRVL"
+          ],
+          "examples_and_scope": "客户定制芯片，区分设计服务与具体交付"
+        },
+        {
+          "id": "ai_chip_4",
+          "label": "高速互联芯片、SerDes 与 DPU",
+          "company_symbols": [
+            "AVGO",
+            "MRVL",
+            "NVDA",
+            "AMD"
+          ],
+          "examples_and_scope": "网络/计算交叉标签，例 BlueField、Pensando"
+        },
+        {
+          "id": "ai_chip_5",
+          "label": "CPU 架构与处理器 IP",
+          "company_symbols": [
+            "ARM"
+          ],
+          "examples_and_scope": "IP 授权；不等同于销售自有晶圆"
+        },
+        {
+          "id": "ai_chip_6",
+          "label": "终端与边缘 AI SoC",
+          "company_symbols": [
+            "QCOM"
+          ],
+          "examples_and_scope": "Snapdragon 系列"
+        }
+      ]
+    },
+    {
+      "id": "foundry_equipment",
+      "label": "晶圆代工、设备与封装",
+      "primary_symbols": [
+        "TSM",
+        "INTC",
+        "ASML",
+        "AMAT",
+        "LRCX"
+      ],
+      "candidate_symbols": [
+        "KLAC",
+        "AMKR",
+        "TSEM",
+        "ENTG",
+        "AEHR"
+      ],
+      "original_modules": [
+        "AI 算力与 ASIC",
+        "原始采集名单"
+      ],
+      "major_direction_id": "semiconductors",
+      "sources": [
+        {
+          "title": "TSMC SoIC",
+          "url": "https://www.tsmc.com/english/dedicatedFoundry/technology/SoIC_inDepth"
+        }
+      ],
+      "products": [
+        {
+          "id": "foundry_equipment_1",
+          "label": "晶圆代工与制程服务",
+          "company_symbols": [
+            "TSM",
+            "INTC",
+            "TSEM"
+          ],
+          "examples_and_scope": "先进与特色制程分别跟踪"
+        },
+        {
+          "id": "foundry_equipment_2",
+          "label": "EUV/DUV 光刻设备",
+          "company_symbols": [
+            "ASML"
+          ],
+          "examples_and_scope": "光刻系统"
+        },
+        {
+          "id": "foundry_equipment_3",
+          "label": "薄膜沉积、刻蚀与材料工程设备",
+          "company_symbols": [
+            "AMAT",
+            "LRCX"
+          ],
+          "examples_and_scope": "半导体生产设备"
+        },
+        {
+          "id": "foundry_equipment_4",
+          "label": "检测与量测设备",
+          "company_symbols": [
+            "KLAC"
+          ],
+          "examples_and_scope": "缺陷检测、工艺控制"
+        },
+        {
+          "id": "foundry_equipment_5",
+          "label": "先进封装与封装测试服务",
+          "company_symbols": [
+            "TSM",
+            "INTC",
+            "AMKR"
+          ],
+          "examples_and_scope": "CoWoS、SoIC、Foveros 等技术/服务例"
+        },
+        {
+          "id": "foundry_equipment_6",
+          "label": "半导体材料、过滤与污染控制",
+          "company_symbols": [
+            "ENTG"
+          ],
+          "examples_and_scope": "材料与工艺耗材，独立于设备销量"
+        },
+        {
+          "id": "foundry_equipment_7",
+          "label": "测试与老化设备",
+          "company_symbols": [
+            "AEHR",
+            "TER"
+          ],
+          "examples_and_scope": "TER 为跨赛道公司"
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "label": "HBM、存储与 SSD",
+      "primary_symbols": [
+        "MU",
+        "SNDK",
+        "WDC",
+        "SIMO",
+        "RMBS"
+      ],
+      "candidate_symbols": [
+        "NTAP",
+        "PSTG"
+      ],
+      "original_modules": [
+        "HBM / 存储 / SSD"
+      ],
+      "major_direction_id": "semiconductors",
+      "sources": [
+        {
+          "title": "Micron 数据中心内存",
+          "url": "https://www.micron.com/products/memory/data-center-memory"
+        },
+        {
+          "title": "Micron 数据中心 SSD",
+          "url": "https://www.micron.com/products/storage/ssd/data-center-ssd"
+        },
+        {
+          "title": "Western Digital",
+          "url": "https://www.westerndigital.com/"
+        },
+        {
+          "title": "Sandisk",
+          "url": "https://www.sandisk.com/"
+        }
+      ],
+      "products": [
+        {
+          "id": "memory_1",
+          "label": "高带宽内存 HBM",
+          "company_symbols": [
+            "MU"
+          ],
+          "examples_and_scope": "AI 加速器配套内存"
+        },
+        {
+          "id": "memory_2",
+          "label": "服务器 DRAM 与内存模组",
+          "company_symbols": [
+            "MU"
+          ],
+          "examples_and_scope": "DDR5、RDIMM/MRDIMM 等"
+        },
+        {
+          "id": "memory_3",
+          "label": "NAND 闪存与 SSD",
+          "company_symbols": [
+            "MU",
+            "SNDK"
+          ],
+          "examples_and_scope": "企业级/客户端 SSD 分开跟踪"
+        },
+        {
+          "id": "memory_4",
+          "label": "企业级与近线 HDD",
+          "company_symbols": [
+            "WDC"
+          ],
+          "examples_and_scope": "硬盘存储；不与 NAND 业务混为一类"
+        },
+        {
+          "id": "memory_5",
+          "label": "SSD 与嵌入式存储控制器",
+          "company_symbols": [
+            "SIMO"
+          ],
+          "examples_and_scope": "控制器芯片"
+        },
+        {
+          "id": "memory_6",
+          "label": "内存接口芯片与接口 IP",
+          "company_symbols": [
+            "RMBS"
+          ],
+          "examples_and_scope": "RCD、接口芯片和 IP"
+        },
+        {
+          "id": "memory_7",
+          "label": "企业存储系统与数据管理",
+          "company_symbols": [
+            "NTAP",
+            "PSTG"
+          ],
+          "examples_and_scope": "候选池历史代码，正式接入前复核证券映射"
+        }
+      ]
+    },
+    {
+      "id": "servers_compute",
+      "label": "服务器与算力基础设施",
+      "primary_symbols": [
+        "DELL",
+        "SMCI",
+        "APLD",
+        "IREN"
+      ],
+      "candidate_symbols": [
+        "HPE",
+        "CLS",
+        "CORZ",
+        "NBIS"
+      ],
+      "original_modules": [
+        "原模板：数据中心网络/服务器/设备",
+        "数据中心电力与设备",
+        "外部候选目录"
+      ],
+      "major_direction_id": "ai_infrastructure",
+      "sources": [
+        {
+          "title": "IREN AI 云与数据中心",
+          "url": "https://iren.com/"
+        },
+        {
+          "title": "Applied Digital 数据中心",
+          "url": "https://www.applieddigital.com/"
+        }
+      ],
+      "products": [
+        {
+          "id": "servers_compute_1",
+          "label": "AI/GPU 服务器与机架系统",
+          "company_symbols": [
+            "DELL",
+            "SMCI",
+            "HPE"
+          ],
+          "examples_and_scope": "PowerEdge、Supermicro 系统、HPE 服务器"
+        },
+        {
+          "id": "servers_compute_2",
+          "label": "硬件设计制造与系统集成",
+          "company_symbols": [
+            "CLS"
+          ],
+          "examples_and_scope": "服务器/网络设备制造与集成"
+        },
+        {
+          "id": "servers_compute_3",
+          "label": "高密度数据中心、托管与容量租赁",
+          "company_symbols": [
+            "APLD",
+            "CORZ"
+          ],
+          "examples_and_scope": "属于基础设施和服务，不是芯片产品"
+        },
+        {
+          "id": "servers_compute_4",
+          "label": "GPU 云、算力租赁与云平台",
+          "company_symbols": [
+            "IREN",
+            "NBIS"
+          ],
+          "examples_and_scope": "跟踪可用算力与服务交付；不默认所有收入均来自 AI"
+        }
+      ]
+    },
+    {
+      "id": "optical_network",
+      "label": "光通信与网络互联",
+      "primary_symbols": [
+        "LITE",
+        "COHR",
+        "AAOI",
+        "ANET"
+      ],
+      "candidate_symbols": [
+        "CIEN",
+        "AXTI"
+      ],
+      "original_modules": [
+        "光模块与网络互联",
+        "外部候选目录"
+      ],
+      "major_direction_id": "ai_infrastructure",
+      "sources": [
+        {
+          "title": "Arista 交换平台",
+          "url": "https://www.arista.com/en/products/platforms"
+        },
+        {
+          "title": "NVIDIA 网络平台",
+          "url": "https://www.nvidia.com/en-us/networking/"
+        }
+      ],
+      "products": [
+        {
+          "id": "optical_network_1",
+          "label": "高速光模块与收发器",
+          "company_symbols": [
+            "LITE",
+            "COHR",
+            "AAOI"
+          ],
+          "examples_and_scope": "800G/1.6T 等速率代际分别记录，区分发布与出货"
+        },
+        {
+          "id": "optical_network_2",
+          "label": "激光器与光学器件",
+          "company_symbols": [
+            "LITE",
+            "COHR"
+          ],
+          "examples_and_scope": "光互联上游器件"
+        },
+        {
+          "id": "optical_network_3",
+          "label": "以太网交换机与网络操作系统",
+          "company_symbols": [
+            "ANET"
+          ],
+          "examples_and_scope": "交换平台、EOS"
+        },
+        {
+          "id": "optical_network_4",
+          "label": "相干光传输与数据中心互联",
+          "company_symbols": [
+            "CIEN"
+          ],
+          "examples_and_scope": "光传输系统"
+        },
+        {
+          "id": "optical_network_5",
+          "label": "InP/GaAs 等化合物半导体衬底",
+          "company_symbols": [
+            "AXTI"
+          ],
+          "examples_and_scope": "上游候选观察"
+        },
+        {
+          "id": "optical_network_6",
+          "label": "DSP/SerDes、硅光与 CPO 路线",
+          "company_symbols": [
+            "MRVL",
+            "AVGO",
+            "NVDA"
+          ],
+          "examples_and_scope": "跨赛道产品标签；按具体产品验证技术与量产阶段"
+        }
+      ]
+    },
+    {
+      "id": "power_equipment",
+      "label": "电力设备、液冷与电网",
+      "primary_symbols": [
+        "VRT",
+        "ETN",
+        "PWR",
+        "GEV"
+      ],
+      "candidate_symbols": [],
+      "original_modules": [
+        "数据中心电力与设备"
+      ],
+      "major_direction_id": "ai_infrastructure",
+      "sources": [
+        {
+          "title": "Vertiv 产品",
+          "url": "https://www.vertiv.com/en-us/products/?COEName=Thermal+Management"
+        },
+        {
+          "title": "Eaton 产品",
+          "url": "https://www.eaton.com/us/en-us/products.html"
+        },
+        {
+          "title": "GE Vernova",
+          "url": "https://www.gevernova.com/"
+        }
+      ],
+      "products": [
+        {
+          "id": "power_equipment_1",
+          "label": "UPS、PDU 与配电系统",
+          "company_symbols": [
+            "VRT",
+            "ETN"
+          ],
+          "examples_and_scope": "不间断电源、机架配电"
+        },
+        {
+          "id": "power_equipment_2",
+          "label": "液冷、CDU 与热管理",
+          "company_symbols": [
+            "VRT"
+          ],
+          "examples_and_scope": "液冷分配单元、冷却系统"
+        },
+        {
+          "id": "power_equipment_3",
+          "label": "变压器、开关设备与电网设备",
+          "company_symbols": [
+            "ETN",
+            "GEV"
+          ],
+          "examples_and_scope": "输配电产品"
+        },
+        {
+          "id": "power_equipment_4",
+          "label": "输电线路、变电站与工程交付",
+          "company_symbols": [
+            "PWR"
+          ],
+          "examples_and_scope": "建设服务，与设备制造分开"
+        },
+        {
+          "id": "power_equipment_5",
+          "label": "燃气轮机与发电设备",
+          "company_symbols": [
+            "GEV"
+          ],
+          "examples_and_scope": "新增电源与发电设备"
+        }
+      ]
+    },
+    {
+      "id": "utilities",
+      "label": "电力运营与公用事业",
+      "primary_symbols": [
+        "CEG",
+        "VST",
+        "NRG",
+        "NEE"
+      ],
+      "candidate_symbols": [
+        "DUK",
+        "SO",
+        "TLN"
+      ],
+      "original_modules": [
+        "核电 / SMR / 铀燃料",
+        "数据中心电力与设备"
+      ],
+      "major_direction_id": "energy",
+      "sources": [
+        {
+          "title": "Constellation 电力业务",
+          "url": "https://www.constellationenergy.com/about.html"
+        },
+        {
+          "title": "Vistra 发电与售电",
+          "url": "https://vistracorp.com/"
+        },
+        {
+          "title": "NextEra Energy",
+          "url": "https://www.nexteraenergy.com/"
+        }
+      ],
+      "products": [
+        {
+          "id": "utilities_1",
+          "label": "批发电力、零售供电与能源服务",
+          "company_symbols": [
+            "CEG",
+            "VST",
+            "NRG"
+          ],
+          "examples_and_scope": "核心销售对象是电力与相关服务"
+        },
+        {
+          "id": "utilities_2",
+          "label": "受监管供电与输配电服务",
+          "company_symbols": [
+            "NEE",
+            "DUK",
+            "SO"
+          ],
+          "examples_and_scope": "NEE 同时包含其他业务，按子业务拆分"
+        },
+        {
+          "id": "utilities_3",
+          "label": "现役核电与其他电源运营",
+          "company_symbols": [
+            "CEG",
+            "VST",
+            "TLN"
+          ],
+          "examples_and_scope": "区分电源资产与核反应堆设备供应"
+        },
+        {
+          "id": "utilities_4",
+          "label": "风电、光伏及配套能源项目",
+          "company_symbols": [
+            "NEE"
+          ],
+          "examples_and_scope": "项目开发和运营"
+        },
+        {
+          "id": "utilities_5",
+          "label": "长期购电协议 PPA 与容量服务",
+          "company_symbols": [
+            "CEG",
+            "VST",
+            "NRG",
+            "NEE",
+            "DUK",
+            "SO",
+            "TLN"
+          ],
+          "examples_and_scope": "合同/服务类型，不能把潜在签约写成已获订单"
+        }
+      ]
+    },
+    {
+      "id": "nuclear_fuel",
+      "label": "核电开发与铀燃料",
+      "primary_symbols": [
+        "OKLO",
+        "SMR",
+        "CCJ",
+        "LEU",
+        "BWXT"
+      ],
+      "candidate_symbols": [
+        "NNE",
+        "UEC",
+        "DNN",
+        "NXE",
+        "UUUU"
+      ],
+      "original_modules": [
+        "核电 / SMR / 铀燃料"
+      ],
+      "major_direction_id": "energy",
+      "sources": [
+        {
+          "title": "NuScale Power Module",
+          "url": "https://www.nuscalepower.com/products/nuscale-power-module"
+        },
+        {
+          "title": "Centrus LEU 与 HALEU",
+          "url": "https://www.centrusenergy.com/nuclear-fuel/leu-and-haleu/"
+        },
+        {
+          "title": "Oklo Aurora 项目",
+          "url": "https://oklo.com/projects-and-deployments/idaho"
+        }
+      ],
+      "products": [
+        {
+          "id": "nuclear_fuel_1",
+          "label": "小型模块化反应堆设计",
+          "company_symbols": [
+            "SMR"
+          ],
+          "examples_and_scope": "NuScale Power Module；商业项目阶段单独标注"
+        },
+        {
+          "id": "nuclear_fuel_2",
+          "label": "先进/微型反应堆与项目开发",
+          "company_symbols": [
+            "OKLO",
+            "NNE"
+          ],
+          "examples_and_scope": "Aurora 等开发方向；不因列入目录就视作商运"
+        },
+        {
+          "id": "nuclear_fuel_3",
+          "label": "铀矿、铀资源与铀供应",
+          "company_symbols": [
+            "CCJ",
+            "UEC",
+            "DNN",
+            "NXE",
+            "UUUU"
+          ],
+          "examples_and_scope": "区分在产、开发和资源权益"
+        },
+        {
+          "id": "nuclear_fuel_4",
+          "label": "浓缩服务、LEU 与 HALEU",
+          "company_symbols": [
+            "LEU"
+          ],
+          "examples_and_scope": "浓缩能力与燃料供应"
+        },
+        {
+          "id": "nuclear_fuel_5",
+          "label": "核级部件、燃料与相关设备",
+          "company_symbols": [
+            "BWXT"
+          ],
+          "examples_and_scope": "核工业供应链"
+        }
+      ]
+    },
+    {
+      "id": "storage_power",
+      "label": "储能与分布式供电",
+      "primary_symbols": [
+        "FLNC"
+      ],
+      "candidate_symbols": [
+        "BE"
+      ],
+      "original_modules": [
+        "原模板：储能",
+        "原模板：AI 电力/数据中心能源基础设施"
+      ],
+      "major_direction_id": "energy",
+      "sources": [
+        {
+          "title": "Fluence 储能系统",
+          "url": "https://fluenceenergy.com/energy-storage-technology/"
+        },
+        {
+          "title": "Bloom Energy Server",
+          "url": "https://www.bloomenergy.com/resource/bloom-energy-server/"
+        }
+      ],
+      "products": [
+        {
+          "id": "storage_power_1",
+          "label": "电池储能系统 BESS",
+          "company_symbols": [
+            "FLNC"
+          ],
+          "examples_and_scope": "Gridstack 等系统；不等同于电芯制造"
+        },
+        {
+          "id": "storage_power_2",
+          "label": "储能控制、优化与运维软件",
+          "company_symbols": [
+            "FLNC"
+          ],
+          "examples_and_scope": "系统控制与运营服务"
+        },
+        {
+          "id": "storage_power_3",
+          "label": "固体氧化物燃料电池与现场供电",
+          "company_symbols": [
+            "BE"
+          ],
+          "examples_and_scope": "Bloom Energy Server；属于发电，不是电池储能"
+        }
+      ]
+    },
+    {
+      "id": "platform_cloud",
+      "label": "平台巨头与云服务",
+      "primary_symbols": [
+        "MSFT",
+        "AAPL",
+        "GOOGL",
+        "AMZN",
+        "META"
+      ],
+      "candidate_symbols": [],
+      "original_modules": [
+        "原模板：七巨头/指数权重"
+      ],
+      "major_direction_id": "platform_software",
+      "sources": [
+        {
+          "title": "Azure 产品",
+          "url": "https://azure.microsoft.com/en-us/products/"
+        },
+        {
+          "title": "AWS 产品",
+          "url": "https://aws.amazon.com/products/"
+        },
+        {
+          "title": "Google Cloud 产品",
+          "url": "https://cloud.google.com/products"
+        },
+        {
+          "title": "Apple 产品",
+          "url": "https://www.apple.com/"
+        }
+      ],
+      "products": [
+        {
+          "id": "platform_cloud_1",
+          "label": "公有云、计算与存储服务",
+          "company_symbols": [
+            "MSFT",
+            "AMZN",
+            "GOOGL"
+          ],
+          "examples_and_scope": "Azure、AWS、Google Cloud"
+        },
+        {
+          "id": "platform_cloud_2",
+          "label": "AI 助手与模型服务",
+          "company_symbols": [
+            "MSFT",
+            "GOOGL",
+            "META"
+          ],
+          "examples_and_scope": "Copilot、Gemini、Meta AI 等产品家族"
+        },
+        {
+          "id": "platform_cloud_3",
+          "label": "办公与协作软件",
+          "company_symbols": [
+            "MSFT",
+            "GOOGL"
+          ],
+          "examples_and_scope": "Microsoft 365、Google Workspace"
+        },
+        {
+          "id": "platform_cloud_4",
+          "label": "搜索、社交与数字广告",
+          "company_symbols": [
+            "GOOGL",
+            "META",
+            "AMZN"
+          ],
+          "examples_and_scope": "搜索广告、社交广告和零售广告分别观察"
+        },
+        {
+          "id": "platform_cloud_5",
+          "label": "消费电子与终端生态",
+          "company_symbols": [
+            "AAPL"
+          ],
+          "examples_and_scope": "iPhone、Mac、iPad、穿戴与服务"
+        },
+        {
+          "id": "platform_cloud_6",
+          "label": "电商、会员与商家服务",
+          "company_symbols": [
+            "AMZN"
+          ],
+          "examples_and_scope": "零售、Marketplace、Prime；与 AWS 分开"
+        }
+      ]
+    },
+    {
+      "id": "data_ai_software",
+      "label": "AI 应用与数据平台",
+      "primary_symbols": [
+        "ORCL",
+        "SNOW",
+        "PLTR",
+        "MDB",
+        "DDOG"
+      ],
+      "candidate_symbols": [],
+      "original_modules": [
+        "软件 / 数据 / AI ROI"
+      ],
+      "major_direction_id": "platform_software",
+      "sources": [
+        {
+          "title": "Oracle OCI",
+          "url": "https://www.oracle.com/cloud/"
+        },
+        {
+          "title": "Snowflake 平台",
+          "url": "https://www.snowflake.com/en/product/platform/"
+        },
+        {
+          "title": "Palantir AIP",
+          "url": "https://www.palantir.com/docs/foundry/aip/overview"
+        }
+      ],
+      "products": [
+        {
+          "id": "data_ai_software_1",
+          "label": "云基础设施与数据库",
+          "company_symbols": [
+            "ORCL"
+          ],
+          "examples_and_scope": "OCI、Oracle Database；可跨云基础设施标签"
+        },
+        {
+          "id": "data_ai_software_2",
+          "label": "数据仓库、数据共享与 AI 数据平台",
+          "company_symbols": [
+            "SNOW"
+          ],
+          "examples_and_scope": "Snowflake AI Data Cloud、Cortex AI"
+        },
+        {
+          "id": "data_ai_software_3",
+          "label": "企业 AI 与业务数据平台",
+          "company_symbols": [
+            "PLTR"
+          ],
+          "examples_and_scope": "AIP、Foundry"
+        },
+        {
+          "id": "data_ai_software_4",
+          "label": "文档数据库与托管数据库服务",
+          "company_symbols": [
+            "MDB"
+          ],
+          "examples_and_scope": "MongoDB Atlas"
+        },
+        {
+          "id": "data_ai_software_5",
+          "label": "可观测性、APM 与日志",
+          "company_symbols": [
+            "DDOG"
+          ],
+          "examples_and_scope": "基础设施监控、应用性能与日志分析"
+        }
+      ]
+    },
+    {
+      "id": "cybersecurity",
+      "label": "网络安全与边缘服务",
+      "primary_symbols": [
+        "PANW",
+        "CRWD",
+        "NET"
+      ],
+      "candidate_symbols": [],
+      "original_modules": [
+        "原模板：网络安全",
+        "软件 / 数据 / AI ROI"
+      ],
+      "major_direction_id": "platform_software",
+      "sources": [
+        {
+          "title": "CrowdStrike 产品",
+          "url": "https://www.crowdstrike.com/en-gb/products/"
+        },
+        {
+          "title": "Cloudflare 产品",
+          "url": "https://www.cloudflare.com/products/"
+        }
+      ],
+      "products": [
+        {
+          "id": "cybersecurity_1",
+          "label": "网络安全、SASE 与安全运营平台",
+          "company_symbols": [
+            "PANW"
+          ],
+          "examples_and_scope": "防火墙、Prisma/Strata/Cortex 产品家族"
+        },
+        {
+          "id": "cybersecurity_2",
+          "label": "终端、身份与云安全",
+          "company_symbols": [
+            "CRWD"
+          ],
+          "examples_and_scope": "Falcon 平台"
+        },
+        {
+          "id": "cybersecurity_3",
+          "label": "CDN、DDoS/WAF、零信任与边缘计算",
+          "company_symbols": [
+            "NET"
+          ],
+          "examples_and_scope": "Cloudflare CDN、Zero Trust、Workers；不是纯安全公司"
+        }
+      ]
+    },
+    {
+      "id": "business_software",
+      "label": "企业软件与商业平台",
+      "primary_symbols": [
+        "CRM",
+        "NOW",
+        "APP",
+        "SHOP"
+      ],
+      "candidate_symbols": [
+        "ADBE",
+        "TEAM",
+        "WDAY",
+        "INTU"
+      ],
+      "original_modules": [
+        "软件 / 数据 / AI ROI",
+        "原模板：软件/SaaS/AI 应用"
+      ],
+      "major_direction_id": "platform_software",
+      "sources": [
+        {
+          "title": "Salesforce 产品",
+          "url": "https://www.salesforce.com/products/"
+        },
+        {
+          "title": "ServiceNow 产品",
+          "url": "https://www.servicenow.com/products-by-category.html"
+        },
+        {
+          "title": "AppLovin",
+          "url": "https://www.applovin.com/en"
+        },
+        {
+          "title": "Shopify",
+          "url": "https://www.shopify.com/"
+        }
+      ],
+      "products": [
+        {
+          "id": "business_software_1",
+          "label": "客户关系、销售与服务软件",
+          "company_symbols": [
+            "CRM"
+          ],
+          "examples_and_scope": "Customer 360、Agentforce"
+        },
+        {
+          "id": "business_software_2",
+          "label": "IT 服务管理与企业工作流",
+          "company_symbols": [
+            "NOW"
+          ],
+          "examples_and_scope": "ITSM、自动化工作流"
+        },
+        {
+          "id": "business_software_3",
+          "label": "广告技术与投放优化",
+          "company_symbols": [
+            "APP"
+          ],
+          "examples_and_scope": "广告平台与 Axon"
+        },
+        {
+          "id": "business_software_4",
+          "label": "电商建站、支付与商家服务",
+          "company_symbols": [
+            "SHOP"
+          ],
+          "examples_and_scope": "Shopify、Shopify Payments"
+        },
+        {
+          "id": "business_software_5",
+          "label": "创意、文档与生成式内容工具",
+          "company_symbols": [
+            "ADBE"
+          ],
+          "examples_and_scope": "Creative Cloud、Acrobat、Firefly"
+        },
+        {
+          "id": "business_software_6",
+          "label": "研发协作与知识管理",
+          "company_symbols": [
+            "TEAM"
+          ],
+          "examples_and_scope": "Jira、Confluence"
+        },
+        {
+          "id": "business_software_7",
+          "label": "人力资源与财务软件",
+          "company_symbols": [
+            "WDAY"
+          ],
+          "examples_and_scope": "HCM、财务管理"
+        },
+        {
+          "id": "business_software_8",
+          "label": "财税、记账与小企业软件",
+          "company_symbols": [
+            "INTU"
+          ],
+          "examples_and_scope": "QuickBooks、TurboTax"
+        }
+      ]
+    },
+    {
+      "id": "robotics",
+      "label": "机器人与自动化",
+      "primary_symbols": [
+        "TSLA",
+        "TER",
+        "HSAI"
+      ],
+      "candidate_symbols": [],
+      "original_modules": [
+        "机器人 / 航天补充观察",
+        "原始采集名单"
+      ],
+      "major_direction_id": "robotics",
+      "sources": [
+        {
+          "title": "Teradyne 机器人",
+          "url": "https://www.teradyne.com/robotics/"
+        },
+        {
+          "title": "Tesla AI 与机器人",
+          "url": "https://www.tesla.com/SI"
+        }
+      ],
+      "products": [
+        {
+          "id": "robotics_1",
+          "label": "人形机器人项目",
+          "company_symbols": [
+            "TSLA"
+          ],
+          "examples_and_scope": "Optimus；研发、交付和商业化阶段分别标注"
+        },
+        {
+          "id": "robotics_2",
+          "label": "协作机器人",
+          "company_symbols": [
+            "TER"
+          ],
+          "examples_and_scope": "Universal Robots"
+        },
+        {
+          "id": "robotics_3",
+          "label": "自主移动机器人 AMR",
+          "company_symbols": [
+            "TER"
+          ],
+          "examples_and_scope": "MiR"
+        },
+        {
+          "id": "robotics_4",
+          "label": "激光雷达与感知部件",
+          "company_symbols": [
+            "HSAI"
+          ],
+          "examples_and_scope": "车载与机器人感知，具体应用单独标注"
+        },
+        {
+          "id": "robotics_5",
+          "label": "半导体测试设备",
+          "company_symbols": [
+            "TER"
+          ],
+          "examples_and_scope": "公司主营业务的交叉入口，不计作机器人产品"
+        }
+      ]
+    },
+    {
+      "id": "commercial_space",
+      "label": "商业航天与卫星",
+      "primary_symbols": [
+        "RKLB",
+        "ASTS",
+        "LUNR",
+        "PL"
+      ],
+      "candidate_symbols": [
+        "RDW"
+      ],
+      "original_modules": [
+        "机器人 / 航天补充观察"
+      ],
+      "major_direction_id": "space_defense",
+      "sources": [
+        {
+          "title": "Rocket Lab 航天器",
+          "url": "https://rocketlabcorp.com/space-systems/spacecraft/"
+        },
+        {
+          "title": "AST SpaceMobile",
+          "url": "https://ast-science.com/faqs/"
+        },
+        {
+          "title": "PlanetScope",
+          "url": "https://docs.planet.com/data/imagery/planetscope/"
+        }
+      ],
+      "products": [
+        {
+          "id": "commercial_space_1",
+          "label": "火箭发射与发射服务",
+          "company_symbols": [
+            "RKLB"
+          ],
+          "examples_and_scope": "Electron、Neutron；不同型号阶段分别跟踪"
+        },
+        {
+          "id": "commercial_space_2",
+          "label": "卫星平台与航天器系统",
+          "company_symbols": [
+            "RKLB",
+            "RDW"
+          ],
+          "examples_and_scope": "Photon 等平台、航天部件"
+        },
+        {
+          "id": "commercial_space_3",
+          "label": "手机直连卫星与通信星座",
+          "company_symbols": [
+            "ASTS"
+          ],
+          "examples_and_scope": "BlueBird；覆盖与服务阶段单独记录"
+        },
+        {
+          "id": "commercial_space_4",
+          "label": "月球着陆器、任务与月面服务",
+          "company_symbols": [
+            "LUNR"
+          ],
+          "examples_and_scope": "Nova-C 与任务服务"
+        },
+        {
+          "id": "commercial_space_5",
+          "label": "遥感影像、地理数据与分析",
+          "company_symbols": [
+            "PL"
+          ],
+          "examples_and_scope": "PlanetScope、SkySat 等影像产品"
+        },
+        {
+          "id": "commercial_space_6",
+          "label": "航天部件、载荷与空间基础设施",
+          "company_symbols": [
+            "RDW"
+          ],
+          "examples_and_scope": "候选方向"
+        }
+      ]
+    },
+    {
+      "id": "defense_aerospace",
+      "label": "航空航天与国防供应链",
+      "primary_symbols": [
+        "LMT",
+        "NOC",
+        "RTX",
+        "BA"
+      ],
+      "candidate_symbols": [
+        "HON",
+        "HWM",
+        "KTOS",
+        "LHX"
+      ],
+      "original_modules": [
+        "机器人 / 航天补充观察",
+        "原始采集名单"
+      ],
+      "major_direction_id": "space_defense",
+      "sources": [
+        {
+          "title": "RTX 业务",
+          "url": "https://www.rtx.com/who-we-are/our-businesses"
+        }
+      ],
+      "products": [
+        {
+          "id": "defense_aerospace_1",
+          "label": "军用飞机、导弹与综合防务系统",
+          "company_symbols": [
+            "LMT",
+            "NOC"
+          ],
+          "examples_and_scope": "按具体项目和订单观察"
+        },
+        {
+          "id": "defense_aerospace_2",
+          "label": "航空发动机、航空电子与防空系统",
+          "company_symbols": [
+            "RTX"
+          ],
+          "examples_and_scope": "Pratt & Whitney、Collins Aerospace、Raytheon"
+        },
+        {
+          "id": "defense_aerospace_3",
+          "label": "民用飞机与航空服务",
+          "company_symbols": [
+            "BA"
+          ],
+          "examples_and_scope": "737、787 等产品家族"
+        },
+        {
+          "id": "defense_aerospace_4",
+          "label": "航空电子与辅助动力",
+          "company_symbols": [
+            "HON"
+          ],
+          "examples_and_scope": "航空业务单独观察，主体调整时重核证券映射"
+        },
+        {
+          "id": "defense_aerospace_5",
+          "label": "航空结构件、铸件与紧固件",
+          "company_symbols": [
+            "HWM"
+          ],
+          "examples_and_scope": "上游供应链"
+        },
+        {
+          "id": "defense_aerospace_6",
+          "label": "无人系统与训练/测试平台",
+          "company_symbols": [
+            "KTOS"
+          ],
+          "examples_and_scope": "候选方向"
+        },
+        {
+          "id": "defense_aerospace_7",
+          "label": "通信、传感器与空间系统",
+          "company_symbols": [
+            "LHX"
+          ],
+          "examples_and_scope": "候选方向"
+        }
+      ]
+    }
+  ],
+  "companies": [
+    {
+      "symbol": "MSFT",
+      "observation_status": "重点",
+      "primary_sector_id": "platform_cloud",
+      "product_ids": [
+        "platform_cloud_1",
+        "platform_cloud_2",
+        "platform_cloud_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "AAPL",
+      "observation_status": "重点",
+      "primary_sector_id": "platform_cloud",
+      "product_ids": [
+        "platform_cloud_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "GOOGL",
+      "observation_status": "重点",
+      "primary_sector_id": "platform_cloud",
+      "product_ids": [
+        "platform_cloud_1",
+        "platform_cloud_2",
+        "platform_cloud_3",
+        "platform_cloud_4"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "AMZN",
+      "observation_status": "重点",
+      "primary_sector_id": "platform_cloud",
+      "product_ids": [
+        "platform_cloud_1",
+        "platform_cloud_4",
+        "platform_cloud_6"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "META",
+      "observation_status": "重点",
+      "primary_sector_id": "platform_cloud",
+      "product_ids": [
+        "platform_cloud_2",
+        "platform_cloud_4"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "NVDA",
+      "observation_status": "重点",
+      "primary_sector_id": "ai_chip",
+      "product_ids": [
+        "ai_chip_1",
+        "ai_chip_2",
+        "ai_chip_4",
+        "optical_network_6"
+      ],
+      "additional_sector_ids": [
+        "optical_network"
+      ],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "AMD",
+      "observation_status": "重点",
+      "primary_sector_id": "ai_chip",
+      "product_ids": [
+        "ai_chip_1",
+        "ai_chip_2",
+        "ai_chip_4"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "AVGO",
+      "observation_status": "重点",
+      "primary_sector_id": "ai_chip",
+      "product_ids": [
+        "ai_chip_3",
+        "ai_chip_4",
+        "optical_network_6"
+      ],
+      "additional_sector_ids": [
+        "optical_network"
+      ],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "MRVL",
+      "observation_status": "重点",
+      "primary_sector_id": "ai_chip",
+      "product_ids": [
+        "ai_chip_3",
+        "ai_chip_4",
+        "optical_network_6"
+      ],
+      "additional_sector_ids": [
+        "optical_network"
+      ],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "ARM",
+      "observation_status": "候选",
+      "primary_sector_id": "ai_chip",
+      "product_ids": [
+        "ai_chip_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "QCOM",
+      "observation_status": "候选",
+      "primary_sector_id": "ai_chip",
+      "product_ids": [
+        "ai_chip_6"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "TSM",
+      "observation_status": "重点",
+      "primary_sector_id": "foundry_equipment",
+      "product_ids": [
+        "foundry_equipment_1",
+        "foundry_equipment_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "INTC",
+      "observation_status": "重点",
+      "primary_sector_id": "foundry_equipment",
+      "product_ids": [
+        "ai_chip_2",
+        "foundry_equipment_1",
+        "foundry_equipment_5"
+      ],
+      "additional_sector_ids": [
+        "ai_chip"
+      ],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "ASML",
+      "observation_status": "重点",
+      "primary_sector_id": "foundry_equipment",
+      "product_ids": [
+        "foundry_equipment_2"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "AMAT",
+      "observation_status": "重点",
+      "primary_sector_id": "foundry_equipment",
+      "product_ids": [
+        "foundry_equipment_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "LRCX",
+      "observation_status": "重点",
+      "primary_sector_id": "foundry_equipment",
+      "product_ids": [
+        "foundry_equipment_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "KLAC",
+      "observation_status": "候选",
+      "primary_sector_id": "foundry_equipment",
+      "product_ids": [
+        "foundry_equipment_4"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "AMKR",
+      "observation_status": "候选",
+      "primary_sector_id": "foundry_equipment",
+      "product_ids": [
+        "foundry_equipment_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "TSEM",
+      "observation_status": "候选",
+      "primary_sector_id": "foundry_equipment",
+      "product_ids": [
+        "foundry_equipment_1"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "ENTG",
+      "observation_status": "候选",
+      "primary_sector_id": "foundry_equipment",
+      "product_ids": [
+        "foundry_equipment_6"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "AEHR",
+      "observation_status": "候选",
+      "primary_sector_id": "foundry_equipment",
+      "product_ids": [
+        "foundry_equipment_7"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "MU",
+      "observation_status": "重点",
+      "primary_sector_id": "memory",
+      "product_ids": [
+        "memory_1",
+        "memory_2",
+        "memory_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "SNDK",
+      "observation_status": "重点",
+      "primary_sector_id": "memory",
+      "product_ids": [
+        "memory_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "WDC",
+      "observation_status": "重点",
+      "primary_sector_id": "memory",
+      "product_ids": [
+        "memory_4"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "SIMO",
+      "observation_status": "重点",
+      "primary_sector_id": "memory",
+      "product_ids": [
+        "memory_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "RMBS",
+      "observation_status": "重点",
+      "primary_sector_id": "memory",
+      "product_ids": [
+        "memory_6"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "NTAP",
+      "observation_status": "候选",
+      "primary_sector_id": "memory",
+      "product_ids": [
+        "memory_7"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "PSTG",
+      "observation_status": "候选",
+      "primary_sector_id": "memory",
+      "product_ids": [
+        "memory_7"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "semiconductors"
+    },
+    {
+      "symbol": "DELL",
+      "observation_status": "重点",
+      "primary_sector_id": "servers_compute",
+      "product_ids": [
+        "servers_compute_1"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "ai_infrastructure"
+    },
+    {
+      "symbol": "SMCI",
+      "observation_status": "重点",
+      "primary_sector_id": "servers_compute",
+      "product_ids": [
+        "servers_compute_1"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "ai_infrastructure"
+    },
+    {
+      "symbol": "APLD",
+      "observation_status": "重点",
+      "primary_sector_id": "servers_compute",
+      "product_ids": [
+        "servers_compute_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "ai_infrastructure"
+    },
+    {
+      "symbol": "IREN",
+      "observation_status": "重点",
+      "primary_sector_id": "servers_compute",
+      "product_ids": [
+        "servers_compute_4"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "ai_infrastructure"
+    },
+    {
+      "symbol": "HPE",
+      "observation_status": "候选",
+      "primary_sector_id": "servers_compute",
+      "product_ids": [
+        "servers_compute_1"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "ai_infrastructure"
+    },
+    {
+      "symbol": "CLS",
+      "observation_status": "候选",
+      "primary_sector_id": "servers_compute",
+      "product_ids": [
+        "servers_compute_2"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "ai_infrastructure"
+    },
+    {
+      "symbol": "CORZ",
+      "observation_status": "候选",
+      "primary_sector_id": "servers_compute",
+      "product_ids": [
+        "servers_compute_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "ai_infrastructure"
+    },
+    {
+      "symbol": "NBIS",
+      "observation_status": "候选",
+      "primary_sector_id": "servers_compute",
+      "product_ids": [
+        "servers_compute_4"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "ai_infrastructure"
+    },
+    {
+      "symbol": "LITE",
+      "observation_status": "重点",
+      "primary_sector_id": "optical_network",
+      "product_ids": [
+        "optical_network_1",
+        "optical_network_2"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "ai_infrastructure"
+    },
+    {
+      "symbol": "COHR",
+      "observation_status": "重点",
+      "primary_sector_id": "optical_network",
+      "product_ids": [
+        "optical_network_1",
+        "optical_network_2"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "ai_infrastructure"
+    },
+    {
+      "symbol": "AAOI",
+      "observation_status": "重点",
+      "primary_sector_id": "optical_network",
+      "product_ids": [
+        "optical_network_1"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "ai_infrastructure"
+    },
+    {
+      "symbol": "ANET",
+      "observation_status": "重点",
+      "primary_sector_id": "optical_network",
+      "product_ids": [
+        "optical_network_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "ai_infrastructure"
+    },
+    {
+      "symbol": "CIEN",
+      "observation_status": "候选",
+      "primary_sector_id": "optical_network",
+      "product_ids": [
+        "optical_network_4"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "ai_infrastructure"
+    },
+    {
+      "symbol": "AXTI",
+      "observation_status": "候选",
+      "primary_sector_id": "optical_network",
+      "product_ids": [
+        "optical_network_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "ai_infrastructure"
+    },
+    {
+      "symbol": "VRT",
+      "observation_status": "重点",
+      "primary_sector_id": "power_equipment",
+      "product_ids": [
+        "power_equipment_1",
+        "power_equipment_2"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "ai_infrastructure"
+    },
+    {
+      "symbol": "ETN",
+      "observation_status": "重点",
+      "primary_sector_id": "power_equipment",
+      "product_ids": [
+        "power_equipment_1",
+        "power_equipment_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "ai_infrastructure"
+    },
+    {
+      "symbol": "PWR",
+      "observation_status": "重点",
+      "primary_sector_id": "power_equipment",
+      "product_ids": [
+        "power_equipment_4"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "ai_infrastructure"
+    },
+    {
+      "symbol": "GEV",
+      "observation_status": "重点",
+      "primary_sector_id": "power_equipment",
+      "product_ids": [
+        "power_equipment_3",
+        "power_equipment_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "ai_infrastructure"
+    },
+    {
+      "symbol": "CEG",
+      "observation_status": "重点",
+      "primary_sector_id": "utilities",
+      "product_ids": [
+        "utilities_1",
+        "utilities_3",
+        "utilities_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "VST",
+      "observation_status": "重点",
+      "primary_sector_id": "utilities",
+      "product_ids": [
+        "utilities_1",
+        "utilities_3",
+        "utilities_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "NRG",
+      "observation_status": "重点",
+      "primary_sector_id": "utilities",
+      "product_ids": [
+        "utilities_1",
+        "utilities_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "NEE",
+      "observation_status": "重点",
+      "primary_sector_id": "utilities",
+      "product_ids": [
+        "utilities_2",
+        "utilities_4",
+        "utilities_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "DUK",
+      "observation_status": "候选",
+      "primary_sector_id": "utilities",
+      "product_ids": [
+        "utilities_2",
+        "utilities_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "SO",
+      "observation_status": "候选",
+      "primary_sector_id": "utilities",
+      "product_ids": [
+        "utilities_2",
+        "utilities_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "TLN",
+      "observation_status": "候选",
+      "primary_sector_id": "utilities",
+      "product_ids": [
+        "utilities_3",
+        "utilities_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "OKLO",
+      "observation_status": "重点",
+      "primary_sector_id": "nuclear_fuel",
+      "product_ids": [
+        "nuclear_fuel_2"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "SMR",
+      "observation_status": "重点",
+      "primary_sector_id": "nuclear_fuel",
+      "product_ids": [
+        "nuclear_fuel_1"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "CCJ",
+      "observation_status": "重点",
+      "primary_sector_id": "nuclear_fuel",
+      "product_ids": [
+        "nuclear_fuel_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "LEU",
+      "observation_status": "重点",
+      "primary_sector_id": "nuclear_fuel",
+      "product_ids": [
+        "nuclear_fuel_4"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "BWXT",
+      "observation_status": "重点",
+      "primary_sector_id": "nuclear_fuel",
+      "product_ids": [
+        "nuclear_fuel_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "NNE",
+      "observation_status": "候选",
+      "primary_sector_id": "nuclear_fuel",
+      "product_ids": [
+        "nuclear_fuel_2"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "UEC",
+      "observation_status": "候选",
+      "primary_sector_id": "nuclear_fuel",
+      "product_ids": [
+        "nuclear_fuel_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "DNN",
+      "observation_status": "候选",
+      "primary_sector_id": "nuclear_fuel",
+      "product_ids": [
+        "nuclear_fuel_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "NXE",
+      "observation_status": "候选",
+      "primary_sector_id": "nuclear_fuel",
+      "product_ids": [
+        "nuclear_fuel_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "UUUU",
+      "observation_status": "候选",
+      "primary_sector_id": "nuclear_fuel",
+      "product_ids": [
+        "nuclear_fuel_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "FLNC",
+      "observation_status": "重点",
+      "primary_sector_id": "storage_power",
+      "product_ids": [
+        "storage_power_1",
+        "storage_power_2"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "BE",
+      "observation_status": "候选",
+      "primary_sector_id": "storage_power",
+      "product_ids": [
+        "storage_power_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "energy"
+    },
+    {
+      "symbol": "ORCL",
+      "observation_status": "重点",
+      "primary_sector_id": "data_ai_software",
+      "product_ids": [
+        "data_ai_software_1"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "SNOW",
+      "observation_status": "重点",
+      "primary_sector_id": "data_ai_software",
+      "product_ids": [
+        "data_ai_software_2"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "PLTR",
+      "observation_status": "重点",
+      "primary_sector_id": "data_ai_software",
+      "product_ids": [
+        "data_ai_software_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "MDB",
+      "observation_status": "重点",
+      "primary_sector_id": "data_ai_software",
+      "product_ids": [
+        "data_ai_software_4"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "DDOG",
+      "observation_status": "重点",
+      "primary_sector_id": "data_ai_software",
+      "product_ids": [
+        "data_ai_software_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "PANW",
+      "observation_status": "重点",
+      "primary_sector_id": "cybersecurity",
+      "product_ids": [
+        "cybersecurity_1"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "CRWD",
+      "observation_status": "重点",
+      "primary_sector_id": "cybersecurity",
+      "product_ids": [
+        "cybersecurity_2"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "NET",
+      "observation_status": "重点",
+      "primary_sector_id": "cybersecurity",
+      "product_ids": [
+        "cybersecurity_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "CRM",
+      "observation_status": "重点",
+      "primary_sector_id": "business_software",
+      "product_ids": [
+        "business_software_1"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "NOW",
+      "observation_status": "重点",
+      "primary_sector_id": "business_software",
+      "product_ids": [
+        "business_software_2"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "APP",
+      "observation_status": "重点",
+      "primary_sector_id": "business_software",
+      "product_ids": [
+        "business_software_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "SHOP",
+      "observation_status": "重点",
+      "primary_sector_id": "business_software",
+      "product_ids": [
+        "business_software_4"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "ADBE",
+      "observation_status": "候选",
+      "primary_sector_id": "business_software",
+      "product_ids": [
+        "business_software_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "TEAM",
+      "observation_status": "候选",
+      "primary_sector_id": "business_software",
+      "product_ids": [
+        "business_software_6"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "WDAY",
+      "observation_status": "候选",
+      "primary_sector_id": "business_software",
+      "product_ids": [
+        "business_software_7"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "INTU",
+      "observation_status": "候选",
+      "primary_sector_id": "business_software",
+      "product_ids": [
+        "business_software_8"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "platform_software"
+    },
+    {
+      "symbol": "TSLA",
+      "observation_status": "重点",
+      "primary_sector_id": "robotics",
+      "product_ids": [
+        "robotics_1"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "robotics"
+    },
+    {
+      "symbol": "TER",
+      "observation_status": "重点",
+      "primary_sector_id": "robotics",
+      "product_ids": [
+        "foundry_equipment_7",
+        "robotics_2",
+        "robotics_3",
+        "robotics_5"
+      ],
+      "additional_sector_ids": [
+        "foundry_equipment"
+      ],
+      "major_direction_id": "robotics"
+    },
+    {
+      "symbol": "HSAI",
+      "observation_status": "重点",
+      "primary_sector_id": "robotics",
+      "product_ids": [
+        "robotics_4"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "robotics"
+    },
+    {
+      "symbol": "RKLB",
+      "observation_status": "重点",
+      "primary_sector_id": "commercial_space",
+      "product_ids": [
+        "commercial_space_1",
+        "commercial_space_2"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "space_defense"
+    },
+    {
+      "symbol": "ASTS",
+      "observation_status": "重点",
+      "primary_sector_id": "commercial_space",
+      "product_ids": [
+        "commercial_space_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "space_defense"
+    },
+    {
+      "symbol": "LUNR",
+      "observation_status": "重点",
+      "primary_sector_id": "commercial_space",
+      "product_ids": [
+        "commercial_space_4"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "space_defense"
+    },
+    {
+      "symbol": "PL",
+      "observation_status": "重点",
+      "primary_sector_id": "commercial_space",
+      "product_ids": [
+        "commercial_space_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "space_defense"
+    },
+    {
+      "symbol": "RDW",
+      "observation_status": "候选",
+      "primary_sector_id": "commercial_space",
+      "product_ids": [
+        "commercial_space_2",
+        "commercial_space_6"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "space_defense"
+    },
+    {
+      "symbol": "LMT",
+      "observation_status": "重点",
+      "primary_sector_id": "defense_aerospace",
+      "product_ids": [
+        "defense_aerospace_1"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "space_defense"
+    },
+    {
+      "symbol": "NOC",
+      "observation_status": "重点",
+      "primary_sector_id": "defense_aerospace",
+      "product_ids": [
+        "defense_aerospace_1"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "space_defense"
+    },
+    {
+      "symbol": "RTX",
+      "observation_status": "重点",
+      "primary_sector_id": "defense_aerospace",
+      "product_ids": [
+        "defense_aerospace_2"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "space_defense"
+    },
+    {
+      "symbol": "BA",
+      "observation_status": "重点",
+      "primary_sector_id": "defense_aerospace",
+      "product_ids": [
+        "defense_aerospace_3"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "space_defense"
+    },
+    {
+      "symbol": "HON",
+      "observation_status": "候选",
+      "primary_sector_id": "defense_aerospace",
+      "product_ids": [
+        "defense_aerospace_4"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "space_defense"
+    },
+    {
+      "symbol": "HWM",
+      "observation_status": "候选",
+      "primary_sector_id": "defense_aerospace",
+      "product_ids": [
+        "defense_aerospace_5"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "space_defense"
+    },
+    {
+      "symbol": "KTOS",
+      "observation_status": "候选",
+      "primary_sector_id": "defense_aerospace",
+      "product_ids": [
+        "defense_aerospace_6"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "space_defense"
+    },
+    {
+      "symbol": "LHX",
+      "observation_status": "候选",
+      "primary_sector_id": "defense_aerospace",
+      "product_ids": [
+        "defense_aerospace_7"
+      ],
+      "additional_sector_ids": [],
+      "major_direction_id": "space_defense"
+    }
+  ],
+  "excluded_pending_identity": [
+    "IQE",
+    "GDRZF",
+    "RPI",
+    "SOI",
+    "Nanya",
+    "Unimicron"
+  ]
+}

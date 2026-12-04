@@ -1,0 +1,18 @@
+Social account links and icon choices match the user's official About page:
+https://www.wise-invest.org/aboutme
+Verified: 2026-11-25 (Asia/Shanghai)
+
+X: https://x.com/WiseInvest513
+Icon: https://cdn.simpleicons.org/x/000000
+
+YouTube: https://www.youtube.com/@WiseInvest513
+Icon: https://cdn.simpleicons.org/youtube/FF0000
+
+小红书: https://www.xiaohongshu.com/user/profile/6373a8ba0000000024014988
+Icon: https://cdn.simpleicons.org/xiaohongshu/FF2442
+
+哔哩哔哩: https://space.bilibili.com/347066091
+Icon: https://cdn.simpleicons.org/bilibili/00A1D6
+
+The order follows the user's footer request, not the About page's card order.
+Brand icons identify the respective platforms. Rights remain with their owners.

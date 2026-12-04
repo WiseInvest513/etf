@@ -1,0 +1,24 @@
+Brand assets reused from the user-approved WiseTicks prototype, without redrawing.
+
+nasdaq.ico
+https://www.nasdaq.com/sites/acquia.prod/files/favicon.ico
+
+bitcoin.png
+https://bitcoin.org/favicon.png
+
+ethereum.svg
+https://ethereum.org/images/assets/svgs/eth-diamond-glyph.svg
+
+Brand marks identify the respective assets; ownership remains with their owners.
+
+Wise ecosystem icons retrieved from official site icon declarations (2026-11-25):
+
+wise-invest.svg
+https://www.wise-invest.org/wise-invest-icon.svg
+
+wise-hold.svg
+https://www.wise-hold.com/favicon.svg
+
+wise-vip.webp (official 96px optimized icon)
+https://vip.wise-invest.org/_next/image?url=%2Ficon.png%3F5dfcee494195a499&w=96&q=75
+Original: https://vip.wise-invest.org/icon.png?5dfcee494195a499

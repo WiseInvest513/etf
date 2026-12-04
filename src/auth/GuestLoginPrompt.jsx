@@ -43,15 +43,15 @@ function LoginDialog({ onDismiss }) {
       }}>
       <div className="wise-guest-content">
         <button className="wise-login-close" type="button" onClick={onDismiss} aria-label="关闭登录提示">×</button>
-        <div className="wise-login-brand"><WiseMark/><span>Wise <strong>ETF</strong></span></div>
+        <div className="wise-login-brand"><WiseMark/><span>WISE<strong>TICKS</strong></span></div>
         <div className="wise-login-badge">WISE ID · 统一账号</div>
-        <h2 id="wise-guest-title" tabIndex={-1}>登录 Wise ETF</h2>
+        <h2 id="wise-guest-title" tabIndex={-1}>登录 WiseTicks</h2>
         <p id="wise-guest-description">使用主站 Wise ID 登录，继续探索基金与估值工具。没有账号？可在主站注册，授权后自动返回当前页面。</p>
         {error && <p className="wise-guest-note" role="status">{error} 你也可以关闭提示继续浏览。</p>}
         <button className="wise-login-primary" type="button" onClick={() => login(currentReturnTo())}>去登录 / 注册 <span aria-hidden="true">→</span></button>
         <button className="wise-guest-dismiss" type="button" onClick={onDismiss}>暂不登录，继续浏览</button>
         <div className="wise-login-points"><span>统一账号</span><span>安全授权</span><span>返回当前页面</span></div>
-        <small>登录与注册将在 Wise Invest 完成。Wise ETF 不会读取或保存你的登录密码。</small>
+        <small>登录与注册将在 Wise Invest 完成。WiseTicks 不会读取或保存你的登录密码。</small>
       </div>
     </dialog>, document.body,
   );

@@ -13,11 +13,15 @@ import {
   subscriptionState,
 } from "./product-detail-model.js";
 import { productSeoTitle, SITE_ORIGIN } from "../seo/seo-content.js";
-import { productIndexKey } from "../chooser/chooser-model.js";
 import { etfPremiumView, premiumHistoryView } from "../data/model.js";
 import { emptyHistoryCopy, historyEventsFromPayload, splitHistoryChannels } from "../data/subscription-history.js";
 import SubscriptionHistoryChart from "./SubscriptionHistoryChart.jsx";
+import {useMonitoringSnapshots} from './useMonitoringSnapshots.js';
+import {useRiskSnapshots,drawdownTitle} from './useRiskSnapshots.js';
+import {benchmarkFor,estimateForProduct,holdingsForProduct} from './monitoring-model.js';
+import {AssetPanel,HoldingsPanel,ProductSummary} from './ProductMonitoringPanels.jsx';
 import "./product-detail.css";
+import './product-monitoring.css';
 
 const SHARE_IMAGE = `${SITE_ORIGIN}/@Wise%20%E6%8A%95%E8%B5%84%E6%9C%89%E6%9C%AF%20(2).png`;
 
@@ -51,9 +55,9 @@ function upsertMeta(selector, attributes) {
   Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
 }
 
-function useProductMetadata(product, row) {
+function useProductMetadata(product, row, enabled=true) {
   useEffect(() => {
-    if (!product) return undefined;
+    if (!product||!enabled) return undefined;
     const title = productSeoTitle(product);
     const description = buildProductDescription(product, row);
     const url = `${SITE_ORIGIN}${productRoute(product)}`;
@@ -89,18 +93,18 @@ function useProductMetadata(product, row) {
       name: title,
       description,
       url,
-      isPartOf: { "@type": "WebSite", name: "WiseETF", url: SITE_ORIGIN },
+      isPartOf: { "@type": "WebSite", name: "WiseTicks", url: SITE_ORIGIN },
       breadcrumb: {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "WiseETF", item: SITE_ORIGIN },
+          { "@type": "ListItem", position: 1, name: "WiseTicks", item: SITE_ORIGIN },
           { "@type": "ListItem", position: 2, name: categoryLabel(product) },
           { "@type": "ListItem", position: 3, name: product.name, item: url },
         ],
       },
     });
     return () => { if (created) structured.remove(); };
-  }, [product, row]);
+  }, [product, row, enabled]);
 }
 
 function Metric({ label, value, note, tone = "neutral" }) {
@@ -121,7 +125,7 @@ function subscriptionModel(row) {
   return { label: "待确认", tone: "neutral", note: "本次未获取到有效申购状态" };
 }
 
-export default function ProductDetailPage({ type, code }) {
+export default function ProductDetailPage({ type, code, embedded=false, initialView='monitor' }) {
   const product = useMemo(
     () => catalog.products.find((item) => item.code === code && item.product_type === type),
     [code, type],
@@ -129,8 +133,8 @@ export default function ProductDetailPage({ type, code }) {
   const [liveRow, setLiveRow] = useState(null);
   const [liveRows, setLiveRows] = useState([]);
   const [dataset, setDataset] = useState({ status: "loading", source: null, asOf: null, error: null });
-  const [premiumHistory, setPremiumHistory] = useState({ points: [], status: "idle", source: null, asOf: null });
-  const [limitHistory, setLimitHistory] = useState({ payload: null, status: "idle" });
+  const [premiumHistory, setPremiumHistory] = useState({ points: [], status: "loading", source: null, asOf: null });
+  const [limitHistory, setLimitHistory] = useState({ payload: null, status: "loading" });
   const [favorite, setFavorite] = useState(() => {
     try {
       const saved = JSON.parse(localStorage.getItem("etf-favorites") || "[]");
@@ -140,6 +144,12 @@ export default function ProductDetailPage({ type, code }) {
     }
   });
   const [shareState, setShareState] = useState("idle");
+  const [view,setView]=useState(initialView);
+  const riskSnapshots=useRiskSnapshots(product?[product.code]:[]);
+  const risk=riskSnapshots[product?.code];
+  const monitoring=useMonitoringSnapshots();
+  const estimate=useMemo(()=>estimateForProduct(product,monitoring),[product,monitoring]);
+  const holdings=useMemo(()=>holdingsForProduct(product,monitoring.valuations,{portfolios:monitoring.portfolios}),[product,monitoring.valuations,monitoring.portfolios]);
   const row = useMemo(() => mergeProductData(product, liveRow), [product, liveRow]);
   const related = useMemo(
     () => (product?.related_share_codes || []).map((relatedCode) => catalog.products.find((item) => item.code === relatedCode)).filter(Boolean),
@@ -166,7 +176,7 @@ export default function ProductDetailPage({ type, code }) {
       return order[subscriptionState(a)] - order[subscriptionState(b)] || Number(a.fee_rate || Infinity) - Number(b.fee_rate || Infinity);
     }).slice(0, 4);
   }, [isEtf, liveRows, product]);
-  useProductMetadata(product, row);
+  useProductMetadata(product, row, !embedded);
 
   useEffect(() => {
     if (!product) return undefined;
@@ -208,7 +218,6 @@ export default function ProductDetailPage({ type, code }) {
   useEffect(() => {
     if (!product || product.product_type !== "etf") return undefined;
     const controller = new AbortController();
-    setPremiumHistory({ points: [], status: "loading", source: null, asOf: null });
     fetch(`/api/premium_history/${product.code}`, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -232,7 +241,6 @@ export default function ProductDetailPage({ type, code }) {
   useEffect(() => {
     if (!product || product.product_type === "etf") return undefined;
     const controller = new AbortController();
-    setLimitHistory({ payload: null, status: "loading" });
     fetch(`/api/subscription_history/${product.code}`, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -250,7 +258,7 @@ export default function ProductDetailPage({ type, code }) {
   if (!product) {
     return (
       <main className="pd-not-found">
-        <div><span>404</span><h1>没有找到这个产品</h1><p>请检查基金或 ETF 代码是否正确。</p><a href="/">返回 WiseETF</a></div>
+        <div><span>404</span><h1>没有找到这个产品</h1><p>请检查基金或 ETF 代码是否正确。</p><a href="/">返回 WiseTicks</a></div>
       </main>
     );
   }
@@ -282,7 +290,7 @@ export default function ProductDetailPage({ type, code }) {
         ? { tone: "warn", title: `当前限额${row.daily_limit ? `：${row.daily_limit}` : ""}`, text: "额度不足时不必反复尝试，可以直接比较同类产品和其他购买路径。" }
         : subscriptionState(row) === "open"
           ? { tone: "up", title: "当前显示开放申购", text: "下单前仍需核对具体销售渠道的单笔与单日累计规则。" }
-          : { tone: "neutral", title: "今日申购状态待确认", text: "接口未返回有效状态时，WiseETF不会把旧额度冒充当前额度。" };
+          : { tone: "neutral", title: "今日申购状态待确认", text: "接口未返回有效状态时，WiseTicks不会把旧额度冒充当前额度。" };
   const canonicalUrl = `${SITE_ORIGIN}${productRoute(product)}`;
   const toggleFavorite = () => {
     let saved = [];
@@ -290,9 +298,10 @@ export default function ProductDetailPage({ type, code }) {
     const next = favorite ? saved.filter((item) => item !== product.code) : [...new Set([...saved, product.code])];
     localStorage.setItem("etf-favorites", JSON.stringify(next));
     setFavorite(!favorite);
+    window.dispatchEvent(new Event('wiseticks:favorites-changed'));
   };
   const share = async () => {
-    const shareData = { title: `${product.name} · WiseETF`, text: buildProductDescription(product, row), url: canonicalUrl };
+    const shareData = { title: `${product.name} · WiseTicks`, text: buildProductDescription(product, row), url: canonicalUrl };
     try {
       if (navigator.share) await navigator.share(shareData);
       else await navigator.clipboard.writeText(canonicalUrl);
@@ -303,47 +312,35 @@ export default function ProductDetailPage({ type, code }) {
     }
   };
   const categoryPath = isEtf ? "/etf" : product.categories.includes("nasdaq_passive") ? "/nasdaq" : product.categories.includes("sp500_passive") ? "/sp500" : "/active";
-  const chooserIndex = productIndexKey(product);
 
   return (
-    <div className="pd-page">
+    <div className={`pd-page pm-product-page ${embedded?"pm-embedded":""}`}>
       <header className="pd-nav">
-        <a className="pd-brand" href="/" aria-label="返回 WiseETF 首页"><b>W</b><span>Wise <em>ETF</em></span></a>
-        <nav><a href={isEtf ? "/today/etf-premium" : "/today/qdii-limits"}>{isEtf ? "今日溢价" : "今日额度"}</a><a href={categoryPath}>返回{categoryLabel(product)}</a><a href="/">全部数据</a></nav>
+        <a className="pd-brand" href="/" aria-label="返回 WiseTicks 首页"><img src="/wiseticks/brand/wiseticks-icon.svg" width="34" height="34" alt=""/><span>WISE<em>TICKS</em></span></a>
+        <nav><a href={isEtf ? "/etf?sort=premium&direction=desc" : "/tools?view=query&kind=funds"}>{isEtf ? "今日溢价" : "今日额度"}</a><a href={categoryPath}>返回{categoryLabel(product)}</a><a href="/">全部数据</a></nav>
       </header>
       <main className="pd-main">
-        <section className="pd-hero">
-          <div className="pd-hero-copy">
-            <div className="pd-eyebrow"><span>{categoryLabel(product)}</span><i>{isEtf ? "场内" : `场外 · ${product.share_class || "基金"}类`}</i></div>
-            <p className="pd-code">{product.code}</p>
-            <h1>{product.name}</h1>
-            <p className="pd-summary">{buildProductDescription(product, row)}</p>
-            <div className="pd-actions">
-              <button className={favorite ? "active" : ""} onClick={toggleFavorite}>{favorite ? "★ 已收藏" : "☆ 加入自选"}</button>
-              <button onClick={share}>{shareState === "done" ? "✓ 链接已复制" : shareState === "error" ? "复制失败" : "↗ 分享产品"}</button>
-            </div>
-          </div>
-          <div className="pd-primary-card">
-            <span>{isEtf ? (premiumView.basisLabel || "最新溢价率") : "近一年滚动"}</span>
-            <strong className={`pd-tone-${isEtf ? (premiumView.canAlert && premiumView.severity === "danger" ? "down" : premiumView.canAlert && premiumView.severity === "warning" ? "warn" : "neutral") : metricTone(row.rolling_1y)}`}>
-              {isEtf ? (premiumView.available ? signedPercent(premiumView.value) : "—") : signedPercent(row.rolling_1y)}
-            </strong>
-            <small>{isEtf ? `${premiumView.canAlert ? (premiumView.severity === "danger" ? "极高" : premiumView.severity === "warning" ? "注意" : premiumView.label) : premiumView.label}${premiumView.dateNote ? ` · ${premiumView.dateNote}` : premiumView.quoteAsOf || premiumView.referenceAsOf ? ` · 价格 ${premiumView.quoteAsOf || "待更新"} · 净值 ${premiumView.referenceAsOf || "待更新"}` : ""}` : `截至 ${row.rolling_1y_as_of || row.nav_date || dataset.asOf || "最新净值日"}`}</small>
-          </div>
-        </section>
-
+        {!embedded&&<div className="pm-page-tools"><a className="pm-back-link" href={categoryPath}>← 返回{isEtf?'ETF':'基金'}列表</a><div><button className="pm-button" onClick={toggleFavorite}>{favorite?'★ 已收藏':'☆ 加入自选'}</button><button className="pm-button" onClick={share}>{shareState==='done'?'✓ 链接已复制':shareState==='error'?'复制失败':'↗ 分享产品'}</button></div></div>}
+        <ProductSummary product={product} row={row} estimate={estimate} subscription={subscription} embedded={embedded} holdingsDate={holdings.asOf} onHistory={()=>setView('performance')}/>
         <section className="pd-status" data-status={dataset.status}>
           <span className="pd-status-dot" />
           <div><b>{dataset.status === "loading" ? "正在读取每日快照" : dataset.status === "fresh" || dataset.status === "available" ? "每日数据已载入" : dataset.status === "partial" ? "部分数据暂缺" : "正在使用参考资料"}</b>
-          <small>{dataset.asOf ? `数据截至 ${dataset.asOf}` : "等待有效数据日期"}{dataset.source ? ` · 来源 ${dataset.source}` : ""}{dataset.error ? ` · ${dataset.error}` : ""}</small></div>
+          <small>{dataset.asOf ? `数据截至 ${dataset.asOf}` : "等待有效数据日期"}{dataset.source ? ` · ${dataset.source==='cache'?'每日数据快照':dataset.source==='reference'?'参考资料':'公开数据'}` : ""}{dataset.error ? ` · ${dataset.error}` : ""}</small></div>
         </section>
+
+        <div className="pm-tabs" role="tablist" aria-label="产品详情栏目">{[['monitor','📈','持仓与行情'],['assets','🥧','资产与资料'],['performance','📊','表现与历史'],['trading','💳','申购与交易']].map(([key,icon,label])=><button key={key} id={`pm-tab-${embedded?'preview':'page'}-${code}-${key}`} role="tab" tabIndex={view===key?0:-1} aria-controls={`pm-panel-${embedded?'preview':'page'}-${code}`} aria-selected={view===key} onClick={event=>{setView(key);const dialog=event.currentTarget.closest('dialog');if(dialog)dialog.scrollTop=0;}} onKeyDown={event=>{const keys=['monitor','assets','performance','trading'];const index=keys.indexOf(view);const next=event.key==='ArrowRight'?(index+1)%4:event.key==='ArrowLeft'?(index+3)%4:event.key==='Home'?0:event.key==='End'?3:null;if(next!==null){event.preventDefault();setView(keys[next]);event.currentTarget.parentElement.children[next].focus({preventScroll:true});const dialog=event.currentTarget.closest('dialog');if(dialog)dialog.scrollTop=0;}}}><span aria-hidden="true">{icon}</span>{label}</button>)}</div>
+        <div className="pm-tab-content" role="tabpanel" id={`pm-panel-${embedded?'preview':'page'}-${code}`} aria-labelledby={`pm-tab-${embedded?'preview':'page'}-${code}-${view}`}>
+          {view==='monitor'&&<HoldingsPanel model={holdings} estimate={estimate} resource={monitoring} row={row}/>}
+          {view==='assets'&&<AssetPanel product={product} row={row} model={holdings} related={related}/>}
+        {view==='trading'&&(
 
         <section className={`pd-decision pd-decision-${decision.tone}`}>
           <div><span>当前判断</span><h2>{decision.title}</h2><p>{decision.text}</p></div>
-          <a href={isEtf ? "/today/etf-premium" : "/today/qdii-limits"}>查看完整{isEtf ? "溢价榜" : "额度清单"} →</a>
+          <a href={isEtf ? "/etf?sort=premium&direction=desc" : "/tools?view=query&kind=funds"}>查看完整{isEtf ? "溢价榜" : "额度清单"} →</a>
         </section>
 
-        {!isEtf && (
+        )}
+        {view==='trading' && !isEtf && (
           <section className="pd-panel pd-history">
             <div className="pd-section-title"><span>限额是否变化</span><small>只画已存档的代销/平台工作日观察，没有存档的日期会留空{limitHistory.payload?.as_of ? ` · 截至 ${limitHistory.payload.as_of}` : ""}</small></div>
             {limitHistory.status === "loading" ? (
@@ -363,7 +360,7 @@ export default function ProductDetailPage({ type, code }) {
           </section>
         )}
 
-        {isEtf && (
+        {view==='performance' && isEtf && (
           <section className="pd-panel pd-history">
             <div className="pd-section-title"><span>溢价是否偏高</span><small>同日收盘价相对同日净值，近 30 / 90 个交易日{premiumHistory.asOf ? ` · 截至 ${premiumHistory.asOf}` : ""}</small></div>
             {premiumHistory.status === "loading" ? (
@@ -376,15 +373,13 @@ export default function ProductDetailPage({ type, code }) {
           </section>
         )}
 
-        {chooserIndex && <a className="pd-cross-route" href={`/chooser?index=${chooserIndex}&amount=1000&mode=monthly&broker=yes`}>
-          <div><span>换一个角度比较</span><b>这只产品和同指数的场内、场外方案有什么区别？</b><small>同时查看今日额度、溢价、费率、跟踪误差和成交情况</small></div>
-          <strong>比较购买路径 →</strong>
-        </a>}
+        <a className="pm-learning-link" href="/tools?view=cost">计算申购费、佣金与溢价成本 →</a>
 
-        <section className="pd-grid">
+        {(view==='performance'||view==='trading')&&<section className={`pd-grid pm-legacy-grid pm-view-${view}`}>
           <div className="pd-panel pd-overview">
             <div className="pd-section-title"><span>核心数据</span><small>动态字段按页面标注日期展示</small></div>
             <div className="pd-metrics">
+              <Metric label="近一年最大回撤" value={Number.isFinite(risk?.data?.max_drawdown_1y)?`${risk.data.max_drawdown_1y.toFixed(2)}%`:'待更新'} tone="down" note={drawdownTitle(risk)} />
               <Metric label="2025 全年" value={signedPercent(row.annual_return_2025)} tone={metricTone(row.annual_return_2025)} note={row.annual_return_2025_as_of ? `截至 ${row.annual_return_2025_as_of}` : "自然年度累计净值口径"} />
               <Metric label="近一年滚动" value={signedPercent(row.rolling_1y)} tone={metricTone(row.rolling_1y)} note={row.rolling_1y_as_of || row.nav_date || "等待最新净值"} />
               <Metric label={isEtf ? "场内涨跌" : "昨日涨跌"} value={signedPercent(isEtf ? row.market_change_pct ?? row.change_pct : row.day_change)} tone={metricTone(isEtf ? row.market_change_pct ?? row.change_pct : row.day_change)} note={isEtf ? row.quote_as_of || "最新交易日" : row.day_change_as_of || row.nav_date || "最新净值日"} />
@@ -410,18 +405,11 @@ export default function ProductDetailPage({ type, code }) {
               </>
             )}
           </aside>
-        </section>
+        </section>}
 
-        <section className="pd-panel pd-context">
-          <div className="pd-section-title"><span>理解这个产品</span></div>
-          <div className="pd-context-grid">
-            <div><small>产品类型</small><b>{categoryLabel(product)}{product.share_class && product.share_class !== "unspecified" ? ` · ${product.share_class}类` : ""}</b></div>
-            <div><small>跟踪指数</small><b>{row.tracking_index || (isEtf ? "以基金公告为准" : "主动管理策略")}</b></div>
-            <div><small>静态资料日期</small><b>{row.metadata_as_of || "未提供"}</b></div>
-          </div>
-          {related.length > 0 && <div className="pd-related"><span>同基金其他份额</span>{related.map((item) => <a key={item.code} href={productRoute(item)}>{item.share_class}类 · {item.code}</a>)}</div>}
-        </section>
+        </div>
 
+        <section className="pm-learn-product"><span>📚 继续了解这只产品</span><a href={benchmarkFor(product)?.key?`/etf/encyclopedia?index=${benchmarkFor(product).key}`:'/learn/etf'}>认识指数与ETF →</a><a href="/guide">比较购买方式 →</a><a href="/learn/etf">费用、份额与风险 →</a></section>
         {alternatives.length > 0 && <section className="pd-panel pd-alternatives">
           <div className="pd-section-title"><span>{isEtf ? "同指数 ETF 对比" : "同类产品选择"}</span><small>优先展示状态更明确、溢价更低或费率更低的产品</small></div>
           <div className="pd-alt-grid">{alternatives.map((item) => {
@@ -435,10 +423,10 @@ export default function ProductDetailPage({ type, code }) {
 
         <footer className="pd-footer">
           <p>数据仅用于信息展示，不构成投资建议。申购额度、净值、场内价格和溢价率可能处于不同披露时点，交易前请以基金公告及销售渠道为准。</p>
-          <div className="pd-footer-links">{chooserIndex && <a href={`/chooser?index=${chooserIndex}`}>比较场内外路径</a>}<a href={isEtf ? "/today/etf-premium" : "/today/qdii-limits"}>查看今日清单</a><a href="/onchain">了解链上购买路径</a><a href="/">更多 WiseETF 数据</a></div>
+          <div className="pd-footer-links"><a href="/tools?view=cost">计算买入成本</a><a href={isEtf ? "/etf?sort=premium&direction=desc" : "/tools?view=query&kind=funds"}>查看完整清单</a><a href="/onchain">了解链上购买路径</a><a href="/">更多 WiseTicks 数据</a></div>
         </footer>
       </main>
-      <Analytics />
+      {!embedded&&<Analytics />}
     </div>
   );
 }

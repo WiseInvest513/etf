@@ -1,0 +1,127 @@
+import { useEffect, useRef, useState } from 'react';
+import { Arrow, Dialog } from '../platform/PlatformUI.jsx';
+import { FundListToolbar } from '../product/FundListControls.jsx';
+import { productRoute } from '../product/product-detail-model.js';
+import catalog from '../../catalog/products.v1.json';
+import { quotaView, premiumView, isCoreIndexProduct } from './tool-public-data.js';
+import { querySnapshotState, sortQueryRows } from './query-table-model.js';
+import { querySnapshotCsv } from './query-export.js';
+
+const identities = new Map(catalog.products.map(row => [row.code, row]));
+const date = value => value ? String(value).slice(0,10) : '日期待确认';
+const number = (value, digits=2) => Number.isFinite(value) ? value.toFixed(digits) : '—';
+const pct = value => Number.isFinite(value) ? `${value>0?'+':''}${value.toFixed(2)}%` : '—';
+const STATES = {
+  quota:[['all','全部'],['open','开放'],['limited','限额'],['suspended','暂停'],['unknown','待确认']],
+  premium:[['all','全部'],['premium','溢价'],['discount','折价'],['par','平价'],['unknown','待确认']],
+};
+const SHARED = {
+  actions:{key:'_act',label:'操作',width:108,align:'left',fixed:true},
+  code:{key:'code',label:'代码',width:84,align:'left',fixed:true},
+  name:{key:'name',label:'基金名称',width:200,align:'left',fixed:true},
+  fee:{key:'fee_rate',label:'费率',width:76,tip:'管理费与托管费的年费率，不含买卖费用；以基金公告为准。'},
+  scale:{key:'scale',label:'规模(亿)',width:88,tip:'最新披露的基金净资产。报告期见数值提示，与行情日期可能不同。'},
+  rolling:{key:'rolling_1y',label:'1年收益',width:102,tip:'截至该产品净值日的近一年滚动收益，历史表现不代表未来。'},
+  error:{key:'track_error',label:'跟踪误差',width:90,tip:'已披露的年化跟踪误差，披露日期见数值提示。'},
+  nav:{key:'nav',label:'单位净值',width:118,tip:'基金公布的单位净值，下方保留净值日期。'},
+};
+const COLUMNS = {
+  quota:[SHARED.actions,SHARED.code,SHARED.name,{key:'code_c',label:'C类代码',width:88,align:'center'},SHARED.fee,SHARED.scale,SHARED.rolling,{key:'day_change',label:'净值涨跌',width:98,tip:'对应净值日相对上一净值日的涨跌，不是场内成交价涨跌。'},SHARED.error,{key:'daily_limit',label:'代销额度',width:100,tip:'代销平台快照中的申购额度，不代表基金公司直销或全部渠道。'},{key:'subscription_status',label:'快照状态',width:140,align:'center',tip:'快照当时的申购状态；历史状态不可理解为现在仍可购买。'},SHARED.nav],
+  premium:[SHARED.actions,SHARED.code,{...SHARED.name,label:'ETF 名称'},SHARED.scale,SHARED.rolling,{key:'market_change_pct',label:'场内涨跌',width:98,tip:'下方场内价格日期对应的涨跌幅。绿色为上涨，红色为下跌。'},SHARED.fee,{key:'premium',label:'折溢价',width:138,align:'center',tip:'场内价格相对公布净值的差异。历史或跨日对照会明确标注，不视为实时交易溢价。'},{key:'market_price',label:'场内价格',width:118,tip:'公开价格快照，下方保留价格日期。'},SHARED.nav,{key:'turnover_cny_100m',label:'成交(亿)',width:96,tip:'对应场内价格日期的成交额，单位为亿元。'},{key:'tracking_index',label:'跟踪指数',width:160,align:'left',optional:true}, {...SHARED.error,optional:true}],
+};
+
+function Change({value,asOf}) {
+  return <span className={`pt-query-change ${value>0?'is-up':value<0?'is-down':''}`} title={`数据日期：${date(asOf)}`}>{pct(value)}</span>;
+}
+
+function QueryCell({column,row,mode,onCompare}) {
+  const quota=quotaView(row),premium=premiumView(row);
+  const key=column.key;
+  if(key==='_act')return <div className="pt-query-actions">{(isCoreIndexProduct(row,'nasdaq')||isCoreIndexProduct(row,'sp500'))&&<button type="button" aria-label={`对比 ${row.code}`} onClick={()=>onCompare(row)}>对比</button>}<a href={productRoute(row)} aria-label={`${row.code} 详情`}>详情</a></div>;
+  if(key==='code')return <a className="pt-query-code" href={productRoute(row)} aria-label={`${row.code} ${row.name}`}>{row.code}</a>;
+  if(key==='name')return <a className="pt-query-name" href={productRoute(row)} title={row.name}>{row.name}</a>;
+  if(key==='code_c')return row.code_c?<span className="pt-query-share">{row.code_c}</span>:<span className="pt-query-muted">—</span>;
+  if(key==='fee_rate')return <span className={row.fee_rate>=1?'pt-query-warm':'pt-query-muted'}>{Number.isFinite(row.fee_rate)?`${row.fee_rate}%`:'—'}</span>;
+  if(key==='scale')return <b title={`规模报告期：${date(row.scale_as_of)}`}>{number(row.scale)}</b>;
+  if(key==='rolling_1y')return <Change value={row.rolling_1y} asOf={row.rolling_1y_as_of||row.nav_date}/>;
+  if(key==='day_change')return <Change value={row.day_change} asOf={row.day_change_as_of||row.nav_date}/>;
+  if(key==='market_change_pct')return <Change value={row.market_change_pct??row.change_pct} asOf={row.quote_as_of}/>;
+  if(key==='track_error')return <span className={row.track_error>2?'pt-query-warm':'pt-query-muted'} title={`误差披露日期：${date(row.track_error_as_of)}`}>{Number.isFinite(row.track_error)?`${row.track_error}%`:'—'}</span>;
+  if(key==='daily_limit')return <span className={quota.value==='暂停申购'?'pt-query-muted':''}>{quota.value}</span>;
+  if(key==='subscription_status'){
+    const state=querySnapshotState(row,'quota');
+    const label={open:'开放',limited:'限额',suspended:'暂停',unknown:'待确认'}[state];
+    return <><span className={`pt-query-badge is-${state}`}>{label}{state!=='unknown'?(quota.fresh?'申购':' · 历史'):''}</span><small>{date(row.subscription_as_of)}</small></>;
+  }
+  if(key==='premium')return <><span className={`pt-query-badge pt-query-premium is-${querySnapshotState(row,'premium')}`}>{pct(premium.value)}</span><small>{premium.label}{premium.crossDate&&premium.label!=='跨日对照'?' · 跨日':''}</small></>;
+  if(key==='market_price')return <><b>{number(row.market_price,4)}</b><small>{date(premium.quoteDate)}</small></>;
+  if(key==='nav')return <><b>{number(row.nav,4)}</b><small>{date(mode==='premium'?premium.navDate:row.nav_as_of||row.nav_date)}</small></>;
+  if(key==='turnover_cny_100m')return <span title={`成交额日期：${date(row.quote_as_of)}`}>{number(row.turnover_cny_100m??row.volume)}</span>;
+  return <span title={row[key]}>{row[key]||'—'}</span>;
+}
+
+export default function PublicQueries({snapshot,onCompare,onCost,initialSelection}) {
+  const initialMode=initialSelection?.mode==='premium'?'premium':'quota';
+  const [mode,setMode]=useState(initialMode);
+  const [index,setIndex]=useState(['all','sp500'].includes(initialSelection?.index)?initialSelection.index:'nasdaq');
+  const [search,setSearch]=useState('');
+  const [status,setStatus]=useState('all');
+  const [sort,setSort]=useState({key:initialMode==='premium'?'premium':'subscription_status',direction:initialMode==='premium'?'desc':'asc'});
+  const [hidden,setHidden]=useState({quota:[],premium:COLUMNS.premium.filter(col=>col.optional).map(col=>col.key)});
+  const [settings,setSettings]=useState(false);
+  const [history,setHistory]=useState(null);
+  const historyRequest=useRef(null);
+  useEffect(()=>()=>historyRequest.current?.abort(),[]);
+  const loadHistory=async event=>{
+    if(!event.currentTarget.open||historyRequest.current||history?.series)return;
+    const controller=new AbortController();historyRequest.current=controller;setHistory({status:'loading'});
+    const timer=setTimeout(()=>controller.abort(),15000);
+    try {
+      const response=await fetch('/api/subscription_history',{signal:controller.signal});
+      if(!response.ok)throw new Error('history');
+      setHistory(await response.json());
+    } catch {setHistory({status:'error'});}
+    finally {clearTimeout(timer);historyRequest.current=null;}
+  };
+  const section=snapshot.meta?.[mode==='quota'?'funds':'etfs'];
+  const scoped=(section?.data||[]).map(row=>({...identities.get(row.code),...row,product_type:mode==='quota'?'fund':'etf'}))
+    .filter(row=>(index==='all'||isCoreIndexProduct(row,index))&&`${row.code} ${row.name}`.toLowerCase().includes(search.trim().toLowerCase()));
+  const rows=sortQueryRows(scoped.filter(row=>status==='all'||querySnapshotState(row,mode)===status),sort.key,sort.direction);
+  const columns=COLUMNS[mode].filter(col=>!hidden[mode].includes(col.key));
+  const tableWidth=columns.reduce((sum,col)=>sum+col.width,0);
+  const changeMode=value=>{setMode(value);setStatus('all');setSort({key:value==='premium'?'premium':'subscription_status',direction:value==='premium'?'desc':'asc'});};
+  const sortColumn=key=>setSort(previous=>({key,direction:previous.key===key&&previous.direction==='asc'?'desc':'asc'}));
+  const clearFilters=()=>{setSearch('');setStatus('all');setIndex('all');};
+  const download=()=>{
+    const url=URL.createObjectURL(new Blob([querySnapshotCsv(rows,mode)],{type:'text/csv;charset=utf-8;'}));
+    const anchor=document.createElement('a');anchor.href=url;anchor.download=`${mode==='quota'?'基金额度':'ETF折溢价'}-${date(section?.as_of)}.csv`;anchor.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  return <>
+    <div className="pt-query-top">
+    <header className="pt-query-heading">
+      <div className="pt-query-title"><h2>{mode==='quota'?'基金申购额度':'场内 ETF 折溢价'}</h2><span>{rows.length} 只</span><small>{section?.status==='stale'?'历史快照':'数据截至'} · {date(section?.as_of)}</small></div>
+      <div className="pt-query-heading-actions"><button className="wt-text-button" type="button" onClick={download} disabled={!rows.length}>导出 CSV</button><button className="wt-text-button" type="button" onClick={snapshot.refresh} disabled={snapshot.loading}>{snapshot.loading?'读取数据…':'刷新数据'}</button><a href={mode==='premium'?'/etf':index==='sp500'?'/sp500':index==='all'?'/indices':'/nasdaq'}>{mode==='premium'?'完整 ETF 列表':index==='all'?'ETF 总览':'完整基金列表'}<Arrow/></a></div>
+    </header>
+    <div className="pt-query-scope">
+      <div className="wt-tabs" role="group" aria-label="查询内容"><button type="button" aria-pressed={mode==='quota'} onClick={()=>changeMode('quota')}>场外申购额度</button><button type="button" aria-pressed={mode==='premium'} onClick={()=>changeMode('premium')}>场内折溢价</button></div>
+      <label><span>查看范围</span><select className="wt-input" value={index} onChange={event=>setIndex(event.target.value)}><option value="nasdaq">纳指 100</option><option value="sp500">标普 500</option><option value="all">全部产品</option></select></label>
+    </div>
+    </div>
+    <div className="pt-query-controls"><FundListToolbar onSettings={()=>setSettings(true)} search={<div className="pt-query-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input className="wt-input" aria-label="搜索名称或代码" placeholder="搜索基金名称或代码…" autoComplete="off" value={search} onChange={event=>setSearch(event.target.value)}/></div>} status={<div className="pt-query-filters" role="group" aria-label={mode==='quota'?'快照申购状态':'快照折溢价'}>{STATES[mode].map(([key,label])=><button key={key} type="button" aria-pressed={status===key} onClick={()=>setStatus(key)}>{label}<span>{key==='all'?scoped.length:scoped.filter(row=>querySnapshotState(row,mode)===key).length}</span></button>)}</div>}/></div>
+    <p className="pt-query-notice" role="status">{snapshot.error?'公开数据暂时无法刷新，已有数据保留原日期。':snapshot.loading?'正在读取公开快照…':section?.status==='stale'?`历史快照（${date(section.as_of)}）仅供对照，不代表当前申购状态或实时交易溢价。`:mode==='quota'?'代销平台展示口径，实际额度以购买渠道为准。':'价格与净值可能不同日，请结合各自日期查看。'}</p>
+    <div className="wt-data-table pt-query-scroll" role="region" tabIndex="0" aria-label={mode==='quota'?'公开申购额度表，可横向滚动':'公开折溢价表，可横向滚动'}>
+      <table className={`pt-query-table is-${mode}`} style={{minWidth:tableWidth}}>
+        <colgroup>{columns.map(col=><col key={col.key} style={{width:col.key==='name'?undefined:col.width}}/>)}</colgroup>
+        <thead><tr>{columns.map(col=><th key={col.key} data-column={col.key} style={{textAlign:col.align||'right'}} aria-sort={sort.key===col.key?(sort.direction==='asc'?'ascending':'descending'):undefined}>{col.key==='_act'?col.label:<button type="button" className="pt-query-sort" title={col.tip||col.label} aria-label={`按${col.label}排序${col.tip?`。${col.tip}`:''}`} onClick={()=>sortColumn(col.key)}><span>{col.label}</span>{col.tip&&<span className="pt-query-help" aria-hidden="true">?</span>}<span className={sort.key===col.key?'is-active':''} aria-hidden="true">{sort.key===col.key?(sort.direction==='asc'?'↑':'↓'):'↕'}</span></button>}</th>)}</tr></thead>
+        <tbody>{rows.map(row=><tr key={row.code}>{columns.map(col=><td key={col.key} data-column={col.key} style={{textAlign:col.align||'right'}}><QueryCell column={col} row={row} mode={mode} onCompare={onCompare}/></td>)}</tr>)}</tbody>
+      </table>
+      {!rows.length&&<div className="pt-empty">{snapshot.loading?'正在载入产品…':section?.data?.length?<><p>没有符合条件的产品。</p><button className="wt-text-button" type="button" onClick={clearFilters}>清除筛选</button></>:'暂无可用数据，请稍后刷新。'}</div>}
+    </div>
+    <div className="pt-query-footer"><span>显示 {rows.length} / {scoped.length} 只 · 当前筛选仅在本页使用</span><span>点击表头排序 · 数值保留各自日期</span><span className="pt-query-scroll-hint">左右滑动查看全部字段 →</span></div>
+    {mode==='quota'&&<details className="pt-method" onToggle={loadHistory}><summary>已存档的额度变化</summary><p>全站基金的存档统计，与当前表格筛选无关；历史状态不代表现在可买。</p>{history?.status==='loading'?<p role="status">正在读取历史记录…</p>:history?.status==='error'?<p role="status">历史记录暂时无法读取，收起后可重新展开。</p>:history?.series?.length?<div className="pt-query-scroll"><table className="pt-query-table"><thead><tr><th>存档日期</th><th>开放</th><th>限额</th><th>暂停</th></tr></thead><tbody>{history.series.slice(-15).map(item=><tr key={item.date}><td>{item.date}</td><td>{item.open??'—'}</td><td>{item.limited??'—'}</td><td>{item.suspended??'—'}</td></tr>)}</tbody></table></div>:<p>暂无已存档记录，不补造历史数据。</p>}</details>}
+    <details className="pt-method"><summary>数据口径与日期说明</summary><p>{mode==='quota'?'额度来自东方财富基金接口的代销平台快照，不代表基金公司直销或所有渠道。状态筛选依据快照当时记录，历史“开放 / 限额”不表示现在可买。':'场内价格与东方财富基金净值可能不在同一天。正值为价格高于净值，负值为折价；历史与跨日对照会在数值下方标明，不能作为实时交易状态。'}规模、费率、收益和跟踪误差沿用已披露数据；报告期或计算日期可查看数值提示，缺失显示“—”。</p></details>
+    <div className="pt-next-step"><b>比较过产品，再算一笔买入成本</b><button className="wt-button wt-primary" type="button" onClick={onCost}>打开成本计算<Arrow/></button></div>
+    {settings&&<Dialog title="查询列表显示字段" className="pm-columns-dialog pt-query-columns" onClose={()=>setSettings(false)}><p>代码、名称和操作固定展示，其余字段可按需调整。</p><div className="pm-columns-grid">{COLUMNS[mode].map(col=><label key={col.key}><input type="checkbox" checked={!hidden[mode].includes(col.key)} disabled={col.fixed} onChange={()=>setHidden(previous=>({...previous,[mode]:previous[mode].includes(col.key)?previous[mode].filter(key=>key!==col.key):[...previous[mode],col.key]}))}/>{col.label}</label>)}</div><button className="pm-button" type="button" onClick={()=>setHidden(previous=>({...previous,[mode]:[]}))}>显示全部字段</button></Dialog>}
+  </>;
+}

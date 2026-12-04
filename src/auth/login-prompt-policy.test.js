@@ -2,11 +2,15 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { isLoginPromptPage, shouldShowLoginPrompt } from "./login-prompt-policy.js";
 
-test("all public entry pages share the optional login prompt", () => {
-  for (const pathname of ["/", "/nasdaq", "/sp500", "/learn/etf", "/learn/etf/articles/what-is-etf", "/fund/019441", "/etf/513100", "/today/qdii-limits", "/today/etf-premium", "/chooser", "/lazy"]) {
+test("eligible public entry pages share the optional login prompt", () => {
+  for (const pathname of ["/", "/nasdaq", "/sp500", "/learn/etf", "/learn/etf/articles/what-is-etf", "/fund/019441", "/etf/513100", "/today/qdii-limits", "/today/etf-premium", "/chooser", "/lazy", "/crypto", "/tools", "/learn", "/indices"]) {
     assert.equal(isLoginPromptPage(pathname), true, pathname);
     assert.equal(shouldShowLoginPrompt({ pathname, loading:false, user:null, dismissed:false }), true, pathname);
   }
+});
+
+test("stocks uses its content notice without queuing another automatic login prompt", () => {
+  assert.equal(shouldShowLoginPrompt({ pathname:"/stocks", loading:false, user:null, dismissed:false }), false);
 });
 
 test("loading, signed-in and dismissed states never prompt", () => {

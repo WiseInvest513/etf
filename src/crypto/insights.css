@@ -1,0 +1,34 @@
+.crypto-workspace :is(.ci-structure,.cl-panel){margin:20px 0}
+.ci-summary{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:0 0 14px;border-bottom:1px solid var(--cn-line);font-size:14px}
+.ci-summary b{font-size:20px;font-weight:600;margin-left:6px;font-variant-numeric:tabular-nums}
+.ci-summary small{margin-left:auto;color:var(--cn-muted);font-size:13px}
+.ci-structure-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;padding:16px 0}
+.crypto-workspace .ci-structure-grid h3{font-size:15px;font-weight:600;margin:0 0 10px}
+.ci-structure-grid h3 small{font-size:12px;font-weight:400;color:var(--cn-muted);margin-left:8px}
+.ci-histogram{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.ci-histogram button{border:0;background:none;display:flex;align-items:center;flex-direction:column;gap:4px;padding:0;color:inherit;border-radius:4px}
+.ci-histogram button:hover{background:#f4f6fc}
+.ci-histogram b{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.ci-histogram small{font-size:12px;white-space:nowrap}
+.ci-bar-area{height:80px;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--cn-line)}
+.ci-bar{width:60%;max-width:42px;border-radius:3px 3px 0 0;display:block}.ci-down{background:#dba6aa}.ci-up{background:#91bda7}.ci-neutral{background:#bac4d4}
+.ci-cohorts{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.ci-cohorts :is(th,td){text-align:right;padding:8px 0;border-bottom:1px solid var(--cn-line);font-weight:400}.ci-cohorts th:first-child{text-align:left}
+.ci-cohorts thead{font-size:12px;color:var(--cn-muted)}.ci-cohorts button{padding:0;background:none;border:0;font-size:14px;color:inherit}.ci-cohorts button:hover{text-decoration:underline}.ci-cohorts small{font-size:12px;color:var(--cn-muted);margin-left:5px}
+.ci-screeners{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ci-screeners button{background:#f7f9fd;border:1px solid var(--cn-line);border-radius:6px;padding:9px 12px;display:flex;align-items:center;gap:10px;color:inherit;font-size:14px}.ci-screeners b{margin-left:auto;font-size:18px;font-weight:600}.ci-screeners button>span:last-child{color:var(--wt-ui-accent)}
+.ci-screeners button:hover{border-color:var(--wt-ui-accent)}
+.crypto-workspace .ci-note{font-size:12px;line-height:1.7;color:var(--cn-muted);margin:10px 0 0}.ci-note>span{margin-left:12px}
+.ci-compare-selects{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 12px;min-width:0}.ci-compare-selects label{min-width:0}.ci-compare-selects label>span{display:block;font-size:12px;color:var(--cn-muted);margin-bottom:4px}.ci-compare-selects select{width:100%}
+.ci-comparison-table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed;font-variant-numeric:tabular-nums}.ci-comparison-table :is(th,td){text-align:right;padding:8px 0;border-bottom:1px solid var(--cn-line);font-weight:400}.ci-comparison-table th:first-child{text-align:left;color:var(--cn-muted);width:40%;font-size:13px}.ci-comparison-table thead th{font-weight:600}
+.ci-compare-result{font-size:14px;font-weight:500;margin:14px 0 0}
+.cl-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 18px;padding-bottom:16px;border-bottom:1px solid var(--cn-line);font-variant-numeric:tabular-nums}.cl-metrics dt{color:var(--cn-muted);font-size:13px}.cl-metrics dd{margin:4px 0 0;font-size:24px;font-weight:600;letter-spacing:-.02em}.cl-metrics small{font-size:13px;font-weight:400}
+.cl-chart-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px;font-size:14px}.cl-chart-heading b{font-weight:500}.cl-chart-heading span{font-size:12px;color:var(--cn-muted)}
+.cl-chart-wrap{overflow-x:auto;overscroll-behavior-x:contain}.cl-chart{width:100%;min-width:640px;display:block;touch-action:pan-x pan-y}.cl-chart text{font:12px Inter,-apple-system,sans-serif;fill:#617087}.cl-grid{stroke:#e3e8f0;stroke-dasharray:3 4}.cl-halving-line{stroke:#8491a7;stroke-dasharray:3 5;opacity:.6}.cl-mobile-hint{display:none}
+.cl-legend{display:flex;gap:18px;flex-wrap:wrap;min-height:24px;font-size:12px;color:var(--cn-muted)}.cl-legend span{display:inline-flex;align-items:center;gap:5px}.cl-legend i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.cl-scrub{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--cn-muted);margin:4px 0 14px}.cl-scrub input{flex:1;min-width:0;accent-color:var(--wt-ui-accent);height:20px}.cl-scrub>span{min-width:92px;text-align:right;font-variant-numeric:tabular-nums}
+.cl-foot{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;justify-content:space-between;font-size:12px;color:var(--cn-muted);border-top:1px solid var(--cn-line);padding-top:10px}.cl-foot details{max-width:100%;margin:0}.cl-foot details[open]{flex-basis:100%}.cl-foot details p{max-width:100%;font-size:13px}.cl-pending{padding:20px 0;font-size:14px;color:var(--cn-muted)}
+.ci-dialog{max-width:800px;color:var(--wt-ui-text);font-family:Inter,-apple-system,"PingFang SC",sans-serif}.ci-dialog>p{font-size:14px;line-height:1.7;color:#617087}.ci-dialog .cm-table{width:100%;min-width:540px}.ci-dialog .cm-table :is(td,th){font-size:14px;white-space:nowrap}.ci-pagination{display:flex;gap:16px;justify-content:flex-end;align-items:center;margin-top:16px;font-size:13px}.ci-pagination button{border:1px solid #dfe5ef;border-radius:6px;background:white;padding:7px 12px;color:inherit}.ci-pagination button:disabled{opacity:.4}
+@media(max-width:1000px){.ci-structure-grid{grid-template-columns:1fr;gap:18px}.ci-screeners{grid-template-columns:1fr 1fr}.cl-metrics{grid-template-columns:1fr 1fr}.cl-chart-heading{flex-wrap:wrap}}
+@media(max-width:760px){.crypto-workspace .cl-mobile-hint{display:block;color:var(--cn-muted);font-size:12px;margin:4px 0 12px}}
+@media(max-width:760px){.ci-summary{gap:8px 18px}.ci-summary b{font-size:18px}.ci-summary small{margin-left:0;width:100%}.ci-histogram{gap:4px}.ci-histogram small{font-size:10px}.ci-screeners button{padding:8px;min-height:44px;font-size:13px}.ci-screeners b{font-size:16px}.ci-note>span{display:block;margin:5px 0 0}.ci-cohorts button{min-height:32px}.cl-metrics dd{font-size:22px}.cl-scrub{gap:6px}.cl-scrub input{height:44px}.ci-compare-selects .wt-input{font-size:14px}.ci-comparison-table :is(th,td){font-size:12px}.ci-comparison-table th:first-child{font-size:12px}.ci-etf-details>summary small{display:block;margin-left:0}.ci-pagination button{min-height:44px}}

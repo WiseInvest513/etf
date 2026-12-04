@@ -3,7 +3,7 @@ body{margin:0}
 .pd-page{min-height:100vh;background:radial-gradient(circle at 85% 0,#e7edff 0,transparent 32%),linear-gradient(180deg,#f8faff 0,#f4f6fa 56%,#fff 100%);color:#172033}
 .pd-nav{height:68px;max-width:1180px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
 .pd-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#172033;font-size:17px;font-weight:850}
-.pd-brand b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2878ff,#5856d6);color:#fff;font-size:16px;box-shadow:0 8px 20px #2878ff35}
+.pd-brand img{display:block;width:34px;height:34px;object-fit:contain}
 .pd-brand em{color:#2878ff;font-style:normal}.pd-nav nav{display:flex;gap:22px}.pd-nav nav a{font-size:13px;font-weight:650;color:#64748b;text-decoration:none}.pd-nav nav a:hover{color:#2878ff}
 .pd-main{max-width:1120px;margin:0 auto;padding:36px 24px 64px}
 .pd-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:48px;align-items:center;padding:58px;border:1px solid #dfe5ef;border-radius:28px;background:rgba(255,255,255,.9);box-shadow:0 24px 70px rgba(51,65,85,.1)}

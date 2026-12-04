@@ -1,0 +1,13 @@
+.etf-compare-dialog.wt-dialog{width:min(1100px,calc(100vw - 32px));max-width:1100px}
+.etf-compare-note{color:var(--wt-ui-muted);font-size:var(--wt-font-caption);line-height:1.65;margin:12px 0}
+.etf-compare-scroll{overflow-x:auto}
+.etf-compare-scroll table{width:100%;border-collapse:collapse;font-size:var(--wt-font-body)}
+.etf-compare-scroll th,.etf-compare-scroll td{padding:12px;text-align:right;border-bottom:1px solid var(--wt-ui-border);white-space:nowrap}
+.etf-compare-scroll th:first-child{text-align:left;min-width:130px}
+.etf-compare-scroll thead th{min-width:200px;background:var(--wt-ui-bg)}
+.etf-compare-scroll thead span{display:block;white-space:normal;max-width:240px;margin-left:auto;line-height:1.6;font-weight:600}
+.etf-compare-scroll small{display:block;font-size:var(--wt-font-caption);color:var(--wt-ui-muted);margin-top:4px}
+.etf-compare-scroll a{color:var(--wt-ui-accent);text-decoration:none}
+.etf-compare-scroll a:hover{text-decoration:underline}
+
+.qdii-export-dialog.wt-dialog{width:min(680px,calc(100vw - 32px));max-width:680px}

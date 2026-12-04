@@ -1,0 +1,156 @@
+{
+  "purpose": "Company identity, not data-source badges. Official website favicons.",
+  "assets": [
+    {
+      "file": "nvidia.ico",
+      "source": "https://www.nvidia.com/favicon.ico",
+      "bytes": 25214,
+      "type": "image/vnd.microsoft.icon"
+    },
+    {
+      "file": "microsoft.ico",
+      "source": "https://learn.microsoft.com/favicon.ico",
+      "bytes": 17174,
+      "type": "image/vnd.microsoft.icon"
+    },
+    {
+      "file": "broadcom.png",
+      "source": "https://www.broadcom.com/favicon-96x96.png",
+      "bytes": 1907,
+      "type": "image/png"
+    },
+    {
+      "file": "micron.png",
+      "source": "https://www.micron.com/content/dam/micron/global/favicon/apple-icon-180x180.png",
+      "bytes": 3767,
+      "type": "image/png"
+    },
+    {
+      "symbol": "AMD",
+      "file": "amd.ico",
+      "source": "https://www.amd.com/content/dam/code/images/favicon/favicon.ico",
+      "type": "image/x-icon",
+      "bytes": 1150
+    },
+    {
+      "symbol": "AMZN",
+      "file": "amzn.ico",
+      "source": "https://www.amazon.com/favicon.ico",
+      "type": "image/x-icon",
+      "bytes": 15086
+    },
+    {
+      "symbol": "GOOGL",
+      "file": "googl.ico",
+      "source": "https://www.google.com/favicon.ico",
+      "type": "image/x-icon",
+      "bytes": 5430
+    },
+    {
+      "symbol": "AAPL",
+      "file": "aapl.ico",
+      "source": "https://www.apple.com/favicon.ico",
+      "type": "image/x-icon",
+      "bytes": 22382
+    },
+    {
+      "symbol": "WDAY",
+      "file": "wday.ico",
+      "source": "https://www.workday.com/favicon.ico",
+      "type": "image/vnd.microsoft.icon",
+      "bytes": 4286
+    },
+    {
+      "symbol": "HPQ",
+      "file": "hpq.ico",
+      "source": "https://www.hp.com/favicon.ico",
+      "type": "image/vnd.microsoft.icon",
+      "bytes": 696
+    },
+    {
+      "symbol": "BILI",
+      "file": "bili.ico",
+      "source": "https://www.bilibili.com/favicon.ico",
+      "type": "image/x-icon",
+      "bytes": 4286
+    },
+    {
+      "symbol": "DE",
+      "file": "de.ico",
+      "source": "https://www.deere.com/resource/crblob/5408/ddcaf6f7a329f3673dbdda0cffb240d8/favicon-ico-data.ico",
+      "type": "image/x-icon",
+      "bytes": 1150
+    },
+    {
+      "symbol": "LI",
+      "file": "li.ico",
+      "source": "https://www.lixiang.com/favicon.ico",
+      "type": "image/x-icon",
+      "bytes": 4286
+    },
+    {
+      "symbol": "CRWD",
+      "file": "crwd.ico",
+      "source": "https://www.crowdstrike.com/etc.clientlibs/crowdstrike/clientlibs/crowdstrike-common/resources/favicon.ico",
+      "type": "image/vnd.microsoft.icon",
+      "bytes": 2186
+    },
+    {
+      "symbol": "ZM",
+      "file": "zm.ico",
+      "source": "https://st1.zoom.us/homepage/20261124-1405/primary/dist/assets/images/zoom.ico",
+      "type": "image/vnd.microsoft.icon",
+      "bytes": 4286
+    },
+    {
+      "symbol": "SNDK",
+      "file": "sndk.ico",
+      "source": "https://www.sandisk.com/favicon.ico",
+      "type": "image/x-icon",
+      "bytes": 15086,
+      "transportDecoded": "gzip"
+    },
+    {
+      "symbol": "LITE",
+      "file": "lite.ico",
+      "source": "https://www.lumentum.com/images/favicon/favicon.ico",
+      "type": "image/x-icon",
+      "bytes": 15086
+    },
+    {
+      "symbol": "COHR",
+      "file": "cohr.png",
+      "source": "https://www.coherent.com/media/favicon/stores/1/coherent_favicon.png",
+      "type": "image/png",
+      "bytes": 287
+    },
+    {
+      "symbol": "VRT",
+      "file": "vrt.ico",
+      "source": "https://www.vertiv.com/favicon.ico",
+      "type": "image/x-icon",
+      "bytes": 1150
+    },
+    {
+      "symbol": "RKLB",
+      "file": "rklb.ico",
+      "source": "https://www.rocketlabcorp.com/favicon.ico",
+      "type": "image/vnd.microsoft.icon",
+      "bytes": 15086
+    },
+    {
+      "symbol": "ASTS",
+      "file": "asts.png",
+      "source": "https://ast-science.com/wp-content/uploads/2025/08/cropped-Rectangle-491-6-180x180.png",
+      "type": "image/png",
+      "bytes": 11959
+    },
+    {
+      "symbol": "TER",
+      "file": "ter.ico",
+      "source": "https://www.teradyne.com/favicon.ico",
+      "type": "image/x-icon",
+      "bytes": 3774
+    }
+  ]
+}

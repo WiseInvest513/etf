@@ -1,4 +1,5 @@
-import { lazy, Suspense, useState, useEffect, useMemo, useRef, useCallback } from "react";
+import CompareModal from './etf/ProductCompareDialog.jsx';
+import { lazy, Suspense, useState, useEffect, useMemo, useRef, useCallback, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Legend, Area, AreaChart, ReferenceLine, ComposedChart, Line, LineChart, PieChart, Pie, Cell } from "recharts";
 import { Analytics } from "@vercel/analytics/react";
@@ -11,7 +12,27 @@ import UserCenter, { UserAvatar } from "./user/UserCenter.jsx";
 import { CATEGORY_PAGE_META, GUIDE_SEO, HOME_SEO, ONCHAIN_SEO, SITE_ORIGIN } from "./seo/seo-content.js";
 import { DesktopNavigation, MobileNavigation } from "./navigation/SiteNavigation.jsx";
 import { FOOTER_NAV_ITEMS, VIP_JOIN_URL } from "./navigation/navigationConfig.js";
-import { navigateWithinSite } from "./navigation/page-navigation.js";
+import { navigateWithinSite, pageVisits, PAGE_NAVIGATION_EVENT } from "./navigation/page-navigation.js";
+import {legacyDestination} from './navigation/legacy-routes.js';
+import PlatformLayout from "./platform/PlatformLayout.jsx";
+import PlatformOverview from "./platform/PlatformOverview.jsx";
+import { ToolsPage,LearningPage } from "./platform/PlatformPages.jsx";
+import { PLATFORM_PAGE_META } from "./platform/platform-model.js";
+import {EstimateCell} from './product/ProductMonitoringPanels.jsx';
+import {FundListHeader,FundListToolbar,FundListNotes} from './product/FundListControls.jsx';
+import {Dialog} from './platform/PlatformUI.jsx';
+import {estimateForProduct} from './product/monitoring-model.js';
+import {useMonitoringSnapshots} from './product/useMonitoringSnapshots.js';
+import {useRiskSnapshots,drawdownTitle} from './product/useRiskSnapshots.js';
+import {ReferenceHoldingsCard} from './etf/ReferencePortfolio.jsx';
+import PurchasePath from './etf/PurchasePath.jsx';
+import './platform/wiseticks-v2.css';
+import './platform/ui-tokens.css';
+import productCatalog from '../catalog/products.v1.json';
+import './product/product-monitoring.css';
+import './etf/etf-research.css';
+import './etf/etf-typography.css';
+import './platform/platform-header.css';
 import {
   DATASET_STATE,
   deriveDatasetState,
@@ -31,13 +52,15 @@ import {
   shouldRequireAuth,
 } from "./data/model.js";
 
-const LazyPage = lazy(() => import("./LazyPage.jsx"));
 const QDIIPage = lazy(() => import("./QDIIPage.jsx"));
 const OnchainStocksPage = lazy(() => import("./onchain/OnchainStocksPage.jsx"));
 const ProductDetailPage = lazy(() => import("./product/ProductDetailPage.jsx"));
-const TodayDataPage = lazy(() => import("./seo/TodayDataPage.jsx"));
-const PathChooserPage = lazy(() => import("./chooser/PathChooserPage.jsx"));
+const ProductPreview = lazy(() => import('./product/ProductPreview.jsx'));
+const PRODUCTS_BY_CODE=new Map(productCatalog.products.map(product=>[product.code,product]));
 const EtfLearningPage = lazy(() => import("./learn/EtfLearningPage.jsx"));
+const CryptoPage = lazy(() => import("./crypto/CryptoPage.jsx"));
+const StocksPage = lazy(() => import('./stocks/StocksPage.jsx'));
+const IndexEncyclopedia = lazy(() => import('./etf/IndexEncyclopedia.jsx'));
 
 // ─── Community Mode ───────────────────────────────────────────────────────────
 // "telegram" → 弹窗显示电报图片 + 点击加入群聊按钮
@@ -67,28 +90,6 @@ async function apiFetch(path, options={}) {
   return response.json();
 }
 
-async function apiFetchSequential(paths, options={}) {
-  const responses=[];
-  for(const path of paths){
-    responses.push(await apiFetch(path,options));
-  }
-  return responses;
-}
-
-const SHANGHAI_TIME_ZONE = "Asia/Shanghai";
-const formatShanghaiDate = (value=new Date(), separator="/") => {
-  if(typeof value==="string"){
-    const match=value.match(/^(\d{4})-(\d{2})-(\d{2})(?:$|\s)/);
-    if(match) return [match[1],match[2],match[3]].join(separator);
-  }
-  const parsed = value instanceof Date ? value : new Date(value);
-  const date = Number.isNaN(parsed.getTime()) ? new Date() : parsed;
-  const parts = new Intl.DateTimeFormat("zh-CN", {
-    timeZone:SHANGHAI_TIME_ZONE, year:"numeric", month:"2-digit", day:"2-digit",
-  }).formatToParts(date);
-  const pick = type => parts.find(part=>part.type===type)?.value || "";
-  return [pick("year"),pick("month"),pick("day")].join(separator);
-};
 // ─── Static Data ──────────────────────────────────────────────────────────────
 // 迁移期离线目录生成器仍会读取这份旧字面量；Web 运行时不再使用它。
 // 生产静态元数据唯一来源是 catalog/products.v1.json，日更字段只来自 API。
@@ -216,16 +217,16 @@ const INDEX_CAGR = {
 
 // ─── Design Tokens ────────────────────────────────────────────────────────────
 const C = {
-  bg:"#f5f5f7", surface:"#ffffff", surfaceHover:"#f9f9fb",
-  card:"#ffffff", border:"#e0e0e5", borderLight:"#ebebf0",
-  text:"#1d1d1f", textMuted:"#3d3d42", textDim:"#6e6e73",
-  accent:"#0071e3", accentDim:"#005bbf", accentBg:"#0071e308",
+  bg:"#f4f6fa", surface:"#ffffff", surfaceHover:"#f7f9fc",
+  card:"#ffffff", border:"#e1e7f0", borderLight:"#eaf0f8",
+  text:"#18243b", textMuted:"#5d6b83", textDim:"#77859c",
+  accent:"#3468ec", accentDim:"#2e5ed2", accentBg:"#3468ec08",
   green:"#1a9e4a", greenBg:"#1a9e4a0d",
   red:"#d93025",   redBg:"#d930250d",
   orange:"#c4570a", orangeBg:"#c4570a0d",
-  purple:"#6e3de8", purpleBg:"#6e3de80d",
-  cyan:"#0077a8",  cyanBg:"#0077a80d",
-  bgAlt:"#f5f5f7",
+  purple:"#8053c5", purpleBg:"#8053c50d",
+  cyan:"#228b80",  cyanBg:"#228b800d",
+  bgAlt:"#f4f6fa",
 };
 
 // ─── Hooks ────────────────────────────────────────────────────────────────────
@@ -1162,15 +1163,6 @@ function DataStatusBanner({dataset,label="数据"}){
   </div>;
 }
 
-function DailyCollectionLink({kind="limits"}){
-  const premium=kind==="premium";
-  const color=premium?C.orange:C.accent;
-  return <a href={premium?"/today/etf-premium":"/today/qdii-limits"} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:14,margin:"0 0 14px",padding:"12px 14px",border:`1px solid ${color}28`,borderRadius:11,background:`linear-gradient(90deg,${color}0b,#fff)`,color:C.text,textDecoration:"none"}}>
-    <span style={{fontSize:12,lineHeight:1.5}}><b style={{color}}>先看{premium?"今日溢价榜":"今日额度清单"}</b><span style={{color:C.textDim}}> · {premium?"按溢价风险排序，再进入单只 ETF 查看两侧日期":"把开放、限额、暂停和待确认产品集中筛选"}</span></span>
-    <strong style={{color,fontSize:16,flexShrink:0}}>→</strong>
-  </a>;
-}
-
 // ─── ColTip ───────────────────────────────────────────────────────────────────
 function ColTip({tip,label}) {
   const [pos,setPos] = useState(null);
@@ -1204,16 +1196,19 @@ function ColTip({tip,label}) {
 
 // ─── Data Table ───────────────────────────────────────────────────────────────
 function DataTable({columns,data,sortKey,sortDir,onSort}) {
+  const widths={_act:90,code:70,name:148,code_c:76,fee_rate:68,scale:70,max_drawdown_1y:88,rolling_1y:88,day_change:82,market_change_pct:82,track_error:68,daily_limit:78,subscription_status:88,tracking_index:132,premium:106,turnover_cny_100m:88,nav:84,_estimate:116};
+  const compactLabels={fee_rate:'费率',rolling_1y:'1年收益',max_drawdown_1y:'1年回撤',day_change:'日涨跌',market_change_pct:'场内涨跌',track_error:'误差',daily_limit:'额度',subscription_status:'状态',nav:'净值',_estimate:'估算',turnover_cny_100m:'成交(亿)'};
+  const tableWidth=columns.reduce((n,col)=>n+(widths[col.key]||100),0);
   return (
-    <div style={{overflowX:"auto",borderRadius:14,border:`1px solid ${C.border}`,background:C.card,boxShadow:"0 2px 16px rgba(0,0,0,0.06)"}}>
-      <table style={{width:"100%",borderCollapse:"collapse",fontSize:13}}>
+    <div className="wt-data-table" role="region" aria-label="基金数据，可横向滚动" tabIndex={0} style={{'--pm-table-width':`${tableWidth}px`,overflowX:"auto",borderRadius:14,border:`1px solid ${C.border}`,background:C.card,boxShadow:"0 2px 16px rgba(0,0,0,0.06)"}}>
+      <table style={{width:"100%",minWidth:'calc(var(--pm-table-width) * var(--wt-etf-table-scale, 1))',borderCollapse:"collapse",fontSize:13}}><colgroup>{columns.map(col=><col key={col.key} style={{width:`calc(${widths[col.key]||100}px * var(--wt-etf-table-scale, 1))`}}/>)}</colgroup>
         <thead>
           <tr>
             {columns.map((col)=>(
-              <th key={col.key} onClick={()=>col.sortable!==false&&onSort?.(col.key)}
+              <th key={col.key} data-column={col.key} aria-label={col.label} title={col.label} tabIndex={col.sortable!==false?0:undefined} aria-sort={sortKey===col.key?(sortDir==="asc"?"ascending":"descending"):undefined} onKeyDown={e=>{if(col.sortable!==false&&(e.key==="Enter"||e.key===" ")){e.preventDefault();onSort?.(col.key);}}} onClick={()=>col.sortable!==false&&onSort?.(col.key)}
                 style={{padding:"10px 10px",textAlign:col.align||"left",color:sortKey===col.key?C.accent:C.textDim,fontWeight:600,fontSize:11,letterSpacing:0.6,textTransform:"uppercase",whiteSpace:"nowrap",borderBottom:`1px solid ${C.border}`,background:"#fafafa",cursor:col.sortable!==false?"pointer":"default",userSelect:"none",position:"sticky",top:0,zIndex:1,transition:"color 0.15s"}}>
                 <span style={{display:"inline-flex",alignItems:"center",gap:4}}>
-                  {col.label}
+                  {compactLabels[col.key]||col.label}
                   {col.tip&&<ColTip tip={col.tip}/>}
                   {col.sortable!==false&&(sortKey===col.key?<span style={{marginLeft:2}}>{sortDir==="asc"?"↑":"↓"}</span>:<span style={{marginLeft:2,opacity:0.25}}>↕</span>)}
                 </span>
@@ -1235,12 +1230,12 @@ function TableRow({row,columns,i}) {
   const [h,hProps] = useHover();
   return (
     <tr {...hProps} className="table-row" style={{
-      background:h?"#f0f5ff":i%2===0?"transparent":"#fafafa",
+      background:h?"#f0f5ff":i%2===0?"#ffffff":"#f9fbfe",
       transition:"background 0.15s",
       borderLeft:h?`3px solid ${C.accent}`:"3px solid transparent",
     }}>
       {columns.map(col=>(
-        <td key={col.key} style={{padding:"10px 10px",whiteSpace:"nowrap",borderBottom:`1px solid ${C.border}30`,textAlign:col.align||"left",color:C.text}}>
+        <td key={col.key} data-column={col.key} title={col.key==="name"?row.name:undefined} style={{padding:"10px 10px",whiteSpace:"nowrap",borderBottom:`1px solid ${C.border}30`,textAlign:col.align||"left",color:C.text}}>
           {col.render?col.render(row[col.key],row):row[col.key]}
         </td>
       ))}
@@ -1303,9 +1298,9 @@ function EmptyResult({query}) {
 function AcInfoBox() {
   const [open,setOpen]=useState(false);
   return (
-    <div style={{marginTop:12,borderRadius:12,border:`1px solid ${C.borderLight}`,overflow:"hidden",fontSize:13}}>
+    <div className="pm-ac-info" style={{marginTop:12,borderRadius:12,border:`1px solid ${C.borderLight}`,overflow:"hidden",fontSize:13}}>
       <div onClick={()=>setOpen(o=>!o)} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 16px",cursor:"pointer",background:C.cardBg,userSelect:"none"}}>
-        <span style={{color:C.textMuted,fontWeight:600}}>A类 vs C类 — 如何选择？</span>
+        <span style={{color:C.textMuted,fontWeight:600}}>💡 A类 vs C类 — 如何选择？</span>
         <span style={{color:C.textDim,fontSize:11,transition:"transform 0.2s",display:"inline-block",transform:open?"rotate(180deg)":"rotate(0deg)"}}>▼</span>
       </div>
       {open&&(
@@ -1364,7 +1359,7 @@ function ChartTooltip({active,payload,label,unit="%"}) {
 // ─── Daily Briefing Modal ─────────────────────────────────────────────────────
 function TelegramGroupChatModal({onClose,automatic=false}) {
   const closeRef = useRef(onClose);
-  closeRef.current = onClose;
+  useEffect(()=>{closeRef.current=onClose;},[onClose]);
   useEffect(() => {
     let requested = false;
     const show = () => {
@@ -1389,7 +1384,7 @@ function TelegramGroupChatModal({onClose,automatic=false}) {
 }
 function GroupChatModal(props) { return <TelegramGroupChatModal {...props}/>; }
 
-function GalaxyCard() {
+function GalaxyCard({compact=false}) {
   const [showWx, setShowWx] = useState(false);
   const fees = [
     {label:"ETF / LOF",  value:"万0.5，1毛起",  highlight:true,  note:"免五"},
@@ -1402,7 +1397,7 @@ function GalaxyCard() {
   ];
   return (
     <>
-    <Card style={{padding:"22px 24px",border:`1.5px solid #e8400020`,position:"relative",overflow:"hidden"}}>
+    {compact?<Card style={{padding:"22px 24px"}}><div className="er-broker-resource"><h3>场内 ETF · 证券账户资料</h3><p>开户前分别核对账户资格、产品权限与费用表。</p><ul><li>ETF / LOF：佣金比例与单笔最低收费</li><li>股票与其他品种：分别确认交易及代收费用</li><li>转账、托管、账户管理与适用优惠条件</li><li>跨境 ETF：核对价格、参考净值与交易规则</li><li>具体费率以实际签署的账户方案为准</li></ul><button className="pm-button" onClick={()=>setShowWx(true)}>查看联系信息 →</button></div></Card>:<Card style={{padding:"22px 24px",border:`1.5px solid #e8400020`,position:"relative",overflow:"hidden"}}>
       {/* 编辑推荐 badge */}
       <div style={{position:"absolute",top:0,right:0,background:"linear-gradient(135deg,#e84000,#ff6a00)",color:"#fff",fontSize:10,fontWeight:700,padding:"4px 12px",borderBottomLeftRadius:10,letterSpacing:0.5}}>
         编辑推荐
@@ -1448,7 +1443,7 @@ function GalaxyCard() {
       <div style={{padding:"9px 12px",borderRadius:10,background:C.accent+"10",border:`1px solid ${C.accent}25`,fontSize:11,color:C.textDim}}>
         ⚠️ 建议关注溢价率，本站「场内ETF」标签页实时监控
       </div>
-    </Card>
+    </Card>}
 
     {/* 微信弹窗：用 portal 挂到 body，避免父级 transform 影响 fixed 定位 */}
     {showWx && createPortal(
@@ -1525,7 +1520,7 @@ function QualityFilterBar({value, onChange, color}) {
   const opts=[{id:"fee",label:"费率≤0.8%"},{id:"track",label:"跟踪误差≤2%"},{id:"scale",label:"规模≥10亿"}];
   const selected=new Set(value||[]);
   return (
-    <div style={{display:"flex",gap:8,marginBottom:12,flexWrap:"wrap"}}>
+    <div className="pm-quality-filters" style={{display:"flex",gap:8,marginBottom:12,flexWrap:"wrap"}}>
       {opts.map(o=>{
         const active=selected.has(o.id);
         return (
@@ -1542,9 +1537,9 @@ function QualityFilterBar({value, onChange, color}) {
 function StatusFilterBar({value, onChange, color}) {
   const opts=[{id:"all",label:"全部"},{id:"open",label:"开放"},{id:"limited",label:"限额"},{id:"suspended",label:"暂停"},{id:"unknown",label:"待确认"}];
   return (
-    <div style={{display:"flex",gap:8,marginBottom:12,flexWrap:"wrap"}}>
+    <div className="pm-status-filters" style={{display:"flex",gap:8,marginBottom:12,flexWrap:"wrap"}}>
       {opts.map(o=>(
-        <button key={o.id} onClick={()=>onChange(o.id)}
+        <button key={o.id} aria-pressed={value===o.id} onClick={()=>onChange(o.id)}
           style={{padding:"5px 14px",borderRadius:20,border:`1.5px solid ${value===o.id?color:"#e0e0e5"}`,background:value===o.id?color+"14":"none",color:value===o.id?color:"#6e6e73",fontSize:12,fontWeight:value===o.id?700:400,cursor:"pointer",transition:"all 0.18s",lineHeight:1.5}}>
           {o.label}
         </button>
@@ -2022,217 +2017,6 @@ function CompareBar({list,onOpen,onRemove,onClear}) {
 }
 
 // ─── Compare Modal ────────────────────────────────────────────────────────────
-function CompareModal({list,onClose}) {
-  const COLORS=["#0071e3","#0077a8","#6e3de8","#c4570a"];
-  const [view,setView]=useState("chart"); // "chart" | "table"
-
-  // ── visual chart panels ──────────────────────────────────────────────────
-  const metrics=[
-    {label:"近1年滚动",key:"rolling_1y",unit:"%",higher:"better",color:C.green},
-    {label:"年费率",   key:"fee_rate",  unit:"%",higher:"worse", color:C.orange},
-    {label:"规模(亿)", key:"scale",     unit:"亿",higher:"better",color:C.accent},
-    {label:"跟踪误差", key:"track_error",unit:"%",higher:"worse",color:C.red},
-  ];
-
-  const isEtf = fund => fund?.product_type==="etf" || fund?._cat?.includes("场内") || Number.isFinite(fund?.premium);
-  const metricScore = (fund,key,higher) => {
-    const value = fund?.[key];
-    if(!Number.isFinite(value)) return null;
-    const samples = list.map(item=>item?.[key]).filter(Number.isFinite);
-    if(samples.length<2) return 0.5;
-    const min = Math.min(...samples), max = Math.max(...samples);
-    if(max===min) return 0.5;
-    return higher==="better" ? (value-min)/(max-min) : (max-value)/(max-min);
-  };
-  const scoreSpecs = [
-    {key:"rolling_1y",higher:"better",weight:40,label:"滚动收益"},
-    {key:"fee_rate",higher:"worse",weight:25,label:"费率"},
-    {key:"scale",higher:"better",weight:15,label:"规模"},
-    {key:"track_error",higher:"worse",weight:20,label:"误差"},
-  ];
-  const comparisonScores = list.map(fund=>{
-    const parts=scoreSpecs.map(spec=>({...spec,score:metricScore(fund,spec.key,spec.higher)}));
-    const valid=parts.filter(part=>part.score!==null);
-    const availableWeight=valid.reduce((sum,part)=>sum+part.weight,0);
-    const total=availableWeight
-      ? Math.round(valid.reduce((sum,part)=>sum+part.score*part.weight,0)/availableWeight*100)
-      : null;
-    return {total,parts};
-  });
-  const validTotals=comparisonScores.map(item=>item.total).filter(Number.isFinite);
-  const topScore=validTotals.length ? Math.max(...validTotals) : null;
-
-  const rows=[
-    {label:"分类",          fmt:f=>f._cat||"—"},
-    {label:"年费率",        fmt:f=>f.fee_rate!=null?<span style={{color:f.fee_rate>1?C.orange:C.green,fontWeight:700}}>{f.fee_rate}%</span>:"—"},
-    {label:"规模(亿)",      fmt:f=>f.scale!=null?`${f.scale}亿`:"—"},
-    {label:"近1年滚动",     fmt:f=>f.rolling_1y!=null?<span style={{color:f.rolling_1y>0?C.green:C.red,fontWeight:700}}>{f.rolling_1y>0?"+":""}{f.rolling_1y}%</span>:"—"},
-    {label:"跟踪误差",      fmt:f=>f.track_error!=null?<span style={{color:f.track_error>2?C.orange:C.textMuted}}>{f.track_error}%</span>:"—"},
-    {label:"申购/交易上限",  fmt:f=>isEtf(f)?"场内交易":(f.daily_limit||"—")},
-    {label:"溢价率",        fmt:f=>f.premium!=null?<PremiumBadge row={f}/>:"—"},
-    {label:"申购状态",      fmt:f=>!isEtf(f)?<StatusBadge status={f.subscription_status||f.buy_status} dailyLimit={f.daily_limit}/>:<span style={{color:C.cyan,fontSize:12}}>场内交易</span>},
-  ];
-
-  return (
-    <div onClick={e=>{if(e.target===e.currentTarget)onClose();}}
-      style={{position:"fixed",inset:0,zIndex:500,background:"rgba(0,0,0,0.42)",backdropFilter:"blur(10px)",WebkitBackdropFilter:"blur(10px)",display:"flex",alignItems:"center",justifyContent:"center",padding:24}}>
-      <div style={{background:"#fff",borderRadius:22,width:"100%",maxWidth:Math.min(260+list.length*210,980),maxHeight:"90vh",display:"flex",flexDirection:"column",boxShadow:"0 28px 90px rgba(0,0,0,0.22)",animation:"fadeInUp 0.3s ease both"}}>
-
-        {/* Header */}
-        <div style={{padding:"22px 28px",borderBottom:`1px solid ${C.border}`,display:"flex",justifyContent:"space-between",alignItems:"center",flexShrink:0}}>
-          <div>
-            <h3 style={{fontSize:18,fontWeight:800,color:C.text,margin:0,letterSpacing:-0.4}}>基金横向对比</h3>
-            <p style={{fontSize:12,color:C.textDim,margin:"3px 0 0"}}>已选 {list.length} 只 · 点击空白处关闭</p>
-          </div>
-          <div style={{display:"flex",gap:8,alignItems:"center"}}>
-            {/* view toggle */}
-            {["chart","table"].map(v=>(
-              <button key={v} onClick={()=>setView(v)}
-                style={{padding:"6px 14px",borderRadius:8,border:`1.5px solid ${view===v?C.accent:C.border}`,background:view===v?C.accent:"#fff",color:view===v?"#fff":C.textMuted,fontSize:12,fontWeight:600,cursor:"pointer",transition:"all 0.18s"}}>
-                {v==="chart"?"📊 图表":"☰ 详情"}
-              </button>
-            ))}
-            <button onClick={onClose}
-              style={{background:C.bg,border:"none",borderRadius:8,padding:"7px 14px",cursor:"pointer",color:C.textMuted,fontSize:13,fontWeight:500,marginLeft:4}}>✕</button>
-          </div>
-        </div>
-
-        <div style={{overflowY:"auto",padding:"20px 28px 28px"}}>
-
-          {/* Fund name header row */}
-          <div style={{display:"grid",gridTemplateColumns:`repeat(${list.length},1fr)`,gap:12,marginBottom:20}}>
-            {list.map((f,i)=>(
-              <div key={f.code} style={{textAlign:"center",padding:"14px 12px",background:COLORS[i]+"08",borderRadius:14,border:`1.5px solid ${COLORS[i]}22`}}>
-                <div style={{width:28,height:3,background:COLORS[i],borderRadius:2,margin:"0 auto 8px"}}/>
-                <div style={{fontSize:10,color:COLORS[i],fontFamily:"monospace",fontWeight:700,marginBottom:4}}>{f.code}</div>
-                <div style={{fontSize:12,fontWeight:700,color:C.text,lineHeight:1.4}}>{f.name}</div>
-                {f._cat&&<span style={{marginTop:6,display:"inline-block",padding:"1px 8px",borderRadius:10,fontSize:10,background:COLORS[i]+"14",color:COLORS[i],fontWeight:600}}>{f._cat}</span>}
-              </div>
-            ))}
-          </div>
-
-          {view==="chart"?(
-            /* ── Chart view ── */
-            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14}}>
-              {metrics.map(({label,key,unit,higher,color})=>{
-                const vals=list.map(f=>f[key]);
-                const defined=vals.filter(Number.isFinite);
-                if(defined.length===0) return null;
-                const best=higher==="better"?Math.max(...defined):Math.min(...defined);
-                return (
-                  <div key={key} style={{background:C.bg,borderRadius:14,padding:"16px 18px",border:`1px solid ${C.border}`}}>
-                    <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:14}}>
-                      <div style={{width:8,height:8,borderRadius:"50%",background:color,flexShrink:0}}/>
-                      <span style={{fontSize:12,fontWeight:700,color:C.textMuted}}>{label}</span>
-                      <span style={{marginLeft:"auto",fontSize:10,color:C.textDim}}>{higher==="better"?"↑ 越高越好":"↓ 越低越好"}</span>
-                    </div>
-                    {list.map((f,i)=>{
-                      const val=f[key];
-                      if(!Number.isFinite(val)) return (
-                        <div key={f.code} style={{marginBottom:12}}>
-                          <div style={{display:"flex",justifyContent:"space-between",marginBottom:5,alignItems:"center"}}>
-                            <span style={{fontSize:11,color:COLORS[i],fontWeight:600}}>{f.code}</span>
-                            <span style={{fontSize:11,color:C.textDim}}>—</span>
-                          </div>
-                          <div style={{height:7,background:C.borderLight,borderRadius:4}}/>
-                        </div>
-                      );
-                      const normalized=metricScore(f,key,higher);
-                      const pct=normalized==null?0:20+normalized*80;
-                      const isWinner=val===best;
-                      const barColor=isWinner?color:COLORS[i];
-                      return (
-                        <div key={f.code} style={{marginBottom:i<list.length-1?14:0}}>
-                          <div style={{display:"flex",justifyContent:"space-between",marginBottom:5,alignItems:"center"}}>
-                            <span style={{fontSize:11,color:COLORS[i],fontWeight:600,maxWidth:"60%",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{f.code}</span>
-                            <span style={{fontSize:13,fontWeight:800,color:isWinner?color:C.textMuted}}>
-                              {val>0&&key==="rolling_1y"?"+":""}{val}{unit}
-                              {isWinner&&<span style={{marginLeft:4,fontSize:10,color:color}}>★</span>}
-                            </span>
-                          </div>
-                          <div style={{height:7,background:C.borderLight,borderRadius:4,overflow:"hidden",position:"relative"}}>
-                            <div style={{
-                              position:"absolute",left:0,top:0,height:"100%",
-                              width:`${pct}%`,
-                              background:isWinner?`linear-gradient(90deg,${barColor}88,${barColor})`:`${barColor}66`,
-                              borderRadius:4,
-                              transition:"width 0.7s cubic-bezier(0.34,1.56,0.64,1)"
-                            }}/>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                );
-              })}
-
-              {/* Radar-style summary panel */}
-              <div style={{gridColumn:"1/-1",background:`linear-gradient(135deg,${C.accent}08,${C.accentBg})`,borderRadius:14,padding:"18px 20px",border:`1.5px solid ${C.accent}18`}}>
-                <div style={{fontSize:12,fontWeight:700,color:C.accent,marginBottom:14}}>综合评分对比</div>
-                <div style={{display:"grid",gridTemplateColumns:`repeat(${list.length},1fr)`,gap:12}}>
-                  {list.map((f,i)=>{
-                    const {total,parts}=comparisonScores[i];
-                    const isTop=total!==null && total===topScore;
-                    return (
-                      <div key={f.code} style={{textAlign:"center",padding:"16px 10px",background:isTop?COLORS[i]+"14":"#fff",borderRadius:12,border:`1.5px solid ${isTop?COLORS[i]:C.border}`,position:"relative"}}>
-                        {isTop&&<div style={{position:"absolute",top:-10,left:"50%",transform:"translateX(-50%)",background:COLORS[i],color:"#fff",fontSize:9,fontWeight:700,padding:"2px 8px",borderRadius:10}}>推荐</div>}
-                        <div style={{fontSize:11,color:COLORS[i],fontWeight:700,marginBottom:8}}>{f.code}</div>
-                        <div style={{fontSize:32,fontWeight:900,color:isTop?COLORS[i]:C.textMuted,lineHeight:1,marginBottom:4}}>{total??"—"}</div>
-                        <div style={{fontSize:10,color:C.textDim}}>综合得分</div>
-                        <div style={{marginTop:10,display:"flex",flexDirection:"column",gap:3,textAlign:"left"}}>
-                          {parts.map(({label,score,weight})=>{
-                            const value=score===null?null:Math.round(score*weight);
-                            return (
-                            <div key={label} style={{display:"flex",alignItems:"center",gap:4}}>
-                              <span style={{fontSize:9,color:C.textDim,width:22,flexShrink:0}}>{label}</span>
-                              <div style={{flex:1,height:4,background:C.borderLight,borderRadius:2,overflow:"hidden"}}>
-                                <div style={{height:"100%",width:`${score===null?0:score*100}%`,background:COLORS[i],borderRadius:2,opacity:0.7}}/>
-                              </div>
-                              <span style={{fontSize:9,color:C.textDim,width:18,textAlign:"right"}}>{value??"—"}</span>
-                            </div>
-                          )})}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-                <div style={{fontSize:10,color:C.textDim,marginTop:12}}>
-                  综合得分采用有效样本的 min-max 归一化；缺失指标不按 0 分处理，并按可用权重重新折算，仅供参考
-                </div>
-              </div>
-            </div>
-          ):(
-            /* ── Table view ── */
-            <table style={{width:"100%",borderCollapse:"collapse"}}>
-              <thead>
-                <tr style={{borderBottom:`2px solid ${C.border}`}}>
-                  <th style={{width:120,padding:"10px 12px",textAlign:"left",fontSize:11,fontWeight:600,color:C.textDim,letterSpacing:0.5,textTransform:"uppercase"}}>指标</th>
-                  {list.map(f=>(
-                    <th key={f.code} style={{padding:"10px 12px",textAlign:"center",minWidth:180}}>
-                      <div style={{fontSize:11,color:C.textDim,fontFamily:"monospace",marginBottom:4}}>{f.code}</div>
-                      <div style={{fontSize:12,fontWeight:700,color:C.text,lineHeight:1.35,maxWidth:175,margin:"0 auto"}}>{f.name}</div>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row,ri)=>(
-                  <tr key={row.label} style={{background:ri%2===0?"#fafafa":"#fff"}}>
-                    <td style={{padding:"11px 12px",fontSize:12,color:C.textMuted,fontWeight:600}}>{row.label}</td>
-                    {list.map(f=>(
-                      <td key={f.code} style={{padding:"11px 12px",textAlign:"center",fontSize:13,color:C.text}}>{row.fmt(f)}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 // ─── Admin Page ───────────────────────────────────────────────────────────────
 
 // ─── Admin Page ───────────────────────────────────────────────────────────────
@@ -2242,7 +2026,7 @@ function AdminPage() {
       <div style={{width:"100%",maxWidth:520,padding:"0 24px"}}>
         <div style={{textAlign:"center",marginBottom:36}}>
           <div style={{fontSize:36,marginBottom:12}}>⚙️</div>
-          <h1 style={{fontSize:22,fontWeight:800,color:C.text,margin:"0 0 6px",letterSpacing:-0.5}}>Wise<span style={{color:C.accent}}>ETF</span> 数据管理</h1>
+          <h1 style={{fontSize:22,fontWeight:800,color:C.text,margin:"0 0 6px",letterSpacing:-0.5}}>WISE<span style={{color:C.accent}}>TICKS</span> 数据管理</h1>
           <p style={{color:C.textDim,fontSize:13,margin:0}}>数据刷新由服务端定时任务统一执行</p>
         </div>
         <Card style={{padding:28,marginBottom:20}}>
@@ -2270,33 +2054,6 @@ function AdminPage() {
 
 // ─── Guide Tab ────────────────────────────────────────────────────────────────
 // 数据来源：stockanalysis.com · QQQ 截至 2026-04-16，VOO 截至 2026-03-31
-const NDX_HOLDINGS = [
-  {name:"英伟达",    ticker:"NVDA", pct:8.90, color:"#a04cf5"},
-  {name:"苹果",      ticker:"AAPL", pct:7.14, color:"#3d82ff"},
-  {name:"微软",      ticker:"MSFT", pct:5.76, color:"#14c8b4"},
-  {name:"亚马逊",    ticker:"AMZN", pct:4.95, color:"#ff9a00"},
-  {name:"Meta",      ticker:"META", pct:3.68, color:"#ff6b35"},
-  {name:"谷歌A",     ticker:"GOOGL",pct:3.61, color:"#ffd60a"},
-  {name:"特斯拉",    ticker:"TSLA", pct:3.58, color:"#ff3b30"},
-  {name:"博通",      ticker:"AVGO", pct:3.49, color:"#26c258"},
-  {name:"谷歌C",     ticker:"GOOG", pct:3.34, color:"#30d158"},
-  {name:"沃尔玛",    ticker:"WMT",  pct:3.11, color:"#64d2ff"},
-  {name:"其他",      ticker:"—",    pct:52.44,color:"#3a3f52"},
-];
-// 数据来源：stockanalysis.com · VOO 截至 2026-03-31
-const SPX_HOLDINGS = [
-  {name:"英伟达",    ticker:"NVDA", pct:7.58, color:"#a04cf5"},
-  {name:"苹果",      ticker:"AAPL", pct:6.67, color:"#3d82ff"},
-  {name:"微软",      ticker:"MSFT", pct:4.92, color:"#14c8b4"},
-  {name:"亚马逊",    ticker:"AMZN", pct:3.64, color:"#ff9a00"},
-  {name:"谷歌A",     ticker:"GOOGL",pct:3.00, color:"#ffd60a"},
-  {name:"博通",      ticker:"AVGO", pct:2.63, color:"#26c258"},
-  {name:"谷歌C",     ticker:"GOOG", pct:2.40, color:"#30d158"},
-  {name:"Meta",      ticker:"META", pct:2.24, color:"#ff6b35"},
-  {name:"特斯拉",    ticker:"TSLA", pct:1.87, color:"#ff3b30"},
-  {name:"伯克希尔",  ticker:"BRK.B",pct:1.57, color:"#64d2ff"},
-  {name:"其他",      ticker:"—",    pct:63.48,color:"#3a3f52"},
-];
 const INVEST_METHODS = [
   {
     id:"qdii",
@@ -2501,124 +2258,11 @@ function FeeDragChart({index}) {
   );
 }
 
-function HoldingsChart({data, title, isMobile}) {
-  const top10 = data.slice(0, data.length);
-  const maxPct = Math.max(...top10.filter(d=>d.ticker!=="—").map(d=>d.pct));
-  return (
-    <Card style={{padding:"20px 22px"}}>
-      <div style={{fontSize:13,fontWeight:700,color:C.text,marginBottom:2}}>{title} · 核心持仓</div>
-      <div style={{fontSize:11,color:C.textDim,marginBottom:16}}>QQQ 截至 2026-04-16 · VOO 截至 2026-03-31 · 来源 stockanalysis.com</div>
-      <div style={{display:"flex",gap:isMobile?12:20,alignItems:"flex-start",flexDirection:isMobile?"column":"row"}}>
-        {/* Donut */}
-        <div style={{flexShrink:0}}>
-          <PieChart width={140} height={140}>
-            <Pie data={top10} cx={65} cy={65} innerRadius={42} outerRadius={65}
-              dataKey="pct" strokeWidth={1} stroke="transparent" paddingAngle={1}>
-              {top10.map((d,i)=><Cell key={i} fill={d.color}/>)}
-            </Pie>
-            <Tooltip formatter={(v,n,p)=>[`${v}%`, p.payload.name]} contentStyle={{background:C.card,border:`1px solid ${C.border}`,borderRadius:8,fontSize:11}}/>
-          </PieChart>
-          <div style={{display:"flex",flexDirection:"column",gap:4,marginTop:4}}>
-            {top10.slice(0,6).map(d=>(
-              <div key={d.ticker} style={{display:"flex",alignItems:"center",gap:5}}>
-                <div style={{width:8,height:8,borderRadius:2,background:d.color,flexShrink:0}}/>
-                <span style={{fontSize:10,color:C.textMuted,flex:1}}>{d.name}</span>
-                <span style={{fontSize:10,color:C.text,fontWeight:600}}>{d.pct}%</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        {/* Bar list */}
-        <div style={{flex:1,display:"flex",flexDirection:"column",gap:7}}>
-          {top10.slice(0,10).map(d=>(
-            <div key={d.ticker}>
-              <div style={{display:"flex",justifyContent:"space-between",marginBottom:3}}>
-                <div style={{display:"flex",alignItems:"center",gap:6}}>
-                  <span style={{fontSize:12,fontWeight:600,color:C.text}}>{d.name}</span>
-                  <span style={{fontSize:10,color:C.textDim,fontFamily:"monospace"}}>{d.ticker}</span>
-                </div>
-                <span style={{fontSize:12,fontWeight:700,color:d.color}}>{d.pct}%</span>
-              </div>
-              <div style={{height:5,borderRadius:3,background:C.borderLight,overflow:"hidden"}}>
-                <div style={{height:"100%",width:`${d.pct/maxPct*100}%`,background:d.color,borderRadius:3,transition:"width 0.8s ease"}}/>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Card>
-  );
-}
-
-function GuideTab({isMobile}) {
+function GuideTab({isMobile,resourcesOnly=false}) {
   const [activeMethod, setActiveMethod] = useState("us");
   return (
     <div>
-      {/* ── Section 1: 指数简介 ── */}
-      <SectionHeader title="指数诞生与发展" color={C.accent}/>
-      <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"1fr 1fr",gap:isMobile?12:20,marginBottom:isMobile?24:36}}>
-        {/* NDX100 */}
-        <Card style={{padding:"22px 24px"}}>
-          <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:14}}>
-            <div style={{width:36,height:36,borderRadius:10,background:C.accent+"18",display:"flex",alignItems:"center",justifyContent:"center",fontSize:18}}>📈</div>
-            <div>
-              <div style={{fontSize:15,fontWeight:700,color:C.text}}>纳斯达克100</div>
-              <div style={{fontSize:11,color:C.textDim}}>Nasdaq-100 · ^NDX</div>
-            </div>
-          </div>
-          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:14}}>
-            {[
-              {label:"创立时间",value:"1985年1月31日"},
-              {label:"指数年龄",value:"40年历史"},
-              {label:"成份股数",value:"100只"},
-              {label:"行业特征",value:"非金融科技"},
-            ].map(s=>(
-              <div key={s.label} style={{padding:"10px 12px",borderRadius:10,background:C.bgAlt}}>
-                <div style={{fontSize:10,color:C.textDim,marginBottom:3}}>{s.label}</div>
-                <div style={{fontSize:13,fontWeight:700,color:C.text}}>{s.value}</div>
-              </div>
-            ))}
-          </div>
-          <div style={{fontSize:12,color:C.textMuted,lineHeight:1.7,padding:"12px 14px",borderRadius:10,background:C.accent+"08",border:`1px solid ${C.accent}20`}}>
-            由纳斯达克交易所于 1985 年创立，追踪在纳斯达克上市的 100 家最大非金融企业。以科技股为主，苹果、英伟达、微软等科技巨头贡献超过 35% 权重，是全球最具代表性的科技成长指数。代表性 ETF 为 <strong style={{color:C.accent}}>QQQ</strong>（1999年上市，管理规模超2000亿美元）。
-          </div>
-        </Card>
-        {/* SPX500 */}
-        <Card style={{padding:"22px 24px"}}>
-          <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:14}}>
-            <div style={{width:36,height:36,borderRadius:10,background:C.cyan+"18",display:"flex",alignItems:"center",justifyContent:"center",fontSize:18}}>🏛️</div>
-            <div>
-              <div style={{fontSize:15,fontWeight:700,color:C.text}}>标准普尔500</div>
-              <div style={{fontSize:11,color:C.textDim}}>S&P 500 · ^GSPC</div>
-            </div>
-          </div>
-          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:14}}>
-            {[
-              {label:"创立时间",value:"1957年3月4日"},
-              {label:"指数年龄",value:"68年历史"},
-              {label:"成份股数",value:"500只"},
-              {label:"行业特征",value:"全市场均衡"},
-            ].map(s=>(
-              <div key={s.label} style={{padding:"10px 12px",borderRadius:10,background:C.bgAlt}}>
-                <div style={{fontSize:10,color:C.textDim,marginBottom:3}}>{s.label}</div>
-                <div style={{fontSize:13,fontWeight:700,color:C.text}}>{s.value}</div>
-              </div>
-            ))}
-          </div>
-          <div style={{fontSize:12,color:C.textMuted,lineHeight:1.7,padding:"12px 14px",borderRadius:10,background:C.cyan+"08",border:`1px solid ${C.cyan}20`}}>
-            由标准普尔公司于 1957 年创立（前身 S&P 90 可追溯到 1926 年），追踪美国 500 家大市值上市公司，覆盖全市场约 80% 市值。行业多元，科技、医疗、金融、消费均有涵盖，是衡量美国股市整体表现的黄金基准。代表性 ETF 为 <strong style={{color:C.cyan}}>VOO</strong>（2010年上市，费率仅 0.03%）。
-          </div>
-        </Card>
-      </div>
-
-      {/* ── Section 2: 核心持仓 ── */}
-      <SectionHeader title="核心持仓占比" color={C.purple}/>
-      <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"1fr 1fr",gap:isMobile?12:20,marginBottom:isMobile?24:36}}>
-        <HoldingsChart data={NDX_HOLDINGS} title="纳斯达克100" isMobile={isMobile}/>
-        <HoldingsChart data={SPX_HOLDINGS} title="标普500" isMobile={isMobile}/>
-      </div>
-
-      {/* ── Section 3: 投资方式对比 ── */}
+      {!resourcesOnly&&<>
       <SectionHeader title="三种投资方式对比" subtitle="场外QDII · 场内ETF · 美股直购" color={C.green}/>
 
       {/* Method selector */}
@@ -2698,8 +2342,9 @@ function GuideTab({isMobile}) {
         })}
       </div>
 
-      {/* Broker CTA */}
-      <SectionHeader title="开户引导" subtitle="选择适合你的投资渠道" color={C.accent}/>
+      </>}
+      {/* Broker resources retain tutorials without repeating the route cards. */}
+      <SectionHeader title={resourcesOnly?"教程与账户资料":"开户引导"} subtitle={resourcesOnly?"先核对资格与收费，再参考操作步骤":"选择适合你的投资渠道"} color={C.accent}/>
       <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"1fr 1fr",gap:isMobile?12:20,marginBottom:isMobile?24:40}}>
         <Card style={{padding:"22px 24px",border:`1px solid ${C.green}30`}}>
           <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:12}}>
@@ -2711,11 +2356,11 @@ function GuideTab({isMobile}) {
           </div>
           <div style={{display:"flex",flexDirection:"column",gap:7,marginBottom:16}}>
             {[
-              {icon:"🎯","text":"港股 · 美股终身零佣金"},
-              {icon:"📜","text":"美债零佣金，平台费全免"},
-              {icon:"₿", "text":"可交易加密 ETF（BTC/ETH 现货 ETF）"},
-              {icon:"🇨🇳","text":"支持内地用户开户，港股 + 美股一体"},
-              {icon:"💱","text":"每年外汇额度 5 万美元，长期定投足够"},
+              {icon:"📋","text":"先核对居住地、身份与最新开户资格"},
+              {icon:"📜","text":"阅读佣金、平台费、托管与转账费用表"},
+              {icon:"🧾", "text":"确认税务表格、分红与账户报表规则"},
+              {icon:"🏦","text":"按账户资格及资金用途规定核对入金路径"},
+              {icon:"💱","text":"汇率、价差与入金费用纳入总成本"},
             ].map((t,i)=>(
               <div key={i} style={{display:"flex",alignItems:"center",gap:8,fontSize:12,fontWeight:500,color:C.text}}>
                 <span style={{fontSize:14,width:20,textAlign:"center",flexShrink:0}}>{t.icon}</span>{t.text}
@@ -2732,1330 +2377,18 @@ function GuideTab({isMobile}) {
               <span style={{fontSize:16}}>📖</span>
               <div>
                 <div style={{fontSize:13,fontWeight:700,color:C.green}}>复星证券开户教程</div>
-                <div style={{fontSize:11,color:C.textMuted,marginTop:1}}>手把手图文指南，10分钟完成开户</div>
+                <div style={{fontSize:11,color:C.textMuted,marginTop:1}}>参考图文步骤，资格与材料以当前规则为准</div>
               </div>
             </div>
             <span style={{fontSize:12,fontWeight:700,color:C.green,whiteSpace:"nowrap",marginLeft:12}}>查看教程 →</span>
           </a>
         </Card>
-        <GalaxyCard/>
+        <GalaxyCard compact={resourcesOnly}/>
       </div>
 
       <div style={{padding:"14px 18px",borderRadius:12,background:C.bgAlt,border:`1px solid ${C.border}`,fontSize:11,color:C.textDim,lineHeight:1.7,marginBottom:8}}>
         ⚠️ 以上信息仅供参考，不构成投资建议。ETF 持仓权重随市场波动实时变化，实际费率以各产品最新公告为准。投资有风险，请在充分了解产品特征后谨慎决策。
       </div>
-    </div>
-  );
-}
-
-// ─── Canvas Export Utilities ──────────────────────────────────────────────────
-const EC={
-  bg:'#07090f',card:'#0d1320',dim:'#131d2e',border:'#182033',head:'#0b1524',
-  blue:'#3d82ff',green:'#26c258',red:'#ff3b30',orange:'#ff9a00',
-  purple:'#a04cf5',cyan:'#14c8b4',white:'#edf0f9',muted:'#5e6270',
-  F:'"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif',
-};
-
-function _rr(c,x,y,w,h,r=8){
-  c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.arcTo(x+w,y,x+w,y+r,r);
-  c.lineTo(x+w,y+h-r);c.arcTo(x+w,y+h,x+w-r,y+h,r);c.lineTo(x+r,y+h);
-  c.arcTo(x,y+h,x,y+h-r,r);c.lineTo(x,y+r);c.arcTo(x,y,x+r,y,r);c.closePath();
-}
-
-function _fit(c,v,maxW){
-  if(v==null)return'—';const s=String(v);
-  if(c.measureText(s).width<=maxW)return s;
-  let t=s;while(t.length>1&&c.measureText(t+'…').width>maxW)t=t.slice(0,-1);
-  return t+'…';
-}
-
-// ─── Overview Canvas 1: 市场温度与估值 ─────────────────────────────────────
-function _drawOverviewCanvas1({sentiment, peHistory}){
-  const W=1000,SC=2,PX=28,GAP=14;
-  const F=EC.F;
-  const L={
-    bg:'#f8fafc',card:'#ffffff',headBg:'#f0f6ff',
-    border:'#dde3f0',
-    blue:'#1a56db',cyan:'#0369a1',green:'#16a34a',
-    red:'#dc2626',orange:'#ea580c',purple:'#7c3aed',
-    dark:'#0f172a',mid:'#374151',dim:'#6b7280',muted:'#9ca3af',
-  };
-  const vix=sentiment?.vix, fg=sentiment?.fear_greed, pe=sentiment?.pe, nqPe=sentiment?.nasdaq_pe;
-  const BRAND_H=60,SENT_H=140,TEMP_H=230,REF_H=290,CHART_H=280,FOOTER_H=56;
-  const H=BRAND_H+SENT_H+TEMP_H+REF_H+CHART_H+FOOTER_H;
-  const cvs=document.createElement('canvas');
-  cvs.width=W*SC;cvs.height=H*SC;
-  const c=cvs.getContext('2d');c.scale(SC,SC);
-  c.fillStyle=L.bg;c.fillRect(0,0,W,H);
-
-  // ── Brand header ──
-  const ag=c.createLinearGradient(0,0,W,0);
-  ag.addColorStop(0,'#1a56db');ag.addColorStop(1,'#7c3aed');
-  c.fillStyle=ag;c.fillRect(0,0,W,5);
-  c.fillStyle=L.headBg;c.fillRect(0,5,W,BRAND_H-5);
-  c.font=`bold 16px ${F}`;c.fillStyle=L.blue;c.fillText('Wise ETF',PX,34);
-  c.font=`bold 14px ${F}`;c.fillStyle=L.mid;c.fillText('市场温度与估值',PX+88,34);
-  const today=formatShanghaiDate();
-  c.font=`12px ${F}`;c.fillStyle=L.muted;c.fillText(today,PX,52);
-
-  // ── Section 1: 市场情绪4卡片 ──
-  const sentY=BRAND_H+16;
-  const ic4W=(W-PX*2-GAP*3)/4,ic4H=108;
-  const drawSentCard=(x,y,w,h,title,value,label,col,barPct,sub)=>{
-    _rr(c,x,y,w,h,10);c.fillStyle=L.card;c.fill();
-    c.strokeStyle=L.border;c.lineWidth=0.5;c.stroke();
-    const tg=c.createLinearGradient(x,y,x+w,y);
-    tg.addColorStop(0,col);tg.addColorStop(1,col+'88');
-    _rr(c,x,y,w,4,2);c.fillStyle=tg;c.fill();
-    c.font=`bold 10px ${F}`;c.fillStyle=L.dim;c.textAlign='center';c.fillText(title,x+w/2,y+18);
-    c.font=`bold 20px ${F}`;c.fillStyle=col;c.fillText(String(value??'--'),x+w/2,y+44);
-    c.font=`bold 11px ${F}`;c.fillStyle=col;c.fillText(label||'--',x+w/2,y+60);
-    if(barPct!=null){
-      const bx=x+12,by=y+70,bw=w-24;
-      _rr(c,bx,by,bw,4,2);c.fillStyle=L.border;c.fill();
-      _rr(c,bx,by,bw*Math.min(barPct/100,1),4,2);c.fillStyle=col;c.fill();
-    }
-    if(sub){c.font=`9px ${F}`;c.fillStyle=L.muted;c.fillText(sub,x+w/2,y+h-8);}
-    c.textAlign='left';
-  };
-  const vixVal=vix?.value;
-  const vixCol=!vixVal?L.muted:vixVal>=40?L.red:vixVal>=30?'#ff6b35':vixVal>=20?L.orange:L.green;
-  const vixLbl=!vixVal?'--':vixVal>=40?'极度恐慌':vixVal>=30?'高度恐慌':vixVal>=20?'市场警惕':vixVal>=12?'相对平静':'极度平静';
-  const fgScore=fg?.score;
-  const fgCol=fgScore==null?L.muted:fgScore<=25?L.red:fgScore<=45?L.orange:fgScore<=55?L.dim:fgScore<=75?L.green:'#15803d';
-  const fgLblMap={'extreme fear':'极度恐慌','fear':'恐慌','neutral':'中性','greed':'贪婪','extreme greed':'极度贪婪'};
-  const fgLbl=fgLblMap[(fg?.rating||'').toLowerCase()]||fg?.rating||'--';
-  const peCol=!pe?L.muted:pe.percentile>=85?L.red:pe.percentile>=70?L.orange:pe.percentile>=45?L.dim:L.green;
-  const peLbl=!pe?'--':pe.percentile>=85?'高估':pe.percentile>=70?'偏高':pe.percentile>=45?'合理':'低估';
-  const nqPeVal=Number.isFinite(nqPe?.pe)?nqPe.pe:null;
-  const nqPePct=Number.isFinite(nqPe?.percentile)?nqPe.percentile:null;
-  const nqPeCol=nqPeVal==null?L.muted:nqPePct==null?L.blue:nqPePct>=85?L.red:nqPePct>=70?L.orange:nqPePct>=45?L.dim:L.green;
-  const nqPeLbl=nqPeVal==null?'--':nqPePct==null?(nqPe?.data_status==='reference'?'官方季度参考':'官方组合口径'):nqPePct>=85?'高估':nqPePct>=70?'偏高':nqPePct>=45?'合理':'低估';
-  drawSentCard(PX,sentY,ic4W,ic4H,'VIX 恐慌指数',vixVal??'--',vixLbl,vixCol,vixVal?Math.min(vixVal/60*100,100):null,vixVal?`今日${vix.change_pct!=null?(vix.change_pct>=0?'+':'')+vix.change_pct+'%':''}`:null);
-  drawSentCard(PX+ic4W+GAP,sentY,ic4W,ic4H,'CNN 恐慌贪婪',fgScore??'--',fgLbl,fgCol,fgScore,fg?.previous_close!=null?`昨收 ${fg.previous_close}`:null);
-  drawSentCard(PX+(ic4W+GAP)*2,sentY,ic4W,ic4H,'标普500 PE分位',pe?`${pe.pe}x`:'--',peLbl,peCol,pe?.percentile,pe?`历史${pe.percentile}%分位`:null);
-  drawSentCard(PX+(ic4W+GAP)*3,sentY,ic4W,ic4H,'QQQ 组合 TTM PE',nqPeVal!=null?`${nqPeVal}x`:'--',nqPeLbl,nqPeCol,nqPePct,nqPeVal!=null?`Invesco · ${nqPe.as_of||'日期未知'}`:null);
-
-  // ── Section 2: 综合市场温度 ──
-  const tempY=BRAND_H+SENT_H;
-  c.strokeStyle=L.border;c.lineWidth=1;c.beginPath();c.moveTo(0,tempY);c.lineTo(W,tempY);c.stroke();
-  c.fillStyle=L.bg;c.fillRect(0,tempY,W,TEMP_H);
-  c.fillStyle=L.blue;c.fillRect(PX,tempY+14,3,16);
-  c.font=`bold 13px ${F}`;c.fillStyle=L.dark;c.fillText('综合市场温度',PX+10,tempY+26);
-  c.font=`10px ${F}`;c.fillStyle=L.muted;c.fillText('标普/纳指PE分位 + 恐慌贪婪 + VIX 四因子合并信号',PX+10,tempY+42);
-  const spScore=!pe?null:pe.percentile>=85?2:pe.percentile>=70?1:pe.percentile>=45?0:-1;
-  const nqScore=nqPe?.percentile==null?null:nqPe.percentile>=85?2:nqPe.percentile>=70?1:nqPe.percentile>=45?0:-1;
-  const fgScoreV=fgScore==null?null:fgScore>=75?2:fgScore>=55?1:fgScore>=45?0:fgScore>=25?-1:-2;
-  const vixScoreV=!vix?null:vixVal>=40?-2:vixVal>=30?-1:vixVal>=12?0:1;
-  const peAvg=spScore!==null&&nqScore!==null?(spScore+nqScore)/2:spScore!==null?spScore:nqScore;
-  const total=peAvg!==null&&fgScoreV!==null&&vixScoreV!==null?Math.round(peAvg+fgScoreV+vixScoreV):null;
-  const signal=total===null?null
-    :total>=4?{label:"极度危险",   sub:"两大指数PE极端高估 + 情绪极度贪婪，历史上接近阶段顶部",color:L.red}
-    :total>=2?{label:"偏高风险",   sub:"估值偏贵、情绪乐观，建议谨慎加仓",color:'#ff6b35'}
-    :total>=0?{label:"中性偏谨慎", sub:"信号混合，维持正常仓位，注意止损",color:L.orange}
-    :total>=-2?{label:"中性",      sub:"估值合理或恐慌情绪偏高，可正常操作",color:L.dim}
-    :{label:"潜在机会区",sub:"多项指标显示市场恐慌，历史上往往是左侧机会",color:L.green};
-  const barPctT=total!==null?Math.round((total+5)/10*100):null;
-  if(signal){
-    c.font=`bold 28px ${F}`;c.fillStyle=signal.color;c.textAlign='center';c.fillText(signal.label,W/2,tempY+78);
-    c.font=`11px ${F}`;c.fillStyle=L.dim;c.fillText(signal.sub,W/2,tempY+96);
-    c.textAlign='left';
-    const bx=PX+60,by=tempY+112,bw=W-PX*2-120;
-    _rr(c,bx,by,bw,10,5);
-    const barGrad=c.createLinearGradient(bx,0,bx+bw,0);
-    barGrad.addColorStop(0,'#1a9e4a');barGrad.addColorStop(0.5,'#c4570a');barGrad.addColorStop(1,'#d93025');
-    c.fillStyle=barGrad;_rr(c,bx,by,bw,10,5);c.fill();
-    if(barPctT!=null){
-      const ix=bx+bw*(barPctT/100);
-      _rr(c,ix-4,by-4,8,18,3);c.fillStyle='#fff';c.fill();
-      c.strokeStyle=signal.color;c.lineWidth=2;_rr(c,ix-4,by-4,8,18,3);c.stroke();
-    }
-    c.font=`9px ${F}`;c.fillStyle=L.muted;
-    c.textAlign='left';c.fillText('机会区',bx,by+26);
-    c.textAlign='center';c.fillText('中性',bx+bw/2,by+26);
-    c.textAlign='right';c.fillText('危险区',bx+bw,by+26);
-    c.textAlign='left';
-  }
-  const scoreColor2=s=>s===null?L.muted:s>=2?L.red:s>=1?'#ff6b35':s===0?L.muted:L.green;
-  const indicators2=[
-    {name:"标普500 PE",score:spScore,desc:spScore===null?"--":spScore>=2?"极度高估":spScore>=1?"偏高":"合理/低估",detail:pe?`${pe.percentile}%分位 · ${pe.pe}x`:""},
-    {name:"QQQ 组合 PE",score:nqScore,desc:nqPeVal==null?"--":nqScore===null?"无同口径分位":nqScore>=2?"极度高估":nqScore>=1?"偏高":"合理/低估",detail:nqPeVal!=null?(nqPePct!=null?`${nqPePct}%分位 · ${nqPeVal}x`:`${nqPeVal}x · ${nqPe.as_of||'日期未知'}`):""},
-    {name:"恐慌贪婪",  score:fgScoreV,desc:fgScoreV===null?"--":fgScoreV>=2?"极度贪婪":fgScoreV>=1?"贪婪":fgScoreV<=-1?"恐慌":"中性",detail:fgScore!=null?`${fgScore}分`:""},
-    {name:"VIX 波动",  score:vixScoreV,desc:vixScoreV===null?"--":vixScoreV<=-2?"极度恐慌":vixScoreV<=-1?"高度恐慌":vixScoreV>=1?"过度平静":"正常",detail:vixVal?`${vixVal}`:""},
-  ];
-  const indW=(W-PX*2-GAP)/2,indH=32,ind0Y=tempY+148;
-  indicators2.forEach((ind,i)=>{
-    const ix=PX+(i%2)*(indW+GAP),iy=ind0Y+Math.floor(i/2)*(indH+6);
-    _rr(c,ix,iy,indW,indH,6);c.fillStyle='#f1f5f9';c.fill();
-    c.font=`11px ${F}`;c.fillStyle=L.mid;c.fillText(ind.name,ix+12,iy+20);
-    c.textAlign='right';
-    if(ind.detail){c.font=`10px ${F}`;c.fillStyle=L.muted;c.fillText(ind.detail,ix+indW-64,iy+20);}
-    c.font=`bold 12px ${F}`;c.fillStyle=scoreColor2(ind.score);c.fillText(ind.desc,ix+indW-8,iy+20);
-    c.textAlign='left';
-  });
-
-  // ── Section 3: 历史PE高位参考 ──
-  const refY=BRAND_H+SENT_H+TEMP_H;
-  c.strokeStyle=L.border;c.lineWidth=1;c.beginPath();c.moveTo(0,refY);c.lineTo(W,refY);c.stroke();
-  c.fillStyle=L.bg;c.fillRect(0,refY,W,REF_H);
-  c.fillStyle=L.blue;c.fillRect(PX,refY+14,3,16);
-  c.font=`bold 13px ${F}`;c.fillStyle=L.dark;c.fillText('历史PE高位 → 后续表现',PX+10,refY+26);
-  c.font=`10px ${F}`;c.fillStyle=L.muted;c.fillText('历史规律仅供参考，不构成投资建议',PX+10,refY+40);
-
-  const drawPERefTable=(tX,tY,tW,refs,accent,label,curPE)=>{
-    c.font=`bold 11px ${F}`;c.fillStyle=accent;c.fillText(label,tX,tY+14);
-    if(curPE?.pe){
-      c.font=`10px ${F}`;c.fillStyle=L.muted;
-      const lw=c.measureText(label).width;
-      c.fillText(`当前: ${curPE.pe}x (${curPE.percentile}%分位)`,tX+lw+8,tY+14);
-    }
-    const hdrs=['时期','PE','后1年','最大回调','恢复时长'];
-    const cWs=[tW*0.30,tW*0.11,tW*0.15,tW*0.18,tW*0.26];
-    const hY=tY+22;
-    c.fillStyle='#f1f5f9';c.fillRect(tX,hY,tW,18);
-    c.strokeStyle=L.border;c.lineWidth=0.5;c.strokeRect(tX,hY,tW,18);
-    let hx=tX+4;
-    hdrs.forEach((h,i)=>{
-      c.font=`bold 9px ${F}`;c.fillStyle=L.muted;
-      c.textAlign=i>0?'right':'left';
-      c.fillText(h,i===0?hx:hx+cWs[i]-4,hY+12);
-      hx+=cWs[i];
-    });c.textAlign='left';
-    refs.forEach((row,ri)=>{
-      const ry=hY+18+ri*28;
-      if(row.isCurrent){c.fillStyle=accent+'12';c.fillRect(tX,ry,tW,28);}
-      else if(ri%2===0){c.fillStyle='#fafafa';c.fillRect(tX,ry,tW,28);}
-      c.strokeStyle=L.border+'50';c.lineWidth=0.3;
-      c.beginPath();c.moveTo(tX,ry+28);c.lineTo(tX+tW,ry+28);c.stroke();
-      const peStr=row.isCurrent?(curPE?`${curPE.pe}x`:'--'):row.pe;
-      const rowData=[row.period,peStr,row.next1y,row.maxDD,row.recovery];
-      const rowCols=[row.isCurrent?accent:L.dark,row.isCurrent?(curPE?.pe>=30?L.red:L.orange):ri<2?L.red:'#ff6b35',row.next1y==='?'?L.muted:row.next1y.startsWith('-')?L.red:L.green,row.ddColor,L.muted];
-      let rx=tX+4;
-      rowData.forEach((val,i)=>{
-        c.font=`${i===0&&row.isCurrent?'bold ':''}9px ${F}`;c.fillStyle=rowCols[i];
-        c.textAlign=i>0?'right':'left';
-        if(i===0){c.fillText(_fit(c,val,cWs[0]-8),rx,ry+18);}
-        else{c.fillText(val,rx+cWs[i]-4,ry+18);}
-        rx+=cWs[i];
-      });c.textAlign='left';
-    });
-  };
-  const refHalf=(W-PX*2-GAP*2)/2;
-  drawPERefTable(PX,refY+48,refHalf,PE_HIST_REFS_SP,L.blue,'标普500',pe);
-  drawPERefTable(PX+refHalf+GAP*2,refY+48,refHalf,PE_HIST_REFS_NQ,L.purple,'纳指100',nqPe);
-
-  // ── Section 4: PE历史走势图 ──
-  const chartY2=BRAND_H+SENT_H+TEMP_H+REF_H;
-  c.strokeStyle=L.border;c.lineWidth=1;c.beginPath();c.moveTo(0,chartY2);c.lineTo(W,chartY2);c.stroke();
-  c.fillStyle=L.bg;c.fillRect(0,chartY2,W,CHART_H);
-  c.fillStyle=L.blue;c.fillRect(PX,chartY2+14,3,16);
-  c.font=`bold 13px ${F}`;c.fillStyle=L.dark;c.fillText('PE历史走势（10年）',PX+10,chartY2+26);
-  c.font=`10px ${F}`;c.fillStyle=L.muted;c.fillText('月度数据 · 标普500 vs 纳指100',PX+10,chartY2+40);
-  c.fillStyle=L.blue;c.fillRect(W-PX-130,chartY2+18,14,3);
-  c.font=`10px ${F}`;c.fillStyle=L.muted;c.textAlign='right';c.fillText('标普500',W-PX,chartY2+26);
-  c.fillStyle=L.purple;c.fillRect(W-PX-58,chartY2+18,14,3);
-  c.fillText('纳指100',W-PX-42,chartY2+26);
-  c.textAlign='left';
-
-  const sp500D=(peHistory?.sp500||[]);
-  const nasdaqD=(peHistory?.nasdaq100||[]);
-  const now2=new Date();
-  const cutoff=`${now2.getFullYear()-10}-${String(now2.getMonth()+1).padStart(2,'0')}`;
-  const sp500F=sp500D.filter(d=>d.date>=cutoff);
-  const nasdaqF=nasdaqD.filter(d=>d.date>=cutoff);
-  const pcX=PX+44,pcY=chartY2+54,pcW=W-PX*2-48,pcH=185;
-
-  if(sp500F.length>1||nasdaqF.length>1){
-    const allPE=[...sp500F.map(d=>d.pe),...nasdaqF.map(d=>d.pe)].filter(v=>v!=null);
-    const pMin=Math.floor(Math.min(...allPE)*0.9/5)*5;
-    const pMax=Math.ceil(Math.max(...allPE)*1.05/5)*5;
-    const toY4=v=>pcY+pcH*(1-(v-pMin)/(pMax-pMin));
-    [25,30,40].forEach(v=>{
-      if(v<pMin||v>pMax)return;
-      const yy=toY4(v);
-      const col=v===25?L.green:v===30?L.orange:L.red;
-      c.strokeStyle=col+'70';c.lineWidth=0.8;c.setLineDash([4,3]);
-      c.beginPath();c.moveTo(pcX,yy);c.lineTo(pcX+pcW,yy);c.stroke();c.setLineDash([]);
-      c.font=`9px ${F}`;c.fillStyle=col;c.textAlign='left';c.fillText(`${v}x`,PX,yy+3);
-    });
-    for(let v=Math.ceil(pMin/5)*5;v<=pMax;v+=5){
-      const yy=toY4(v);
-      if(yy<pcY-4||yy>pcY+pcH+4)continue;
-      c.strokeStyle=L.border+'50';c.lineWidth=0.4;
-      c.beginPath();c.moveTo(pcX,yy);c.lineTo(pcX+pcW,yy);c.stroke();
-      c.font=`9px ${F}`;c.fillStyle=L.muted;c.textAlign='right';c.fillText(`${v}x`,pcX-4,yy+3);
-    }c.textAlign='left';
-    if(sp500F.length>1){
-      c.strokeStyle=L.blue;c.lineWidth=2;c.beginPath();
-      sp500F.forEach((d,i)=>{const xx=pcX+i/(sp500F.length-1)*pcW;const yy=toY4(d.pe);i===0?c.moveTo(xx,yy):c.lineTo(xx,yy);});
-      c.stroke();
-    }
-    if(nasdaqF.length>1){
-      c.strokeStyle=L.purple;c.lineWidth=2;c.setLineDash([6,3]);c.beginPath();
-      nasdaqF.forEach((d,i)=>{const xx=pcX+i/(nasdaqF.length-1)*pcW;const yy=toY4(d.pe);i===0?c.moveTo(xx,yy):c.lineTo(xx,yy);});
-      c.stroke();c.setLineDash([]);
-    }
-    const refArr=sp500F.length>=nasdaqF.length?sp500F:nasdaqF;
-    const rn=refArr.length;
-    [0,Math.floor(rn/4),Math.floor(rn/2),Math.floor(3*rn/4),rn-1].forEach(i=>{
-      if(i>=rn)return;
-      const xx=pcX+i/(rn-1)*pcW;
-      c.font=`9px ${F}`;c.fillStyle=L.muted;c.textAlign='center';c.fillText(refArr[i].date.slice(0,7),xx,pcY+pcH+14);
-    });c.textAlign='left';
-  } else {
-    c.font=`12px ${F}`;c.fillStyle=L.muted;c.textAlign='center';
-    c.fillText('PE历史数据加载中…',W/2,pcY+pcH/2);c.textAlign='left';
-  }
-
-  // ── Footer ──
-  const fy=H-FOOTER_H;
-  c.fillStyle=L.headBg;c.fillRect(0,fy,W,FOOTER_H);
-  c.strokeStyle=L.border;c.lineWidth=1;c.beginPath();c.moveTo(0,fy);c.lineTo(W,fy);c.stroke();
-  c.font=`12px ${F}`;c.fillStyle=L.muted;c.textAlign='center';
-  c.fillText('wise-etf.com  ·  数据仅供参考，不构成投资建议',W/2,fy+FOOTER_H/2+5);
-  c.textAlign='left';
-  return cvs;
-}
-
-function _drawTableCanvas({titleParts,date,cols,rows}){
-  const W=1080,SC=2,PX=20;
-  const F=EC.F;
-  const BRAND_H=46,TITLE_H=88,CH=44,RH=40,FH=44;
-  const H=BRAND_H+TITLE_H+CH+rows.length*RH+FH;
-  const cvs=document.createElement('canvas');
-  cvs.width=W*SC;cvs.height=H*SC;
-  const c=cvs.getContext('2d');c.scale(SC,SC);
-
-  // White background
-  c.fillStyle='#FFFFFF';c.fillRect(0,0,W,H);
-
-  // Top accent bar
-  const ag=c.createLinearGradient(0,0,W,0);
-  ag.addColorStop(0,'#1a56db');ag.addColorStop(1,'#7c3aed');
-  c.fillStyle=ag;c.fillRect(0,0,W,5);
-
-  // Brand row
-  c.fillStyle='#f0f6ff';c.fillRect(0,5,W,BRAND_H-5);
-  c.font=`bold 15px ${F}`;c.fillStyle='#1a56db';
-  c.fillText('Wise 定投致富 整理',PX+4,32);
-  c.font=`12px ${F}`;c.fillStyle='#9ca3af';
-  c.textAlign='right';c.fillText('wise-etf.com',W-PX,32);c.textAlign='left';
-
-  // Title row
-  c.fillStyle='#FFFFFF';c.fillRect(0,BRAND_H,W,TITLE_H);
-  c.font=`bold 30px ${F}`;
-  let tx=PX+4;
-  const TY=BRAND_H+46;
-  (titleParts||[]).forEach(p=>{
-    c.fillStyle=p.color||'#0f172a';
-    c.fillText(p.text,tx,TY);
-    tx+=c.measureText(p.text).width;
-  });
-  // Date appended inline in blue
-  c.font=`bold 22px ${F}`;c.fillStyle='#1a56db';
-  // Format date for display: 2026/04/15 → 2026.4.15
-  const dd=date.replace(/\//g,'.');c.fillText(`  (${dd})`,tx,TY);
-
-  // Subtitle
-  c.font=`12px ${F}`;c.fillStyle='#9ca3af';
-  c.fillText('数据仅供参考，不构成投资建议',PX+4,BRAND_H+72);
-
-  // Header separator
-  c.strokeStyle='#dde3f0';c.lineWidth=1;
-  c.beginPath();c.moveTo(0,BRAND_H+TITLE_H);c.lineTo(W,BRAND_H+TITLE_H);c.stroke();
-
-  const tableY=BRAND_H+TITLE_H;
-  const xp=[];let cx2=PX;for(const col of cols){xp.push(cx2);cx2+=col.w;}
-
-  // Table header — blue gradient
-  const hg=c.createLinearGradient(0,tableY,0,tableY+CH);
-  hg.addColorStop(0,'#1e40af');hg.addColorStop(1,'#1a56db');
-  c.fillStyle=hg;c.fillRect(0,tableY,W,CH);
-
-  c.font=`bold 13px ${F}`;
-  cols.forEach((col,i)=>{
-    c.fillStyle='#FFFFFF';
-    c.textAlign=col.right?'right':'left';
-    c.fillText(col.label,col.right?xp[i]+col.w-8:xp[i]+8,tableY+CH/2+5);
-  });
-  c.textAlign='left';
-
-  rows.forEach((row,ri)=>{
-    const ry=tableY+CH+ri*RH;
-    c.fillStyle=ri%2===0?'#FFFFFF':'#eef3ff';c.fillRect(0,ry,W,RH);
-    c.strokeStyle='#dde3f0';c.lineWidth=0.5;
-    c.beginPath();c.moveTo(0,ry+RH);c.lineTo(W,ry+RH);c.stroke();
-    cols.forEach((col,ci)=>{
-      const v=row[col.key];
-      const cell=col.render?col.render(v,row):{text:v??'—'};
-      const{text='—',color='#1a1a2e',bold=false,pill=false,pillBg=null}=cell;
-      const cX=xp[ci],cW=col.w,ty=ry+RH/2+5;
-      if(pill){
-        c.font=`bold 11px ${F}`;
-        const tw=c.measureText(text).width,pw=tw+20,ph=20;
-        const px2=col.right?cX+cW-pw-6:cX+6,py2=ry+(RH-ph)/2;
-        _rr(c,px2,py2,pw,ph,ph/2);c.fillStyle=pillBg||'#dbeafe';c.fill();
-        c.fillStyle=color;c.textAlign='center';
-        c.fillText(text,px2+pw/2,py2+14);c.textAlign='left';
-      }else{
-        c.font=`${bold?'bold ':''}13px ${F}`;
-        c.textAlign=col.right?'right':'left';c.fillStyle=color;
-        c.fillText(_fit(c,text,cW-10),col.right?cX+cW-8:cX+8,ty);
-        c.textAlign='left';
-      }
-    });
-  });
-
-  const fy=tableY+CH+rows.length*RH;
-  c.fillStyle='#f0f6ff';c.fillRect(0,fy,W,FH);
-  c.strokeStyle='#dde3f0';c.lineWidth=1;
-  c.beginPath();c.moveTo(0,fy);c.lineTo(W,fy);c.stroke();
-  c.font=`12px ${F}`;c.fillStyle='#9ca3af';c.textAlign='center';
-  c.fillText(`wise-etf.com  ·  @Wise 定投致富 整理  ·  ${dd}`,W/2,fy+FH/2+5);
-  c.textAlign='left';
-  return cvs;
-}
-
-// ─── Generic Fund Export Canvas Engine ──────────────────────────────────────
-function _drawFundExportCanvas(rows, {titleParts, colors, cols, snapshotAsOf=null, statusNote=""}, logoImg=null){
-  const W=1200,H=1600,SC=2,PX=32;
-  const F=EC.F;
-  const BRAND_H=82,TITLE_H=132,CH=66,FH=148;
-  const FIXED=BRAND_H+TITLE_H+CH+FH;
-  const RH=Math.floor((H-FIXED)/Math.max(rows.length,1));
-  const FS=parseFloat(Math.min(1.3,Math.max(0.9,RH/68)).toFixed(2));
-  const fs=n=>Math.round(n*FS)+'px';
-
-  const cvs=document.createElement('canvas');
-  cvs.width=W*SC;cvs.height=H*SC;
-  const c=cvs.getContext('2d');c.scale(SC,SC);
-
-  c.fillStyle='#f0f4ff';c.fillRect(0,0,W,H);
-
-  // Top accent bar (14px)
-  const ag=c.createLinearGradient(0,0,W,0);
-  colors.topBar.forEach(([stop,col])=>ag.addColorStop(stop,col));
-  c.fillStyle=ag;c.fillRect(0,0,W,14);
-
-  // Brand header
-  c.fillStyle='#e8eeff';c.fillRect(0,14,W,BRAND_H-14);
-  const brandY=Math.round((14+BRAND_H)/2+Math.round(28*FS)*0.38);
-  c.font=`bold ${fs(30)} ${F}`;c.fillStyle=colors.primary;c.fillText('Wise',PX,brandY);
-  const wW=c.measureText('Wise').width;
-  c.font=`bold ${fs(30)} ${F}`;c.fillStyle=colors.secondary;c.fillText('ETF',PX+wW,brandY);
-  const eW=c.measureText('ETF').width;
-  c.font=`${fs(18)} ${F}`;c.fillStyle='#475569';c.fillText('  @WiseInvest 整理',PX+wW+eW,brandY);
-  c.textAlign='right';
-  c.font=`bold ${fs(18)} ${F}`;c.fillStyle=colors.primary;c.fillText('wise-etf.com',W-PX,brandY);
-  c.textAlign='left';
-
-  // Title section
-  c.fillStyle='#ffffff';c.fillRect(0,BRAND_H,W,TITLE_H);
-  const lsg=c.createLinearGradient(0,BRAND_H,0,BRAND_H+TITLE_H);
-  lsg.addColorStop(0,colors.primary);lsg.addColorStop(1,colors.accent);
-  c.fillStyle=lsg;c.fillRect(0,BRAND_H,7,TITLE_H);
-  let ttx=PX+18;
-  c.font=`bold ${fs(50)} ${F}`;
-  const TY=BRAND_H+70;
-  titleParts.forEach(p=>{c.fillStyle=p.color;c.fillText(p.text,ttx,TY);ttx+=c.measureText(p.text).width;});
-  const dd=formatShanghaiDate(snapshotAsOf||new Date(),'.');
-  c.font=`bold ${fs(32)} ${F}`;c.fillStyle=colors.primary;c.fillText(`  ${dd}`,ttx,TY);
-  c.font=`${fs(17)} ${F}`;c.fillStyle='#64748b';
-  c.fillText(statusNote ? `数据快照：${dd} · ${statusNote}` : `数据快照：${dd} · 仅供参考，不构成投资建议`,PX+18,BRAND_H+106);
-  c.textAlign='right';
-  c.font=`bold ${fs(17)} ${F}`;c.fillStyle=colors.accent;
-  c.fillText('wise-etf.com 查看实时数据 →',W-PX,BRAND_H+106);
-  c.textAlign='left';
-
-  const tableY=BRAND_H+TITLE_H;
-  const totalColW=cols.reduce((s,col)=>s+col.w,0);
-  const colSc=(W-PX*2)/totalColW;
-  const sCols=cols.map(col=>({...col,w:col.w*colSc}));
-  const xp=[];let cx2=PX;sCols.forEach(col=>{xp.push(cx2);cx2+=col.w;});
-
-  // Table header
-  const hg=c.createLinearGradient(0,tableY,W,tableY);
-  hg.addColorStop(0,colors.headerDark);hg.addColorStop(1,colors.primary);
-  c.fillStyle=hg;c.fillRect(0,tableY,W,CH);
-  c.font=`bold ${fs(17)} ${F}`;
-  sCols.forEach((col,i)=>{
-    c.fillStyle='#e8f0ff';c.textAlign=col.align;
-    const tx=col.align==='right'?xp[i]+col.w-12:col.align==='center'?xp[i]+col.w/2:xp[i]+12;
-    c.fillText(col.label,tx,tableY+CH/2+6);
-  });c.textAlign='left';
-
-  // Table rows
-  rows.forEach((row,ri)=>{
-    const ry=tableY+CH+ri*RH;
-    c.fillStyle=ri%2===0?'#ffffff':colors.rowAlt;c.fillRect(0,ry,W,RH);
-    c.fillStyle=ri%2===0?colors.rowAccent1:colors.rowAccent2;c.fillRect(0,ry,5,RH);
-    c.strokeStyle=colors.rowBorder;c.lineWidth=0.7;
-    c.beginPath();c.moveTo(0,ry+RH);c.lineTo(W,ry+RH);c.stroke();
-    const tyR=ry+RH/2+Math.round(7*FS);
-    sCols.forEach((col,ci)=>{
-      const v=row[col.key];
-      c.textAlign=col.align;
-      const tx=col.align==='right'?xp[ci]+col.w-12:col.align==='center'?xp[ci]+col.w/2:xp[ci]+12;
-      switch(col.key){
-        case 'code':
-          c.font=`bold ${fs(19)} ${F}`;c.fillStyle=colors.primary;c.fillText(v??'—',tx,tyR);break;
-        case 'name':case 'etf_name':
-          c.font=`${fs(18)} ${F}`;c.fillStyle='#111827';c.fillText(_fit(c,v??'—',col.w-16),tx,tyR);break;
-        case 'code_c':
-          c.font=`bold ${fs(17)} ${F}`;c.fillStyle=v?'#6d1fc8':'#9ca3af';c.fillText(v??'—',tx,tyR);break;
-        case 'fee_rate':
-          c.font=`bold ${fs(18)} ${F}`;c.fillStyle=v>1?'#c2410c':'#1e3a5f';
-          c.fillText(v!=null?`${v}%`:'—',tx,tyR);break;
-        case 'scale':
-          c.font=`bold ${fs(18)} ${F}`;c.fillStyle='#1e3a5f';c.fillText(v??'—',tx,tyR);break;
-        case 'rolling_1y':
-        case 'ytd_return':{
-          const n=v!=null?parseFloat(v):null;
-          c.font=`bold ${fs(19)} ${F}`;
-          c.fillStyle=n!=null?(n>0?'#15803d':'#b91c1c'):'#9ca3af';
-          c.fillText(n!=null?`${n>0?'+':''}${n.toFixed(1)}%`:'—',tx,tyR);break;}
-        case 'day_change':
-        case 'market_change_pct':
-        case 'change_pct':{
-          const cp=v!=null?parseFloat(v):null;
-          c.font=`bold ${fs(18)} ${F}`;
-          c.fillStyle=cp==null?'#9ca3af':cp>0?'#15803d':cp<0?'#b91c1c':'#475569';
-          c.fillText(cp!=null?`${cp>0?'+':''}${cp.toFixed(2)}%`:'—',tx,tyR);break;}
-        case 'daily_limit':
-          c.font=`${fs(17)} ${F}`;c.fillStyle='#334155';
-          c.fillText(_fit(c,v??'—',col.w-14),tx,tyR);break;
-        case 'buy_status':
-        case 'subscription_status':{
-          const canonical=row.subscription_status||row.buy_status||'unknown';
-          const styleMap={
-            open:{label:'可申购',bg:'#dcfce7',border:'#16a34a',text:'#15803d'},
-            limited:{label:'限额',bg:'#fff7ed',border:'#ea580c',text:'#c2410c'},
-            suspended:{label:'暂停',bg:'#fef2f2',border:'#dc2626',text:'#b91c1c'},
-            unknown:{label:'待确认',bg:'#f1f5f9',border:'#d1d5db',text:'#6b7280'},
-          };
-          const badge=styleMap[canonical]||styleMap.unknown;
-          const pW=Math.round(72*FS),pH=Math.round(36*FS);
-          const px2=xp[ci]+(col.w-pW)/2,py2=ry+(RH-pH)/2;
-          _rr(c,px2,py2,pW,pH,pH/2);c.fillStyle=badge.bg;c.fill();
-          c.strokeStyle=badge.border;c.lineWidth=1.5;_rr(c,px2,py2,pW,pH,pH/2);c.stroke();
-          c.font=`bold ${fs(15)} ${F}`;c.fillStyle=badge.text;
-          c.textAlign='center';c.fillText(badge.label,px2+pW/2,py2+Math.round(23*FS));
-          c.textAlign='left';break;}
-        case 'tracking_index':
-          c.font=`${fs(15)} ${F}`;c.fillStyle='#475569';
-          c.fillText(_fit(c,v??'—',col.w-14),tx,tyR);break;
-        case 'premium':{
-          const pv=v!=null?parseFloat(v):null;
-          c.font=`bold ${fs(18)} ${F}`;
-          c.fillStyle=pv==null?'#9ca3af':pv>3?'#b91c1c':pv>1.5?'#c2410c':pv>0?'#475569':'#15803d';
-          c.fillText(pv!=null?`${pv}%`:'—',tx,tyR);break;}
-        case 'track_error':
-          c.font=`${fs(17)} ${F}`;c.fillStyle=v>2?'#c2410c':v>1?'#b45309':'#475569';
-          c.fillText(v!=null?`${v}%`:'—',tx,tyR);break;
-        case 'volume':
-          c.font=`bold ${fs(17)} ${F}`;c.fillStyle='#1e3a5f';c.fillText(v??'—',tx,tyR);break;
-        default:
-          c.font=`${fs(16)} ${F}`;c.fillStyle='#374151';
-          c.fillText(v!=null?String(v):'—',tx,tyR);
-      }
-      c.textAlign='left';
-    });
-  });
-
-  // Footer — fill to exact H
-  const fy=tableY+CH+rows.length*RH;
-  const footerH=H-fy;
-  const fg2=c.createLinearGradient(0,0,W,0);
-  colors.footerBar.forEach(([stop,col])=>fg2.addColorStop(stop,col));
-  c.fillStyle=fg2;c.fillRect(0,fy,W,footerH);
-
-  const midY = fy + footerH/2;  // vertical center of footer
-  if(logoImg){
-    // use raw pixel sizes for arithmetic
-    const t1=Math.round(28*FS), t2=Math.round(17*FS), t3=Math.round(22*FS);
-    const logoH=Math.round(footerH*0.32);
-    const logoW=Math.round(logoImg.naturalWidth/logoImg.naturalHeight*logoH);
-    // Center column: @WiseInvest + logo + 以上平台同名 + disclaimer
-    const t4=Math.round(13*FS);
-    const blockH2=t1+6+logoH+6+t2+6+t4;
-    const blockTop2=midY-blockH2/2;
-    c.textAlign='center';
-    c.font=`bold ${t1}px ${F}`;c.fillStyle='#ffffff';
-    c.fillText('@WiseInvest',W/2,blockTop2+t1);
-    c.drawImage(logoImg,(W-logoW)/2,blockTop2+t1+6,logoW,logoH);
-    c.font=`bold ${t2}px ${F}`;c.fillStyle='rgba(255,255,255,0.85)';
-    const subTextY=blockTop2+t1+6+logoH+t2+2;
-    c.fillText('以上平台同名',W/2,subTextY);
-    c.font=`${t4}px ${F}`;c.fillStyle='rgba(255,255,255,0.55)';
-    c.fillText('数据仅供参考，不构成投资建议',W/2,subTextY+6+t4);
-    // Left: wise-etf.com — vertically centered
-    c.font=`bold ${t3}px ${F}`;c.fillStyle='#ffffff';
-    c.textAlign='left';c.fillText('wise-etf.com',PX,midY+t3*0.35);
-    // Right: date — vertically centered
-    c.textAlign='right';c.fillText(dd,W-PX,midY+t3*0.35);
-  }else{
-    const t5=Math.round(20*FS), t6=Math.round(14*FS);
-    c.textAlign='center';
-    c.font=`bold ${t5}px ${F}`;c.fillStyle='#ffffff';
-    c.fillText(`wise-etf.com  ·  @WiseInvest 整理  ·  ${dd}`,W/2,midY);
-    c.font=`${t6}px ${F}`;c.fillStyle='rgba(255,255,255,0.6)';
-    c.fillText('数据仅供参考，不构成投资建议',W/2,midY+24);
-  }
-  c.textAlign='left';
-  return cvs;
-}
-
-function drawNasdaqExportCanvas(rows,logoImg=null,meta={}){
-  return _drawFundExportCanvas(rows,{
-    titleParts:[{text:'场外 ',color:'#111827'},{text:'纳斯达克100',color:'#d44f00'},{text:' 被动型基金',color:'#111827'}],
-    colors:{
-      topBar:[[0,'#1533cc'],[0.5,'#7c22d4'],[1,'#d44f00']],
-      primary:'#1533cc',secondary:'#7c22d4',accent:'#d44f00',headerDark:'#0f2499',
-      rowAlt:'#dde8ff',rowAccent1:'#c5d8ff',rowAccent2:'#a8c4f8',rowBorder:'#b8c8f0',
-      footerBar:[[0,'#1533cc'],[1,'#7c22d4']],
-    },
-    cols:[
-      {key:'code',      label:'代码',     w:80,  align:'left'},
-      {key:'name',      label:'基金名称', w:310, align:'left'},
-      {key:'code_c',    label:'C类代码',  w:86,  align:'center'},
-      {key:'fee_rate',  label:'运作费率', w:96,  align:'right'},
-      {key:'scale',     label:'规模(亿)', w:90,  align:'right'},
-      {key:'rolling_1y',label:'近1年涨幅',w:114, align:'right'},
-      {key:'day_change',label:'昨日涨跌', w:100, align:'right'},
-      {key:'daily_limit',label:'申购上限',w:110, align:'right'},
-      {key:'subscription_status',label:'申购状态', w:96,  align:'center'},
-    ],
-    ...meta,
-  },logoImg);
-}
-
-function drawSp500ExportCanvas(rows,logoImg=null,meta={}){
-  return _drawFundExportCanvas(rows,{
-    titleParts:[{text:'场外 ',color:'#111827'},{text:'标普500',color:'#dc2626'},{text:' 被动型基金',color:'#111827'}],
-    colors:{
-      topBar:[[0,'#0c4a6e'],[0.5,'#0284c7'],[1,'#dc2626']],
-      primary:'#0369a1',secondary:'#0ea5e9',accent:'#dc2626',headerDark:'#082f49',
-      rowAlt:'#dbeafe',rowAccent1:'#bfdbfe',rowAccent2:'#93c5fd',rowBorder:'#bfdbfe',
-      footerBar:[[0,'#0369a1'],[1,'#0284c7']],
-    },
-    cols:[
-      {key:'code',      label:'代码',     w:80,  align:'left'},
-      {key:'name',      label:'基金名称', w:310, align:'left'},
-      {key:'code_c',    label:'C类代码',  w:86,  align:'center'},
-      {key:'fee_rate',  label:'运作费率', w:96,  align:'right'},
-      {key:'scale',     label:'规模(亿)', w:90,  align:'right'},
-      {key:'rolling_1y',label:'近1年涨幅',w:114, align:'right'},
-      {key:'day_change',label:'昨日涨跌', w:100, align:'right'},
-      {key:'daily_limit',label:'申购上限',w:110, align:'right'},
-      {key:'subscription_status',label:'申购状态', w:96,  align:'center'},
-    ],
-    ...meta,
-  },logoImg);
-}
-
-function drawEtfExportCanvas(rows,logoImg=null,meta={}){
-  return _drawFundExportCanvas(rows,{
-    titleParts:[{text:'场内 ',color:'#111827'},{text:'纳指/标普',color:'#b45309'},{text:' ETF 对比',color:'#111827'}],
-    colors:{
-      topBar:[[0,'#b45309'],[0.5,'#d97706'],[1,'#0369a1']],
-      primary:'#b45309',secondary:'#d97706',accent:'#0369a1',headerDark:'#78350f',
-      rowAlt:'#fef3c7',rowAccent1:'#fde68a',rowAccent2:'#fcd34d',rowBorder:'#fde68a',
-      footerBar:[[0,'#b45309'],[1,'#d97706']],
-    },
-    cols:[
-      {key:'code',          label:'代码',     w:80,  align:'left'},
-      {key:'name',          label:'ETF名称',  w:280, align:'left'},
-      {key:'tracking_index',label:'跟踪指数', w:180, align:'left'},
-      {key:'scale',         label:'规模(亿)', w:90,  align:'right'},
-      {key:'rolling_1y',    label:'近1年涨幅',w:114, align:'right'},
-      {key:'market_change_pct',label:'场内涨跌',w:100,align:'right'},
-      {key:'fee_rate',      label:'费率',     w:72,  align:'right'},
-      {key:'track_error',   label:'跟踪误差', w:90,  align:'right'},
-      {key:'premium',       label:'溢价率',   w:86,  align:'right'},
-    ],
-    ...meta,
-  },logoImg);
-}
-
-function drawActiveExportCanvas(rows,logoImg=null,meta={}){
-  return _drawFundExportCanvas(rows,{
-    titleParts:[{text:'场外 ',color:'#111827'},{text:'美股主动型',color:'#7c3aed'},{text:' 基金对比',color:'#111827'}],
-    colors:{
-      topBar:[[0,'#581c87'],[0.5,'#7c3aed'],[1,'#b45309']],
-      primary:'#6d28d9',secondary:'#8b5cf6',accent:'#b45309',headerDark:'#3b0764',
-      rowAlt:'#ede9fe',rowAccent1:'#ddd6fe',rowAccent2:'#c4b5fd',rowBorder:'#ddd6fe',
-      footerBar:[[0,'#6d28d9'],[1,'#7c3aed']],
-    },
-    cols:[
-      {key:'code',       label:'代码',     w:80,  align:'left'},
-      {key:'name',       label:'基金名称', w:340, align:'left'},
-      {key:'fee_rate',   label:'运作费率', w:96,  align:'right'},
-      {key:'scale',      label:'规模(亿)', w:90,  align:'right'},
-      {key:'rolling_1y', label:'近1年涨幅',w:120, align:'right'},
-      {key:'day_change', label:'昨日涨跌', w:100, align:'right'},
-      {key:'daily_limit',label:'每日限额', w:120, align:'right'},
-      {key:'subscription_status', label:'申购状态', w:96,  align:'center'},
-    ],
-    ...meta,
-  },logoImg);
-}
-
-function _drawOverviewCanvas({nasdaq,sp500,active,etfs,usdcny,sentiment,monthlyReturns=[]}){
-  const W=900,SC=2,PX=28,GAP=14;
-  const F=EC.F;
-  // Light theme palette
-  const L={
-    bg:'#f8fafc',card:'#ffffff',headBg:'#f0f6ff',
-    border:'#dde3f0',
-    blue:'#1a56db',cyan:'#0369a1',green:'#16a34a',
-    red:'#dc2626',orange:'#ea580c',purple:'#7c3aed',
-    dark:'#0f172a',mid:'#374151',dim:'#6b7280',muted:'#9ca3af',
-  };
-
-  const avg=(arr,k)=>{const vs=arr.map(e=>e[k]).filter(v=>v!=null);return vs.length?(vs.reduce((a,b)=>a+b,0)/vs.length).toFixed(2):'—';};
-  const nasdaqAvg=avg(nasdaq,'rolling_1y');
-  const sp500Avg=avg(sp500,'rolling_1y');
-  const activeAvg=avg(active,'rolling_1y');
-  const etfAvg=avg(etfs,'premium');
-  const openCount=[...nasdaq,...sp500,...active].filter(f=>f.buy_status==='open').length;
-  const totalCount=nasdaq.length+sp500.length+active.length;
-
-  const BRAND_H=60,STATS_H=168,INDEX_H=348,CHART_H=280,HIST_H=316,FX_H=268,FOOTER_H=56;
-  const H=BRAND_H+STATS_H+INDEX_H+CHART_H+HIST_H+FX_H+FOOTER_H;
-
-  const cvs=document.createElement('canvas');
-  cvs.width=W*SC;cvs.height=H*SC;
-  const c=cvs.getContext('2d');c.scale(SC,SC);
-
-  c.fillStyle=L.bg;c.fillRect(0,0,W,H);
-
-  // ── Brand header ──────────────────────────────────────────────────────────
-  const ag=c.createLinearGradient(0,0,W,0);
-  ag.addColorStop(0,'#1a56db');ag.addColorStop(1,'#7c3aed');
-  c.fillStyle=ag;c.fillRect(0,0,W,5);
-  c.fillStyle=L.headBg;c.fillRect(0,5,W,BRAND_H-5);
-  c.font=`bold 16px ${F}`;c.fillStyle=L.blue;c.fillText('Wise ETF',PX,34);
-  c.font=`bold 14px ${F}`;c.fillStyle=L.mid;c.fillText('每日市场快照',PX+88,34);
-  const today=formatShanghaiDate();
-  c.font=`12px ${F}`;c.fillStyle=L.muted;c.fillText(today,PX,52);
-  if(usdcny){
-    c.textAlign='right';
-    c.font=`bold 20px ${F}`;c.fillStyle=L.orange;c.fillText(`¥${usdcny}`,W-PX,36);
-    c.font=`11px ${F}`;c.fillStyle=L.muted;c.fillText('USD/CNY',W-PX,52);
-    c.textAlign='left';
-  }
-
-  // ── Stat cards ────────────────────────────────────────────────────────────
-  const statData=[
-    {label:'纳指均涨幅',value:`+${nasdaqAvg}%`,sub:'近一年',color:L.blue},
-    {label:'标普均涨幅',value:`+${sp500Avg}%`,sub:'近一年',color:L.cyan},
-    {label:'主动均涨幅',value:`+${activeAvg}%`,sub:'近一年',color:L.purple},
-    {label:'ETF均溢价',value:`${etfAvg}%`,sub:'当前',color:L.orange},
-    {label:'可申购数',value:`${openCount}`,sub:`共${totalCount}只`,color:L.green},
-  ];
-  const cW=(W-PX*2-GAP*4)/5,cH=118,sy=BRAND_H+20;
-  statData.forEach((s,i)=>{
-    const cx=PX+i*(cW+GAP);
-    _rr(c,cx,sy,cW,cH,10);c.fillStyle=L.card;c.fill();
-    c.strokeStyle=L.border;c.lineWidth=0.5;c.stroke();
-    const tg=c.createLinearGradient(cx,sy,cx+cW,sy);
-    tg.addColorStop(0,s.color);tg.addColorStop(1,s.color+'88');
-    _rr(c,cx,sy,cW,4,2);c.fillStyle=tg;c.fill();
-    c.font=`bold 24px ${F}`;c.fillStyle=s.color;c.textAlign='center';
-    c.fillText(s.value,cx+cW/2,sy+46);
-    c.font=`11px ${F}`;c.fillStyle=L.dim;c.fillText(s.sub,cx+cW/2,sy+64);
-    c.font=`bold 11px ${F}`;c.fillStyle=L.dark;c.fillText(s.label,cx+cW/2,sy+88);
-    c.textAlign='left';
-  });
-
-  // ── Index data + sentiment + 15-day chart ─────────────────────────────────
-  const indexY=BRAND_H+STATS_H;
-  c.strokeStyle=L.border;c.lineWidth=1;
-  c.beginPath();c.moveTo(0,indexY);c.lineTo(W,indexY);c.stroke();
-  c.fillStyle=L.bg;c.fillRect(0,indexY,W,INDEX_H);
-
-  c.fillStyle=L.blue;c.fillRect(PX,indexY+16,3,18);
-  c.font=`bold 14px ${F}`;c.fillStyle=L.dark;
-  c.fillText('指数实时点位  ·  近15日走势  ·  市场情绪',PX+10,indexY+29);
-
-  const ndxD=sentiment?.ndx_price||{};
-  const spxD=sentiment?.spx_price||{};
-  const vixD=sentiment?.vix||{};
-  const fgD=sentiment?.fear_greed||{};
-
-  const ic4W=(W-PX*2-GAP*3)/4,ic4H=108,ic4Y=indexY+44;
-
-  // Draw price card helper
-  const drawPriceCard=(x,y,w,h,title,price,changePct,yr1,d15,col)=>{
-    _rr(c,x,y,w,h,10);c.fillStyle=L.card;c.fill();
-    c.strokeStyle=L.border;c.lineWidth=0.5;c.stroke();
-    const tg2=c.createLinearGradient(x,y,x+w,y);
-    tg2.addColorStop(0,col);tg2.addColorStop(1,col+'88');
-    _rr(c,x,y,w,4,2);c.fillStyle=tg2;c.fill();
-    c.font=`bold 11px ${F}`;c.fillStyle=L.dim;c.textAlign='center';c.fillText(title,x+w/2,y+20);
-    const ps=price!=null?price.toLocaleString('en-US',{maximumFractionDigits:2}):'--';
-    c.font=`bold 17px ${F}`;c.fillStyle=L.dark;c.fillText(ps,x+w/2,y+43);
-    const chgStr=changePct!=null?`${changePct>=0?'+':''}${changePct}%`:'--';
-    const chgCol=changePct==null?L.muted:changePct>=0?L.green:L.red;
-    c.font=`bold 13px ${F}`;c.fillStyle=chgCol;c.fillText(chgStr,x+w/2,y+62);
-    const tw2=(w-20)/2-3;
-    const drawTag=(tx,ty,tw,label,val,tcol)=>{
-      _rr(c,tx,ty,tw,18,4);c.fillStyle=tcol+'18';c.fill();
-      c.font=`10px ${F}`;c.fillStyle=tcol;c.textAlign='center';
-      c.fillText(`${label} ${val!=null?(val>=0?'+':'')+val+'%':'--'}`,tx+tw/2,ty+12);
-    };
-    drawTag(x+10,y+74,tw2,'近1年',yr1,col);
-    drawTag(x+10+tw2+3,y+74,tw2,'近15日',d15,col);
-    c.textAlign='left';
-  };
-
-  const ndxR=ndxD.returns||{};
-  const spxR=spxD.returns||{};
-  drawPriceCard(PX,ic4Y,ic4W,ic4H,'纳斯达克100',ndxD.price,ndxD.change_pct,ndxR.yr1,ndxR.d15,L.blue);
-  drawPriceCard(PX+ic4W+GAP,ic4Y,ic4W,ic4H,'标普500',spxD.price,spxD.change_pct,spxR.yr1,spxR.d15,L.cyan);
-
-  // VIX card
-  const vix3X=PX+(ic4W+GAP)*2;
-  _rr(c,vix3X,ic4Y,ic4W,ic4H,10);c.fillStyle=L.card;c.fill();
-  c.strokeStyle=L.border;c.lineWidth=0.5;c.stroke();
-  const vixVal=vixD.value;
-  const vixCol=!vixVal?L.muted:vixVal>=40?L.red:vixVal>=30?'#ff6b35':vixVal>=20?L.orange:L.green;
-  const vixLbl=!vixVal?'--':vixVal>=40?'极度恐慌':vixVal>=30?'高度恐慌':vixVal>=20?'市场警惕':vixVal>=12?'相对平静':'极度平静';
-  const vtg=c.createLinearGradient(vix3X,ic4Y,vix3X+ic4W,ic4Y);
-  vtg.addColorStop(0,vixCol);vtg.addColorStop(1,vixCol+'88');
-  _rr(c,vix3X,ic4Y,ic4W,4,2);c.fillStyle=vtg;c.fill();
-  c.font=`bold 11px ${F}`;c.fillStyle=L.dim;c.textAlign='center';c.fillText('VIX 恐慌指数',vix3X+ic4W/2,ic4Y+20);
-  c.font=`bold 24px ${F}`;c.fillStyle=vixCol;c.fillText(vixVal??'--',vix3X+ic4W/2,ic4Y+48);
-  c.font=`bold 13px ${F}`;c.fillStyle=vixCol;c.fillText(vixLbl,vix3X+ic4W/2,ic4Y+66);
-  const vixChgStr2=vixD.change_pct!=null?`今日 ${vixD.change_pct>=0?'+':''}${vixD.change_pct}%`:'';
-  c.font=`11px ${F}`;c.fillStyle=L.muted;c.fillText(vixChgStr2,vix3X+ic4W/2,ic4Y+83);
-  if(vixVal){
-    const bx2=vix3X+12,by2=ic4Y+94,bw2=ic4W-24;
-    _rr(c,bx2,by2,bw2,5,2);c.fillStyle=L.border;c.fill();
-    _rr(c,bx2,by2,bw2*Math.min(vixVal/60,1),5,2);c.fillStyle=vixCol;c.fill();
-  }
-  c.textAlign='left';
-
-  // Fear & Greed card
-  const fg4X=PX+(ic4W+GAP)*3;
-  _rr(c,fg4X,ic4Y,ic4W,ic4H,10);c.fillStyle=L.card;c.fill();
-  c.strokeStyle=L.border;c.lineWidth=0.5;c.stroke();
-  const fgScore=fgD.score;
-  const fgCol=fgScore==null?L.muted:fgScore<=25?L.red:fgScore<=45?L.orange:fgScore<=55?L.dim:fgScore<=75?L.green:'#15803d';
-  const fgLblMap={'extreme fear':'极度恐慌','fear':'恐慌','neutral':'中性','greed':'贪婪','extreme greed':'极度贪婪'};
-  const fgLbl=fgLblMap[(fgD.rating||'').toLowerCase()]||fgD.rating||'--';
-  const ftg=c.createLinearGradient(fg4X,ic4Y,fg4X+ic4W,ic4Y);
-  ftg.addColorStop(0,fgCol);ftg.addColorStop(1,fgCol+'88');
-  _rr(c,fg4X,ic4Y,ic4W,4,2);c.fillStyle=ftg;c.fill();
-  c.font=`bold 11px ${F}`;c.fillStyle=L.dim;c.textAlign='center';c.fillText('CNN 恐慌贪婪指数',fg4X+ic4W/2,ic4Y+20);
-  c.font=`bold 24px ${F}`;c.fillStyle=fgCol;c.fillText(fgScore??'--',fg4X+ic4W/2,ic4Y+48);
-  c.font=`bold 13px ${F}`;c.fillStyle=fgCol;c.fillText(fgLbl,fg4X+ic4W/2,ic4Y+66);
-  const fgPrevStr=fgD.previous_close!=null?`昨收 ${fgD.previous_close}`:'';
-  c.font=`11px ${F}`;c.fillStyle=L.muted;c.fillText(fgPrevStr,fg4X+ic4W/2,ic4Y+83);
-  if(fgScore!=null){
-    const bx3=fg4X+12,by3=ic4Y+94,bw3=ic4W-24;
-    _rr(c,bx3,by3,bw3,5,2);c.fillStyle=L.border;c.fill();
-    _rr(c,bx3,by3,bw3*(fgScore/100),5,2);c.fillStyle=fgCol;c.fill();
-  }
-  c.textAlign='left';
-
-  // 15-day trend chart
-  const clY=ic4Y+ic4H+16;
-  c.font=`bold 12px ${F}`;c.fillStyle=L.dark;c.fillText('近15日走势对比',PX,clY+14);
-  c.font=`10px ${F}`;c.fillStyle=L.muted;c.fillText('以区间首日为基准  ·  累计涨幅',PX+116,clY+14);
-  c.fillStyle=L.blue;c.fillRect(W-PX-124,clY+7,10,3);
-  c.textAlign='right';c.font=`10px ${F}`;c.fillStyle=L.muted;c.fillText('纳斯达克100',W-PX,clY+14);
-  c.fillStyle=L.cyan;c.fillRect(W-PX-52,clY+7,10,3);
-  c.fillText('标普500',W-PX-38,clY+14);
-  c.textAlign='left';
-
-  const buildPctArr=(hist=[])=>{
-    if(hist.length<2)return[];
-    const base=hist[0].close;
-    return hist.map(d=>({date:d.date,pct:base?Math.round((d.close-base)/base*10000)/100:0}));
-  };
-  const ndxPts=buildPctArr(ndxD.history||[]);
-  const spxPts=buildPctArr(spxD.history||[]);
-  const lcX=PX+40,lcW=W-PX*2-48,lcH=108;
-  const lcCardY=clY+22,lcY2=lcCardY+12;
-  _rr(c,PX,lcCardY,W-PX*2,lcH+30,8);c.fillStyle=L.card;c.fill();
-  c.strokeStyle=L.border;c.lineWidth=0.5;c.stroke();
-
-  if(ndxPts.length>1||spxPts.length>1){
-    const allPcts=[...ndxPts.map(p=>p.pct),...spxPts.map(p=>p.pct)];
-    const pMin=Math.min(...allPcts,0),pMax=Math.max(...allPcts,0);
-    const pRange=(pMax-pMin)||0.01;
-    const vMin2=pMin-pRange*0.12,vMax2=pMax+pRange*0.12;
-    const vRange2=(vMax2-vMin2)||0.01;
-    const toY3=v=>lcY2+lcH*(1-(v-vMin2)/vRange2);
-
-    c.strokeStyle=L.border;c.lineWidth=0.5;c.setLineDash([2,3]);
-    c.beginPath();c.moveTo(lcX,toY3(0));c.lineTo(lcX+lcW,toY3(0));c.stroke();
-    c.setLineDash([]);
-    c.font=`9px ${F}`;c.fillStyle=L.muted;c.textAlign='right';c.fillText('0%',lcX-2,toY3(0)+3);c.textAlign='left';
-
-    if(ndxPts.length>1){
-      c.beginPath();
-      ndxPts.forEach((p,i)=>{const xx=lcX+i/(ndxPts.length-1)*lcW;const yy=toY3(p.pct);if(i===0)c.moveTo(xx,yy);else c.lineTo(xx,yy);});
-      c.lineTo(lcX+lcW,lcY2+lcH);c.lineTo(lcX,lcY2+lcH);c.closePath();
-      const nf=c.createLinearGradient(0,lcY2,0,lcY2+lcH);
-      nf.addColorStop(0,L.blue+'30');nf.addColorStop(1,L.blue+'00');
-      c.fillStyle=nf;c.fill();
-      c.strokeStyle=L.blue;c.lineWidth=2;c.beginPath();
-      ndxPts.forEach((p,i)=>{const xx=lcX+i/(ndxPts.length-1)*lcW;const yy=toY3(p.pct);if(i===0)c.moveTo(xx,yy);else c.lineTo(xx,yy);});
-      c.stroke();
-    }
-    if(spxPts.length>1){
-      c.beginPath();
-      spxPts.forEach((p,i)=>{const xx=lcX+i/(spxPts.length-1)*lcW;const yy=toY3(p.pct);if(i===0)c.moveTo(xx,yy);else c.lineTo(xx,yy);});
-      c.lineTo(lcX+lcW,lcY2+lcH);c.lineTo(lcX,lcY2+lcH);c.closePath();
-      const sf=c.createLinearGradient(0,lcY2,0,lcY2+lcH);
-      sf.addColorStop(0,L.cyan+'25');sf.addColorStop(1,L.cyan+'00');
-      c.fillStyle=sf;c.fill();
-      c.strokeStyle=L.cyan;c.lineWidth=2;c.setLineDash([5,3]);c.beginPath();
-      spxPts.forEach((p,i)=>{const xx=lcX+i/(spxPts.length-1)*lcW;const yy=toY3(p.pct);if(i===0)c.moveTo(xx,yy);else c.lineTo(xx,yy);});
-      c.stroke();c.setLineDash([]);
-    }
-    const refPts=ndxPts.length>=spxPts.length?ndxPts:spxPts;
-    const rn=refPts.length;
-    const showIdx=new Set([0,Math.floor(rn/4),Math.floor(rn/2),Math.floor(3*rn/4),rn-1]);
-    refPts.forEach((p,i)=>{
-      if(!showIdx.has(i))return;
-      const xx=lcX+i/(rn-1)*lcW;
-      c.font=`9px ${F}`;c.fillStyle=L.muted;c.textAlign='center';c.fillText(p.date,xx,lcY2+lcH+14);
-    });
-    c.textAlign='left';
-  } else {
-    c.font=`11px ${F}`;c.fillStyle=L.muted;c.textAlign='center';
-    c.fillText('数据加载中…',PX+(W-PX*2)/2,lcCardY+(lcH+30)/2+5);
-    c.textAlign='left';
-  }
-
-  // ── 12-month bar chart ────────────────────────────────────────────────────
-  const charty=BRAND_H+STATS_H+INDEX_H;
-  c.strokeStyle=L.border;c.lineWidth=1;c.beginPath();c.moveTo(0,charty);c.lineTo(W,charty);c.stroke();
-  c.fillStyle=L.bg;c.fillRect(0,charty,W,CHART_H);
-
-  c.fillStyle=L.blue;c.fillRect(PX,charty+18,3,16);
-  c.font=`bold 14px ${F}`;c.fillStyle=L.dark;c.fillText('纳指 vs 标普 · 近12月收益率',PX+10,charty+30);
-  const monthRange=monthlyReturns.length
-    ? `${monthlyReturns[0].date||monthlyReturns[0].month} – ${monthlyReturns[monthlyReturns.length-1].date||monthlyReturns[monthlyReturns.length-1].month}`
-    : '动态月度数据不可用';
-  c.font=`11px ${F}`;c.fillStyle=L.muted;c.fillText(`美元价格口径（${monthRange}）`,PX+10,charty+48);
-  c.textAlign='right';
-  c.fillStyle=L.blue;c.fillRect(W-PX-126,charty+18,12,12);
-  c.font=`11px ${F}`;c.fillStyle=L.muted;c.fillText('纳斯达克100',W-PX,charty+29);
-  c.fillStyle=L.cyan;c.fillRect(W-PX-56,charty+18,12,12);
-  c.fillText('标普500',W-PX-36+6,charty+29);
-  c.textAlign='left';
-
-  const chartX=PX+44,chartTopY=charty+58,chartW=W-PX*2-44,chartH2=176;
-  const allVals=monthlyReturns.flatMap(d=>[d.nasdaq,d.sp500]).filter(Number.isFinite);
-  const maxV=allVals.length ? (Math.ceil(Math.max(...allVals.map(v=>Math.abs(v)))/5)*5||10) : 10;
-  const zeroY=chartTopY+chartH2/2;
-
-  [maxV,maxV/2,0,-maxV/2,-maxV].forEach(v=>{
-    const yy=chartTopY+chartH2*(1-v/maxV)/2;
-    c.strokeStyle=L.border+(v===0?'':'80');c.lineWidth=v===0?1:0.5;
-    c.beginPath();c.moveTo(chartX,yy);c.lineTo(chartX+chartW,yy);c.stroke();
-    c.font=`10px ${F}`;c.fillStyle=L.muted;c.textAlign='right';
-    c.fillText(v===0?'0':v+'%',chartX-4,yy+4);
-  });
-  c.textAlign='left';
-
-  const groupW=monthlyReturns.length ? chartW/monthlyReturns.length : chartW;
-  const bW=Math.floor(groupW*0.26);
-  monthlyReturns.forEach((d,i)=>{
-    const gx=chartX+i*groupW;
-    const nx=gx+(groupW-bW*2-3)/2;
-    const nh=Math.max(Math.abs(d.nasdaq)/maxV*chartH2/2,1);
-    const ny=d.nasdaq>=0?zeroY-nh:zeroY;
-    _rr(c,nx,ny,bW,nh,2);c.fillStyle=d.nasdaq>=0?L.blue:L.blue+'99';c.fill();
-    const sx2=nx+bW+3;
-    const sh=Math.max(Math.abs(d.sp500)/maxV*chartH2/2,1);
-    const sy2=d.sp500>=0?zeroY-sh:zeroY;
-    _rr(c,sx2,sy2,bW,sh,2);c.fillStyle=d.sp500>=0?L.cyan:L.cyan+'99';c.fill();
-    c.font=`10px ${F}`;c.fillStyle=L.muted;c.textAlign='center';
-    c.fillText(d.month,gx+groupW/2,chartTopY+chartH2+18);
-    c.textAlign='left';
-  });
-  if(!monthlyReturns.length){
-    c.font=`12px ${F}`;c.fillStyle=L.muted;c.textAlign='center';
-    c.fillText('月度数据暂不可用',chartX+chartW/2,chartTopY+chartH2/2);
-    c.textAlign='left';
-  }
-
-  // ── 35-year compound curve ────────────────────────────────────────────────
-  const histY=BRAND_H+STATS_H+INDEX_H+CHART_H;
-  c.strokeStyle=L.border;c.lineWidth=1;c.beginPath();c.moveTo(0,histY);c.lineTo(W,histY);c.stroke();
-  c.fillStyle=L.bg;c.fillRect(0,histY,W,HIST_H);
-
-  const years=Object.keys(INDEX_ANNUAL.nasdaq).map(Number).sort();
-  let nV=100,sV=100;
-  const cumPts=[[1989,100,100]];
-  years.forEach(y=>{nV*=(1+(INDEX_ANNUAL.nasdaq[y]||0)/100);sV*=(1+(INDEX_ANNUAL.sp500[y]||0)/100);cumPts.push([y,+nV.toFixed(1),+sV.toFixed(1)]);});
-  const nFinal=cumPts[cumPts.length-1][1],sFinal=cumPts[cumPts.length-1][2];
-
-  c.fillStyle=L.blue;c.fillRect(PX,histY+18,3,16);
-  c.font=`bold 14px ${F}`;c.fillStyle=L.dark;c.fillText('纳指 & 标普 · 35年复利增长',PX+10,histY+30);
-  c.font=`11px ${F}`;c.fillStyle=L.muted;c.fillText('1990–2025  ·  以100为起点  ·  对数坐标',PX+10,histY+48);
-  c.textAlign='right';
-  c.fillStyle=L.blue;c.fillRect(W-PX-120,histY+18,10,10);
-  c.font=`11px ${F}`;c.fillStyle=L.muted;c.fillText(`纳指 →${nFinal.toFixed(0)}x`,W-PX,histY+28);
-  c.fillStyle=L.cyan;c.fillRect(W-PX-50,histY+18,10,10);
-  c.fillText(`标普 →${sFinal.toFixed(0)}x`,W-PX,histY+44);
-  c.textAlign='left';
-
-  const hcX=PX+44,hcY=histY+62,hcW=W-PX*2-44,hcH=210;
-  const logMin=Math.log10(60),logMax=Math.log10(Math.max(nFinal,sFinal)*1.3);
-  const toY2=v=>hcY+hcH*(1-(Math.log10(Math.max(v,1))-logMin)/(logMax-logMin));
-
-  [100,300,1000,3000,10000,30000].forEach(v=>{
-    const yy=toY2(v);
-    if(yy<hcY-4||yy>hcY+hcH+4)return;
-    c.strokeStyle=L.border+(v===100?'':'80');c.lineWidth=v===100?1:0.5;
-    c.beginPath();c.moveTo(hcX,yy);c.lineTo(hcX+hcW,yy);c.stroke();
-    c.font=`9px ${F}`;c.fillStyle=L.muted;c.textAlign='right';
-    c.fillText(v>=1000?`${v/1000}k`:String(v),hcX-4,yy+3);
-  });
-  c.textAlign='left';
-
-  const xYrs=[1990,1995,2000,2005,2010,2015,2020,2025];
-  xYrs.forEach(y=>{
-    const xx=hcX+(y-1989)/(2025-1989)*hcW;
-    c.font=`9px ${F}`;c.fillStyle=L.muted;c.textAlign='center';c.fillText(String(y),xx,hcY+hcH+14);
-  });
-  c.textAlign='left';
-
-  [{y:2000,label:'科网泡沫'},{y:2008,label:'金融危机'},{y:2020,label:'新冠'}].forEach(({y,label})=>{
-    const xx=hcX+(y-1989)/(2025-1989)*hcW;
-    c.strokeStyle=L.border+'80';c.lineWidth=0.5;c.setLineDash([3,3]);
-    c.beginPath();c.moveTo(xx,hcY);c.lineTo(xx,hcY+hcH);c.stroke();
-    c.setLineDash([]);
-    c.font=`8px ${F}`;c.fillStyle=L.muted;c.textAlign='center';c.fillText(label,xx,hcY+hcH+26);
-  });
-  c.textAlign='left';
-
-  c.beginPath();
-  cumPts.forEach(([y,n],i)=>{const xx=hcX+(y-1989)/(2025-1989)*hcW;const yy=toY2(n);if(i===0)c.moveTo(xx,yy);else c.lineTo(xx,yy);});
-  c.lineTo(hcX+hcW,hcY+hcH);c.lineTo(hcX,hcY+hcH);c.closePath();
-  const nasFill=c.createLinearGradient(0,hcY,0,hcY+hcH);
-  nasFill.addColorStop(0,L.blue+'40');nasFill.addColorStop(1,L.blue+'08');
-  c.fillStyle=nasFill;c.fill();
-  c.strokeStyle=L.blue;c.lineWidth=2.5;c.beginPath();
-  cumPts.forEach(([y,n],i)=>{const xx=hcX+(y-1989)/(2025-1989)*hcW;const yy=toY2(n);if(i===0)c.moveTo(xx,yy);else c.lineTo(xx,yy);});
-  c.stroke();
-
-  c.beginPath();
-  cumPts.forEach(([y,,s],i)=>{const xx=hcX+(y-1989)/(2025-1989)*hcW;const yy=toY2(s);if(i===0)c.moveTo(xx,yy);else c.lineTo(xx,yy);});
-  c.lineTo(hcX+hcW,hcY+hcH);c.lineTo(hcX,hcY+hcH);c.closePath();
-  const spFill=c.createLinearGradient(0,hcY,0,hcY+hcH);
-  spFill.addColorStop(0,L.cyan+'30');spFill.addColorStop(1,L.cyan+'05');
-  c.fillStyle=spFill;c.fill();
-  c.strokeStyle=L.cyan;c.lineWidth=2;c.beginPath();
-  cumPts.forEach(([y,,s],i)=>{const xx=hcX+(y-1989)/(2025-1989)*hcW;const yy=toY2(s);if(i===0)c.moveTo(xx,yy);else c.lineTo(xx,yy);});
-  c.stroke();
-
-  // ── FX analysis ───────────────────────────────────────────────────────────
-  const fxY=histY+HIST_H;
-  c.strokeStyle=L.border;c.lineWidth=1;c.beginPath();c.moveTo(0,fxY);c.lineTo(W,fxY);c.stroke();
-  c.fillStyle=L.bg;c.fillRect(0,fxY,W,FX_H);
-
-  c.fillStyle=L.blue;c.fillRect(PX,fxY+18,3,16);
-  c.font=`bold 14px ${F}`;c.fillStyle=L.dark;c.fillText('汇率影响剥离分析',PX+10,fxY+30);
-  c.font=`11px ${F}`;c.fillStyle=L.muted;c.fillText('2015–2025  ·  人民币持有 vs 美元持有  ·  以100为基准，差距即汇率净贡献',PX+10,fxY+48);
-
-  const fxYrs=Object.keys(FX_ANNUAL).map(Number).sort();
-  let nuSD=100,nuCNY=100,suSD=100,suCNY=100;
-  const fxPts=[[2014,100,100,100,100]];
-  fxYrs.forEach(y=>{
-    const[startFX2,endFX]=FX_ANNUAL[y];
-    const fx=endFX/startFX2;
-    const nr=1+(INDEX_ANNUAL.nasdaq[y]||0)/100;
-    const sr=1+(INDEX_ANNUAL.sp500[y]||0)/100;
-    nuSD*=nr;nuCNY*=nr*fx;suSD*=sr;suCNY*=sr*fx;
-    fxPts.push([y,+nuSD.toFixed(1),+nuCNY.toFixed(1),+suSD.toFixed(1),+suCNY.toFixed(1)]);
-  });
-  const lastFX=fxPts[fxPts.length-1];
-  const nUSDv=lastFX[1],nCNYv=lastFX[2],sUSDv=lastFX[3],sCNYv=lastFX[4];
-  const nFXc=+(nCNYv-nUSDv).toFixed(1);
-  const sFXc=+(sCNYv-sUSDv).toFixed(1);
-
-  const scW=(W-PX*2-GAP*3)/4,scH=84,scY2=fxY+62;
-  const drawSC=(x,y,w,h,lbl,sub,val,col)=>{
-    _rr(c,x,y,w,h,8);c.fillStyle=L.card;c.fill();
-    c.strokeStyle=L.border;c.lineWidth=0.5;c.stroke();
-    c.font=`bold 20px ${F}`;c.fillStyle=col;c.textAlign='center';c.fillText(val,x+w/2,y+34);
-    c.font=`11px ${F}`;c.fillStyle=L.dim;c.fillText(sub,x+w/2,y+50);
-    c.font=`bold 10px ${F}`;c.fillStyle=L.dark;c.fillText(lbl,x+w/2,y+68);
-    c.textAlign='left';
-  };
-  drawSC(PX,scY2,scW,scH,'纳指·美元累计',`+${(nUSDv-100).toFixed(0)}%`,`${nUSDv.toFixed(0)}`,L.blue);
-  drawSC(PX+scW+GAP,scY2,scW,scH,'纳指·人民币累计',`+${(nCNYv-100).toFixed(0)}%`,`${nCNYv.toFixed(0)}`,L.blue);
-  drawSC(PX+(scW+GAP)*2,scY2,scW,scH,'标普·美元累计',`+${(sUSDv-100).toFixed(0)}%`,`${sUSDv.toFixed(0)}`,L.cyan);
-  drawSC(PX+(scW+GAP)*3,scY2,scW,scH,'标普·人民币累计',`+${(sCNYv-100).toFixed(0)}%`,`${sCNYv.toFixed(0)}`,L.cyan);
-
-  const fxCol=nFXc>=0?L.green:L.red;
-  const fxColS=sFXc>=0?L.green:L.red;
-  c.font=`11px ${F}`;c.fillStyle=L.muted;c.textAlign='center';
-  c.fillText(`纳指汇率贡献: ${nFXc>=0?'+':''}${nFXc}%`,PX+scW,scY2+scH+16);
-  c.fillStyle=fxCol;c.fillText(nFXc>=0?'▲':'▼',PX+scW-20,scY2+scH+16);
-  c.fillStyle=L.muted;c.fillText(`标普汇率贡献: ${sFXc>=0?'+':''}${sFXc}%`,PX+(scW+GAP)*3,scY2+scH+16);
-  c.fillStyle=fxColS;c.fillText(sFXc>=0?'▲':'▼',PX+(scW+GAP)*3-20,scY2+scH+16);
-  c.textAlign='left';
-
-  const fc2X=PX+44,fc2Y=fxY+176,fc2W=W/2-PX-60,fc2H=68;
-  const fc3X=W/2+16,fc3Y=fxY+176,fc3W=W/2-PX-36,fc3H=68;
-  const allVals2=[...fxPts.map(p=>p[1]),...fxPts.map(p=>p[2]),...fxPts.map(p=>p[3]),...fxPts.map(p=>p[4])];
-  const fvMin=Math.min(...allVals2)*0.95,fvMax=Math.max(...allVals2)*1.02;
-  const toFY=(v,top,h)=>top+h*(1-(v-fvMin)/(fvMax-fvMin));
-
-  const drawFXMini=(cx,cy,cw,ch,usdIdx,cnyIdx,col,titleStr)=>{
-    c.font=`bold 11px ${F}`;c.fillStyle=col;c.fillText(titleStr,cx,cy-4);
-    c.strokeStyle=L.border;c.lineWidth=0.5;
-    c.beginPath();c.moveTo(cx,cy);c.lineTo(cx,cy+ch);c.lineTo(cx+cw,cy+ch);c.stroke();
-    c.strokeStyle=col;c.lineWidth=1.5;c.beginPath();
-    fxPts.forEach(([,nuSD2,nuCNY2,suSD2,suCNY2],i)=>{
-      const vals=[nuSD2,nuCNY2,suSD2,suCNY2];
-      const xx=cx+i/(fxPts.length-1)*cw;
-      const yy=toFY(vals[usdIdx],cy,ch);
-      if(i===0)c.moveTo(xx,yy);else c.lineTo(xx,yy);
-    });c.stroke();
-    c.strokeStyle=L.orange;c.lineWidth=1.5;c.setLineDash([4,3]);c.beginPath();
-    fxPts.forEach(([,nuSD2,nuCNY2,suSD2,suCNY2],i)=>{
-      const vals=[nuSD2,nuCNY2,suSD2,suCNY2];
-      const xx=cx+i/(fxPts.length-1)*cw;
-      const yy=toFY(vals[cnyIdx],cy,ch);
-      if(i===0)c.moveTo(xx,yy);else c.lineTo(xx,yy);
-    });c.stroke();c.setLineDash([]);
-    c.font=`8px ${F}`;c.fillStyle=L.muted;c.textAlign='center';
-    [2015,2018,2021,2025].forEach(y=>{
-      const idx=fxPts.findIndex(p=>p[0]===y);
-      if(idx<0)return;
-      const xx=cx+idx/(fxPts.length-1)*cw;
-      c.fillText(String(y),xx,cy+ch+12);
-    });
-    c.textAlign='left';
-    c.font=`9px ${F}`;c.fillStyle=col;c.fillText('美元',cx+cw+4,cy+10);
-    c.fillStyle=L.orange;c.fillText('人民币',cx+cw+4,cy+24);
-  };
-  drawFXMini(fc2X,fc2Y,fc2W,fc2H,0,1,L.blue,'纳指100  美元 vs 人民币');
-  drawFXMini(fc3X,fc3Y,fc3W,fc3H,2,3,L.cyan,'标普500  美元 vs 人民币');
-
-  // ── Footer ────────────────────────────────────────────────────────────────
-  const fy=H-FOOTER_H;
-  c.fillStyle=L.headBg;c.fillRect(0,fy,W,FOOTER_H);
-  c.strokeStyle=L.border;c.lineWidth=1;c.beginPath();c.moveTo(0,fy);c.lineTo(W,fy);c.stroke();
-  c.font=`12px ${F}`;c.fillStyle=L.muted;c.textAlign='center';
-  c.fillText('wise-etf.com  ·  数据仅供参考，不构成投资建议',W/2,fy+FOOTER_H/2+5);
-  c.textAlign='left';
-  return cvs;
-}
-
-// ─── Report Page ──────────────────────────────────────────────────────────────
-function ReportPage() {
-  // 导出与首页读取同一份基金/ETF快照；不再二次叠加 legacy live_data。
-
-  const [images, setImages] = useState([]);
-  const [generating, setGenerating] = useState(true);
-  const [generationError,setGenerationError]=useState(null);
-  const [generationWarning,setGenerationWarning]=useState(null);
-  const [toast, setToast] = useState(null);
-  const isMobile = typeof window!=="undefined" && window.innerWidth<=768;
-
-  const showToast=(msg,ok=true)=>{
-    setToast({msg,ok});
-    setTimeout(()=>setToast(null),2000);
-  };
-
-  // 申购上限排序：高→低，暂停垫底（-1 确保暂停永远在所有有效限额之下）
-  const byLimit=(arr)=>{
-    const parse=s=>{if(!s||s==='暂停申购')return -1;if(s==='不限额')return 9999999;return parseFloat(s)||0;};
-    return [...arr].sort((a,b)=>parse(b.daily_limit)-parse(a.daily_limit));
-  };
-
-  useEffect(()=>{
-    // 导出页也严格串行拉取大接口，避免与冷启动相同的 provider 争抢。
-    apiFetchSequential([
-      "/funds/nasdaq_passive",
-      "/funds/sp500_passive",
-      "/funds/us_active",
-      "/etfs",
-    ]).then(([nasdaqRes, sp500Res, activeRes, etfsRes])=>{
-      const nasdaq = nasdaqRes?.data || [];
-      const sp500  = sp500Res?.data  || [];
-      const active = activeRes?.data || [];
-      const etfs   = etfsRes?.data   || [];
-      if(!nasdaq.length||!sp500.length||!active.length||!etfs.length){
-        throw new Error("一个或多个数据集为空，已停止生成以避免导出错误数据");
-      }
-
-      const datasets=[
-        {name:"场外纳指",response:nasdaqRes,rows:nasdaq},
-        {name:"场外标普",response:sp500Res,rows:sp500},
-        {name:"主动基金",response:activeRes,rows:active},
-        {name:"场内ETF",response:etfsRes,rows:etfs},
-      ];
-      const unusable=datasets.filter(({response})=>["empty","error"].includes(response?.status));
-      if(unusable.length){
-        throw new Error(`${unusable.map(item=>item.name).join("、")}快照状态不可用，已停止生成`);
-      }
-      const degraded=datasets.filter(({response})=>["partial","stale"].includes(response?.status));
-      if(degraded.length){
-        setGenerationWarning(`${degraded.map(item=>`${item.name}（${item.response.status}）`).join("、")}不是完整新鲜快照，图片中已明确标记`);
-      }
-      const resolveAsOf=({response,rows})=>{
-        if(response?.as_of) return response.as_of;
-        const dates=rows.flatMap(row=>[row.nav_date,row.market_date,row.premium_as_of,row.as_of]).filter(Boolean).sort();
-        return dates.at(-1)||null;
-      };
-      const metadata=datasets.map(dataset=>{
-        const status=dataset.response?.status;
-        return {
-          snapshotAsOf:resolveAsOf(dataset),
-          statusNote:status==="partial"?"部分字段暂缺":status==="stale"?"使用最近可用快照":"仅供参考，不构成投资建议",
-        };
-      });
-
-      const nasdaqData = nasdaq;
-      const sp500Data  = sp500;
-      const activeData = active;
-      // 场内ETF：按跟踪误差从低到高排序
-      const etfsData   = [...etfs].sort(nullLastComparator("track_error","asc"));
-
-      const latestAsOf=metadata.map(item=>item.snapshotAsOf).filter(Boolean).sort().at(-1);
-      const ds=formatShanghaiDate(latestAsOf||new Date(),'-');
-
-      const logoImg=new Image();
-      const proceed=(logo)=>{
-        try{
-          const imgs=[
-            {title:'场外纳指被动基金',   url:drawNasdaqExportCanvas(byLimit(nasdaqData),logo,metadata[0]).toDataURL('image/png'), filename:`wise-etf-nasdaq-${ds}.png`},
-            {title:'场外标普500被动基金', url:drawSp500ExportCanvas(byLimit(sp500Data),logo,metadata[1]).toDataURL('image/png'),  filename:`wise-etf-sp500-${ds}.png`},
-            {title:'场内ETF对比',         url:drawEtfExportCanvas(etfsData,logo,metadata[3]).toDataURL('image/png'),              filename:`wise-etf-etf-${ds}.png`},
-            {title:'美股主动型基金',      url:drawActiveExportCanvas(byLimit(activeData),logo,metadata[2]).toDataURL('image/png'),filename:`wise-etf-active-${ds}.png`},
-          ];
-          setImages(imgs);
-        }catch(error){
-          setGenerationError(error.message||"图片生成失败");
-        }finally{setGenerating(false);}
-      };
-      logoImg.onload=()=>proceed(logoImg);
-      logoImg.onerror=()=>proceed(null);
-      logoImg.src=encodeURI('/@Wise 投资有术 (2).png');
-    }).catch(error=>{setGenerationError(error.message||"数据加载失败");setGenerating(false);});
-  },[]);
-
-  /* ── 旧版生成逻辑（已暂停，后续优化时恢复） ──────────────────────────────
-  const handleGenerateLegacy=()=>{
-    // drawOverviewCanvas1、drawOverviewCanvas、drawTableCanvas 生成 5 张旧版图
-    // 详见 git 历史或 bdc8392a 对话记录
-  };
-  ─────────────────────────────────────────────────────────────────────────── */
-
-  const handleDownload=(url,filename)=>{
-    const a=document.createElement('a');a.href=url;a.download=filename;a.click();
-  };
-
-  const handleDownloadAll=()=>{
-    images.forEach((img,i)=>{
-      setTimeout(()=>handleDownload(img.url,img.filename), i*300);
-    });
-    showToast(`开始下载全部 ${images.length} 张图片`);
-  };
-
-  const handleCopy=async(url,title)=>{
-    try{
-      const resp=await fetch(url);
-      const blob=await resp.blob();
-      await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
-      showToast(`已复制：${title}`);
-    }catch{showToast('复制失败，请右键图片另存为',false);}
-  };
-
-  return (
-    <div style={{minHeight:'100vh',background:'#f8fafc',fontFamily:'"PingFang SC","Microsoft YaHei",Arial,sans-serif'}}>
-      {/* Toast */}
-      {toast&&(
-        <div style={{position:'fixed',top:20,left:'50%',transform:'translateX(-50%)',zIndex:9999,
-          background:toast.ok?'#0f172a':'#dc2626',color:'#fff',padding:'10px 20px',
-          borderRadius:24,fontSize:13,fontWeight:600,
-          boxShadow:'0 4px 20px rgba(0,0,0,0.25)',pointerEvents:'none',
-          animation:'toastIn 0.2s ease'}}>
-          {toast.ok?'✓ ':''}{toast.msg}
-        </div>
-      )}
-      {/* Header */}
-      <div style={{background:'linear-gradient(135deg,#1a56db,#7c3aed)',padding:'20px 24px',color:'#fff'}}>
-        <div style={{maxWidth:1100,margin:'0 auto',display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:12}}>
-          <a href="/" style={{color:'rgba(255,255,255,0.85)',fontSize:13,textDecoration:'none',border:'1px solid rgba(255,255,255,0.4)',padding:'6px 16px',borderRadius:20}}>← 返回首页</a>
-          <div style={{textAlign:'right'}}>
-            <div style={{fontSize:20,fontWeight:800,letterSpacing:-0.5}}>Wise ETF · 导出报告</div>
-            <div style={{fontSize:13,opacity:0.8,marginTop:4}}>一键生成全部图片，分享或存档</div>
-          </div>
-        </div>
-      </div>
-
-      <div style={{maxWidth:1100,margin:'0 auto',padding:'28px 16px'}}>
-        {/* Action bar */}
-        <div style={{display:'flex',alignItems:'center',gap:12,marginBottom:32,flexWrap:'wrap'}}>
-          {generating&&<span style={{fontSize:13,color:'#94a3b8'}}>图片生成中…</span>}
-          {generationError&&<span style={{fontSize:13,color:'#dc2626',fontWeight:600}}>生成失败：{generationError}</span>}
-          {generationWarning&&<span style={{fontSize:13,color:'#c2410c',fontWeight:600}}>注意：{generationWarning}</span>}
-          {images.length>0&&!isMobile&&(
-            <button onClick={handleDownloadAll}
-              style={{display:'flex',alignItems:'center',gap:8,padding:'11px 24px',borderRadius:14,border:'none',background:'linear-gradient(135deg,#16a34a,#059669)',color:'#fff',fontSize:14,fontWeight:700,cursor:'pointer',boxShadow:'0 4px 16px rgba(22,163,74,0.3)'}}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              下载全部 ({images.length}张)
-            </button>
-          )}
-          {images.length>0&&<span style={{fontSize:13,color:'#16a34a',fontWeight:600}}>✓ 已生成 {images.length} 张</span>}
-        </div>
-
-        {/* Image gallery */}
-        {images.length>0&&(
-          <div style={{display:'grid',gridTemplateColumns:isMobile?'1fr':'1fr 1fr',gap:24}}>
-            {images.map((img,i)=>(
-              <div key={i} style={{background:'#fff',borderRadius:16,overflow:'hidden',boxShadow:'0 2px 12px rgba(0,0,0,0.08)',border:'1px solid #e2e8f0'}}>
-                <div style={{padding:'14px 20px',borderBottom:'1px solid #f1f5f9',display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:8}}>
-                  <div style={{fontSize:15,fontWeight:700,color:'#0f172a'}}>{i+1}. {img.title}</div>
-                  <div style={{display:'flex',gap:8}}>
-                    {isMobile?(
-                      <span style={{fontSize:12,color:'#94a3b8',padding:'6px 0'}}>长按图片 → 保存到相册</span>
-                    ):(
-                      <>
-                        <button onClick={()=>handleCopy(img.url,img.title)}
-                          style={{display:'flex',alignItems:'center',gap:5,padding:'6px 14px',borderRadius:10,border:'1px solid #e2e8f0',background:'#f8fafc',color:'#374151',fontSize:13,fontWeight:600,cursor:'pointer'}}>
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                          复制
-                        </button>
-                        <button onClick={()=>handleDownload(img.url,img.filename)}
-                          style={{display:'flex',alignItems:'center',gap:5,padding:'6px 14px',borderRadius:10,border:'none',background:'linear-gradient(135deg,#007aff,#5856d6)',color:'#fff',fontSize:13,fontWeight:600,cursor:'pointer'}}>
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                          下载
-                        </button>
-                      </>
-                    )}
-                  </div>
-                </div>
-                <div style={{padding:16,background:'#f8fafc',overflow:'auto'}}>
-                  <img src={img.url} alt={img.title} style={{maxWidth:'100%',borderRadius:8,display:'block'}}/>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {images.length===0&&generating&&(
-          <div style={{textAlign:'center',padding:'60px 0',color:'#94a3b8'}}>
-            <div style={{fontSize:16,fontWeight:600,color:'#64748b'}}>图片生成中，请稍候…</div>
-          </div>
-        )}
-      </div>
-      <style>{`
-        @keyframes spin{to{transform:rotate(360deg)}}
-        @keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(-8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
-      `}</style>
     </div>
   );
 }
@@ -4099,14 +2432,14 @@ function NoIndexShell({title,description,children}) {
 
 function NotFoundPage() {
   useEffect(()=>{
-    document.title="页面不存在 - WiseETF";
+    document.title="页面不存在 - WiseTicks";
     const upsert=(selector,tag,attrs)=>{
       let node=document.head.querySelector(selector);
       if(!node){node=document.createElement(tag);document.head.appendChild(node);}
       Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,value));
     };
     upsert('meta[name="robots"]','meta',{name:"robots",content:"noindex,follow"});
-    upsert('meta[name="description"]','meta',{name:"description",content:"这个地址在 WiseETF 上不存在。"});
+    upsert('meta[name="description"]','meta',{name:"description",content:"这个地址在 WiseTicks 上不存在。"});
     const canonical=document.head.querySelector('link[rel="canonical"]');
     if(canonical) canonical.remove();
   },[]);
@@ -4115,45 +2448,56 @@ function NotFoundPage() {
       <p style={{color:"#2d68dc",fontWeight:800,fontSize:12,letterSpacing:".12em"}}>404</p>
       <h1 style={{fontSize:36,letterSpacing:"-0.04em"}}>页面不存在</h1>
       <p style={{color:"#667389",lineHeight:1.8}}>这个地址没有对应的页面。请回到首页，或从今日额度和今日溢价继续查看公开数据。</p>
-      <p><a href="/" style={{color:"#2164d7"}}>回到首页</a> · <a href="/guide" style={{color:"#2164d7"}}>怎么买</a> · <a href="/today/qdii-limits" style={{color:"#2164d7"}}>今日额度</a> · <a href="/today/etf-premium" style={{color:"#2164d7"}}>今日溢价</a></p>
+      <p><a href="/" style={{color:"#2164d7"}}>回到首页</a> · <a href="/guide" style={{color:"#2164d7"}}>怎么买</a> · <a href="/tools?view=query&kind=funds" style={{color:"#2164d7"}}>今日额度</a> · <a href="/etf?sort=premium&direction=desc" style={{color:"#2164d7"}}>今日溢价</a></p>
     </main>
   );
 }
 
 export default function App() {
-  return <AuthProvider localBypass={LOCAL_AUTH_BYPASS}><AppRoutes/><GuestLoginPrompt/></AuthProvider>;
+  return <AuthProvider localBypass={LOCAL_AUTH_BYPASS}><PlatformLayout><AppRoutes/></PlatformLayout><GuestLoginPrompt/></AuthProvider>;
+}
+
+function LegacyPageRedirect({destination}){
+  useEffect(()=>{
+    window.history.replaceState(null,'',destination);
+    window.dispatchEvent(new Event(PAGE_NAVIGATION_EVENT));
+  },[destination]);
+  return <main className="wt-main"><p role="status">正在打开合并后的页面… <a href={destination}>继续查看</a></p></main>;
 }
 
 function AppRoutes() {
-  const path=window.location.pathname;
+  const {pathname:path,visit}=useSyncExternalStore(pageVisits.subscribe,pageVisits.getSnapshot);
+  const destination=legacyDestination(path,window.location.search);
+  if(destination)return <LegacyPageRedirect destination={destination}/>;
+  if(path==='/etf/encyclopedia')return <DeferredPage><IndexEncyclopedia/></DeferredPage>;
+  if(path==="/crypto")return <DeferredPage><CryptoPage/></DeferredPage>;
+  if(path==="/tools")return <ToolsPage key={visit}/>;
+  if(path==="/learn")return <LearningPage/>;
+  if(path==="/stocks")return <DeferredPage><StocksPage/></DeferredPage>;
   if(path.replace(/\/$/, "") === "/learn/etf" || path.startsWith("/learn/etf/articles/")) return <DeferredPage><EtfLearningPage path={path}/></DeferredPage>;
   const productMatch=path.match(/^\/(fund|etf)\/(\d{6})\/?$/);
-  if(productMatch) return <DeferredPage><ProductDetailPage type={productMatch[1]} code={productMatch[2]}/></DeferredPage>;
-  if(path==="/today/qdii-limits") return <DeferredPage><TodayDataPage kind="limits"/></DeferredPage>;
-  if(path==="/today/etf-premium") return <DeferredPage><TodayDataPage kind="premium"/></DeferredPage>;
-  if(path==="/chooser") return <DeferredPage><PathChooserPage/></DeferredPage>;
+  if(productMatch) return <DeferredPage><ProductDetailPage key={path} type={productMatch[1]} code={productMatch[2]}/></DeferredPage>;
   if(path==="/admin") return <AdminPage/>;
-  if(path==="/login") return <NoIndexShell title="登录 - WiseETF" description="登录后查看 QDII 估值。公开额度和溢价无需登录。"><WiseLoginGate><MainApp/></WiseLoginGate></NoIndexShell>;
-  if(path==="/export") return <ReportPage/>;
-  if(path==="/lazy") return <DeferredPage><LazyPage/></DeferredPage>;
-  if(path==="/qdii") return <NoIndexShell title="登录后查看 QDII 估值 - WiseETF" description="登录后查看 QDII 估值。公开额度和溢价无需登录。"><WiseLoginGate title="登录后查看 QDII 估值"><DeferredPage><QDIIPage/></DeferredPage></WiseLoginGate></NoIndexShell>;
+  if(path==="/login") return <NoIndexShell title="登录 - WiseTicks" description="登录后查看 QDII 估值。公开额度和溢价无需登录。"><WiseLoginGate><MainApp/></WiseLoginGate></NoIndexShell>;
+  if(path==="/qdii") return <NoIndexShell title="登录后查看 QDII 估值 - WiseTicks" description="登录后查看 QDII 估值。公开额度和溢价无需登录。"><WiseLoginGate title="登录后查看 QDII 估值"><DeferredPage><QDIIPage/></DeferredPage></WiseLoginGate></NoIndexShell>;
   const normalized=path.replace(/\/$/, "") || "/";
-  const publicTabs=["/","/guide","/nasdaq","/sp500","/etf","/active","/watchlist","/onchain"];
+  const publicTabs=["/","/guide","/nasdaq","/sp500","/etf","/active","/watchlist","/onchain","/indices"];
   if(publicTabs.includes(normalized)) return <MainApp/>;
   return <NotFoundPage/>;
 }
 
 function MainApp() {
+  const {pathname}=useSyncExternalStore(pageVisits.subscribe,pageVisits.getSnapshot);
   const {user,loading:authChecking,login,logout,isLocalPreview}=useAuth();
   const getInitialTab = () => {
-    const path = window.location.pathname.replace(/^\//, "");
+    const path = window.location.pathname.replace(/^\//, "").replace(/\/+$/, "");
     const valid = ["guide","nasdaq","sp500","etf","active","watchlist","onchain"];
     return valid.includes(path) ? path : "overview";
   };
   const [activeTab,setActiveTab]=useState(getInitialTab);
-  const [sortKey,setSortKey]=useState(null);
-  const [sortDir,setSortDir]=useState("desc");
-  const [search,setSearch]=useState("");
+  const [sortKey,setSortKey]=useState(()=>window.location.pathname==='/etf'&&new URLSearchParams(window.location.search).get('sort')==='premium'?'premium':null);
+  const [sortDir,setSortDir]=useState(()=>new URLSearchParams(window.location.search).get('direction')==='asc'?'asc':'desc');
+  const [search,setSearch]=useState(()=>new URLSearchParams(window.location.search).get('q')||'');
   const [statusFilter,setStatusFilter]=useState("all");
   const [qualityFilters,setQualityFilters]=useState([]);
   const [selETF,setSelETF]=useState("513100");
@@ -4161,6 +2505,7 @@ function MainApp() {
   const [showBackToTop,setShowBackToTop]=useState(false);
   const [mobileMenuOpen,setMobileMenuOpen]=useState(false);
   const [showDisclaimer,setShowDisclaimer]=useState(()=>{
+    if(LOCAL_AUTH_BYPASS)return false;
     if(typeof window!=="undefined"&&window.innerWidth<=768){
       localStorage.setItem("etf-disclaimer","1");
       return false;
@@ -4171,6 +2516,13 @@ function MainApp() {
   // Current campaign owns automatic promotion; community remains a manual action.
   const [favorites,setFavorites]=useState(()=>JSON.parse(localStorage.getItem("etf-favorites")||"[]"));
   const [showUserCenter,setShowUserCenter]=useState(false);
+  const [userCenterView,setUserCenterView]=useState('overview');
+  const openUserCenter=(view='overview')=>{if(!user){login(currentReturnTo());return;}setUserCenterView(view);setShowUserCenter(true);};
+  useEffect(()=>{
+    const sync=()=>{try{const value=JSON.parse(localStorage.getItem('etf-favorites')||'[]');if(Array.isArray(value))setFavorites(value);}catch{/* Keep existing favorites if storage cannot be read. */}};
+    window.addEventListener('wiseticks:favorites-changed',sync);
+    return()=>window.removeEventListener('wiseticks:favorites-changed',sync);
+  },[]);
   const [datasets,setDatasets]=useState({
     nasdaq:{status:DATASET_STATE.LOADING,data:[],source:null,asOf:null,error:null},
     sp500:{status:DATASET_STATE.LOADING,data:[],source:null,asOf:null,error:null},
@@ -4178,11 +2530,15 @@ function MainApp() {
     etfs:{status:DATASET_STATE.LOADING,data:[],source:null,asOf:null,error:null},
     monthly:{status:DATASET_STATE.LOADING,data:[],source:null,asOf:null,error:null},
   });
-  const [,setUsdcny]=useState(null);
+  const [usdcny,setUsdcny]=useState(null);
   const [sentimentDataset,setSentimentDataset]=useState({status:DATASET_STATE.LOADING,data:null,source:null,asOf:null,error:null});
   const sentiment=sentimentDataset.data;
   const sentimentRequestRef=useRef(0);
   const [startupReady,setStartupReady]=useState(false);
+  const monitoring=useMonitoringSnapshots({enabled:startupReady,market:sentiment});
+  const [previewProduct,setPreviewProduct]=useState(null);
+  const [columnSettings,setColumnSettings]=useState(false);
+  const [hiddenColumns,setHiddenColumns]=useState([]);
   const [peHistory,setPeHistory]=useState({sp500:[],nasdaq100:[]});
   const [aiInsight,setAiInsight]=useState(null);
   const [aiLoading,setAiLoading]=useState(false);
@@ -4191,22 +2547,22 @@ function MainApp() {
   const [showWechat,setShowWechat]=useState(false);
 
   useEffect(()=>{
-    const meta=MAIN_TAB_SEO[activeTab]||HOME_SEO;
+    const meta=(pathname==="/indices"?PLATFORM_PAGE_META.find(item=>item.path===pathname):null)||MAIN_TAB_SEO[activeTab]||HOME_SEO;
     const path=activeTab==="watchlist"?"/watchlist":meta.path;
-    document.title=activeTab==="watchlist"?"我的自选 - WiseETF":meta.title;
+    document.title=activeTab==="watchlist"?"我的自选 - WiseTicks":meta.title;
     const upsert=(selector,tag,attrs)=>{
       let node=document.head.querySelector(selector);
       if(!node){node=document.createElement(tag);document.head.appendChild(node);}
       Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,value));
     };
-    upsert('meta[name="description"]','meta',{name:"description",content:activeTab==="watchlist"?"WiseETF本地自选基金列表。":meta.description});
+    upsert('meta[name="description"]','meta',{name:"description",content:activeTab==="watchlist"?"WiseTicks本地自选基金列表。":meta.description});
     upsert('meta[property="og:title"]','meta',{property:"og:title",content:document.title});
-    upsert('meta[property="og:description"]','meta',{property:"og:description",content:activeTab==="watchlist"?"WiseETF本地自选基金列表。":meta.description});
+    upsert('meta[property="og:description"]','meta',{property:"og:description",content:activeTab==="watchlist"?"WiseTicks本地自选基金列表。":meta.description});
     upsert('meta[property="og:url"]','meta',{property:"og:url",content:`${SITE_ORIGIN}${path}`});
     const privateShell=["/login","/qdii","/admin"].includes(window.location.pathname.replace(/\/$/, "") || "/");
     upsert('meta[name="robots"]','meta',{name:"robots",content:activeTab==="watchlist"||privateShell?"noindex,follow":"index,follow"});
     upsert('link[rel="canonical"]','link',{rel:"canonical",href:`${SITE_ORIGIN}${path}`});
-  },[activeTab]);
+  },[activeTab,pathname]);
 
   const windowWidth = useWindowWidth();
   const isMobile = windowWidth <= 768;
@@ -4251,13 +2607,15 @@ function MainApp() {
 
   useEffect(()=>{
     const onPop=()=>{
-      const path=window.location.pathname.replace(/^\//,"");
+      const path=window.location.pathname.replace(/^\//,"").replace(/\/+$/,"");
       const valid=["guide","nasdaq","sp500","etf","active","watchlist","onchain"];
       setActiveTab(valid.includes(path)?path:"overview");
-      setSortKey(null);setSearch("");setStatusFilter("all");setQualityFilters([]);
+      const query=new URLSearchParams(window.location.search);
+      setSortKey(path==='etf'&&query.get('sort')==='premium'?'premium':null);setSortDir(query.get('direction')==='asc'?'asc':'desc');setSearch(query.get('q')||'');setStatusFilter("all");setQualityFilters([]);
     };
     window.addEventListener("popstate",onPop);
-    return()=>window.removeEventListener("popstate",onPop);
+    window.addEventListener(PAGE_NAVIGATION_EVENT,onPop);
+    return()=>{window.removeEventListener("popstate",onPop);window.removeEventListener(PAGE_NAVIGATION_EVENT,onPop);};
   },[]);
 
   useEffect(()=>{
@@ -4444,10 +2802,13 @@ function MainApp() {
   };
 
   // API 分类端点已经是完整日快照，Web 不再叠加 legacy live_data。
-  const nasdaqM = nasdaq;
-  const sp500M  = sp500;
-  const activeM = active;
-  const etfsM   = etfs;
+  const riskRows=({nasdaq,sp500,active,etf:etfs})[activeTab]||[];
+  const risks=useRiskSnapshots(startupReady?riskRows.map(row=>row.code):[]);
+  const withRisk=rows=>rows.map(row=>({...row,max_drawdown_1y:risks[row.code]?.data?.max_drawdown_1y??null,_risk:risks[row.code]}));
+  const nasdaqM = withRisk(nasdaq);
+  const sp500M  = withRisk(sp500);
+  const activeM = withRisk(active);
+  const etfsM   = withRisk(etfs);
 
   const totalFunds=nasdaqM.length+sp500M.length+activeM.length+etfsM.length;
   const openFunds=[...nasdaqM,...sp500M,...activeM].filter(f=>normalizeSubscriptionStatus(f).canSubscribe).length;
@@ -4463,12 +2824,10 @@ function MainApp() {
   ).values()];
   const topPerf=[...uniqueActive].sort(nullLastComparator("rolling_1y","desc")).slice(0,5);
 
-  const annualValues=[...nasdaqM,...sp500M,...activeM].map(f=>f.annual_return_2025).filter(Number.isFinite);
   const rollingValues=[...nasdaqM,...sp500M,...activeM,...etfsM].map(f=>f.rolling_1y).filter(Number.isFinite);
-  const maxAnnual=annualValues.length?Math.max(...annualValues.map(Math.abs)):50;
   const maxRolling=rollingValues.length?Math.max(...rollingValues.map(Math.abs)):50;
 
-  const actionsCol=(accent)=>({key:"_act",label:"",sortable:false,align:"center",render:(_,row)=>{
+  const actionsCol=(accent)=>({key:"_act",label:"操作",sortable:false,align:"center",render:(_,row)=>{
     const isFav=favorites.includes(row.code);
     const inCmp=compareList.some(f=>f.code===row.code);
     const cmpFull=compareList.length>=4&&!inCmp;
@@ -4476,14 +2835,14 @@ function MainApp() {
     return (
       <div style={{display:"flex",gap:4,justifyContent:"center",alignItems:"center",whiteSpace:"nowrap"}}>
         <button onClick={e=>{e.stopPropagation();toggleFavorite(row.code);}}
-          title={isFav?"取消自选":"加入自选"}
+          aria-label={isFav?"取消自选":"加入自选"} title={isFav?"取消自选":"加入自选"}
           style={{background:"none",border:"none",cursor:"pointer",padding:"2px 3px",fontSize:15,lineHeight:1,color:isFav?C.orange:C.textDim,transition:"transform 0.2s,color 0.2s",transform:isFav?"scale(1.15)":"scale(1)"}}>
           {isFav?"★":"☆"}
         </button>
         <button onClick={e=>{e.stopPropagation();if(!cmpFull||inCmp)toggleCompare(row);}}
-          title={inCmp?"取消对比":cmpFull?"最多4只":"加入对比"}
+          aria-label={inCmp?"取消对比":"加入对比"} title={inCmp?"取消对比":cmpFull?"最多4只":"加入对比"}
           style={{background:inCmp?accent+"15":"none",border:`1px solid ${inCmp?accent+"60":C.borderLight}`,borderRadius:5,cursor:cmpFull&&!inCmp?"not-allowed":"pointer",padding:"2px 6px",fontSize:11,lineHeight:1.5,color:inCmp?accent:C.textDim,fontWeight:inCmp?700:400,transition:"all 0.18s",opacity:cmpFull&&!inCmp?0.35:1}}>
-          {inCmp?"−对比":"+对比"}
+          {inCmp?"⊖":"⊕"}
         </button>
         <a href={`/${detailType}/${row.code}`} onClick={e=>e.stopPropagation()} title="查看产品详情"
           style={{border:`1px solid ${accent}35`,borderRadius:5,padding:"2px 6px",fontSize:11,lineHeight:1.5,color:accent,textDecoration:"none",fontWeight:600}}>
@@ -4510,6 +2869,10 @@ function MainApp() {
     return <MiniBar value={n} max={Math.max(maxRolling,50)} color={n>0?C.green:C.red}/>;
   };
 
+  const extraProductCols=[
+    {key:'nav',label:'最新净值',tip:'基金公司最新公布的单位净值；日期见悬停提示。场内价格与官方净值分开展示。',align:'right',render:(value,row)=><span title={`净值日 ${row.nav_as_of||row.nav_date||'待更新'}`} style={{fontWeight:700}}>{Number.isFinite(value)?value.toFixed(4):'—'}</span>},
+    {key:'_estimate',label:'参考估算',sortable:false,tip:'点击查看持仓、行情、贡献及原始时间。基金估算和指数参考分别标明；旧快照不作为今日实时估值。',align:'right',render:(_,row)=>{const product=PRODUCTS_BY_CODE.get(row.code)||row;return <EstimateCell estimate={estimateForProduct(product,monitoring)} onOpen={()=>setPreviewProduct({type:product.product_type||'fund',code:row.code})}/>;}},
+  ];
   const passiveCols=[
     actionsCol(C.accent),
     {key:"code",   label:"代码",    render:(v,row)=><a href={productHref(row)} style={{fontFamily:"monospace",color:C.accent,fontWeight:700,fontSize:12,textDecoration:"none"}}>{v}</a>},
@@ -4518,12 +2881,13 @@ function MainApp() {
      render:v=>v?<span style={{fontFamily:"monospace",fontSize:11,color:C.cyan,background:C.cyan+"18",padding:"2px 7px",borderRadius:4,fontWeight:700,letterSpacing:"0.5px"}}>{v}</span>:<span style={{color:C.textDim,fontSize:11}}>—</span>},
     {key:"fee_rate",label:"运作费率",tip:"管理费+托管费（年化），不含申购赎回费，越低越好",align:"right",render:v=>v!=null?<span style={{color:v>1?C.orange:C.textMuted,fontWeight:v>1?600:400}}>{v}%</span>:"—"},
     {key:"scale",  label:"规模(亿)",tip:"最新报告期基金净资产，低频更新",align:"right",render:(v,row)=><span title={row.scale_as_of?`截至 ${row.scale_as_of}`:"未提供报告期"} style={{fontWeight:600}}>{v!=null?v:"—"}</span>},
-    {key:"annual_return_2025",label:"2025全年",tip:"2024年最后有效累计净值至2025年最后有效累计净值",align:"right",render:v=>v!=null?<MiniBar value={v} max={maxAnnual} color={v>0?C.green:C.red}/>:"—"},
-    {key:"rolling_1y",label:"近1年滚动",tip:"截至最新净值日的近一年滚动收益，每日更新",align:"right",render:(_,row)=>renderRolling1y(row.rolling_1y)},
+    {key:"rolling_1y",label:"近一年滚动",tip:"截至最新净值日的近一年滚动收益，每日更新",align:"right",render:(_,row)=>renderRolling1y(row.rolling_1y)},
+    {key:"max_drawdown_1y",label:"近一年回撤",tip:"最近365天累计净值最大峰谷跌幅；与滚动收益不同。历史净值不足一年或不完整时不计算，日期与口径见数值提示。",align:"right",render:(v,row)=><span title={drawdownTitle(row._risk)} style={{fontWeight:Number.isFinite(v)?700:400,color:Number.isFinite(v)?C.red:C.textDim,fontSize:12}}>{Number.isFinite(v)?`${v.toFixed(2)}%`:'待更新'}{Number.isFinite(v)&&row._risk?.status==='stale'&&<small style={{fontSize:9,marginLeft:3}}>历史</small>}</span>},
     {key:"day_change",label:"昨日涨跌",tip:"绿色=上涨，红色=下跌",align:"right",render:(_,row)=>renderDayChange(row.day_change)},
     {key:"track_error",label:"跟踪误差",tip:"基金产品页披露的年化跟踪误差；每日检查",align:"right",render:(v,row)=>v!=null?<span title={row.track_error_as_of?`披露截至 ${row.track_error_as_of}`:""} style={{color:v>2?C.orange:C.textDim}}>{v}%</span>:"—"},
     {key:"daily_limit",label:"申购上限",tip:"东方财富基金接口的代销/平台展示口径，不是全部渠道，尤其不是直销额度",align:"right",render:v=><span style={{fontSize:12,color:C.textMuted}}>{v}</span>},
     {key:"subscription_status",label:"申购状态",tip:"开放、限额、暂停和待确认。默认排序不会把暂停或额度明显不足的产品排成可买首选",align:"center",render:(v,row)=><StatusBadge status={v||row.buy_status} dailyLimit={row.daily_limit}/>},
+    ...extraProductCols,
   ];
   const activeCols=[
     actionsCol(C.purple),
@@ -4531,11 +2895,12 @@ function MainApp() {
     {key:"name",   label:"基金名称", render:(v,row)=><a href={productHref(row)} style={{fontSize:12,color:C.text,textDecoration:"none",fontWeight:600}}>{v}</a>},
     {key:"fee_rate",label:"运作费率",tip:"管理费+托管费（年化），主动型普遍偏高(~1.55%)",align:"right",render:v=>v!=null?`${v}%`:"—"},
     {key:"scale",  label:"规模(亿)",tip:"最新报告期基金净资产",align:"right",render:(v,row)=><span title={row.scale_as_of?`截至 ${row.scale_as_of}`:""} style={{fontWeight:600}}>{v!=null?v:"—"}</span>},
-    {key:"annual_return_2025",label:"2025全年",tip:"累计净值口径的2025自然年度收益",align:"right",render:v=>v!=null?<MiniBar value={v} max={maxAnnual} color={v>0?C.green:C.red}/>:"—"},
-    {key:"rolling_1y",label:"近1年滚动",tip:"截至最新净值日的最近365天滚动涨幅，每日更新",align:"right",render:(_,row)=>renderRolling1y(row.rolling_1y)},
+    {key:"rolling_1y",label:"近一年滚动",tip:"截至最新净值日的最近365天滚动涨幅，每日更新",align:"right",render:(_,row)=>renderRolling1y(row.rolling_1y)},
+    {key:"max_drawdown_1y",label:"近一年回撤",tip:"最近365天累计净值最大峰谷跌幅；与滚动收益不同。历史净值不足一年或不完整时不计算，日期与口径见数值提示。",align:"right",render:(v,row)=><span title={drawdownTitle(row._risk)} style={{fontWeight:Number.isFinite(v)?700:400,color:Number.isFinite(v)?C.red:C.textDim,fontSize:12}}>{Number.isFinite(v)?`${v.toFixed(2)}%`:'待更新'}{Number.isFinite(v)&&row._risk?.status==='stale'&&<small style={{fontSize:9,marginLeft:3}}>历史</small>}</span>},
     {key:"day_change",label:"昨日涨跌",tip:"绿色=上涨，红色=下跌",align:"right",render:(_,row)=>renderDayChange(row.day_change)},
     {key:"daily_limit",label:"每日限额",tip:"东方财富基金接口的代销/平台展示口径，不是全部渠道，尤其不是直销额度",align:"right",render:v=><span style={{fontSize:12,color:C.textMuted}}>{v}</span>},
     {key:"subscription_status",label:"申购状态",tip:"开放、限额、暂停和待确认。默认排序不会把暂停或额度明显不足的产品排成可买首选",align:"center",render:(v,row)=><StatusBadge status={v||row.buy_status} dailyLimit={row.daily_limit}/>},
+    ...extraProductCols,
   ];
   const etfCols=[
     actionsCol(C.cyan),
@@ -4543,20 +2908,20 @@ function MainApp() {
     {key:"name",  label:"ETF名称",render:(v,row)=><a href={productHref(row)} style={{fontSize:12,color:C.text,textDecoration:"none",fontWeight:600}}>{v}</a>},
     {key:"tracking_index",label:"跟踪指数",render:v=><span style={{color:C.textMuted,fontSize:12}}>{v||"—"}</span>},
     {key:"scale", label:"规模(亿)",tip:"最新报告期基金净资产",align:"right",render:(v,row)=><span title={row.scale_as_of?`截至 ${row.scale_as_of}`:""} style={{fontWeight:600}}>{v!=null?v:"—"}</span>},
-    {key:"annual_return_2025",label:"2025全年",tip:"累计净值口径的2025自然年度收益",align:"right",render:v=>v!=null?<MiniBar value={v} max={30} color={v>0?C.green:C.red}/>:"—"},
-    {key:"rolling_1y",label:"近1年滚动",tip:"截至最新净值日的最近365天滚动涨幅，每日更新",align:"right",render:(_,row)=>renderRolling1y(row.rolling_1y)},
+    {key:"rolling_1y",label:"近一年滚动",tip:"截至最新净值日的最近365天滚动涨幅，每日更新",align:"right",render:(_,row)=>renderRolling1y(row.rolling_1y)},
+    {key:"max_drawdown_1y",label:"近一年回撤",tip:"最近365天累计净值最大峰谷跌幅；与滚动收益不同。历史净值不足一年或不完整时不计算，日期与口径见数值提示。",align:"right",render:(v,row)=><span title={drawdownTitle(row._risk)} style={{fontWeight:Number.isFinite(v)?700:400,color:Number.isFinite(v)?C.red:C.textDim,fontSize:12}}>{Number.isFinite(v)?`${v.toFixed(2)}%`:'待更新'}{Number.isFinite(v)&&row._risk?.status==='stale'&&<small style={{fontSize:9,marginLeft:3}}>历史</small>}</span>},
     {key:"market_change_pct",label:"场内涨跌",tip:"最新A股交易日场内价格涨跌",align:"right",render:(_,row)=>renderDayChange(row.market_change_pct??row.change_pct)},
     {key:"fee_rate",label:"运作费率",tip:"管理费+托管费（年化），以基金最新公告为准",align:"right",render:v=>v!=null?<span style={{color:v>=1.0?C.orange:C.textMuted,fontWeight:v>=1.0?600:400}}>{v}%</span>:"—"},
     {key:"track_error",label:"跟踪误差",tip:"年化跟踪误差，越小说明与指数越贴近",align:"right",render:v=>v!=null?<span style={{color:v>1.5?C.orange:C.textDim,fontWeight:v>1.5?600:400}}>{v}%</span>:"—"},
     {key:"premium",label:"溢价率",tip:"最新场内价相对最新公布净值。官方净值常晚一天，仍按最新溢价展示，并注明两侧日期。净值过旧时才标历史参考。",align:"center",render:(v,row)=><PremiumBadge row={row}/>},
     {key:"turnover_cny_100m",label:"当日成交(亿)",tip:"最新A股交易日成交额（亿元）",align:"center",render:(v,row)=>v??row.volume??"—"},
+    ...extraProductCols,
   ];
 
-  // 移动端隐藏次要列，保留核心信息
-  const _mobileHide = new Set(["code_c","fee_rate","annual_return_2025","track_error"]);
-  const passiveColsF = isMobile ? passiveCols.filter(c=>!_mobileHide.has(c.key)) : passiveCols;
-  const activeColsF  = isMobile ? activeCols.filter(c=>c.key!=="fee_rate") : activeCols;
-  const etfColsF     = isMobile ? etfCols.filter(c=>!["fee_rate","track_error"].includes(c.key)) : etfCols;
+  // All original fields remain available on every width; scroll inside the table.
+  const passiveColsF=passiveCols.filter(col=>!hiddenColumns.includes(col.key));
+  const activeColsF=activeCols.filter(col=>!hiddenColumns.includes(col.key));
+  const etfColsF=etfCols.filter(col=>!hiddenColumns.includes(col.key));
 
   const dismissDisclaimer = ()=>{
     localStorage.setItem("etf-disclaimer","1");
@@ -4597,6 +2962,7 @@ function MainApp() {
         <UserCenter
           user={user}
           localPreview={isLocalPreview}
+          initialTab={userCenterView}
           onClose={()=>setShowUserCenter(false)}
           onLogout={async()=>{if(await logout())setShowUserCenter(false);}}
           favorites={favorites}
@@ -4627,7 +2993,7 @@ function MainApp() {
       </div> */}
 
       {/* ── Header ── */}
-      <header style={{position:"sticky",top:0,zIndex:100,padding:isMobile?"8px 12px":"10px 24px",pointerEvents:"none"}}>
+      <header className="wt-retired-header" style={{position:"sticky",top:0,zIndex:100,padding:isMobile?"8px 12px":"10px 24px",pointerEvents:"none"}}>
         <div style={{
           maxWidth:1440,margin:"0 auto",
           background:"rgba(255,255,255,0.92)",
@@ -4643,13 +3009,8 @@ function MainApp() {
         }}>
           {/* Logo */}
           <a href="/" onClick={e=>{e.preventDefault();switchTab("overview");}} style={{textDecoration:"none",display:"flex",alignItems:"center",gap:8,flexShrink:0,marginRight:8}}>
-            <svg width="30" height="30" viewBox="0 0 28 28" fill="none">
-              <rect width="28" height="28" rx="8" fill="url(#logobg)"/>
-              <polyline points="4,20 9,13 14,16 19,8 24,11" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-              <circle cx="24" cy="11" r="2" fill="white"/>
-              <defs><linearGradient id="logobg" x1="0" y1="0" x2="28" y2="28"><stop stopColor="#007aff"/><stop offset="1" stopColor="#5856d6"/></linearGradient></defs>
-            </svg>
-            <span style={{fontSize:15,fontWeight:800,letterSpacing:-0.3,color:C.text}}>Wise <span style={{color:C.accent}}>ETF</span></span>
+            <img src="/wiseticks/brand/wiseticks-icon.svg" width="30" height="30" alt=""/>
+            <span style={{fontSize:15,fontWeight:800,letterSpacing:-0.3,color:C.text}}>WISE<span style={{color:C.accent}}>TICKS</span></span>
           </a>
 
           <DesktopNavigation activeTab={activeTab} onNavigate={switchTab}/>
@@ -4707,7 +3068,7 @@ function MainApp() {
       </header>
 
       {/* ── Content ── */}
-      <main style={{maxWidth:1440,margin:"0 auto",padding:isMobile?"16px 12px 80px":"36px 20px 100px"}}>
+      <main className="wt-legacy-main" style={{maxWidth:1440,margin:"0 auto",padding:isMobile?"16px 12px 80px":"36px 20px 100px"}}>
         <div key={activeTab} className="tab-content">
 
         {/* ════ WATCHLIST ════ */}
@@ -4748,25 +3109,19 @@ function MainApp() {
         )}
 
         {/* ════ OVERVIEW ════ */}
-        {activeTab==="overview"&&(
+        {activeTab==="overview"&&window.location.pathname!=="/indices"&&<PlatformOverview
+          sentiment={sentiment} datasets={datasets} funds={[...nasdaqM.map(row=>({...row,_category:'nasdaq'})),...sp500M.map(row=>({...row,_category:'sp500'})),...activeM.map(row=>({...row,_category:'active'}))]}
+          etfs={etfsM} favorites={favorites} usdcny={usdcny}
+          analysis={<MarketSentimentRow sentiment={sentiment} isMobile={isMobile}/>}
+          holdings={<div className="wt-home-reference-grid"><ReferenceHoldingsCard indexKey="NDX"/><ReferenceHoldingsCard indexKey="SPX"/><ReferenceHoldingsCard indexKey="DJI"/></div>}
+        />}
+        {activeTab==="overview"&&window.location.pathname==="/indices"&&(
           <>
             {[["nasdaq","纳指被动"],["sp500","标普被动"],["active","主动基金"],["etfs","场内ETF"]].map(([key,label])=>(
               <DataStatusBanner key={key} dataset={datasets[key]} label={label}/>
             ))}
             <DataStatusBanner dataset={sentimentDataset} label="市场概览与情绪"/>
-            <a href="/chooser" style={{
-              display:"grid",gridTemplateColumns:isMobile?"1fr":"minmax(0,1fr) auto",gap:isMobile?16:28,alignItems:"center",
-              marginBottom:isMobile?20:28,padding:isMobile?"22px 20px":"25px 28px",border:`1px solid ${C.accent}24`,borderRadius:18,
-              background:"linear-gradient(135deg,#edf4ff 0%,#f7fbff 58%,#f0fbf7 100%)",color:C.text,textDecoration:"none",
-              boxShadow:"0 10px 30px rgba(40,113,227,.07)",
-            }}>
-              <div>
-                <div style={{fontSize:10,fontWeight:850,letterSpacing:".12em",color:C.accent,marginBottom:7}}>场内 × 场外 · 购买路径比较</div>
-                <div style={{fontSize:isMobile?18:21,fontWeight:820,letterSpacing:"-.02em",marginBottom:5}}>今天买纳指或标普，场内还是场外？</div>
-                <div style={{fontSize:11,color:C.textDim,lineHeight:1.6}}>把今日申购额度、ETF 溢价、费率、跟踪误差和成交情况放在一起比较。</div>
-              </div>
-              <span style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minWidth:132,padding:"11px 15px",borderRadius:11,background:C.accent,color:"#fff",fontSize:11,fontWeight:800}}>开始比较 →</span>
-            </a>
+            <div className="er-overview-queries"><strong>ETF 查询</strong><a href="/tools?view=query&kind=funds">跨分类查申购额度 →</a><a href="/etf?sort=premium&direction=desc">按溢价查看场内 ETF →</a><a href="/tools?view=cost">算买入成本 →</a></div>
             <a href="/learn/etf" style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:18,marginBottom:isMobile?20:28,padding:isMobile?"16px 18px":"17px 24px",border:`1px solid ${C.border}`,borderRadius:12,background:C.card,color:C.text,textDecoration:"none"}}>
               <span style={{fontSize:isMobile?12:13,lineHeight:1.8}}><strong style={{color:C.accent}}>ETF 学习</strong><span style={{marginLeft:12}}>从 ETF 是什么，到纳指100与标普500，先弄清楚自己买的是什么。</span></span>
               <span style={{fontSize:12,color:C.accent,fontWeight:750,whiteSpace:"nowrap"}}>开始阅读 →</span>
@@ -4953,18 +3308,11 @@ function MainApp() {
         {/* ════ NASDAQ ════ */}
         {activeTab==="nasdaq"&&(
           <Reveal>
-            <SectionHeader title="场外纳斯达克100（被动型）" subtitle="每日更新：滚动近一年、净值涨跌、申购状态与限额" count={filterData(nasdaqM).length} color={C.accent} timestamp={datasets.nasdaq.asOf} sortable/>
+            <FundListHeader title="纳斯达克100基金对比" kind="nasdaq" count={filterData(nasdaqM).length} timestamp={datasets.nasdaq.asOf} market={{...sentiment,fx:{rate:usdcny}}} onFavorites={()=>openUserCenter('favorites')} onCompare={()=>setShowCompare(true)} compareCount={compareList.length}/>
             <DataStatusBanner dataset={datasets.nasdaq} label="纳指被动基金"/>
-            <DailyCollectionLink/>
-            <div style={{display:"flex",gap:12,alignItems:"flex-start",flexWrap:"wrap",marginBottom:4}}>
-              <div style={{flex:1,minWidth:200}}><SearchBar value={search} onChange={setSearch} color={C.accent}/></div>
-              <div>
-                <StatusFilterBar value={statusFilter} onChange={setStatusFilter} color={C.accent}/>
-                <QualityFilterBar value={qualityFilters} onChange={toggleQualityFilter} color={C.accent}/>
-              </div>
-            </div>
-            <div style={{fontSize:11,color:C.textDim,margin:"0 0 10px",lineHeight:1.6}}>申购上限来自东方财富基金接口，属于代销/平台展示口径，不是全部渠道，尤其不能当成直销额度。默认排序会把暂停或额度明显不足的产品放在可买候选后面。</div>
+            <FundListToolbar search={<SearchBar value={search} onChange={setSearch} color={C.accent}/>} status={<StatusFilterBar value={statusFilter} onChange={setStatusFilter} color={C.accent}/>} quality={<QualityFilterBar value={qualityFilters} onChange={toggleQualityFilter} color={C.accent}/>} onSettings={()=>setColumnSettings(true)}/>
             {datasets.nasdaq.status===DATASET_STATE.LOADING?<SkeletonTable rows={8} cols={9}/>:<><DataTable columns={passiveColsF} data={sortData(filterData(nasdaqM))} sortKey={sortKey} sortDir={sortDir} onSort={handleSort}/>{filterData(nasdaqM).length===0&&<EmptyResult query={search}/>}</>}
+            <FundListNotes/>
             <AcInfoBox/>
           </Reveal>
         )}
@@ -4972,18 +3320,11 @@ function MainApp() {
         {/* ════ SP500 ════ */}
         {activeTab==="sp500"&&(
           <Reveal>
-            <SectionHeader title="场外标普500基金对比" subtitle="每日更新：滚动近一年、净值涨跌、申购状态与限额" count={filterData(sp500M).length} color={C.cyan} timestamp={datasets.sp500.asOf} sortable/>
+            <FundListHeader title="标普500基金对比" kind="sp500" count={filterData(sp500M).length} timestamp={datasets.sp500.asOf} market={{...sentiment,fx:{rate:usdcny}}} onFavorites={()=>openUserCenter('favorites')} onCompare={()=>setShowCompare(true)} compareCount={compareList.length}/>
             <DataStatusBanner dataset={datasets.sp500} label="标普被动基金"/>
-            <DailyCollectionLink/>
-            <div style={{display:"flex",gap:12,alignItems:"flex-start",flexWrap:"wrap",marginBottom:4}}>
-              <div style={{flex:1,minWidth:200}}><SearchBar value={search} onChange={setSearch} color={C.cyan}/></div>
-              <div>
-                <StatusFilterBar value={statusFilter} onChange={setStatusFilter} color={C.cyan}/>
-                <QualityFilterBar value={qualityFilters} onChange={toggleQualityFilter} color={C.cyan}/>
-              </div>
-            </div>
-            <div style={{fontSize:11,color:C.textDim,margin:"0 0 10px",lineHeight:1.6}}>申购上限来自东方财富基金接口，属于代销/平台展示口径，不是全部渠道，尤其不能当成直销额度。默认排序会把暂停或额度明显不足的产品放在可买候选后面。</div>
+            <FundListToolbar search={<SearchBar value={search} onChange={setSearch} color={C.accent}/>} status={<StatusFilterBar value={statusFilter} onChange={setStatusFilter} color={C.accent}/>} quality={<QualityFilterBar value={qualityFilters} onChange={toggleQualityFilter} color={C.accent}/>} onSettings={()=>setColumnSettings(true)}/>
             {datasets.sp500.status===DATASET_STATE.LOADING?<SkeletonTable rows={8} cols={9}/>:<><DataTable columns={passiveColsF} data={sortData(filterData(sp500M))} sortKey={sortKey} sortDir={sortDir} onSort={handleSort}/>{filterData(sp500M).length===0&&<EmptyResult query={search}/>}</>}
+            <FundListNotes/>
             <AcInfoBox/>
           </Reveal>
         )}
@@ -4991,36 +3332,26 @@ function MainApp() {
         {/* ════ ACTIVE ════ */}
         {activeTab==="active"&&(
           <Reveal>
-            <SectionHeader title="场外美股（主动型）基金对比" subtitle="每日更新：滚动近一年、净值涨跌、申购状态与限额" count={filterData(activeM).length} color={C.purple} timestamp={datasets.active.asOf} sortable/>
+            <FundListHeader title="美股主动基金对比" kind="active" count={filterData(activeM).length} timestamp={datasets.active.asOf} market={{...sentiment,fx:{rate:usdcny}}} onFavorites={()=>openUserCenter('favorites')} onCompare={()=>setShowCompare(true)} compareCount={compareList.length}/>
             <DataStatusBanner dataset={datasets.active} label="主动基金"/>
-            <DailyCollectionLink/>
-            <div style={{display:"flex",gap:12,alignItems:"flex-start",flexWrap:"wrap",marginBottom:4}}>
-              <div style={{flex:1,minWidth:200}}><SearchBar value={search} onChange={setSearch} color={C.purple}/></div>
-              <div>
-                <StatusFilterBar value={statusFilter} onChange={setStatusFilter} color={C.purple}/>
-                <QualityFilterBar value={qualityFilters} onChange={toggleQualityFilter} color={C.purple}/>
-              </div>
-            </div>
-            <div style={{fontSize:11,color:C.textDim,margin:"0 0 10px",lineHeight:1.6}}>申购上限来自东方财富基金接口，属于代销/平台展示口径，不是全部渠道，尤其不能当成直销额度。默认排序会把暂停或额度明显不足的产品放在可买候选后面。</div>
+            <FundListToolbar search={<SearchBar value={search} onChange={setSearch} color={C.accent}/>} status={<StatusFilterBar value={statusFilter} onChange={setStatusFilter} color={C.accent}/>} quality={<QualityFilterBar value={qualityFilters} onChange={toggleQualityFilter} color={C.accent}/>} onSettings={()=>setColumnSettings(true)}/>
             {datasets.active.status===DATASET_STATE.LOADING?<SkeletonTable rows={8} cols={8}/>:<><DataTable columns={activeColsF} data={sortData(filterData(activeM),"fund")} sortKey={sortKey} sortDir={sortDir} onSort={handleSort}/>{filterData(activeM).length===0&&<EmptyResult query={search}/>}</>}
+            <FundListNotes/>
           </Reveal>
         )}
 
         {activeTab==="guide"&&(
           <Reveal>
-            <GuideTab isMobile={isMobile}/>
+            <PurchasePath fundsByIndex={{NDX:nasdaqM,SPX:sp500M,DJI:[]}} etfs={etfsM} fundStatusByIndex={{NDX:datasets.nasdaq.status,SPX:datasets.sp500.status}} etfStatus={datasets.etfs.status}><GuideTab isMobile={isMobile} resourcesOnly/></PurchasePath>
           </Reveal>
         )}
 
         {/* ════ ETF ════ */}
         {activeTab==="etf"&&(
           <Reveal>
-            <SectionHeader title="场内ETF（纳指 / 标普）" subtitle="每日收盘更新；溢价为最新场内价相对最新公布净值，并注明两侧日期" count={filterData(etfsM,false).length} color={C.orange} timestamp={datasets.etfs.asOf} sortable/>
+            <FundListHeader title="场内 ETF 对比" kind="etf" count={filterData(etfsM,false).length} timestamp={datasets.etfs.asOf} market={{...sentiment,fx:{rate:usdcny}}} onFavorites={()=>openUserCenter('favorites')} onCompare={()=>setShowCompare(true)} compareCount={compareList.length}/>
             <DataStatusBanner dataset={datasets.etfs} label="场内ETF"/>
-            <DailyCollectionLink kind="premium"/>
-            <div style={{display:"flex",gap:12,alignItems:"flex-start",flexWrap:"wrap",marginBottom:4}}>
-              <div style={{flex:1,minWidth:200}}><SearchBar value={search} onChange={setSearch} color={C.orange}/></div>
-            </div>
+            <FundListToolbar search={<SearchBar value={search} onChange={setSearch} color={C.accent}/>} onSettings={()=>setColumnSettings(true)}/>
             {datasets.etfs.status===DATASET_STATE.LOADING?<SkeletonTable rows={8} cols={8}/>:<><DataTable columns={etfColsF} data={sortData(filterData(etfsM,false),"etf")} sortKey={sortKey} sortDir={sortDir} onSort={handleSort}/>{filterData(etfsM,false).length===0&&<EmptyResult query={search}/>}</>}
             <Card style={{marginTop:24,padding:"24px 26px"}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:4}}>
@@ -5081,6 +3412,7 @@ function MainApp() {
         onRemove={code=>setCompareList(p=>p.filter(f=>f.code!==code))}
         onClear={()=>setCompareList([])}
       />
+      {columnSettings&&<Dialog title="列表显示字段" className="pm-columns-dialog" onClose={()=>setColumnSettings(false)}><p>默认展示全部字段；调整仅影响当前列表显示。</p><div className="pm-columns-grid">{(activeTab==='active'?activeCols:activeTab==='etf'?etfCols:passiveCols).filter(col=>col.key!=='_act').map(col=><label key={col.key}><input type="checkbox" checked={!hiddenColumns.includes(col.key)} disabled={['code','name'].includes(col.key)} onChange={()=>setHiddenColumns(previous=>previous.includes(col.key)?previous.filter(key=>key!==col.key):[...previous,col.key])}/>{col.label}</label>)}</div><button className="pm-button" onClick={()=>setHiddenColumns([])}>恢复全部字段</button></Dialog>}
       {showCompare&&compareList.length>=2&&(
         <CompareModal list={compareList} onClose={()=>setShowCompare(false)}/>
       )}
@@ -5089,13 +3421,15 @@ function MainApp() {
         <BackToTop visible={showBackToTop} offset={compareList.length>0?84:32}/>
       )}
 
+      {previewProduct&&<Suspense fallback={null}><ProductPreview type={previewProduct.type} code={previewProduct.code} onClose={()=>setPreviewProduct(null)}/></Suspense>}
+
       {/* ── Footer ── */}
-      <footer style={{background:"#fff",borderTop:`1px solid ${C.border}`}}>
+      <footer className="wt-retired-footer" style={{background:"#fff",borderTop:`1px solid ${C.border}`}}>
         <div style={{maxWidth:1440,margin:"0 auto",padding:isMobile?"32px 16px 24px":"56px 40px 48px",display:"grid",gridTemplateColumns:isMobile?"1fr":"1fr auto auto",gap:isMobile?"32px":"60px 80px"}}>
           <div style={{maxWidth:340}}>
             <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:16}}>
-              <div style={{width:32,height:32,borderRadius:8,background:`linear-gradient(135deg,${C.accent},#5856d6)`,display:"flex",alignItems:"center",justifyContent:"center",fontWeight:900,fontSize:14,color:"#fff"}}>W</div>
-              <span style={{fontSize:19,fontWeight:800,letterSpacing:-0.5,color:C.text}}>Wise<span style={{color:C.accent}}>ETF</span></span>
+              <img src="/wiseticks/brand/wiseticks-icon.svg" width="32" height="32" alt=""/>
+              <span style={{fontSize:19,fontWeight:800,letterSpacing:-0.5,color:C.text}}>WISE<span style={{color:C.accent}}>TICKS</span></span>
             </div>
             <p style={{fontSize:14,color:C.textMuted,lineHeight:1.85,marginBottom:10}}>
               中国投资者的美股ETF与QDII基金追踪平台，覆盖纳斯达克100、标普500被动指数及主动型QDII基金，提供费率对比、溢价监控与申购状态追踪。
@@ -5178,17 +3512,17 @@ function MainApp() {
         ::-webkit-scrollbar-thumb:hover{background:${C.textDim}}
 
         @media(max-width:900px){
-          header nav{flex:1;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-          header nav::-webkit-scrollbar{display:none}
-          header nav button,header nav a{padding:0 11px;font-size:13px}
+          .wt-retired-header nav{flex:1;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+          .wt-retired-header nav::-webkit-scrollbar{display:none}
+          .wt-retired-header nav button,.wt-retired-header nav a{padding:0 11px;font-size:13px}
         }
         @media(max-width:600px){
-          header nav{display:none}
+          .wt-retired-header nav{display:none}
           .hamburger-btn{display:flex !important}
         }
 
         @media(max-width:768px){
-          html,body{overflow-x:hidden;max-width:100vw}
+          html,body{overflow-x:clip;max-width:100vw}
           /* 表格单元格紧凑 */
           .table-row td{padding:9px 10px !important;font-size:12px !important;white-space:nowrap}
           table thead th{padding:9px 10px !important;font-size:10px !important}

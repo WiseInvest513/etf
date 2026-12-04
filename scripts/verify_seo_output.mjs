@@ -5,6 +5,8 @@ import { productRoute } from "../src/product/product-detail-model.js";
 import { CATEGORY_PAGE_META, DECISION_PAGE_META, GUIDE_SEO, HOME_SEO, MAIN_SITE_TUTORIALS, ONCHAIN_SEO, PRIVATE_SEO_PAGES, SITE_ORIGIN, TODAY_PAGE_META } from "../src/seo/seo-content.js";
 import { LEARNING_PAGES } from "../src/learn/learning-seo.js";
 import { LEARNING_ARTICLES, articlePath } from "../src/learn/learning-content.js";
+import { PLATFORM_PAGE_META } from "../src/platform/platform-model.js";
+import { LEGACY_ROUTES } from "../src/navigation/legacy-routes.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -18,6 +20,7 @@ const routes = [
   ...Object.values(TODAY_PAGE_META).map((page) => page.path),
   ...Object.values(DECISION_PAGE_META).map((page) => page.path),
   ...LEARNING_PAGES.map((page) => page.path),
+  ...PLATFORM_PAGE_META.map(page=>page.path),
 ];
 const htmlFile = (route) => route === "/" ? path.join(dist, "index.html") : path.join(dist, route.slice(1), "index.html");
 
@@ -39,7 +42,7 @@ for (const route of routes) {
   const html = await readFile(htmlFile(route), "utf8");
   const title = html.match(/<title>([^<]+)<\/title>/i)?.[1] || "";
   const description = html.match(/<meta name="description" content="([^"]*)"/i)?.[1] || "";
-  if (!title.endsWith("WiseETF")) throw new Error(`SEO title must end with site name: ${route}`);
+  if (!(route === "/" && title === HOME_SEO.title) && !title.endsWith("WiseTicks")) throw new Error(`SEO title must end with site name: ${route}`);
   if (description.length < 35) throw new Error(`SEO description is too short: ${route}`);
   pageTitles.push(title);
 }
@@ -73,6 +76,7 @@ for (const product of catalog.products) {
 
 const sitemap = await readFile(path.join(dist, "sitemap.xml"), "utf8");
 for (const route of routes.filter(route => !LEARNING_PAGES.some(page => page.path === route && page.canonical))) {
+  if (PLATFORM_PAGE_META.some(page=>page.path===route&&page.robots?.includes('noindex'))) continue;
   if (!sitemap.includes(`<loc>${origin}${route}</loc>`)) throw new Error(`Route missing from sitemap: ${route}`);
 }
 if (sitemap.includes("<changefreq>") || sitemap.includes("<priority>")) throw new Error("Sitemap contains ignored priority hints");
@@ -125,6 +129,12 @@ for (const page of PRIVATE_SEO_PAGES) {
 }
 
 const notFound = await readFile(path.join(dist, "404.html"), "utf8");
+for(const {source,destination} of LEGACY_ROUTES){
+  const html=await readFile(htmlFile(source),'utf8');
+  if(!html.includes('content="noindex,follow"'))throw new Error(`Retired route must be noindex: ${source}`);
+  if(!html.includes(`href="${origin}${destination.split('?')[0]}"`))throw new Error(`Retired route canonical: ${source}`);
+  if(sitemap.includes(`<loc>${origin}${source}</loc>`))throw new Error(`Retired route remains in sitemap: ${source}`);
+}
 if (!notFound.includes('content="noindex,follow"')) throw new Error("Missing 404 noindex");
 if (!notFound.includes("<h1>页面不存在</h1>")) throw new Error("Missing 404 heading");
 

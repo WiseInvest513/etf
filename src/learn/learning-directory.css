@@ -1,0 +1,62 @@
+/* Only the live learning directory and article destination pages; shared shell is unchanged. */
+.wt-platform .etf-learning {min-height:0;font-family:inherit;color:var(--wt-ui-text)}
+.wt-platform .etf-learning .learn-container {width:calc(100% - 160px);max-width:1440px;padding-left:0;padding-right:0}
+.wt-platform .etf-learning .learn-breadcrumb {padding-top:12px;align-items:center;font-size:14px;min-height:44px}
+.wt-platform .etf-learning .learn-breadcrumb a {display:inline-flex;align-items:center;min-height:44px}
+.wt-platform .etf-learning .learn-intro {display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:4px 0 16px}
+.wt-platform .etf-learning .learn-intro h1 {font-size:24px;line-height:1.4;margin:0 0 4px;font-weight:650}
+.wt-platform .etf-learning .learn-intro p {font-size:14px;line-height:1.5;color:var(--wt-ui-muted)}
+.wt-platform .etf-learning .learn-text-link {font-size:14px;min-height:44px;white-space:normal;font-weight:500}
+.wt-platform .etf-learning .learn-catalog-toolbar {display:flex;align-items:center;gap:16px;margin-bottom:10px;flex-wrap:wrap}
+.wt-platform .etf-learning .learn-catalog-toolbar .learn-filters {flex:1}
+.wt-platform .etf-learning .learn-section-heading {margin-bottom:0;gap:8px;align-items:baseline;flex-direction:row;flex-wrap:wrap}
+.wt-platform .etf-learning .learn-section-heading h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wt-platform .etf-learning .learn-section-heading p {font-size:14px}
+.wt-platform .etf-learning .learn-category-filters button {min-height:44px;font-size:16px;font-weight:500;padding:7px 14px;border-radius:var(--wt-control-radius)}
+.wt-platform .etf-learning .learn-search {min-height:44px;padding:8px 12px;border-radius:var(--wt-control-radius)}
+.wt-platform .etf-learning .learn-search input {font-size:16px}
+.wt-platform .etf-learning .learn-results:empty {display:none}
+.wt-platform .etf-learning .learn-results {font-size:14px;min-height:0;padding:8px 0}
+.wt-platform .etf-learning .learn-article-list {gap:8px;margin:0}
+.wt-platform .etf-learning .learn-article-row {grid-template-columns:28px 108px minmax(0,1fr) 28px;gap:16px;padding:12px 18px;min-height:0;border-radius:var(--wt-control-radius);border-left-width:1px;box-shadow:0 2px 5px #17223803}
+.wt-platform .etf-learning .learn-article-row:hover {transform:none;background:#f5f8ff;box-shadow:0 2px 8px #17223808}
+.wt-platform .etf-learning .learn-row-number {width:28px;height:28px;font-size:14px;border-radius:7px}
+.wt-platform .etf-learning .learn-row-copy h3 {font-size:18px;line-height:1.45;margin:0 0 3px;font-weight:600}
+.wt-platform .etf-learning .learn-row-excerpt {display:block;font-size:14px;line-height:1.5;overflow:visible}
+.wt-platform .etf-learning .learn-row-meta {margin-top:4px;font-size:14px;line-height:1.5;gap:6px 12px}
+.wt-platform .etf-learning .learn-row-category {padding:0 6px;font-weight:500}
+.wt-platform .etf-learning .learn-row-action {width:28px;height:28px;border:0;background:none}
+.wt-platform .etf-learning .learn-cover-placeholder {font-size:14px;gap:3px}
+.wt-platform .etf-learning .learn-cover-placeholder svg {width:22px;height:22px}
+.wt-platform .etf-learning .learn-plan-note {font-size:14px;line-height:1.5;margin-top:12px!important}
+.wt-platform .etf-learning .learn-book {padding:18px 20px;margin:20px 0;gap:20px;border-radius:var(--wt-panel-radius)}
+.wt-platform .etf-learning .learn-book h2 {font-size:18px;margin:0 0 4px}.wt-platform .etf-learning .learn-book .learn-eyebrow {display:none}
+.wt-platform .etf-learning .learn-book p {font-size:14px;line-height:1.6;max-width:800px}
+.wt-platform .etf-learning .learn-book .learn-text-link {flex-shrink:0}
+.wt-platform .etf-learning .learn-catalog {margin-bottom:20px}
+.wt-platform .etf-learning .learn-not-found {padding-top:28px;padding-bottom:36px;max-width:800px}
+.wt-platform .etf-learning .learn-not-found h1 {font-size:24px;line-height:1.5;margin:6px 0 12px}
+.wt-platform .etf-learning .learn-not-found p {font-size:16px;line-height:1.65;margin:12px 0}
+.wt-platform .etf-learning .learn-not-found p:last-child a {display:inline-flex;align-items:center;min-height:44px}
+.wt-platform .etf-learning .learn-not-found .learn-eyebrow {font-size:14px}
+.wt-platform .etf-learning .learn-button {font-size:16px;min-height:44px;padding:8px 16px;border-radius:var(--wt-control-radius)}
+@media(max-width:1200px) {
+ .wt-platform .etf-learning .learn-container {width:calc(100% - 64px)}
+}
+@media(max-width:760px) {
+ .wt-platform .etf-learning .learn-container {width:calc(100% - 24px)}
+ .wt-platform .etf-learning .learn-intro {gap:4px;padding-bottom:12px}.wt-platform .etf-learning .learn-intro h1 {font-size:22px}
+ .wt-platform .etf-learning .learn-catalog-toolbar {gap:8px;display:block}.wt-platform .etf-learning .learn-section-heading {margin-bottom:8px}
+ .wt-platform .etf-learning .learn-filters {gap:8px;flex-direction:column;align-items:stretch}.wt-platform .etf-learning .learn-search {width:100%}
+ .wt-platform .etf-learning .learn-category-filters {gap:6px}.wt-platform .etf-learning .learn-category-filters button {flex:1;padding:7px 10px}
+ .wt-platform .etf-learning .learn-article-row {grid-template-columns:28px minmax(0,1fr) 24px;gap:6px 10px;padding:12px}
+ .wt-platform .etf-learning .learn-row-number {grid-column:1;grid-row:1;align-self:center}
+ .wt-platform .etf-learning .learn-row-cover {width:74px;grid-column:1/3;grid-row:2/4;align-self:start;margin-top:2px}
+ .wt-platform .etf-learning .learn-row-copy {display:contents}
+ .wt-platform .etf-learning .learn-row-copy h3 {grid-column:2;grid-row:1;font-size:16px;line-height:1.5;margin:0}
+ .wt-platform .etf-learning .learn-row-excerpt {grid-column:1/-1;grid-row:2;padding-left:84px;font-size:14px;line-height:1.5;align-self:start}
+ .wt-platform .etf-learning .learn-row-meta {grid-column:1/-1;grid-row:3;padding-left:84px;font-size:14px;margin:0;gap:4px 8px}
+ .wt-platform .etf-learning .learn-row-action,.wt-platform .etf-learning .learn-row-spacer {grid-column:3;grid-row:1}
+ .wt-platform .etf-learning .learn-book {padding:16px;gap:4px;align-items:flex-start;flex-direction:column}
+ .wt-platform .etf-learning .learn-not-found {padding-top:20px;padding-bottom:24px}.wt-platform .etf-learning .learn-not-found h1 {font-size:22px}
+}

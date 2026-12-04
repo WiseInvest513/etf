@@ -4,11 +4,12 @@ import path from "node:path";
 import { LEARNING_PAGES } from "../src/learn/learning-seo.js";
 import { formatAsOf, formatLastmod } from "../src/seo/daily-snapshot.js";
 import { SITE_ORIGIN } from "../src/seo/seo-content.js";
+import { PLATFORM_PAGE_META } from "../src/platform/platform-model.js";
 import { loadDailySnapshot } from "./load-daily-snapshot.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const origin = SITE_ORIGIN;
-const corePaths = ["/", "/guide", "/nasdaq", "/sp500", "/etf", "/active", "/onchain", "/chooser", "/today/qdii-limits", "/today/etf-premium"];
+const corePaths = ["/", "/guide", "/nasdaq", "/sp500", "/etf", "/active", "/onchain"];
 const escapeXml = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
 
 function productLastmod(product, snapshot, fallback) {
@@ -32,6 +33,7 @@ export function buildSitemapXml({ catalog, snapshot }) {
   };
   const entries = [
     ...corePaths.map((route) => ({ route, lastmod: lastmodFor(route) })),
+    ...PLATFORM_PAGE_META.filter(page=>!page.robots?.includes('noindex')).map(page=>({route:page.path,lastmod:null})),
     ...LEARNING_PAGES.filter((page) => !page.canonical).map((page) => ({ route: page.path, lastmod: page.updatedAt || catalogAsOf })),
     ...catalog.products.map((product) => ({
       route: `/${product.product_type === "etf" ? "etf" : "fund"}/${product.code}`,

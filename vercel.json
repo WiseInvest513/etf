@@ -6,6 +6,30 @@
   },
   "rewrites": [
     {
+      "source": "/etf/encyclopedia",
+      "destination": "/etf/encyclopedia/index.html"
+    },
+    {
+      "source": "/crypto",
+      "destination": "/crypto/index.html"
+    },
+    {
+      "source": "/indices",
+      "destination": "/indices/index.html"
+    },
+    {
+      "source": "/stocks",
+      "destination": "/stocks/index.html"
+    },
+    {
+      "source": "/tools",
+      "destination": "/tools/index.html"
+    },
+    {
+      "source": "/learn",
+      "destination": "/learn/index.html"
+    },
+    {
       "source": "/api/:path*",
       "destination": "/api/index"
     },
@@ -18,24 +42,12 @@
       "destination": "/onchain/index.html"
     },
     {
-      "source": "/chooser",
-      "destination": "/chooser/index.html"
-    },
-    {
       "source": "/login",
       "destination": "/login/index.html"
     },
     {
       "source": "/qdii",
       "destination": "/qdii/index.html"
-    },
-    {
-      "source": "/lazy",
-      "destination": "/lazy/index.html"
-    },
-    {
-      "source": "/export",
-      "destination": "/export/index.html"
     },
     {
       "source": "/watchlist",
@@ -56,14 +68,6 @@
     {
       "source": "/etf/:code",
       "destination": "/etf/:code/index.html"
-    },
-    {
-      "source": "/today/qdii-limits",
-      "destination": "/today/qdii-limits/index.html"
-    },
-    {
-      "source": "/today/etf-premium",
-      "destination": "/today/etf-premium/index.html"
     },
     {
       "source": "/learn/etf",
@@ -92,7 +96,8 @@
   ],
   "functions": {
     "api/index.py": {
-      "maxDuration": 30,
+      "maxDuration": 60,
+      "includeFiles": "{api/*_snapshot.json,catalog/*.json}",
       "memory": 1024
     }
   },
@@ -156,6 +161,16 @@
   ],
   "redirects": [
     {
+      "source": "/stocks-preview",
+      "destination": "/stocks",
+      "permanent": true
+    },
+    {
+      "source": "/stocks/preview",
+      "destination": "/stocks",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -169,6 +184,31 @@
     {
       "source": "/:path+/",
       "destination": "/:path",
+      "permanent": true
+    },
+    {
+      "source": "/today/qdii-limits",
+      "destination": "/tools?view=query&kind=funds",
+      "permanent": true
+    },
+    {
+      "source": "/today/etf-premium",
+      "destination": "/etf?sort=premium&direction=desc",
+      "permanent": true
+    },
+    {
+      "source": "/chooser",
+      "destination": "/tools?view=cost",
+      "permanent": true
+    },
+    {
+      "source": "/lazy",
+      "destination": "/learn/etf",
+      "permanent": true
+    },
+    {
+      "source": "/export",
+      "destination": "/tools?view=query&kind=funds",
       "permanent": true
     }
   ]

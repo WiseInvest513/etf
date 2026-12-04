@@ -50,7 +50,7 @@ export function mergeProductData(product, liveRow) {
 }
 
 export function buildProductDescription(product, row = product) {
-  if (!product) return "WiseETF 美股 ETF 与 QDII 基金数据";
+  if (!product) return "WiseTicks 美股 ETF 与 QDII 基金数据";
   const label = categoryLabel(product);
   const details = [];
   if (row?.tracking_index) details.push(`跟踪${row.tracking_index}`);

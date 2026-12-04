@@ -2,7 +2,7 @@
   "$schema": "./products.schema.json",
   "schema_version": 1,
   "catalog_version": "1.1.0",
-  "metadata_as_of": "2026-08-20",
+  "metadata_as_of": "2026-11-25",
   "source": [
     "api/index.py",
     "src/App.jsx",
@@ -56,7 +56,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 15.65,
-        "scale": 50.96,
+        "scale": 55.44,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "100元",
@@ -66,11 +66,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "src/App.jsx:FALLBACK"
       ]
@@ -90,7 +90,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 14.36,
-        "scale": 59.97,
+        "scale": 60.73,
         "fee": 1.0,
         "track_error": 1.03,
         "daily_limit": "100元",
@@ -100,12 +100,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -124,7 +124,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 18.7,
-        "scale": 26.29,
+        "scale": 26.15,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "5000元",
@@ -134,11 +134,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -157,7 +157,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 20.88,
-        "scale": 40.69,
+        "scale": 33.18,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "1000元",
@@ -167,11 +167,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -190,7 +190,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 28.53,
-        "scale": 5.24,
+        "scale": 5.55,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "10000元",
@@ -200,11 +200,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -223,7 +223,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 15.49,
-        "scale": 203.24,
+        "scale": 97.51,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "5000元",
@@ -233,11 +233,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -258,7 +258,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 11.28,
-        "scale": 4.08,
+        "scale": 3.83,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "1000元",
@@ -268,11 +268,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -293,7 +293,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 10.18,
-        "scale": 4.08,
+        "scale": 3.83,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "1000元",
@@ -303,11 +303,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -326,7 +326,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 26.71,
-        "scale": 89.61,
+        "scale": 90.36,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "100元",
@@ -336,11 +336,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -359,7 +359,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 22.49,
-        "scale": 49.69,
+        "scale": 47.15,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "暂停申购",
@@ -369,11 +369,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -394,7 +394,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 12.83,
-        "scale": 43.16,
+        "scale": 46.51,
         "fee": 0.8,
         "track_error": null,
         "daily_limit": "暂停申购",
@@ -404,11 +404,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -427,7 +427,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 21.25,
-        "scale": 39.05,
+        "scale": 26.34,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "5000元",
@@ -437,11 +437,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -460,7 +460,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 83.95,
-        "scale": 194.56,
+        "scale": 96.44,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "20元",
@@ -470,11 +470,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -495,9 +495,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 12.38,
-        "scale": 4.91,
+        "scale": 4.9,
         "fee": 0.8,
-        "track_error": 2.48,
+        "track_error": 2.51,
         "daily_limit": "暂停申购",
         "subscription_status": "suspended",
         "premium": null,
@@ -505,12 +505,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-19",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -531,9 +531,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 16.48,
-        "scale": 23.82,
+        "scale": 22.89,
         "fee": 0.65,
-        "track_error": 1.47,
+        "track_error": 1.58,
         "daily_limit": "暂停申购",
         "subscription_status": "suspended",
         "premium": null,
@@ -541,12 +541,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-19",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -567,9 +567,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 15.83,
-        "scale": 141.79,
+        "scale": 154.6,
         "fee": 0.65,
-        "track_error": 1.45,
+        "track_error": 1.49,
         "daily_limit": "200元",
         "subscription_status": "open",
         "premium": null,
@@ -577,12 +577,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -603,9 +603,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 15.13,
-        "scale": 37.41,
+        "scale": 35.52,
         "fee": 0.6,
-        "track_error": 1.52,
+        "track_error": 1.6,
         "daily_limit": "暂停申购",
         "subscription_status": "suspended",
         "premium": null,
@@ -613,12 +613,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-19",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -637,7 +637,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 50.57,
-        "scale": 58.26,
+        "scale": 38.49,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "不限额",
@@ -647,11 +647,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "src/App.jsx:FALLBACK"
       ]
@@ -671,7 +671,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 24.27,
-        "scale": 69.76,
+        "scale": 79.43,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "100000元",
@@ -681,11 +681,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -706,7 +706,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 23.76,
-        "scale": 69.76,
+        "scale": 79.43,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "100000元",
@@ -716,11 +716,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -739,7 +739,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 34.19,
-        "scale": 19.14,
+        "scale": 7.04,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "10000元",
@@ -749,11 +749,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -774,9 +774,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 12.94,
-        "scale": 1.92,
+        "scale": 1.85,
         "fee": 0.75,
-        "track_error": 1.56,
+        "track_error": 1.26,
         "daily_limit": "暂停申购",
         "subscription_status": "suspended",
         "premium": null,
@@ -784,12 +784,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -810,9 +810,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 20.57,
-        "scale": 49.86,
+        "scale": 57.73,
         "fee": 1.0,
-        "track_error": 2.78,
+        "track_error": 3.1,
         "daily_limit": "暂停申购",
         "subscription_status": "suspended",
         "premium": null,
@@ -820,12 +820,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -846,7 +846,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 26.08,
-        "scale": 3.26,
+        "scale": 3.06,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "10000元",
@@ -856,11 +856,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -881,7 +881,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 25.58,
-        "scale": 3.26,
+        "scale": 3.06,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "10000元",
@@ -891,11 +891,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -916,7 +916,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 17.05,
-        "scale": 103.25,
+        "scale": 125.16,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "5000元",
@@ -926,11 +926,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -951,7 +951,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 16.59,
-        "scale": 103.25,
+        "scale": 125.16,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "5000元",
@@ -961,11 +961,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -986,9 +986,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 13.0,
-        "scale": 71.55,
+        "scale": 79.2,
         "fee": 0.65,
-        "track_error": 1.66,
+        "track_error": 1.61,
         "daily_limit": "100元",
         "subscription_status": "open",
         "premium": null,
@@ -996,12 +996,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1022,7 +1022,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 53.99,
-        "scale": 69.38,
+        "scale": 71.79,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "100元",
@@ -1032,11 +1032,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1057,7 +1057,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 53.08,
-        "scale": 69.38,
+        "scale": 71.79,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "100元",
@@ -1067,11 +1067,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1092,7 +1092,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 29.51,
-        "scale": 44.79,
+        "scale": 48.72,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "100元",
@@ -1102,11 +1102,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1127,9 +1127,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 16.49,
-        "scale": 61.8,
+        "scale": 65.76,
         "fee": 0.6,
-        "track_error": 1.48,
+        "track_error": 1.57,
         "daily_limit": "暂停申购",
         "subscription_status": "suspended",
         "premium": null,
@@ -1137,12 +1137,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1163,9 +1163,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 10.23,
-        "scale": 4.85,
+        "scale": 4.92,
         "fee": 0.75,
-        "track_error": 2.24,
+        "track_error": 2.22,
         "daily_limit": "暂停申购",
         "subscription_status": "suspended",
         "premium": null,
@@ -1173,12 +1173,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-19",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1199,7 +1199,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 88.43,
-        "scale": 2.91,
+        "scale": 2.67,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "不限额",
@@ -1209,11 +1209,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1234,7 +1234,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 87.73,
-        "scale": 2.91,
+        "scale": 2.67,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "不限额",
@@ -1244,11 +1244,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1269,7 +1269,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 14.23,
-        "scale": 31.29,
+        "scale": 36.86,
         "fee": 0.65,
         "track_error": 1.73,
         "daily_limit": "100元",
@@ -1279,12 +1279,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1305,9 +1305,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 16.85,
-        "scale": 40.78,
+        "scale": 43.41,
         "fee": 0.6,
-        "track_error": 2.35,
+        "track_error": 2.38,
         "daily_limit": "100元",
         "subscription_status": "open",
         "premium": null,
@@ -1315,12 +1315,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1341,9 +1341,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 16.04,
-        "scale": 13.97,
+        "scale": 21.83,
         "fee": 0.65,
-        "track_error": 2.1,
+        "track_error": 2.27,
         "daily_limit": "50元",
         "subscription_status": "open",
         "premium": null,
@@ -1351,12 +1351,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1377,9 +1377,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 13.55,
-        "scale": 15.15,
+        "scale": 14.77,
         "fee": 0.65,
-        "track_error": 1.59,
+        "track_error": 1.68,
         "daily_limit": "10元",
         "subscription_status": "open",
         "premium": null,
@@ -1387,12 +1387,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1413,9 +1413,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 15.83,
-        "scale": 36.96,
+        "scale": 37.69,
         "fee": 0.65,
-        "track_error": 1.75,
+        "track_error": 1.99,
         "daily_limit": "100元",
         "subscription_status": "open",
         "premium": null,
@@ -1423,12 +1423,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1449,9 +1449,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 16.42,
-        "scale": 14.68,
+        "scale": 19.98,
         "fee": 0.65,
-        "track_error": 1.66,
+        "track_error": 1.83,
         "daily_limit": "100元",
         "subscription_status": "open",
         "premium": null,
@@ -1459,12 +1459,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1485,7 +1485,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 42.95,
-        "scale": 184.36,
+        "scale": 103.29,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "不限额",
@@ -1495,11 +1495,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1520,9 +1520,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 14.15,
-        "scale": 71.58,
+        "scale": 78.53,
         "fee": 0.8,
-        "track_error": 1.03,
+        "track_error": 0.98,
         "daily_limit": "10元",
         "subscription_status": "open",
         "premium": null,
@@ -1530,12 +1530,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1556,7 +1556,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 13.47,
-        "scale": 100.57,
+        "scale": 100.33,
         "fee": 0.8,
         "track_error": 1.27,
         "daily_limit": "暂停申购",
@@ -1566,12 +1566,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-19",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1592,9 +1592,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 5.27,
-        "scale": 9.4,
+        "scale": 11.64,
         "fee": 1.2,
-        "track_error": 1.45,
+        "track_error": 1.49,
         "daily_limit": "50元",
         "subscription_status": "open",
         "premium": null,
@@ -1602,12 +1602,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1628,7 +1628,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 43.04,
-        "scale": 184.36,
+        "scale": 103.29,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "不限额",
@@ -1638,11 +1638,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -1661,9 +1661,9 @@
       "tracking_index": "纳斯达克100",
       "static_snapshot": {
         "annual_return_2025": 17.14,
-        "scale": 124.11,
+        "scale": 133.68,
         "fee": 0.61,
-        "track_error": 1.07,
+        "track_error": 1.0,
         "daily_limit": null,
         "subscription_status": null,
         "premium": 3.52,
@@ -1671,12 +1671,12 @@
         "change_pct": 0.0,
         "market_price": 1.753,
         "nav": 1.6939,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-19",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_ETFS",
         "src/App.jsx:FALLBACK"
@@ -1695,9 +1695,9 @@
       "tracking_index": "纳斯达克科技市值加权",
       "static_snapshot": {
         "annual_return_2025": 27.55,
-        "scale": 151.28,
+        "scale": 160.83,
         "fee": 1.0,
-        "track_error": 1.4,
+        "track_error": 1.36,
         "daily_limit": null,
         "subscription_status": null,
         "premium": 16.9,
@@ -1705,12 +1705,12 @@
         "change_pct": 0.0,
         "market_price": 1.962,
         "nav": 1.678,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_ETFS",
         "src/App.jsx:FALLBACK"
@@ -1729,9 +1729,9 @@
       "tracking_index": "纳斯达克100",
       "static_snapshot": {
         "annual_return_2025": 16.5,
-        "scale": 73.84,
+        "scale": 82.47,
         "fee": 1.01,
-        "track_error": 1.04,
+        "track_error": 1.02,
         "daily_limit": null,
         "subscription_status": null,
         "premium": 3.52,
@@ -1739,12 +1739,12 @@
         "change_pct": 0.0,
         "market_price": 1.566,
         "nav": 1.5136,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_ETFS",
         "src/App.jsx:FALLBACK"
@@ -1763,9 +1763,9 @@
       "tracking_index": "标普500",
       "static_snapshot": {
         "annual_return_2025": 13.74,
-        "scale": 8.44,
+        "scale": 9.78,
         "fee": 0.75,
-        "track_error": 1.07,
+        "track_error": 1.01,
         "daily_limit": null,
         "subscription_status": null,
         "premium": 4.63,
@@ -1773,12 +1773,12 @@
         "change_pct": 0.0,
         "market_price": 1.735,
         "nav": 1.6582,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_ETFS",
         "src/App.jsx:FALLBACK"
@@ -1797,9 +1797,9 @@
       "tracking_index": "纳斯达克100",
       "static_snapshot": {
         "annual_return_2025": 16.28,
-        "scale": 113.0,
+        "scale": 118.08,
         "fee": 0.8,
-        "track_error": 1.09,
+        "track_error": 1.03,
         "daily_limit": null,
         "subscription_status": null,
         "premium": 3.27,
@@ -1807,12 +1807,12 @@
         "change_pct": 0.0,
         "market_price": 1.907,
         "nav": 1.8467,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_ETFS",
         "src/App.jsx:FALLBACK"
@@ -1831,9 +1831,9 @@
       "tracking_index": "纳斯达克100",
       "static_snapshot": {
         "annual_return_2025": 17.42,
-        "scale": 99.36,
+        "scale": 102.74,
         "fee": 0.65,
-        "track_error": 1.13,
+        "track_error": 1.06,
         "daily_limit": null,
         "subscription_status": null,
         "premium": 3.62,
@@ -1841,12 +1841,12 @@
         "change_pct": 0.0,
         "market_price": 1.815,
         "nav": 1.7516,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_ETFS",
         "src/App.jsx:FALLBACK"
@@ -1865,9 +1865,9 @@
       "tracking_index": "纳斯达克100",
       "static_snapshot": {
         "annual_return_2025": 17.24,
-        "scale": 49.1,
+        "scale": 57.74,
         "fee": 0.66,
-        "track_error": 1.09,
+        "track_error": 1.02,
         "daily_limit": null,
         "subscription_status": null,
         "premium": 3.52,
@@ -1875,12 +1875,12 @@
         "change_pct": 0.0,
         "market_price": 2.039,
         "nav": 1.9707,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_ETFS",
         "src/App.jsx:FALLBACK"
@@ -1899,9 +1899,9 @@
       "tracking_index": "纳斯达克100",
       "static_snapshot": {
         "annual_return_2025": 17.37,
-        "scale": 50.11,
+        "scale": 57.05,
         "fee": 0.63,
-        "track_error": 1.05,
+        "track_error": 0.99,
         "daily_limit": null,
         "subscription_status": null,
         "premium": 3.79,
@@ -1909,12 +1909,12 @@
         "change_pct": 0.0,
         "market_price": 1.742,
         "nav": 1.6784,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-19",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_ETFS",
         "src/App.jsx:FALLBACK"
@@ -1933,9 +1933,9 @@
       "tracking_index": "纳斯达克100",
       "static_snapshot": {
         "annual_return_2025": 16.41,
-        "scale": 346.82,
+        "scale": 350.53,
         "fee": 1.0,
-        "track_error": 1.06,
+        "track_error": 1.01,
         "daily_limit": null,
         "subscription_status": null,
         "premium": 4.35,
@@ -1943,12 +1943,12 @@
         "change_pct": 0.0,
         "market_price": 1.276,
         "nav": 1.2228,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_ETFS",
         "src/App.jsx:FALLBACK"
@@ -1967,9 +1967,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 9.77,
-        "scale": 21.77,
+        "scale": 28.82,
         "fee": 1.0,
-        "track_error": 1.17,
+        "track_error": 1.11,
         "daily_limit": "暂停申购",
         "subscription_status": "suspended",
         "premium": null,
@@ -1977,12 +1977,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -2003,9 +2003,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 13.0,
-        "scale": 16.67,
+        "scale": 16.41,
         "fee": 1.0,
-        "track_error": 1.22,
+        "track_error": 1.23,
         "daily_limit": "暂停申购",
         "subscription_status": "suspended",
         "premium": null,
@@ -2013,12 +2013,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-19",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -2037,7 +2037,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 18.86,
-        "scale": 42.68,
+        "scale": 44.51,
         "fee": 1.0,
         "track_error": null,
         "daily_limit": "暂停申购",
@@ -2047,11 +2047,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -2072,9 +2072,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 15.29,
-        "scale": 19.63,
+        "scale": 19.06,
         "fee": 0.6,
-        "track_error": 1.46,
+        "track_error": 1.55,
         "daily_limit": "暂停申购",
         "subscription_status": "suspended",
         "premium": null,
@@ -2082,12 +2082,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-19",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -2106,7 +2106,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 16.55,
-        "scale": 267.3,
+        "scale": 230.23,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "2000元",
@@ -2116,11 +2116,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -2141,9 +2141,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 14.81,
-        "scale": 208.63,
+        "scale": 212.04,
         "fee": 1.0,
-        "track_error": 1.06,
+        "track_error": 1.01,
         "daily_limit": "10元",
         "subscription_status": "open",
         "premium": null,
@@ -2151,12 +2151,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -2175,7 +2175,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 47.49,
-        "scale": 34.8,
+        "scale": 36.69,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "200元",
@@ -2185,11 +2185,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -2210,7 +2210,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 30.06,
-        "scale": 44.79,
+        "scale": 48.72,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "100元",
@@ -2220,11 +2220,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -2243,7 +2243,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 23.92,
-        "scale": 24.21,
+        "scale": 18.4,
         "fee": 1.2,
         "track_error": null,
         "daily_limit": "2000元",
@@ -2253,11 +2253,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "src/App.jsx:FALLBACK"
       ]
@@ -2275,9 +2275,9 @@
       "tracking_index": "纳斯达克100",
       "static_snapshot": {
         "annual_return_2025": 16.99,
-        "scale": 194.68,
+        "scale": 197.66,
         "fee": 0.8,
-        "track_error": 1.07,
+        "track_error": 0.99,
         "daily_limit": null,
         "subscription_status": null,
         "premium": 4.94,
@@ -2285,12 +2285,12 @@
         "change_pct": 0.0,
         "market_price": 1.708,
         "nav": 1.6276,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_ETFS",
         "src/App.jsx:FALLBACK"
@@ -2309,9 +2309,9 @@
       "tracking_index": "纳斯达克100",
       "static_snapshot": {
         "annual_return_2025": 16.6,
-        "scale": 50.98,
+        "scale": 52.06,
         "fee": 1.0,
-        "track_error": 1.07,
+        "track_error": 1.02,
         "daily_limit": null,
         "subscription_status": null,
         "premium": 3.32,
@@ -2319,12 +2319,12 @@
         "change_pct": 0.0,
         "market_price": 1.933,
         "nav": 1.871,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_ETFS",
         "src/App.jsx:FALLBACK"
@@ -2343,9 +2343,9 @@
       "tracking_index": "纳斯达克100",
       "static_snapshot": {
         "annual_return_2025": 14.72,
-        "scale": 132.88,
+        "scale": 139.14,
         "fee": 0.8,
-        "track_error": 2.26,
+        "track_error": 2.18,
         "daily_limit": null,
         "subscription_status": null,
         "premium": 3.73,
@@ -2353,12 +2353,12 @@
         "change_pct": 0.0,
         "market_price": 2.106,
         "nav": 2.0302,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-19",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_ETFS",
         "src/App.jsx:FALLBACK"
@@ -2377,9 +2377,9 @@
       "tracking_index": "纳斯达克100",
       "static_snapshot": {
         "annual_return_2025": 17.12,
-        "scale": 42.5,
+        "scale": 50.48,
         "fee": 0.69,
-        "track_error": 1.1,
+        "track_error": 1.05,
         "daily_limit": null,
         "subscription_status": null,
         "premium": 3.52,
@@ -2387,12 +2387,12 @@
         "change_pct": 0.0,
         "market_price": 2.094,
         "nav": 2.0228,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-19",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_ETFS",
         "src/App.jsx:FALLBACK"
@@ -2411,9 +2411,9 @@
       "tracking_index": "标普500",
       "static_snapshot": {
         "annual_return_2025": 13.89,
-        "scale": 239.99,
+        "scale": 251.81,
         "fee": 0.8,
-        "track_error": 1.14,
+        "track_error": 1.08,
         "daily_limit": null,
         "subscription_status": null,
         "premium": 4.54,
@@ -2421,12 +2421,12 @@
         "change_pct": 0.0,
         "market_price": 2.209,
         "nav": 2.1132,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_ETFS",
         "src/App.jsx:FALLBACK"
@@ -2445,9 +2445,9 @@
       "tracking_index": "标普500",
       "static_snapshot": {
         "annual_return_2025": 13.82,
-        "scale": 76.94,
+        "scale": 87.11,
         "fee": 0.75,
-        "track_error": 1.1,
+        "track_error": 1.03,
         "daily_limit": null,
         "subscription_status": null,
         "premium": 3.06,
@@ -2455,12 +2455,12 @@
         "change_pct": 0.0,
         "market_price": 1.661,
         "nav": 1.6117,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_ETFS",
         "src/App.jsx:FALLBACK"
@@ -2479,9 +2479,9 @@
       "tracking_index": "纳斯达克100",
       "static_snapshot": {
         "annual_return_2025": 17.41,
-        "scale": 24.71,
+        "scale": 28.9,
         "fee": 0.63,
-        "track_error": 1.05,
+        "track_error": 0.98,
         "daily_limit": null,
         "subscription_status": null,
         "premium": 3.39,
@@ -2489,12 +2489,12 @@
         "change_pct": 0.0,
         "market_price": 1.776,
         "nav": 1.7178,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-19",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_ETFS",
         "src/App.jsx:FALLBACK"
@@ -2515,9 +2515,9 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 14.77,
-        "scale": 35.16,
+        "scale": 68.51,
         "fee": 1.0,
-        "track_error": 2.26,
+        "track_error": 2.32,
         "daily_limit": "100元",
         "subscription_status": "open",
         "premium": null,
@@ -2525,12 +2525,12 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "track_error_as_of": "2026-08-18",
-        "metadata_fetched_at": "2026-08-20"
+        "track_error_as_of": "2026-11-23",
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"
@@ -2549,7 +2549,7 @@
       "tracking_index": null,
       "static_snapshot": {
         "annual_return_2025": 40.83,
-        "scale": 75.9,
+        "scale": 118.44,
         "fee": 1.4,
         "track_error": null,
         "daily_limit": "20元",
@@ -2559,11 +2559,11 @@
         "change_pct": null,
         "market_price": null,
         "nav": null,
-        "scale_as_of": "2026-06-30",
+        "scale_as_of": "2026-09-30",
         "annual_return_2025_as_of": "2025-12-31",
-        "metadata_fetched_at": "2026-08-20"
+        "metadata_fetched_at": "2026-11-25"
       },
-      "metadata_as_of": "2026-06-30",
+      "metadata_as_of": "2026-09-30",
       "source": [
         "api/index.py:STATIC_FUNDS",
         "src/App.jsx:FALLBACK"

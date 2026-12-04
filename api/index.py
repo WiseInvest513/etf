@@ -14,7 +14,7 @@ CRON_SECRET。
 """
 
 import json, os, re, logging, time, xml.etree.ElementTree as ET
-import hmac, secrets
+import hmac, secrets, hashlib
 from threading import BoundedSemaphore, Lock, local
 
 # 加载 .env.local（本地开发环境）
@@ -50,6 +50,18 @@ from api.auth_sso import (
     oauth_cookie_name,
     oauth_flow_secret,
 )
+from api.crypto_feed import CryptoFeed, create_crypto_router
+from api.crypto_history import CryptoHistory, create_crypto_history_router
+from api.fund_risk import FundRisk, create_risk_router
+from api.product_metadata import ProductMetadata
+from api.local_qdii import read_local_qdii
+from api.stock_quotes import local_quote_payload, public_quotes, requested_symbols
+from api.index_reference import IndexReferences, create_reference_router
+from api.index_history import IndexHistory, create_history_router
+from api.market_charts import MarketCharts, create_chart_router
+from api.us_market_session import create_session_router
+from api.job_monitor import JobRuns
+from api.storage_client import bounded_redis
 
 from api.wise_etf import (
     append_subscription_history,
@@ -90,7 +102,7 @@ def _get_redis() -> Optional[Redis]:
         token = os.environ.get("KV3_KV_REST_API_TOKEN") or os.environ.get("KV_REST_API_TOKEN")
         if url and token:
             try:
-                _redis = Redis(url=url, token=token)
+                _redis = bounded_redis(url,token)
             except Exception as e:
                 logger.warning(f"[redis] init failed: {e}")
     return _redis
@@ -479,6 +491,8 @@ _catalog_runtime = _load_product_catalog()
 if _catalog_runtime:
     STATIC_FUNDS, STATIC_ETFS = _catalog_runtime
 
+_product_metadata = ProductMetadata(os.path.join(os.path.dirname(os.path.dirname(__file__)), "catalog", "products.v1.json"))
+
 # 汇率/指数月度静态数据（Yahoo Finance 被墙时的兜底，来源：Wind / Bloomberg 公开数据）
 STATIC_FX_HISTORY = [
     {"month":"2015-01","usdcny":6.2078,"ndx_close":4100, "spx_close":2028},
@@ -525,6 +539,39 @@ YF_HEADERS = {
 # Yahoo Finance 2024 起强制要求 cookie+crumb，不带则返回 429
 _YF_CRUMB: dict = {"crumb": None, "cookies": None, "ts": 0.0}
 _YF_CRUMB_LOCK = Lock()
+_YF_COOLDOWN_UNTIL = 0.0
+
+
+def _yf_cooling_down() -> bool:
+    global _YF_COOLDOWN_UNTIL
+    now = time.time()
+    if _YF_COOLDOWN_UNTIL > now:
+        return True
+    record = _cache_get('wiseticks:provider:yahoo:cooldown') or {}
+    until = record.get('until', 0) if isinstance(record, dict) else 0
+    if isinstance(until, (int, float)) and not isinstance(until, bool) and now < until < now + 86401:
+        _YF_COOLDOWN_UNTIL = until
+        return True
+    return False
+
+
+def _yf_defer(response) -> None:
+    """429 is a rate limit, not a request to obtain another cookie/crumb."""
+    global _YF_COOLDOWN_UNTIL
+    now = time.time()
+    raw = (getattr(response, 'headers', None) or {}).get('Retry-After', '')
+    try:
+        seconds = float(raw)
+        if not 0 < seconds <= 86400:
+            seconds = 60
+    except (TypeError, ValueError, OverflowError):
+        try:
+            seconds = parsedate_to_datetime(raw).timestamp() - now
+        except (TypeError, ValueError, OverflowError):
+            seconds = 60
+    seconds = max(1, min(86400, int(seconds)))
+    _YF_COOLDOWN_UNTIL = max(_YF_COOLDOWN_UNTIL, now + seconds)
+    _cache_set('wiseticks:provider:yahoo:cooldown', {'until': _YF_COOLDOWN_UNTIL}, seconds)
 
 
 def _yf_invalidate_crumb(expected_crumb: Optional[str] = None):
@@ -545,6 +592,8 @@ def _yf_get_crumb(deadline: Optional[float] = None) -> tuple:
     返回 (crumb, cookies)。
     内存缓存 12h；过期后从 Redis 取；再取不到才重新走认证流程。
     """
+    if _yf_cooling_down():
+        return None, {}
     now = time.time()
     if _YF_CRUMB["crumb"] and now - _YF_CRUMB["ts"] < 12 * 3600:
         return _YF_CRUMB["crumb"], _YF_CRUMB["cookies"] or {}
@@ -575,11 +624,14 @@ def _yf_get_crumb(deadline: Optional[float] = None) -> tuple:
             remaining = deadline - time.monotonic() if deadline is not None else 12.0
             if remaining <= 1.0:
                 return None, {}
-            sess.get(
+            cookie_response = sess.get(
                 "https://fc.yahoo.com",
                 headers=YF_HEADERS,
                 timeout=(min(3.0, max(1.0, remaining / 3)), min(6.0, max(1.0, remaining / 2))),
             )
+            if getattr(cookie_response, 'status_code', None) == 429:
+                _yf_defer(cookie_response)
+                return None, {}
             remaining = deadline - time.monotonic() if deadline is not None else 10.0
             if remaining <= 1.0:
                 return None, {}
@@ -588,12 +640,15 @@ def _yf_get_crumb(deadline: Optional[float] = None) -> tuple:
                 headers=YF_HEADERS,
                 timeout=(min(3.0, max(1.0, remaining / 3)), min(6.0, max(1.0, remaining))),
             )
+            if getattr(resp, 'status_code', None) == 429:
+                _yf_defer(resp)
+                return None, {}
             crumb = resp.text.strip() if resp.ok else ""
             if crumb and not crumb.startswith(("{", "<")):
                 cookies = dict(sess.cookies)
                 _YF_CRUMB.update({"crumb": crumb, "cookies": cookies, "ts": now})
                 _cache_set("yf_crumb", {"crumb": crumb, "cookies": cookies}, 12 * 3600)
-                logger.info(f"[yf_crumb] obtained crumb={crumb[:8]}…")
+                logger.info("[yf_crumb] obtained provider credential")
                 return crumb, cookies
         except Exception as e:
             logger.warning(f"[yf_crumb] failed: {e}")
@@ -608,7 +663,11 @@ def _yf_chart(symbol: str, interval: str = "1d", range_: str = "5d") -> Optional
     自动重试一次（crumb 失效时重新获取）。
     """
     for attempt in range(2):
+        if _yf_cooling_down():
+            return None
         crumb, cookies = _yf_get_crumb()
+        if _yf_cooling_down():
+            return None
         params = {"interval": interval, "range": range_}
         if crumb:
             params["crumb"] = crumb
@@ -620,7 +679,10 @@ def _yf_chart(symbol: str, interval: str = "1d", range_: str = "5d") -> Optional
                 cookies=cookies or {},
                 timeout=(4, 10),
             )
-            if resp is not None and resp.status_code in (401, 429) and attempt == 0:
+            if resp is not None and resp.status_code == 429:
+                _yf_defer(resp)
+                return None
+            if resp is not None and resp.status_code == 401 and attempt == 0:
                 # crumb 可能过期，重置后重试
                 _yf_invalidate_crumb(crumb)
                 logger.warning(
@@ -999,7 +1061,7 @@ def _sanitize_fund_subscription_rows(rows: Optional[list]) -> Optional[list]:
                 "daily_status": "partial",
             })
             attach_subscription_channels(row)
-    return sanitized
+    return _product_metadata.enrich(sanitized)
 
 
 def _sanitize_fund_subscription_mapping(data: Optional[dict]) -> Optional[dict]:
@@ -2495,6 +2557,66 @@ wise_auth = WiseAuthService(_get_redis)
 app.include_router(wise_auth.router)
 
 
+def _reserve_crypto_request():
+    """Independent, one-request-per-second EQN gate across API instances."""
+    redis = _get_redis()
+    if redis is None:
+        return not is_production()  # Production requires a cross-instance gate.
+    try:
+        if redis.get("wiseticks:crypto:v1:upstream_cooldown"):
+            return False
+        return bool(redis.set("wiseticks:crypto:v1:upstream_gate", "1", nx=True, ex=1))
+    except Exception:
+        return False  # A cache outage must not create an upstream request storm.
+
+
+def _pause_crypto_requests(seconds):
+    _cache_set("wiseticks:crypto:v1:upstream_cooldown", {"until": time.time() + seconds}, seconds)
+
+
+def _acquire_crypto_refresh(key):
+    redis = _get_redis()
+    if redis is None:
+        return None if is_production() else "local"
+    token = secrets.token_hex(16)
+    try:
+        return token if redis.set(key + ":refresh", token, nx=True, ex=30) else None
+    except Exception:
+        return None
+
+
+def _release_crypto_refresh(key, token):
+    if token == "local":
+        return
+    redis = _get_redis()
+    if redis:
+        try:
+            redis.eval("if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end",
+                       keys=[key + ":refresh"], args=[token])
+        except Exception:
+            pass  # The bounded lease expires even if release cannot reach Redis.
+
+
+crypto_feed = CryptoFeed(read=_cache_get, write=_cache_set, reserve=_reserve_crypto_request, pause=_pause_crypto_requests,
+                         acquire=_acquire_crypto_refresh, release=_release_crypto_refresh)
+app.include_router(create_crypto_router(crypto_feed))
+crypto_history = CryptoHistory(read=_cache_get, write=_cache_set, acquire=_acquire_crypto_refresh, release=_release_crypto_refresh)
+app.include_router(create_crypto_history_router(crypto_history))
+fund_risk = FundRisk(
+    codes={item["code"] for items in STATIC_FUNDS.values() for item in items} | {item["code"] for item in STATIC_ETFS},
+    read=_cache_get, write=_cache_set,
+    acquire=_acquire_crypto_refresh, release=_release_crypto_refresh,
+)
+app.include_router(create_risk_router(fund_risk))
+index_references = IndexReferences(read=_cache_get, write=_cache_set, acquire=_acquire_crypto_refresh, release=_release_crypto_refresh)
+market_charts = MarketCharts(fetch_chart=_yf_chart, read=_cache_get, write=_cache_set, acquire=_acquire_crypto_refresh, release=_release_crypto_refresh)
+app.include_router(create_reference_router(index_references))
+app.include_router(create_chart_router(market_charts))
+app.include_router(create_session_router())
+index_history = IndexHistory(read=_cache_get, write=_cache_set, acquire=_acquire_crypto_refresh, release=_release_crypto_refresh)
+app.include_router(create_history_router(index_history))
+
+
 def _cache_header(response: Response, seconds: int):
     # 不做 CDN 边缘缓存，避免 Vercel Edge 提供过期数据
     # 缓存由函数内部 Redis 层控制，每次请求必须打到 serverless 函数
@@ -2725,6 +2847,7 @@ def get_daily_board(response: Response):
     for category in ("nasdaq_passive", "sp500_passive", "us_active"):
         cached, source = snapshot_for(f"funds_{category}")
         rows, source = _daily_board_fund_rows(category, today, cached, source)
+        rows = _product_metadata.enrich(rows)
         fund_rows.extend(rows)
         fund_sources[category] = source
         fund_sections[category] = {
@@ -2735,6 +2858,7 @@ def get_daily_board(response: Response):
 
     cached_etfs, etf_source = snapshot_for("etfs")
     etf_rows, etf_source = _daily_board_etf_rows(expected_close, cached_etfs, etf_source)
+    etf_rows = _product_metadata.enrich(etf_rows)
     _cache_header(response, 60)
     return {
         "schema_version": "1.0",
@@ -2846,7 +2970,7 @@ def get_funds(category: str, response: Response):
         )
         _cache_header(response, 3600)
         return {
-            "data": reference,
+            "data": _product_metadata.enrich(reference),
             "count": len(reference),
             "source": "lkg" if previous else "refresh_in_progress",
             "status": "stale",
@@ -2885,7 +3009,7 @@ def get_funds(category: str, response: Response):
 
     _cache_header(response, 3600)
     return {
-        "data": results,
+        "data": _product_metadata.enrich(results),
         "count": len(results),
         "source": source,
         "status": _dataset_status(results, source),
@@ -2949,7 +3073,7 @@ def get_etfs(response: Response):
 
     _cache_header(response, 300)
     return {
-        "data": results,
+        "data": _product_metadata.enrich(results),
         "count": len(results),
         "source": source,
         "status": status,
@@ -3299,7 +3423,7 @@ def _require_job_secret(authorization: Optional[str]) -> None:
     if not expected:
         is_explicit_dev = os.environ.get("APP_ENV", "").lower() in {"development", "dev", "local", "test"}
         allow_insecure = os.environ.get("ALLOW_INSECURE_LOCAL_JOBS", "").lower() in {"1", "true", "yes"}
-        if is_explicit_dev or allow_insecure:
+        if not is_production() and (is_explicit_dev or allow_insecure):
             return
         raise HTTPException(status_code=503, detail="CRON_SECRET is not configured")
     supplied = authorization or ""
@@ -3316,6 +3440,10 @@ def _store_snapshot(cache_key: str, data: list, source: str, ttl: int) -> bool:
         _cache_recovery_snapshot(cache_key, data)
     return False
 
+
+
+job_runs = JobRuns(read=lambda key: _cache_get(key), write=lambda *args: _cache_set(*args),
+                   authorize=lambda value: _require_job_secret(value), read_many=lambda keys: _cache_mget(keys))
 
 
 def _subscription_history_key(code: str) -> str:
@@ -3416,9 +3544,9 @@ def _refresh_fund_category(category: str) -> dict:
 
 
 @app.get("/api/cron/funds/{category}")
+@job_runs.track('funds', field='category', choices=('nasdaq_passive','sp500_passive','us_active'))
 def cron_fund_category(category: str, authorization: Optional[str] = Header(default=None)):
     """One category per invocation keeps the Vercel function under 30 seconds."""
-    _require_job_secret(authorization)
     now = _china_now()
     if not _is_fund_subscription_window(now):
         return {
@@ -3503,9 +3631,9 @@ def cron_refresh(authorization: Optional[str] = Header(default=None)):
 
 
 @app.get("/api/cron/etfs")
+@job_runs.track('etfs')
 def cron_etfs(authorization: Optional[str] = Header(default=None)):
     """A 股收盘后更新 ETF 市价、滚动收益、跟踪误差和溢价快照。"""
-    _require_job_secret(authorization)
     now = _china_now()
     if now.weekday() >= 5 or (now.hour, now.minute) < (15, 5):
         raise HTTPException(status_code=409, detail="ETF close snapshot is only published after 15:05 Asia/Shanghai")
@@ -3545,15 +3673,16 @@ def cron_etfs(authorization: Optional[str] = Header(default=None)):
 
 
 @app.get("/api/cron/prem")
+@job_runs.track('premium-history')
 def cron_prem(authorization: Optional[str] = Header(default=None)):
     """独立 cron：只刷溢价率历史（数据量大，单独跑避免主 cron 超时）"""
-    _require_job_secret(authorization)
     results = {}
 
     def _refresh_one(code: str):
         hist = fetch_premium_history(code)
         if hist:
-            _publish_cache(f"prem_hist_{code}", hist, CACHE_TTL["premium_history"])
+            if not _publish_cache(f"prem_hist_{code}", hist, CACHE_TTL["premium_history"]):
+                raise ValueError("Premium history publish failed")
         return code, len(hist)
 
     ex = ThreadPoolExecutor(max_workers=6)
@@ -3572,7 +3701,11 @@ def cron_prem(authorization: Optional[str] = Header(default=None)):
                 results[code] = str(exc)
     finally:
         ex.shutdown(wait=False)
-    return {"ts": datetime.now(_CHINA_TZ).isoformat(), "results": results}
+    ok = bool(results) and all(isinstance(count,int) and count>0 for count in results.values())
+    result = {"ok":ok, "ts":datetime.now(_CHINA_TZ).isoformat(), "results":results}
+    if not ok:
+        raise HTTPException(503, detail=result)
+    return result
 
 
 @app.get("/api/cron/live")
@@ -4501,22 +4634,47 @@ def get_market_ai_insight(response: Response):
 
 # ─── 微信小程序：登录 & 用户收藏 ──────────────────────────────────────────────
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 class WxLoginBody(BaseModel):
-    code: str
+    code: str = Field(min_length=1, max_length=256)
 
 class FavoritesBody(BaseModel):
-    openid: str
-    favorites: list
+    openid: str = Field(min_length=1, max_length=128)
+    favorites: List[str] = Field(max_length=200)
+
+
+def _wx_token_key(token: str) -> str:
+    return 'wx:auth:' + hashlib.sha256(token.encode()).hexdigest()
+
+
+def _require_wx_owner(openid: str, authorization: Optional[str]):
+    """Knowing an openid never authorizes access to that person's favorites."""
+    supplied = authorization or ''
+    token = supplied[7:] if supplied.lower().startswith('bearer ') else ''
+    if not 20 <= len(token) <= 256:
+        raise HTTPException(401, 'WeChat session token required')
+    redis = _get_redis()
+    if redis is None:
+        raise HTTPException(503, 'Session storage unavailable')
+    try:
+        record = redis.get(_wx_token_key(token))
+        record = json.loads(record) if isinstance(record, str) else record
+    except Exception:
+        raise HTTPException(503, 'Session storage unavailable') from None
+    if not isinstance(record,dict) or record.get('expires_at',0) <= time.time():
+        raise HTTPException(401, 'WeChat session expired')
+    owner = record.get('openid')
+    if not isinstance(owner,str) or not isinstance(openid,str) or not hmac.compare_digest(owner,openid):
+        raise HTTPException(403, 'Favorites belong to another user')
 
 @app.post("/api/wx/login")
 def wx_login(body: WxLoginBody):
-    """微信 code 换 openid（服务端保存 session_key，前端只拿 openid）"""
+    """Exchange a WeChat code for a bounded opaque session; never expose session_key."""
     appid  = os.environ.get("WX_APPID")
     secret = os.environ.get("WX_SECRET")
     if not appid or not secret:
-        return {"error": "wx credentials not configured"}, 500
+        raise HTTPException(503, 'WeChat credentials not configured')
 
     resp = _get(
         "https://api.weixin.qq.com/sns/jscode2session",
@@ -4529,51 +4687,57 @@ def wx_login(body: WxLoginBody):
         timeout=(3, 5),
     )
     if not resp or not resp.ok:
-        return {"error": "weixin api failed"}
+        raise HTTPException(502, 'WeChat identity provider unavailable')
 
     data = resp.json()
     if "errcode" in data and data["errcode"] != 0:
         logger.warning(f"[wx_login] errcode={data['errcode']} errmsg={data.get('errmsg')}")
-        return {"error": data.get("errmsg", "wx login failed")}
+        raise HTTPException(401, 'WeChat code invalid or expired')
 
     openid      = data.get("openid")
     session_key = data.get("session_key", "")
 
-    # 将 session_key 存入 Redis（TTL 2小时），openid 返回给前端
-    if openid:
-        r = _get_redis()
-        if r:
-            try:
-                r.set(f"wx:session:{openid}", session_key, ex=7200)
-            except Exception as e:
-                logger.warning(f"[wx_login] redis set session: {e}")
-
-    return {"openid": openid}
+    if not isinstance(openid,str) or not 1 <= len(openid) <= 128 or not session_key:
+        raise HTTPException(502, 'Incomplete WeChat identity response')
+    redis = _get_redis()
+    if redis is None:
+        raise HTTPException(503, 'Session storage unavailable')
+    token = secrets.token_urlsafe(32)
+    try:
+        redis.set(_wx_token_key(token),json.dumps({'openid':openid,'expires_at':time.time()+7200}),ex=7200)
+    except Exception:
+        raise HTTPException(503, 'Session storage unavailable') from None
+    return {"openid":openid, "session_token":token, "expires_in":7200}
 
 
 @app.get("/api/user/favorites")
-def get_favorites(openid: str, response: Response):
+def get_favorites(openid: str, response: Response, authorization: Optional[str] = Header(default=None)):
     """获取用户收藏列表"""
-    if not openid:
-        return {"favorites": []}
+    response.headers['Cache-Control'] = 'private, no-store'
+    _require_wx_owner(openid,authorization)
     r = _get_redis()
     if not r:
-        return {"favorites": []}
+        raise HTTPException(503, 'Favorites storage unavailable')
     try:
         raw = r.get(f"user:favorites:{openid}")
         if raw:
             return {"favorites": json.loads(raw) if isinstance(raw, str) else raw}
     except Exception as e:
-        logger.warning(f"[favorites:get] {e}")
+        logger.warning('[favorites:get] storage unavailable')
+        raise HTTPException(503, 'Favorites storage unavailable') from None
     return {"favorites": []}
 
 
 @app.post("/api/user/favorites")
-def save_favorites(body: FavoritesBody, response: Response):
+def save_favorites(body: FavoritesBody, response: Response, authorization: Optional[str] = Header(default=None)):
     """保存用户收藏列表"""
+    response.headers['Cache-Control'] = 'private, no-store'
+    _require_wx_owner(body.openid,authorization)
+    if any(len(value)>64 for value in body.favorites):
+        raise HTTPException(422,'Favorite identifier too long')
     r = _get_redis()
     if not r:
-        return {"ok": False, "reason": "redis unavailable"}
+        raise HTTPException(503, 'Favorites storage unavailable')
     try:
         r.set(
             f"user:favorites:{body.openid}",
@@ -4582,8 +4746,8 @@ def save_favorites(body: FavoritesBody, response: Response):
         )
         return {"ok": True}
     except Exception as e:
-        logger.warning(f"[favorites:save] {e}")
-        return {"ok": False, "reason": str(e)}
+        logger.warning('[favorites:save] storage unavailable')
+        raise HTTPException(503, 'Favorites storage unavailable') from None
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -4651,10 +4815,13 @@ def _get_db_path() -> _Path:
         return tmp
     return _SEED_DB_PATH
 
-_DB_PATH = _get_db_path()
+_LEGACY_DB_ENABLED = not is_production() and os.environ.get("WISEETF_SKIP_LEGACY_DB_INIT") != "1"
+_DB_PATH = _get_db_path() if _LEGACY_DB_ENABLED else _Path('/tmp/wise_etf.db')
 
 @_ctx
 def _db():
+    if not _LEGACY_DB_ENABLED:
+        raise RuntimeError('Legacy SQLite is disabled; production snapshots use Redis')
     conn = _sqlite3.connect(str(_DB_PATH))
     conn.row_factory = _sqlite3.Row
     try:
@@ -4706,17 +4873,19 @@ def _init_qdii_tables():
         );
         """)
 
-try:
-    _init_qdii_tables()
-except Exception as _e:
-    logger.warning(f"[db] init tables failed (non-fatal): {_e}")
+# Read-only utilities reuse the parsers/builders without initializing SQLite.
+if _LEGACY_DB_ENABLED:
+    try:
+        _init_qdii_tables()
+    except Exception as _e:
+        logger.warning(f"[db] init tables failed (non-fatal): {_e}")
 
-# qdii_stock_prices 表加 close_price 列（旧表无此列，忽略已存在错误）
-try:
-    with _db() as _conn:
-        _conn.execute("ALTER TABLE qdii_stock_prices ADD COLUMN close_price REAL")
-except Exception:
-    pass
+    # qdii_stock_prices 表加 close_price 列（旧表无此列，忽略已存在错误）
+    try:
+        with _db() as _conn:
+            _conn.execute("ALTER TABLE qdii_stock_prices ADD COLUMN close_price REAL")
+    except Exception:
+        pass
 
 
 def _db_save_holdings(fund_code: str, holdings: list, report_date: str = ""):
@@ -5540,7 +5709,7 @@ def _yf_batch_quote_rows(
     individual public requests never call this function.
     """
     requested = sorted({str(symbol).strip() for symbol in symbols if str(symbol).strip()})
-    if not requested:
+    if not requested or _yf_cooling_down():
         return {}
     result: Dict[str, dict] = {}
     for offset in range(0, len(requested), max(1, chunk_size)):
@@ -5553,6 +5722,8 @@ def _yf_batch_quote_rows(
             if remaining <= 1.0:
                 break
             crumb, cookies = _yf_get_crumb(deadline=deadline)
+            if _yf_cooling_down():
+                return result
             remaining = deadline - time.monotonic() if deadline is not None else 12.0
             if remaining <= 1.0:
                 break
@@ -5567,7 +5738,10 @@ def _yf_batch_quote_rows(
                 _queue_timeout=min(2.0, max(0.1, remaining / 4)),
                 timeout=(min(4.0, max(1.0, remaining / 2)), min(8.0, max(1.0, remaining))),
             )
-            if resp is not None and resp.status_code in (401, 429) and attempt < 2:
+            if resp is not None and resp.status_code == 429:
+                _yf_defer(resp)
+                return result
+            if resp is not None and resp.status_code == 401 and attempt < 2:
                 _yf_invalidate_crumb(crumb)
                 continue
             if not (resp and resp.ok):
@@ -5690,7 +5864,7 @@ def _qdii_v3_snapshot_from_quotes(quotes: Dict[str, dict], holdings_payload: dic
         default=None,
     )
 
-    fund_rows = _cache_get("funds_us_active") or _lkg_get("funds_us_active") or []
+    fund_rows = _sanitize_fund_subscription_rows(_cache_get("funds_us_active") or _lkg_get("funds_us_active") or [])
     live_funds = {str(row.get("code")): row for row in fund_rows if isinstance(row, dict)}
     products = {row["code"]: row for row in QDII_V3_PRODUCTS}
     funds = []
@@ -5745,6 +5919,13 @@ def _qdii_v3_snapshot_from_quotes(quotes: Dict[str, dict], holdings_payload: dic
             })
         fund_data = live_funds.get(code) or {}
         funds.append({
+            **{key: fund_data.get(key, product.get(key)) for key in (
+                "fee_rate", "scale_as_of", "annual_return_2025_as_of",
+                "rolling_1y", "rolling_1y_as_of", "day_change", "day_change_as_of",
+                "track_error", "track_error_as_of", "subscription_as_of",
+                "subscription_snapshot_status", "subscription_status_status",
+                "subscription_channels", "subscription_source", "nav_as_of",
+            )},
             "code": code,
             "name": product.get("name") or code,
             "master_code": master,
@@ -5928,7 +6109,8 @@ def api_qdii_holdings(code: str, response: Response, request: Request = None, fo
     response.headers["Vary"] = "Cookie"
     product = next(row for row in QDII_V3_PRODUCTS if row["code"] == code)
     master_code = product.get("master_code") or code
-    payload = _qdii_v3_holdings_payload()
+    local_snapshot = read_local_qdii(request)
+    payload = local_snapshot["holdings"] if local_snapshot else _qdii_v3_holdings_payload()
     portfolio = (payload.get("portfolios") or {}).get(master_code) or {}
     holdings = portfolio.get("holdings") or []
     if not holdings:
@@ -5965,7 +6147,7 @@ def api_qdii_holdings(code: str, response: Response, request: Request = None, fo
 def _qdii_snapshot_for_membership(snapshot: dict, request: Optional[Request]) -> dict:
     """Apply the QDII entitlement before serialized data leaves the server."""
     tier, is_vip = _qdii_request_membership(request)
-    all_funds = snapshot.get("funds") if isinstance(snapshot.get("funds"), list) else []
+    all_funds = _product_metadata.enrich(snapshot.get("funds")) if isinstance(snapshot.get("funds"), list) else []
     visible_funds = all_funds if is_vip else all_funds[:QDII_FREE_FUND_LIMIT]
     total_count = len(all_funds)
     visible_codes = [str(fund.get("code") or "") for fund in visible_funds if isinstance(fund, dict)]
@@ -5998,6 +6180,9 @@ def api_qdii_valuations(response: Response, request: Request = None):
     """Return the last background-generated QDII snapshot without upstream I/O."""
     # Public traffic is read-only.  The protected qdii/quotes cron is the only
     # writer and the only code path allowed to contact quote providers.
+    local_snapshot = read_local_qdii(request)
+    if local_snapshot:
+        return _private_qdii_response(response, local_snapshot["valuations"], request)
     snapshot = _cache_get(QDII_V3_VALUATIONS_KEY)
     if snapshot:
         return _private_qdii_response(response, snapshot, request)
@@ -6024,6 +6209,25 @@ def api_qdii_valuations(response: Response, request: Request = None):
 def api_qdii_valuations_v2(response: Response, request: Request = None):
     """Versioned alias for clients migrating away from the legacy contract."""
     return api_qdii_valuations(response, request)
+
+
+@app.get("/api/market/stock-quotes")
+def api_stock_quotes(response: Response, symbols: str = "", request: Request = None):
+    """Read prices already collected by QDII; never fetch or publish on page views."""
+    try:
+        selected = requested_symbols(symbols)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    local = read_local_qdii(request)
+    if local:
+        response.headers["Cache-Control"] = "private, no-store"
+        return public_quotes(selected, [local_quote_payload(local)])
+    hot = _cache_get(QDII_V3_QUOTES_KEY)
+    result = public_quotes(selected, [hot])
+    if result["data"]["missing_symbols"]:
+        result = public_quotes(selected, [hot, _lkg_get(QDII_V3_QUOTES_KEY)])
+    response.headers["Cache-Control"] = "public, max-age=30"
+    return result
 
 
 def _legacy_api_qdii_valuations_disabled(response: Response):
@@ -6197,9 +6401,9 @@ def _qdii_verified_latest_portfolio(master_code: str) -> Optional[dict]:
 
 
 @app.get("/api/cron/seo-rebuild")
+@job_runs.track('seo-rebuild')
 def cron_seo_rebuild(authorization: Optional[str] = Header(default=None)):
     """Trigger a production rebuild so prerendered daily pages pick up the latest snapshot."""
-    _require_job_secret(authorization)
     hook = (os.environ.get("WISEETF_DEPLOY_HOOK_URL") or os.environ.get("VERCEL_DEPLOY_HOOK_URL") or "").strip()
     if not hook:
         return {
@@ -6223,9 +6427,9 @@ def cron_seo_rebuild(authorization: Optional[str] = Header(default=None)):
 
 
 @app.get("/api/cron/qdii/holdings/{batch}")
+@job_runs.track('qdii-holdings', field='batch', choices=range(4))
 def cron_qdii_holdings(batch: int, authorization: Optional[str] = Header(default=None)):
     """Refresh one bounded portfolio batch; public QDII routes never call providers."""
-    _require_job_secret(authorization)
     batch_count = 4
     if batch < 0 or batch >= batch_count:
         raise HTTPException(status_code=400, detail=f"batch must be 0..{batch_count - 1}")
@@ -6233,7 +6437,7 @@ def cron_qdii_holdings(batch: int, authorization: Optional[str] = Header(default
     # prevents two delayed/duplicated Vercel invocations from losing each
     # other's portfolio updates.
     job_key = "qdii-holdings"
-    token = _acquire_job_lock(job_key, ttl_seconds=28)
+    token = _acquire_job_lock(job_key, ttl_seconds=65)
     if token is None:
         raise HTTPException(status_code=409, detail="QDII holdings batch is already running or Redis is unavailable")
     started = time.monotonic()
@@ -6243,16 +6447,19 @@ def cron_qdii_holdings(batch: int, authorization: Optional[str] = Header(default
         portfolios = dict(previous.get("portfolios") or {})
         updated = {}
         failures = []
-        with ThreadPoolExecutor(max_workers=max(1, len(selected))) as executor:
-            futures = {
-                executor.submit(_qdii_verified_latest_portfolio, code): code
-                for code in selected
-            }
-            for future, code in futures.items():
+        executor = ThreadPoolExecutor(max_workers=max(1, len(selected)))
+        try:
+            futures = {executor.submit(_qdii_verified_latest_portfolio, code): code for code in selected}
+            done, pending = wait(list(futures), timeout=max(0.0, 24.0-(time.monotonic()-started)))
+            for future in pending:
+                future.cancel()
+                failures.append(futures[future])
+            for future in done:
+                code = futures[future]
                 try:
-                    portfolio = future.result(timeout=20)
+                    portfolio = future.result()
                 except Exception as exc:
-                    logger.warning(f"[qdii:v3:holdings] {code}: {exc}")
+                    logger.warning(f"[qdii:v3:holdings] {code}: {exc.__class__.__name__}")
                     portfolio = None
                 if portfolio:
                     current = portfolios.get(code) or {}
@@ -6261,6 +6468,8 @@ def cron_qdii_holdings(batch: int, authorization: Optional[str] = Header(default
                         updated[code] = portfolio["report_date"]
                 else:
                     failures.append(code)
+        finally:
+            executor.shutdown(wait=False, cancel_futures=True)
 
         status = "fresh" if len(portfolios) == len(QDII_V3_MASTER_CODES) else "partial"
         payload = {
@@ -6340,10 +6549,10 @@ def _qdii_fill_missing_quotes(
 
 
 @app.get("/api/cron/qdii/quotes")
+@job_runs.track('qdii-quotes')
 def cron_qdii_quotes(authorization: Optional[str] = Header(default=None)):
     """Build and atomically publish a complete read-only QDII valuation snapshot."""
-    _require_job_secret(authorization)
-    token = _acquire_job_lock("qdii-quotes", ttl_seconds=28)
+    token = _acquire_job_lock("qdii-quotes", ttl_seconds=65)
     if token is None:
         raise HTTPException(status_code=409, detail="QDII quote refresh is already running or Redis is unavailable")
     started = time.monotonic()
@@ -6421,3 +6630,34 @@ def cron_qdii_quotes_asia(authorization: Optional[str] = Header(default=None)):
 def cron_qdii_quotes_late(authorization: Optional[str] = Header(default=None)):
     """Scheduling alias: preserve the final US post-market hour in winter."""
     return cron_qdii_quotes(authorization)
+
+
+@app.get('/api/ops/status')
+def operational_status(response: Response, authorization: Optional[str] = Header(default=None)):
+    """Protected inspection only: no provider calls, refreshes or cron execution."""
+    _require_job_secret(authorization)
+    response.headers['Cache-Control'] = 'private, no-store'
+    keys = ['funds_nasdaq_passive','funds_sp500_passive','funds_us_active','etfs',
+            QDII_V3_HOLDINGS_KEY,QDII_V3_QUOTES_KEY,QDII_V3_VALUATIONS_KEY]
+    snapshots = _cache_mget(keys + [LKG_PREFIX + key for key in keys])
+    datasets = {}
+    for key in keys:
+        value = snapshots.get(key)
+        tier = 'hot'
+        if value is None:
+            value = snapshots.get(LKG_PREFIX + key)
+            tier = 'last_known_good'
+        if isinstance(value, list):
+            datasets[key] = {'present':True, 'tier':tier, 'count':len(value),
+                             'as_of':_latest_field_date(value, ('nav_as_of','nav_date','quote_as_of','subscription_as_of'))}
+        elif isinstance(value, dict):
+            datasets[key] = {field:value.get(field) for field in ('status','updated_at','portfolio_count','quote_count','requested_count','fund_coverage')}
+            datasets[key]['present'] = True
+            datasets[key]['tier'] = tier
+        else:
+            datasets[key] = {'present':False}
+    return {'checked_at':datetime.now(timezone.utc).isoformat(),
+            'storage':'redis_snapshots', 'legacy_sqlite_enabled':_LEGACY_DB_ENABLED,
+            'redis_configured':bool((os.environ.get('KV3_KV_REST_API_URL') or os.environ.get('KV_REST_API_URL')) and
+                                    (os.environ.get('KV3_KV_REST_API_TOKEN') or os.environ.get('KV_REST_API_TOKEN'))),
+            'jobs':job_runs.status(), 'datasets':datasets}

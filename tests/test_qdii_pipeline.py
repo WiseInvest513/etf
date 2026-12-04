@@ -25,6 +25,19 @@ class QDIIHoldingParserTests(unittest.TestCase):
 
 
 class QDIISnapshotTests(unittest.TestCase):
+    def test_snapshot_carries_disclosed_dates_and_daily_metadata_without_a_second_fetch(self):
+        day="2026-11-25"
+        products=[{"code":"A","name":"Fund A","master_code":"A","scale":47.15,"scale_as_of":"2026-09-30"}]
+        daily=[{"code":"A","rolling_1y":22.15,"rolling_1y_as_of":day,"nav":1.5,"nav_date":day,"subscription_status":"limited","subscription_status_status":"fresh","subscription_as_of":day,"daily_limit":"100元"}]
+        holdings={"portfolios":{"A":{"report_date":"2026-09-30","holdings":[{"symbol":"NVDA","weight":20}]}}}
+        with patch.object(api,"QDII_V3_PRODUCTS",products),patch.object(api,"QDII_V3_CODES",["A"]),patch.object(api,"_cache_get",return_value=daily),patch.object(api,"_qdii_session_from_quotes",return_value="a_share"),patch.object(api,"_expected_fund_subscription_date",return_value=day):
+            row=api._qdii_v3_snapshot_from_quotes(self._quotes(),holdings,"local-test")["funds"][0]
+        self.assertEqual(row["scale_as_of"],"2026-09-30")
+        self.assertEqual(row["rolling_1y"],22.15)
+        self.assertEqual(row["rolling_1y_as_of"],day)
+        self.assertEqual(row["subscription_status_status"],"fresh")
+        self.assertEqual(row["subscription_as_of"],day)
+
     def _quotes(self, status="fresh"):
         now = datetime.now(ZoneInfo("America/New_York"))
         market_date = now.date().isoformat()
@@ -413,8 +426,9 @@ class QDIIQuoteCronTests(unittest.TestCase):
             with self.assertRaises(HTTPException) as raised:
                 api.cron_qdii_quotes(authorization="Bearer test")
         self.assertEqual(raised.exception.status_code, 503)
-        self.assertEqual(cache_set.call_count, 2)
-        self.assertEqual(cache_set.call_args_list[1].args[0], api.QDII_V3_PARTIAL_VALUATIONS_KEY)
+        publications=[call for call in cache_set.call_args_list if not call.args[0].startswith('wiseticks:jobs:')]
+        self.assertEqual(len(publications), 2)
+        self.assertEqual(publications[1].args[0], api.QDII_V3_PARTIAL_VALUATIONS_KEY)
         publish.assert_not_called()
         lkg_set.assert_not_called()
 

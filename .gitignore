@@ -8,6 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+.venv/
 .npm-cache/
 __pycache__/
 *.py[cod]
@@ -28,3 +29,8 @@ dist-ssr
 .env.local
 
 scripts/.spa-template.html
+.vercel/
+.env
+.env.*
+!.env.example
+!.env.production

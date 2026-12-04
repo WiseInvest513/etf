@@ -2,6 +2,7 @@ const PUBLIC_PAGES = new Set([
   "/", "/guide", "/learn/etf", "/nasdaq", "/sp500", "/etf", "/active",
   "/watchlist", "/onchain", "/lazy", "/chooser", "/export",
   "/today/qdii-limits", "/today/etf-premium",
+  "/indices", "/crypto", "/tools", "/learn",
 ]);
 
 export function isLoginPromptPage(pathname) {

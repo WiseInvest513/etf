@@ -1,0 +1,4 @@
+interface:
+  display_name: "WiseTicks 统一界面"
+  short_description: "对照参考图精修 WiseTicks 的层级、图标与布局，保持多对话界面一致"
+  default_prompt: "使用 $wiseticks-ui 对照参考图评审当前 WiseTicks 页面的整体层级、图标与信息密度，并在本次授权范围内沿用共享规范完成优化。"

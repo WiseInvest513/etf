@@ -1,0 +1,16 @@
+# Local histories and research output are not production persistence.
+wise_etf.db
+wise_etf_data.xlsx
+_work/
+tmp/
+tmp_*/
+output/
+spcx-ipo-recap-deck/
+biyapay-first4/
+.claude/
+.venv/
+.env
+*.local
+**/__pycache__/
+**/*.pyc
+**/*.log

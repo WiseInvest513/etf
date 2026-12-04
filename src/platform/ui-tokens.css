@@ -1,0 +1,32 @@
+/* Shared contract: docs/ui-constraints.md. Reuse these across every page. */
+.wt-platform, .wt-dialog.pm-preview, .wt-dialog.pm-columns-dialog, .wt-dialog.etf-compare-dialog, .wt-dialog.qdii-export-dialog {
+  --wt-content-max:1440px;
+  --wt-content-width:calc(100% - 160px);
+  --wt-nav-max:1848px;
+  --wt-nav-width:calc(100% - 48px);
+  --wt-header-height:60px;
+  --wt-header-gap:16px;
+  --wt-ui-bg:#f4f6fa;
+  --wt-ui-surface:#fff;
+  --wt-ui-text:#1b263f;
+  --wt-ui-muted:#74839f;
+  --wt-ui-border:#e1e7f1;
+  --wt-ui-accent:#4164ed;
+  --wt-ui-positive:#369764;
+  --wt-ui-negative:#d64d51;
+  --wt-panel-radius:18px;
+  --wt-control-radius:9px;
+  --wt-panel-padding:24px;
+  --wt-section-gap:24px;
+  --wt-font-body:16px;
+  --wt-font-control:16px;
+  --wt-font-label:15px;
+  --wt-font-caption:14px;
+  --wt-font-small:14px;
+}
+@media (min-width:761px) and (max-width:1200px) {
+  .wt-platform {--wt-content-width:calc(100% - 64px);}
+}
+@media (max-width:760px) {
+  .wt-platform {--wt-content-width:calc(100% - 24px);--wt-panel-padding:18px;--wt-section-gap:18px;--wt-header-height:96px;}
+}

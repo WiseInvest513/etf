@@ -1,0 +1,2246 @@
+{
+  "fetchedAt": "2026-11-25T02:43:27.649747+00:00",
+  "kind": "manual_public_snapshot",
+  "quotes": [
+    {
+      "symbol": "AAOI",
+      "name": "Applied Optoelectronics, Inc.",
+      "price": 38.4,
+      "changePct": -0.775,
+      "change": -0.29992441421013183,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 40.790000915527344
+        },
+        {
+          "at": 1795098600,
+          "close": 39.459999084472656
+        },
+        {
+          "at": 1795185000,
+          "close": 32.93000030517578
+        },
+        {
+          "at": 1795444200,
+          "close": 38.70000076293945
+        },
+        {
+          "at": 1795530600,
+          "close": 38.400001525878906
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/AAOI/"
+    },
+    {
+      "symbol": "AAPL",
+      "name": "Apple Inc.",
+      "price": 354.07,
+      "changePct": 1.429,
+      "change": 4.988376401226446,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 352.45001220703125
+        },
+        {
+          "at": 1795098600,
+          "close": 349.2099914550781
+        },
+        {
+          "at": 1795185000,
+          "close": 342.55999755859375
+        },
+        {
+          "at": 1795444200,
+          "close": 349.0799865722656
+        },
+        {
+          "at": 1795530600,
+          "close": 354.07000732421875
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/AAPL/"
+    },
+    {
+      "symbol": "AMAT",
+      "name": "Applied Materials, Inc.",
+      "price": 323.76,
+      "changePct": -6.662,
+      "change": -23.108370867170947,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 352.29998779296875
+        },
+        {
+          "at": 1795098600,
+          "close": 338.92999267578125
+        },
+        {
+          "at": 1795185000,
+          "close": 302.6300048828125
+        },
+        {
+          "at": 1795444200,
+          "close": 346.8699951171875
+        },
+        {
+          "at": 1795530600,
+          "close": 323.760009765625
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/AMAT/"
+    },
+    {
+      "symbol": "AMD",
+      "name": "Advanced Micro Devices, Inc.",
+      "price": 413.27,
+      "changePct": -8.863,
+      "change": -40.19017534042155,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 530.1400146484375
+        },
+        {
+          "at": 1795098600,
+          "close": 489.19000244140625
+        },
+        {
+          "at": 1795185000,
+          "close": 424.3900146484375
+        },
+        {
+          "at": 1795444200,
+          "close": 453.4599914550781
+        },
+        {
+          "at": 1795530600,
+          "close": 413.2699890136719
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/AMD/"
+    },
+    {
+      "symbol": "AMZN",
+      "name": "Amazon.com, Inc.",
+      "price": 252.29,
+      "changePct": -1.214,
+      "change": -3.1004399408823247,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 267.739990234375
+        },
+        {
+          "at": 1795098600,
+          "close": 257.3699951171875
+        },
+        {
+          "at": 1795185000,
+          "close": 246.82000732421875
+        },
+        {
+          "at": 1795444200,
+          "close": 255.38999938964844
+        },
+        {
+          "at": 1795530600,
+          "close": 252.2899932861328
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/AMZN/"
+    },
+    {
+      "symbol": "ANET",
+      "name": "Arista Networks, Inc.",
+      "price": 168.56,
+      "changePct": -5.468,
+      "change": -9.749990267845789,
+      "asOf": "2026-11-24T21:00:03+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 193.94000244140625
+        },
+        {
+          "at": 1795098600,
+          "close": 189.58999633789062
+        },
+        {
+          "at": 1795185000,
+          "close": 167.6199951171875
+        },
+        {
+          "at": 1795444200,
+          "close": 178.30999755859375
+        },
+        {
+          "at": 1795530600,
+          "close": 168.55999755859375
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/ANET/"
+    },
+    {
+      "symbol": "APLD",
+      "name": "Applied Digital Corporation",
+      "price": 12.22,
+      "changePct": -11.577,
+      "change": -1.599933727650047,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 14.449999809265137
+        },
+        {
+          "at": 1795098600,
+          "close": 13.979999542236328
+        },
+        {
+          "at": 1795185000,
+          "close": 11.489999771118164
+        },
+        {
+          "at": 1795444200,
+          "close": 13.819999694824219
+        },
+        {
+          "at": 1795530600,
+          "close": 12.220000267028809
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/APLD/"
+    },
+    {
+      "symbol": "APP",
+      "name": "AppLovin Corporation",
+      "price": 381.11,
+      "changePct": 1.923,
+      "change": 7.1904725135642025,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 390.9100036621094
+        },
+        {
+          "at": 1795098600,
+          "close": 379.0199890136719
+        },
+        {
+          "at": 1795185000,
+          "close": 348.2900085449219
+        },
+        {
+          "at": 1795444200,
+          "close": 373.9200134277344
+        },
+        {
+          "at": 1795530600,
+          "close": 381.1099853515625
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/APP/"
+    },
+    {
+      "symbol": "ASML",
+      "name": "ASML Holding N.V.",
+      "price": 1336.06,
+      "changePct": -3.449,
+      "change": -47.72680697248097,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 1395.27001953125
+        },
+        {
+          "at": 1795098600,
+          "close": 1356.199951171875
+        },
+        {
+          "at": 1795185000,
+          "close": 1266.219970703125
+        },
+        {
+          "at": 1795444200,
+          "close": 1383.780029296875
+        },
+        {
+          "at": 1795530600,
+          "close": 1336.06005859375
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/ASML/"
+    },
+    {
+      "symbol": "ASTS",
+      "name": "AST SpaceMobile, Inc.",
+      "price": 23.6,
+      "changePct": -8.064,
+      "change": -2.070031326139926,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 25.489999771118164
+        },
+        {
+          "at": 1795098600,
+          "close": 25.549999237060547
+        },
+        {
+          "at": 1795185000,
+          "close": 23.270000457763672
+        },
+        {
+          "at": 1795444200,
+          "close": 25.670000076293945
+        },
+        {
+          "at": 1795530600,
+          "close": 23.600000381469727
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/ASTS/"
+    },
+    {
+      "symbol": "AVGO",
+      "name": "Broadcom Inc.",
+      "price": 301.08,
+      "changePct": -3.977,
+      "change": -12.46987867490077,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 354.04998779296875
+        },
+        {
+          "at": 1795098600,
+          "close": 346.6499938964844
+        },
+        {
+          "at": 1795185000,
+          "close": 304.4100036621094
+        },
+        {
+          "at": 1795444200,
+          "close": 313.54998779296875
+        },
+        {
+          "at": 1795530600,
+          "close": 301.0799865722656
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/AVGO/"
+    },
+    {
+      "symbol": "BA",
+      "name": "The Boeing Company",
+      "price": 163.59,
+      "changePct": 0.739,
+      "change": 1.200061644447544,
+      "asOf": "2026-11-24T21:00:02+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 162.91000366210938
+        },
+        {
+          "at": 1795098600,
+          "close": 160.50999450683594
+        },
+        {
+          "at": 1795185000,
+          "close": 155.88999938964844
+        },
+        {
+          "at": 1795444200,
+          "close": 162.38999938964844
+        },
+        {
+          "at": 1795530600,
+          "close": 163.58999633789062
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/BA/"
+    },
+    {
+      "symbol": "BWXT",
+      "name": "BWX Technologies, Inc.",
+      "price": 113.14,
+      "changePct": -2.322,
+      "change": -2.689562439853404,
+      "asOf": "2026-11-24T21:00:03+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 117.93000030517578
+        },
+        {
+          "at": 1795098600,
+          "close": 117.05999755859375
+        },
+        {
+          "at": 1795185000,
+          "close": 108.54000091552734
+        },
+        {
+          "at": 1795444200,
+          "close": 115.83000183105469
+        },
+        {
+          "at": 1795530600,
+          "close": 113.13999938964844
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/BWXT/"
+    },
+    {
+      "symbol": "CCJ",
+      "name": "Cameco Corporation",
+      "price": 59.79,
+      "changePct": -2.78,
+      "change": -1.7096914215182082,
+      "asOf": "2026-11-24T21:00:02+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 62.439998626708984
+        },
+        {
+          "at": 1795098600,
+          "close": 61.41999816894531
+        },
+        {
+          "at": 1795185000,
+          "close": 58.0
+        },
+        {
+          "at": 1795444200,
+          "close": 61.5
+        },
+        {
+          "at": 1795530600,
+          "close": 59.790000915527344
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/CCJ/"
+    },
+    {
+      "symbol": "CEG",
+      "name": "Constellation Energy Corporation",
+      "price": 244.84,
+      "changePct": -2.733,
+      "change": -6.87949376458613,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 262.739990234375
+        },
+        {
+          "at": 1795098600,
+          "close": 252.02999877929688
+        },
+        {
+          "at": 1795185000,
+          "close": 237.41000366210938
+        },
+        {
+          "at": 1795444200,
+          "close": 251.72000122070312
+        },
+        {
+          "at": 1795530600,
+          "close": 244.83999633789062
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/CEG/"
+    },
+    {
+      "symbol": "COHR",
+      "name": "Coherent Corp.",
+      "price": 196.24,
+      "changePct": -9.068,
+      "change": -19.56961597677386,
+      "asOf": "2026-11-24T21:00:02+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 212.83999633789062
+        },
+        {
+          "at": 1795098600,
+          "close": 214.94000244140625
+        },
+        {
+          "at": 1795185000,
+          "close": 187.22000122070312
+        },
+        {
+          "at": 1795444200,
+          "close": 215.80999755859375
+        },
+        {
+          "at": 1795530600,
+          "close": 196.24000549316406
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/COHR/"
+    },
+    {
+      "symbol": "CRM",
+      "name": "Salesforce, Inc.",
+      "price": 193.26,
+      "changePct": 4.206,
+      "change": 7.800429533808028,
+      "asOf": "2026-11-24T21:00:02+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 190.39999389648438
+        },
+        {
+          "at": 1795098600,
+          "close": 183.30999755859375
+        },
+        {
+          "at": 1795185000,
+          "close": 180.6199951171875
+        },
+        {
+          "at": 1795444200,
+          "close": 185.4600067138672
+        },
+        {
+          "at": 1795530600,
+          "close": 193.25999450683594
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/CRM/"
+    },
+    {
+      "symbol": "CRWD",
+      "name": "CrowdStrike Holdings, Inc.",
+      "price": 210.86,
+      "changePct": 0.904,
+      "change": 1.8890969634503847,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 237.02999877929688
+        },
+        {
+          "at": 1795098600,
+          "close": 243.4600067138672
+        },
+        {
+          "at": 1795185000,
+          "close": 229.44000244140625
+        },
+        {
+          "at": 1795444200,
+          "close": 208.97000122070312
+        },
+        {
+          "at": 1795530600,
+          "close": 210.86000061035156
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/CRWD/"
+    },
+    {
+      "symbol": "DDOG",
+      "name": "Datadog, Inc.",
+      "price": 165.38,
+      "changePct": -2.154,
+      "change": -3.6407060073993875,
+      "asOf": "2026-11-24T21:00:00+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 167.11000061035156
+        },
+        {
+          "at": 1795098600,
+          "close": 166.4600067138672
+        },
+        {
+          "at": 1795185000,
+          "close": 157.3699951171875
+        },
+        {
+          "at": 1795444200,
+          "close": 169.02000427246094
+        },
+        {
+          "at": 1795530600,
+          "close": 165.3800048828125
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/DDOG/"
+    },
+    {
+      "symbol": "DELL",
+      "name": "Dell Technologies Inc.",
+      "price": 295.28,
+      "changePct": -11.833,
+      "change": -39.62988691914211,
+      "asOf": "2026-11-24T21:04:51+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 313.1099853515625
+        },
+        {
+          "at": 1795098600,
+          "close": 312.5400085449219
+        },
+        {
+          "at": 1795185000,
+          "close": 278.0199890136719
+        },
+        {
+          "at": 1795444200,
+          "close": 334.9100036621094
+        },
+        {
+          "at": 1795530600,
+          "close": 295.2799987792969
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/DELL/"
+    },
+    {
+      "symbol": "ETN",
+      "name": "Eaton Corporation plc",
+      "price": 319.27,
+      "changePct": -5.075,
+      "change": -17.069215169870915,
+      "asOf": "2026-11-24T21:00:03+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 338.3399963378906
+        },
+        {
+          "at": 1795098600,
+          "close": 330.57000732421875
+        },
+        {
+          "at": 1795185000,
+          "close": 311.3299865722656
+        },
+        {
+          "at": 1795444200,
+          "close": 336.3399963378906
+        },
+        {
+          "at": 1795530600,
+          "close": 319.2699890136719
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/ETN/"
+    },
+    {
+      "symbol": "FLNC",
+      "name": "Fluence Energy, Inc.",
+      "price": 4.1,
+      "changePct": 7.895,
+      "change": 0.30000926827007746,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 4.03000020980835
+        },
+        {
+          "at": 1795098600,
+          "close": 3.8299999237060547
+        },
+        {
+          "at": 1795185000,
+          "close": 3.4600000381469727
+        },
+        {
+          "at": 1795444200,
+          "close": 3.799999952316284
+        },
+        {
+          "at": 1795530600,
+          "close": 4.099999904632568
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/FLNC/"
+    },
+    {
+      "symbol": "GEV",
+      "name": "GE Vernova Inc.",
+      "price": 720.65,
+      "changePct": -4.765,
+      "change": -36.057092980521816,
+      "asOf": "2026-11-24T21:00:02+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 772.219970703125
+        },
+        {
+          "at": 1795098600,
+          "close": 756.280029296875
+        },
+        {
+          "at": 1795185000,
+          "close": 699.3300170898438
+        },
+        {
+          "at": 1795444200,
+          "close": 756.7100219726562
+        },
+        {
+          "at": 1795530600,
+          "close": 720.6500244140625
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/GEV/"
+    },
+    {
+      "symbol": "GOOGL",
+      "name": "Alphabet Inc.",
+      "price": 279.05,
+      "changePct": -1.081,
+      "change": -3.0494955468615785,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 282.44000244140625
+        },
+        {
+          "at": 1795098600,
+          "close": 272.6600036621094
+        },
+        {
+          "at": 1795185000,
+          "close": 265.2900085449219
+        },
+        {
+          "at": 1795444200,
+          "close": 282.1000061035156
+        },
+        {
+          "at": 1795530600,
+          "close": 279.04998779296875
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/GOOGL/"
+    },
+    {
+      "symbol": "HSAI",
+      "name": "Hesai Group",
+      "price": 12.71,
+      "changePct": 0.633,
+      "change": 0.07994822771854082,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 13.0
+        },
+        {
+          "at": 1795098600,
+          "close": 12.770000457763672
+        },
+        {
+          "at": 1795185000,
+          "close": 11.829999923706055
+        },
+        {
+          "at": 1795444200,
+          "close": 12.630000114440918
+        },
+        {
+          "at": 1795530600,
+          "close": 12.710000038146973
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/HSAI/"
+    },
+    {
+      "symbol": "INTC",
+      "name": "Intel Corporation",
+      "price": 54.8,
+      "changePct": -8.146,
+      "change": -4.859895050841551,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 54.66999816894531
+        },
+        {
+          "at": 1795098600,
+          "close": 55.720001220703125
+        },
+        {
+          "at": 1795185000,
+          "close": 51.279998779296875
+        },
+        {
+          "at": 1795444200,
+          "close": 59.65999984741211
+        },
+        {
+          "at": 1795530600,
+          "close": 54.79999923706055
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/INTC/"
+    },
+    {
+      "symbol": "IREN",
+      "name": "IREN Limited",
+      "price": 12.95,
+      "changePct": -11.544,
+      "change": -1.6900470290313834,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 15.239999771118164
+        },
+        {
+          "at": 1795098600,
+          "close": 14.40999984741211
+        },
+        {
+          "at": 1795185000,
+          "close": 11.819999694824219
+        },
+        {
+          "at": 1795444200,
+          "close": 14.640000343322754
+        },
+        {
+          "at": 1795530600,
+          "close": 12.949999809265137
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/IREN/"
+    },
+    {
+      "symbol": "LEU",
+      "name": "Centrus Energy Corp.",
+      "price": 84.04,
+      "changePct": -3.191,
+      "change": -2.7701106302099987,
+      "asOf": "2026-11-24T21:00:02+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 91.76000213623047
+        },
+        {
+          "at": 1795098600,
+          "close": 89.69999694824219
+        },
+        {
+          "at": 1795185000,
+          "close": 81.43000030517578
+        },
+        {
+          "at": 1795444200,
+          "close": 86.80999755859375
+        },
+        {
+          "at": 1795530600,
+          "close": 84.04000091552734
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/LEU/"
+    },
+    {
+      "symbol": "LITE",
+      "name": "Lumentum Holdings Inc.",
+      "price": 487.12,
+      "changePct": -10.518,
+      "change": -57.257640195793556,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 551.0700073242188
+        },
+        {
+          "at": 1795098600,
+          "close": 535.1500244140625
+        },
+        {
+          "at": 1795185000,
+          "close": 460.5400085449219
+        },
+        {
+          "at": 1795444200,
+          "close": 544.3800048828125
+        },
+        {
+          "at": 1795530600,
+          "close": 487.1199951171875
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/LITE/"
+    },
+    {
+      "symbol": "LMT",
+      "name": "Lockheed Martin Corporation",
+      "price": 586.63,
+      "changePct": 2.617,
+      "change": 14.960588498981679,
+      "asOf": "2026-11-24T21:00:02+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 578.1900024414062
+        },
+        {
+          "at": 1795098600,
+          "close": 571.8499755859375
+        },
+        {
+          "at": 1795185000,
+          "close": 565.5
+        },
+        {
+          "at": 1795444200,
+          "close": 571.6699829101562
+        },
+        {
+          "at": 1795530600,
+          "close": 586.6300048828125
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/LMT/"
+    },
+    {
+      "symbol": "LRCX",
+      "name": "Lam Research Corporation",
+      "price": 196.16,
+      "changePct": -6.484,
+      "change": -13.600896531074909,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 211.6699981689453
+        },
+        {
+          "at": 1795098600,
+          "close": 203.67999267578125
+        },
+        {
+          "at": 1795185000,
+          "close": 183.27000427246094
+        },
+        {
+          "at": 1795444200,
+          "close": 209.75999450683594
+        },
+        {
+          "at": 1795530600,
+          "close": 196.16000366210938
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/LRCX/"
+    },
+    {
+      "symbol": "LUNR",
+      "name": "Intuitive Machines, Inc.",
+      "price": 8.93,
+      "changePct": -8.41,
+      "change": -0.8199727044437175,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 10.119999885559082
+        },
+        {
+          "at": 1795098600,
+          "close": 9.779999732971191
+        },
+        {
+          "at": 1795185000,
+          "close": 8.774999618530273
+        },
+        {
+          "at": 1795444200,
+          "close": 9.75
+        },
+        {
+          "at": 1795530600,
+          "close": 8.930000305175781
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/LUNR/"
+    },
+    {
+      "symbol": "MDB",
+      "name": "MongoDB, Inc.",
+      "price": 308.5,
+      "changePct": -1.34,
+      "change": -4.190046624771924,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 306.7099914550781
+        },
+        {
+          "at": 1795098600,
+          "close": 297.010009765625
+        },
+        {
+          "at": 1795185000,
+          "close": 285.8999938964844
+        },
+        {
+          "at": 1795444200,
+          "close": 312.69000244140625
+        },
+        {
+          "at": 1795530600,
+          "close": 308.5
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/MDB/"
+    },
+    {
+      "symbol": "META",
+      "name": "Meta Platforms, Inc.",
+      "price": 589.82,
+      "changePct": -1.302,
+      "change": -7.78076192020103,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 616.3800048828125
+        },
+        {
+          "at": 1795098600,
+          "close": 596.219970703125
+        },
+        {
+          "at": 1795185000,
+          "close": 560.8400268554688
+        },
+        {
+          "at": 1795444200,
+          "close": 597.5999755859375
+        },
+        {
+          "at": 1795530600,
+          "close": 589.8200073242188
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/META/"
+    },
+    {
+      "symbol": "MRVL",
+      "name": "Marvell Technology, Inc.",
+      "price": 131.57,
+      "changePct": -9.099,
+      "change": -13.169881849484597,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 145.5399932861328
+        },
+        {
+          "at": 1795098600,
+          "close": 138.47000122070312
+        },
+        {
+          "at": 1795185000,
+          "close": 122.27999877929688
+        },
+        {
+          "at": 1795444200,
+          "close": 144.74000549316406
+        },
+        {
+          "at": 1795530600,
+          "close": 131.57000732421875
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/MRVL/"
+    },
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft Corporation",
+      "price": 496.13,
+      "changePct": 0.737,
+      "change": 3.6297270119221707,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 508.2900085449219
+        },
+        {
+          "at": 1795098600,
+          "close": 498.29998779296875
+        },
+        {
+          "at": 1795185000,
+          "close": 484.5199890136719
+        },
+        {
+          "at": 1795444200,
+          "close": 492.5
+        },
+        {
+          "at": 1795530600,
+          "close": 496.1300048828125
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/MSFT/"
+    },
+    {
+      "symbol": "MU",
+      "name": "Micron Technology, Inc.",
+      "price": 629.79,
+      "changePct": -11.009,
+      "change": -77.91077873043344,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 705.27001953125
+        },
+        {
+          "at": 1795098600,
+          "close": 690.4400024414062
+        },
+        {
+          "at": 1795185000,
+          "close": 594.510009765625
+        },
+        {
+          "at": 1795444200,
+          "close": 707.7000122070312
+        },
+        {
+          "at": 1795530600,
+          "close": 629.7899780273438
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/MU/"
+    },
+    {
+      "symbol": "NEE",
+      "name": "NextEra Energy, Inc.",
+      "price": 84.58,
+      "changePct": 0.726,
+      "change": 0.6096249230586039,
+      "asOf": "2026-11-24T21:00:02+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 84.77999877929688
+        },
+        {
+          "at": 1795098600,
+          "close": 83.79000091552734
+        },
+        {
+          "at": 1795185000,
+          "close": 83.44999694824219
+        },
+        {
+          "at": 1795444200,
+          "close": 83.97000122070312
+        },
+        {
+          "at": 1795530600,
+          "close": 84.58000183105469
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/NEE/"
+    },
+    {
+      "symbol": "NET",
+      "name": "Cloudflare, Inc.",
+      "price": 287.29,
+      "changePct": -1.319,
+      "change": -3.84000476282165,
+      "asOf": "2026-11-24T21:02:29+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 300.9100036621094
+        },
+        {
+          "at": 1795098600,
+          "close": 303.67999267578125
+        },
+        {
+          "at": 1795185000,
+          "close": 274.9599914550781
+        },
+        {
+          "at": 1795444200,
+          "close": 291.1300048828125
+        },
+        {
+          "at": 1795530600,
+          "close": 287.2900085449219
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/NET/"
+    },
+    {
+      "symbol": "NOC",
+      "name": "Northrop Grumman Corporation",
+      "price": 550.84,
+      "changePct": 1.605,
+      "change": 8.701325722159254,
+      "asOf": "2026-11-24T21:00:02+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 542.989990234375
+        },
+        {
+          "at": 1795098600,
+          "close": 542.3099975585938
+        },
+        {
+          "at": 1795185000,
+          "close": 534.3099975585938
+        },
+        {
+          "at": 1795444200,
+          "close": 542.1400146484375
+        },
+        {
+          "at": 1795530600,
+          "close": 550.8400268554688
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/NOC/"
+    },
+    {
+      "symbol": "NOW",
+      "name": "ServiceNow, Inc.",
+      "price": 91.74,
+      "changePct": 0.022,
+      "change": 0.020178360760638725,
+      "asOf": "2026-11-24T21:00:03+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 90.58999633789062
+        },
+        {
+          "at": 1795098600,
+          "close": 88.87000274658203
+        },
+        {
+          "at": 1795185000,
+          "close": 87.61000061035156
+        },
+        {
+          "at": 1795444200,
+          "close": 91.72000122070312
+        },
+        {
+          "at": 1795530600,
+          "close": 91.73999786376953
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/NOW/"
+    },
+    {
+      "symbol": "NRG",
+      "name": "NRG Energy, Inc.",
+      "price": 90.9,
+      "changePct": -6.979,
+      "change": -6.819869706840393,
+      "asOf": "2026-11-24T21:00:02+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 93.66000366210938
+        },
+        {
+          "at": 1795098600,
+          "close": 93.8499984741211
+        },
+        {
+          "at": 1795185000,
+          "close": 87.80000305175781
+        },
+        {
+          "at": 1795444200,
+          "close": 97.72000122070312
+        },
+        {
+          "at": 1795530600,
+          "close": 90.9000015258789
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/NRG/"
+    },
+    {
+      "symbol": "NVDA",
+      "name": "NVIDIA Corporation",
+      "price": 155.38,
+      "changePct": -5.859,
+      "change": -9.670296895082913,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 150.9600067138672
+        },
+        {
+          "at": 1795098600,
+          "close": 145.97999572753906
+        },
+        {
+          "at": 1795185000,
+          "close": 125.52999877929688
+        },
+        {
+          "at": 1795444200,
+          "close": 165.0500030517578
+        },
+        {
+          "at": 1795530600,
+          "close": 155.3800048828125
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/NVDA/"
+    },
+    {
+      "symbol": "OKLO",
+      "name": "Oklo Inc.",
+      "price": 19.2,
+      "changePct": -7.559,
+      "change": -1.5700046516156263,
+      "asOf": "2026-11-24T21:00:02+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 21.799999237060547
+        },
+        {
+          "at": 1795098600,
+          "close": 20.84000015258789
+        },
+        {
+          "at": 1795185000,
+          "close": 19.850000381469727
+        },
+        {
+          "at": 1795444200,
+          "close": 20.770000457763672
+        },
+        {
+          "at": 1795530600,
+          "close": 19.200000762939453
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/OKLO/"
+    },
+    {
+      "symbol": "ORCL",
+      "name": "Oracle Corporation",
+      "price": 109.5,
+      "changePct": -3.677,
+      "change": -4.180014119161569,
+      "asOf": "2026-11-24T21:04:22+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 113.88999938964844
+        },
+        {
+          "at": 1795098600,
+          "close": 110.56999969482422
+        },
+        {
+          "at": 1795185000,
+          "close": 101.19000244140625
+        },
+        {
+          "at": 1795444200,
+          "close": 113.68000030517578
+        },
+        {
+          "at": 1795530600,
+          "close": 109.5
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/ORCL/"
+    },
+    {
+      "symbol": "PANW",
+      "name": "Palo Alto Networks, Inc.",
+      "price": 352.99,
+      "changePct": -0.124,
+      "change": -0.43825103127880993,
+      "asOf": "2026-11-24T21:00:00+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 339.9200134277344
+        },
+        {
+          "at": 1795098600,
+          "close": 361.7300109863281
+        },
+        {
+          "at": 1795185000,
+          "close": 343.32000732421875
+        },
+        {
+          "at": 1795444200,
+          "close": 353.42999267578125
+        },
+        {
+          "at": 1795530600,
+          "close": 352.989990234375
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/PANW/"
+    },
+    {
+      "symbol": "PL",
+      "name": "Planet Labs PBC",
+      "price": 10.64,
+      "changePct": -5.085,
+      "change": -0.5700300268661422,
+      "asOf": "2026-11-24T21:00:02+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 12.050000190734863
+        },
+        {
+          "at": 1795098600,
+          "close": 11.630000114440918
+        },
+        {
+          "at": 1795185000,
+          "close": 10.529999732971191
+        },
+        {
+          "at": 1795444200,
+          "close": 11.210000038146973
+        },
+        {
+          "at": 1795530600,
+          "close": 10.640000343322754
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/PL/"
+    },
+    {
+      "symbol": "PLTR",
+      "name": "Palantir Technologies Inc.",
+      "price": 161.18,
+      "changePct": 1.142,
+      "change": 1.8198924284669147,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 156.6699981689453
+        },
+        {
+          "at": 1795098600,
+          "close": 153.67999267578125
+        },
+        {
+          "at": 1795185000,
+          "close": 143.49000549316406
+        },
+        {
+          "at": 1795444200,
+          "close": 159.36000061035156
+        },
+        {
+          "at": 1795530600,
+          "close": 161.17999267578125
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/PLTR/"
+    },
+    {
+      "symbol": "PWR",
+      "name": "Quanta Services, Inc.",
+      "price": 589.64,
+      "changePct": -3.179,
+      "change": -19.36011361171643,
+      "asOf": "2026-11-24T21:00:02+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 602.5999755859375
+        },
+        {
+          "at": 1795098600,
+          "close": 587.4299926757812
+        },
+        {
+          "at": 1795185000,
+          "close": 559.030029296875
+        },
+        {
+          "at": 1795444200,
+          "close": 609.0
+        },
+        {
+          "at": 1795530600,
+          "close": 589.6400146484375
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/PWR/"
+    },
+    {
+      "symbol": "RKLB",
+      "name": "Rocket Lab Corporation",
+      "price": 45.98,
+      "changePct": -7.354,
+      "change": -3.649773546618306,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 53.06999969482422
+        },
+        {
+          "at": 1795098600,
+          "close": 50.9900016784668
+        },
+        {
+          "at": 1795185000,
+          "close": 45.41999816894531
+        },
+        {
+          "at": 1795444200,
+          "close": 49.630001068115234
+        },
+        {
+          "at": 1795530600,
+          "close": 45.97999954223633
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/RKLB/"
+    },
+    {
+      "symbol": "RMBS",
+      "name": "Rambus Inc.",
+      "price": 68.76,
+      "changePct": -9.144,
+      "change": -6.920197235185341,
+      "asOf": "2026-11-24T21:00:00+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 78.87000274658203
+        },
+        {
+          "at": 1795098600,
+          "close": 76.19000244140625
+        },
+        {
+          "at": 1795185000,
+          "close": 66.3499984741211
+        },
+        {
+          "at": 1795444200,
+          "close": 75.68000030517578
+        },
+        {
+          "at": 1795530600,
+          "close": 68.76000213623047
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/RMBS/"
+    },
+    {
+      "symbol": "RTX",
+      "name": "RTX Corporation",
+      "price": 195.33,
+      "changePct": 0.288,
+      "change": 0.5609349074665033,
+      "asOf": "2026-11-24T21:00:02+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 197.4499969482422
+        },
+        {
+          "at": 1795098600,
+          "close": 193.44000244140625
+        },
+        {
+          "at": 1795185000,
+          "close": 190.1699981689453
+        },
+        {
+          "at": 1795444200,
+          "close": 194.77000427246094
+        },
+        {
+          "at": 1795530600,
+          "close": 195.3300018310547
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/RTX/"
+    },
+    {
+      "symbol": "SHOP",
+      "name": "Shopify Inc.",
+      "price": 132.31,
+      "changePct": -1.482,
+      "change": -1.9903309039972328,
+      "asOf": "2026-11-24T21:00:00+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 139.4199981689453
+        },
+        {
+          "at": 1795098600,
+          "close": 131.97000122070312
+        },
+        {
+          "at": 1795185000,
+          "close": 123.72000122070312
+        },
+        {
+          "at": 1795444200,
+          "close": 134.3000030517578
+        },
+        {
+          "at": 1795530600,
+          "close": 132.30999755859375
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/SHOP/"
+    },
+    {
+      "symbol": "SIMO",
+      "name": "Silicon Motion Technology Corporation",
+      "price": 135.01,
+      "changePct": -12.0,
+      "change": -18.41045454545454,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 149.3000030517578
+        },
+        {
+          "at": 1795098600,
+          "close": 143.75
+        },
+        {
+          "at": 1795185000,
+          "close": 130.00999450683594
+        },
+        {
+          "at": 1795444200,
+          "close": 153.4199981689453
+        },
+        {
+          "at": 1795530600,
+          "close": 135.00999450683594
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/SIMO/"
+    },
+    {
+      "symbol": "SMCI",
+      "name": "Super Micro Computer, Inc.",
+      "price": 22.62,
+      "changePct": -7.786,
+      "change": -1.90989784631401,
+      "asOf": "2026-11-24T21:00:00+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 24.3700008392334
+        },
+        {
+          "at": 1795098600,
+          "close": 23.84000015258789
+        },
+        {
+          "at": 1795185000,
+          "close": 21.649999618530273
+        },
+        {
+          "at": 1795444200,
+          "close": 24.530000686645508
+        },
+        {
+          "at": 1795530600,
+          "close": 22.6200008392334
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/SMCI/"
+    },
+    {
+      "symbol": "SMR",
+      "name": "NuScale Power Corporation",
+      "price": 3.3,
+      "changePct": -6.516,
+      "change": -0.23001583158615357,
+      "asOf": "2026-11-24T21:00:02+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 3.9100000858306885
+        },
+        {
+          "at": 1795098600,
+          "close": 3.809999942779541
+        },
+        {
+          "at": 1795185000,
+          "close": 3.359999895095825
+        },
+        {
+          "at": 1795444200,
+          "close": 3.5299999713897705
+        },
+        {
+          "at": 1795530600,
+          "close": 3.299999952316284
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/SMR/"
+    },
+    {
+      "symbol": "SNDK",
+      "name": "Sandisk Corporation",
+      "price": 77.95,
+      "changePct": -11.128,
+      "change": -9.760414978845986,
+      "asOf": "2026-11-24T21:00:00+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 97.02749633789062
+        },
+        {
+          "at": 1795098600,
+          "close": 94.3949966430664
+        },
+        {
+          "at": 1795185000,
+          "close": 79.23999786376953
+        },
+        {
+          "at": 1795444200,
+          "close": 87.70999908447266
+        },
+        {
+          "at": 1795530600,
+          "close": 77.94999694824219
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/SNDK/"
+    },
+    {
+      "symbol": "SNOW",
+      "name": "Snowflake Inc.",
+      "price": 271.09,
+      "changePct": -0.066,
+      "change": -0.17903756479273625,
+      "asOf": "2026-11-24T21:00:03+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 279.6199951171875
+        },
+        {
+          "at": 1795098600,
+          "close": 268.5899963378906
+        },
+        {
+          "at": 1795185000,
+          "close": 254.82000732421875
+        },
+        {
+          "at": 1795444200,
+          "close": 271.2699890136719
+        },
+        {
+          "at": 1795530600,
+          "close": 271.0899963378906
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/SNOW/"
+    },
+    {
+      "symbol": "TER",
+      "name": "Teradyne, Inc.",
+      "price": 213.22,
+      "changePct": -8.689,
+      "change": -20.289653820459762,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 235.2100067138672
+        },
+        {
+          "at": 1795098600,
+          "close": 227.42999267578125
+        },
+        {
+          "at": 1795185000,
+          "close": 204.77999877929688
+        },
+        {
+          "at": 1795444200,
+          "close": 233.50999450683594
+        },
+        {
+          "at": 1795530600,
+          "close": 213.22000122070312
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/TER/"
+    },
+    {
+      "symbol": "TSLA",
+      "name": "Tesla, Inc.",
+      "price": 384.68,
+      "changePct": -0.202,
+      "change": -0.7786264253792865,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 383.7200012207031
+        },
+        {
+          "at": 1795098600,
+          "close": 374.4100036621094
+        },
+        {
+          "at": 1795185000,
+          "close": 345.82000732421875
+        },
+        {
+          "at": 1795444200,
+          "close": 385.4599914550781
+        },
+        {
+          "at": 1795530600,
+          "close": 384.67999267578125
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/TSLA/"
+    },
+    {
+      "symbol": "TSM",
+      "name": "Taiwan Semiconductor Manufacturing Company Limited",
+      "price": 349.2,
+      "changePct": -3.96,
+      "change": -14.398500624739654,
+      "asOf": "2026-11-24T21:00:02+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 362.6199951171875
+        },
+        {
+          "at": 1795098600,
+          "close": 352.0899963378906
+        },
+        {
+          "at": 1795185000,
+          "close": 318.7099914550781
+        },
+        {
+          "at": 1795444200,
+          "close": 363.6000061035156
+        },
+        {
+          "at": 1795530600,
+          "close": 349.20001220703125
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/TSM/"
+    },
+    {
+      "symbol": "VRT",
+      "name": "Vertiv Holdings Co",
+      "price": 173.82,
+      "changePct": -6.674,
+      "change": -12.43034824164755,
+      "asOf": "2026-11-24T21:00:02+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 194.47999572753906
+        },
+        {
+          "at": 1795098600,
+          "close": 184.99000549316406
+        },
+        {
+          "at": 1795185000,
+          "close": 166.24000549316406
+        },
+        {
+          "at": 1795444200,
+          "close": 186.35000610351562
+        },
+        {
+          "at": 1795530600,
+          "close": 173.82000732421875
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/VRT/"
+    },
+    {
+      "symbol": "VST",
+      "name": "Vistra Corp.",
+      "price": 120.72,
+      "changePct": -2.543,
+      "change": -3.1500144679191777,
+      "asOf": "2026-11-24T21:00:02+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 125.58000183105469
+        },
+        {
+          "at": 1795098600,
+          "close": 124.1500015258789
+        },
+        {
+          "at": 1795185000,
+          "close": 115.25
+        },
+        {
+          "at": 1795444200,
+          "close": 123.87000274658203
+        },
+        {
+          "at": 1795530600,
+          "close": 120.72000122070312
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/VST/"
+    },
+    {
+      "symbol": "WDC",
+      "name": "Western Digital Corporation",
+      "price": 273.95,
+      "changePct": -7.839,
+      "change": -23.301548919825052,
+      "asOf": "2026-11-24T21:00:01+00:00",
+      "currency": "USD",
+      "session": "regular",
+      "basis": "previous_regular_close",
+      "history": [
+        {
+          "at": 1795012200,
+          "close": 288.19000244140625
+        },
+        {
+          "at": 1795098600,
+          "close": 296.7799987792969
+        },
+        {
+          "at": 1795185000,
+          "close": 261.1099853515625
+        },
+        {
+          "at": 1795444200,
+          "close": 297.25
+        },
+        {
+          "at": 1795530600,
+          "close": 273.95001220703125
+        }
+      ],
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/quote/WDC/"
+    }
+  ]
+}

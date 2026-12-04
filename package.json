@@ -4,17 +4,21 @@
   "version": "0.0.0",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "scripts": {
-    "dev": "concurrently -k -n \"API,WEB\" -c \"blue.bold,green.bold\" \"python3 -m uvicorn api.index:app --reload --port 8000\" \"vite\"",
+    "dev": "concurrently -k -n \"API,WEB\" -c \"blue.bold,green.bold\" \"npm run dev:api\" \"vite\"",
     "dev:web": "vite",
-    "dev:api": "uvicorn api.index:app --reload --port 8000",
+    "dev:api": "python3 scripts/start_api.py",
+    "dev:qdii": "python3 scripts/refresh_local_qdii.py --watch",
     "prebuild": "node scripts/generate_sitemap.mjs",
     "build": "vite build",
     "postbuild": "node scripts/generate_seo_pages.mjs && node scripts/verify_seo_output.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node scripts/run_node_tests.mjs",
+    "lint:runtime": "eslint src stocks-preview",
+    "check:release": "python3 scripts/check_release_readiness.py"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -28,11 +32,11 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
-    "concurrently": "^9.2.1",
+    "concurrently": "^9.2.5",
     "eslint": "^9.39.4",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.4.0",
-    "vite": "^8.0.1"
+    "vite": "^8.4.1"
   }
 }

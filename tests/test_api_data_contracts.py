@@ -314,9 +314,9 @@ class IndexReturnContractTests(unittest.TestCase):
 
 
 class YahooCredentialTests(unittest.TestCase):
-    def test_chart_invalidates_and_retries_on_auth_or_rate_limit(self):
+    def test_chart_invalidates_and_retries_only_on_auth_failure(self):
         chart = {"meta": {"regularMarketPrice": 1}}
-        for status_code in (401, 429):
+        for status_code in (401,):
             with self.subTest(status_code=status_code):
                 first = SimpleNamespace(ok=False, status_code=status_code)
                 second = SimpleNamespace(

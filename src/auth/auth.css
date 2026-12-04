@@ -58,8 +58,8 @@
   height: 42px;
   display: grid;
   place-items: center;
-  border-radius: 13px;
-  background: linear-gradient(135deg, #1670e8, #4f46e5);
+  border-radius: 10px;
+  background: transparent;
   box-shadow: 0 10px 25px rgba(37, 99, 235, .25);
 }
 
