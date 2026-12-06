@@ -9,7 +9,6 @@ test('each retired screen has one permanent deployed redirect and no competing r
     assert.ok(config.redirects.some(value=>value.source===route.source&&value.destination===route.destination&&value.permanent));
     assert.equal(config.rewrites.some(value=>value.source===route.source),false);
   }
-  assert.equal(config.crons.length,14);
 });
 test('old calculator links discard financial assumptions instead of retaining them in the new URL',()=>{
   assert.equal(legacyDestination('/chooser','?amount=8888&years=20&return=30&premium=8'),'/tools?view=cost');

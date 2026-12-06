@@ -10,6 +10,7 @@
     "dev": "concurrently -k -n \"API,WEB\" -c \"blue.bold,green.bold\" \"npm run dev:api\" \"vite\"",
     "dev:web": "vite",
     "dev:api": "python3 scripts/start_api.py",
+    "dev:macro": "python3 scripts/refresh_local_macro.py --watch",
     "dev:qdii": "python3 scripts/refresh_local_qdii.py --watch",
     "prebuild": "node scripts/generate_sitemap.mjs",
     "build": "vite build",

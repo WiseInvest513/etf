@@ -34,3 +34,7 @@ scripts/.spa-template.html
 .env.*
 !.env.example
 !.env.production
+
+# Isolated US macro collector state (no credentials or QDII data).
+_work/local-macro-*.json
+_work/local-macro-*.lock

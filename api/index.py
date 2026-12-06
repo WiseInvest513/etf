@@ -60,6 +60,8 @@ from api.index_reference import IndexReferences, create_reference_router
 from api.index_history import IndexHistory, create_history_router
 from api.market_charts import MarketCharts, create_chart_router
 from api.us_market_session import create_session_router
+from api.macro_data import MacroData, create_macro_router
+from api.macro_refresh import run_cloud_tick
 from api.job_monitor import JobRuns
 from api.storage_client import bounded_redis
 
@@ -2613,6 +2615,9 @@ market_charts = MarketCharts(fetch_chart=_yf_chart, read=_cache_get, write=_cach
 app.include_router(create_reference_router(index_references))
 app.include_router(create_chart_router(market_charts))
 app.include_router(create_session_router())
+macro_data = MacroData(read=_cache_get, local_path=None if is_production() else
+    os.environ.get("WISEETF_MACRO_LOCAL_FILE", os.path.join(os.path.dirname(__file__), "..", "_work", "local-macro-snapshot.json")))
+app.include_router(create_macro_router(macro_data))
 index_history = IndexHistory(read=_cache_get, write=_cache_set, acquire=_acquire_crypto_refresh, release=_release_crypto_refresh)
 app.include_router(create_history_router(index_history))
 
@@ -3430,6 +3435,24 @@ def _require_job_secret(authorization: Optional[str]) -> None:
     token = supplied[7:] if supplied.lower().startswith("bearer ") else supplied
     if not token or not hmac.compare_digest(token, expected):
         raise HTTPException(status_code=401, detail="Unauthorized")
+
+
+@app.get("/api/cron/macro")
+def cron_macro(authorization: Optional[str] = Header(default=None)):
+    _require_job_secret(authorization)
+    if not is_production() or os.environ.get("VERCEL_ENV", "production") != "production":
+        raise HTTPException(status_code=403, detail="Cloud macro collection runs only in production")
+    redis = _get_redis()
+    if redis is None:
+        raise HTTPException(status_code=503, detail="Macro snapshot storage unavailable")
+    try:
+        result = run_cloud_tick(redis, macro_data.seed)
+    except Exception as error:
+        logger.error("[macro:cron] tick failed: %s", type(error).__name__)
+        raise HTTPException(status_code=503, detail="Macro refresh did not publish") from error
+    if result.get("provider_requests"):
+        logger.info("[macro:cron] %s", result)
+    return result
 
 
 def _store_snapshot(cache_key: str, data: list, source: str, ttl: int) -> bool:

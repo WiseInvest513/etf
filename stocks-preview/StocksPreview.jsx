@@ -4,6 +4,7 @@ import { Arrow, Panel } from '../src/platform/PlatformUI.jsx';
 import { VIEWS, CHANNELS, NEWS } from './stock-content.js';
 import { CompanyButton, CompanyMark, Icon, Note, TextButton } from './StockPrimitives.jsx';
 import { MacroWorkspace, EarningsWorkspace, SectorWorkspace } from './StockWorkspaces.jsx';
+import {useMacroSnapshot} from './useMacroSnapshot.js';
 import CompaniesWorkspace from './CompaniesWorkspace.jsx';
 import EventsWorkspace from './EventsWorkspace.jsx';
 import ObservationsWorkspace from './ObservationsWorkspace.jsx';
@@ -36,6 +37,7 @@ export default function StocksPreview() {
   const [query,setQuery]=useState('');
   const [filterOpen,setFilterOpen]=useState(false);
   const [dialog,setDialog]=useState(null);
+  const macroSnapshot=useMacroSnapshot(view==='macro'||view==='events'||dialog?.type==='macro');
   useEffect(()=>{const close=()=>setDialog(null);window.addEventListener('popstate',close);return()=>window.removeEventListener('popstate',close);},[]);
   const sectorId=route.sector;
   const [feedMode,setFeedMode]=useState('新闻');
@@ -44,7 +46,7 @@ export default function StocksPreview() {
   const goSector=id=>go('sectors',{sector:id});
   const openProfile=(symbol,tab='overview')=>go('companies',{symbol,tab});
   const openEvent=(event,zone='Asia/Shanghai')=>setDialog({type:'event',event,zone});
-  const openMacro=key=>setDialog({type:'macro',key});
+  const openMacro=(key,zone)=>setDialog({type:'macro',key,zone});
   const chooseChannel=key=>{setChannel(key);setQuery('');};
   const filtered=NEWS.filter(x=>(channel==='all'||x.channel===channel)&&`${x.title} ${x.tags.join(' ')}`.toLowerCase().includes(query.toLowerCase()));
   const headlines=PUBLIC_NEWS.filter(n=>(channel==='all'||n.channel===channel)&&`${n.title} ${n.titleZh||''} ${n.symbols.join(' ')}`.toLowerCase().includes(query.toLowerCase()));
@@ -106,15 +108,15 @@ export default function StocksPreview() {
         </Panel>
         <Panel title="Wise 观察" tone="teal"><button className="sp-observation-side-link" onClick={()=>go('observations',{mode:'专题跟踪',topic:'memory'})}><span><b>存储增长，如何继续验证？</b><small>美光财报基线与下一次观察条件</small></span><Arrow/></button></Panel>
       </aside>
-    </div> : view==='macro' ? <MacroWorkspace openMacro={openMacro} go={go}/>
+    </div> : view==='macro' ? <MacroWorkspace openMacro={openMacro} go={go} snapshot={macroSnapshot}/>
       : view==='earnings' ? <EarningsWorkspace openCompany={openCompany} openEarnings={(company,status)=>setDialog({type:'earnings',company,status})} goSector={goSector}/>
       : view==='sectors' ? <SectorWorkspace sectorId={sectorId} setSectorId={id=>go('sectors',{sector:id},{scroll:false,replace:true})} openCompany={openCompany} go={go} onNews={()=>{chooseChannel('company');go('news');}}/>
       : view==='companies' ? <CompaniesWorkspace route={route} go={go} goSector={goSector} openCompany={openCompany} openEvent={openEvent}/>
-      : view==='events' ? <EventsWorkspace route={route} go={go} openEvent={openEvent}/>
+      : view==='events' ? <EventsWorkspace route={route} go={go} openEvent={openEvent} macroSnapshot={macroSnapshot}/>
       : <ObservationsWorkspace route={route} go={go} goSector={goSector} openEvent={openEvent}/>}
 
-    <div className="sp-prototype-foot"><Note>行情保留共享缓存与历史归档标识，日历与新闻为手动核验快照；基金持仓读取现有接口，保留披露日期与权限。</Note><TextButton onClick={()=>setDialog({type:'model'})}>内容模型 <Arrow/></TextButton></div>
-    {dialog&&<PreviewDialog dialog={dialog} close={()=>setDialog(null)} go={go} goSector={goSector} openCompany={openCompany} openProfile={openProfile} openMacro={openMacro}/>}
+    <div className="sp-prototype-foot"><Note>行情保留共享缓存与历史归档标识，宏观读取公开聚合快照；财报与新闻保留收录日期，基金持仓保留披露日期与权限。</Note><TextButton onClick={()=>setDialog({type:'model'})}>内容模型 <Arrow/></TextButton></div>
+    {dialog&&<PreviewDialog dialog={dialog} close={()=>setDialog(null)} go={go} goSector={goSector} openCompany={openCompany} openProfile={openProfile} openMacro={openMacro} macroSnapshot={macroSnapshot}/>}
   </main>;
 }
 
