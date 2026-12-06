@@ -48,9 +48,8 @@ export default function PlatformLayout({children}) {
       <div className="wt-mobile-actions"><button className="wt-button wt-primary" onClick={()=>user?setDialog('account'):login(currentReturnTo())}>{user?'我的账号':'登录'}</button><button className="wt-icon-button" aria-label="更多入口" aria-expanded={menu} aria-controls="wt-header-utilities" onClick={()=>setMenu(v=>!v)}>☰</button></div>
       <div className={`wt-utilities ${menu?'is-open':''}`} id="wt-header-utilities">
         <button className="wt-icon-button" aria-label="搜索网站内容" onClick={()=>setDialog('search')}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="1.7"/><path d="m15 15 6 6" stroke="currentColor" strokeWidth="1.7"/></svg></button>
-        <button className="wt-button wt-perks" onClick={()=>setDialog('perks')}><Emoji>✨</Emoji>限时福利</button>
         <a className="wt-button wt-vip" href="https://vip.wise-invest.org/join" target="_blank" rel="noopener noreferrer"><Emoji>👑</Emoji>加入 VIP</a>
-        <button className="wt-button" onClick={()=>{window.dispatchEvent(new Event('wise-community:opening'));setDialog('community');}}><Emoji>💬</Emoji>加入群聊</button>
+        <button className="wt-button" onClick={()=>{if(window.WiseCommunityPopup){window.WiseCommunityPopup.open();}else{window.dispatchEvent(new Event('wise-community:opening'));setDialog('community');}}}><Emoji>💬</Emoji>加入群聊</button>
         <button className="wt-button wt-primary wt-desktop-account" disabled={loading} onClick={()=>user?setDialog('account'):login(currentReturnTo())}>{loading?'确认登录中…':user?user.name||'我的账号':'登录 / 注册'}</button>
       </div>
     </div></header>
@@ -59,7 +58,6 @@ export default function PlatformLayout({children}) {
     <PlatformFooter/>
     {dialog==='search'&&<Dialog title="查找内容与工具" onClose={()=>setDialog(null)}><input className="wt-input" aria-label="搜索栏目与工具" placeholder="搜索 ETF、汇率、学习…" value={query} onChange={e=>setQuery(e.target.value)}/><div className="wt-dialog-links">{searchEntries.filter(([label])=>label.includes(query)).filter(([,href],index,all)=>all.findIndex(([,target])=>target===href)===index).map(([label,href])=><a key={href} href={href}>{label}<Arrow/></a>)}</div></Dialog>}
     {dialog==='account'&&<Suspense fallback={null}><PlatformAccount onClose={()=>setDialog(null)}/></Suspense>}
-    {dialog==='perks'&&<Dialog title="限时福利" onClose={()=>setDialog(null)}><div className="wt-promo-brand"><img src="/kraken-logo.jpg" alt="Kraken 海妖" width="58" height="58"/><div><b>Kraken 海妖</b><p>Wise 专属教程与活动入口</p></div></div><p className="wt-prose">从注册认证到入金、兑换与提现，在主站阅读完整教程。具体活动、资格与条件以教程当前说明为准。</p><a className="wt-button wt-primary" href="https://www.wise-invest.org/articles/crypto/QWWO6E4L" target="_blank" rel="noopener noreferrer">查看注册与出入金教程<Arrow external/></a></Dialog>}
     {dialog==='community'&&<Dialog title="加入我们的社群" onClose={()=>{setDialog(null);window.dispatchEvent(new Event('wise-community:closed'));}}><div className="wt-tabs" role="group" aria-label="社群渠道">{[['wechat','微信群聊'],['telegram','Telegram']].map(([key,label])=><button key={key} onClick={()=>setChannel(key)} aria-pressed={channel===key}>{label}</button>)}</div><img className="wt-community-qr" src={channel==='wechat'?'/草料图片.png':'/电报图片.png'} alt={channel==='wechat'?'微信群聊二维码':'Telegram 群聊二维码'}/>{channel==='telegram'&&<a className="wt-button wt-primary" href="https://t.me/WiseInvest513Chat" target="_blank" rel="noopener noreferrer">打开 Telegram 群聊<Arrow external/></a>}</Dialog>}
   </div>;
 }

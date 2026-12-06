@@ -5,7 +5,6 @@ import { XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Ba
 import { Analytics } from "@vercel/analytics/react";
 import { AuthProvider, useAuth } from "./auth/AuthProvider.jsx";
 import WiseLoginGate from "./auth/WiseLoginGate.jsx";
-import GuestLoginPrompt from "./auth/GuestLoginPrompt.jsx";
 import { currentReturnTo } from "./auth/auth-client.js";
 import { withMainSiteAttribution } from "./auth/main-site-attribution.js";
 import UserCenter, { UserAvatar } from "./user/UserCenter.jsx";
@@ -2454,7 +2453,7 @@ function NotFoundPage() {
 }
 
 export default function App() {
-  return <AuthProvider localBypass={LOCAL_AUTH_BYPASS}><PlatformLayout><AppRoutes/></PlatformLayout><GuestLoginPrompt/></AuthProvider>;
+  return <AuthProvider localBypass={LOCAL_AUTH_BYPASS}><PlatformLayout><AppRoutes/></PlatformLayout></AuthProvider>;
 }
 
 function LegacyPageRedirect({destination}){
@@ -2926,7 +2925,7 @@ function MainApp() {
   const dismissDisclaimer = ()=>{
     localStorage.setItem("etf-disclaimer","1");
     setShowDisclaimer(false);
-    window.dispatchEvent(new Event("wise-campaign:auto"));
+    window.dispatchEvent(new Event("wise-community:auto"));
   };
 
   return (
@@ -3019,7 +3018,7 @@ function MainApp() {
           <div style={{flex:1}}/>
 
           {/* Right actions */}
-          <button type="button" data-wise-kraken="">限时福利</button>
+
           <div style={{display:"flex",alignItems:"center",gap:8,flexShrink:0}}>
             {!isMobile&&<a href={VIP_JOIN_URL}
               style={{display:"flex",alignItems:"center",gap:5,height:30,padding:"0 12px",borderRadius:20,border:"1px solid #efd28a",background:"linear-gradient(135deg,#fff9eb,#fff1ca)",color:"#8f610d",fontSize:12,fontWeight:750,cursor:"pointer",transition:"all 0.18s",whiteSpace:"nowrap",textDecoration:"none"}}
