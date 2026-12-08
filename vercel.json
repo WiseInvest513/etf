@@ -4,6 +4,26 @@
       "NODE_VERSION": "22"
     }
   },
+  "headers": [
+    {
+      "source": "/assets/:asset([^/]+-[A-Za-z0-9_-]{8}\\.[A-Za-z0-9]+)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/prototypes/:path((?:[^/]+/)*(?:[^/.]+|[^/]+\\.html))?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/etf/encyclopedia",
@@ -28,6 +48,34 @@
     {
       "source": "/learn",
       "destination": "/learn/index.html"
+    },
+    {
+      "source": "/today/qdii-limits",
+      "destination": "/today/qdii-limits/index.html"
+    },
+    {
+      "source": "/today/etf-premium",
+      "destination": "/today/etf-premium/index.html"
+    },
+    {
+      "source": "/stocks/earnings",
+      "destination": "/stocks/earnings/index.html"
+    },
+    {
+      "source": "/learn/crypto",
+      "destination": "/learn/crypto/index.html"
+    },
+    {
+      "source": "/learn/stocks",
+      "destination": "/learn/stocks/index.html"
+    },
+    {
+      "source": "/learn/options",
+      "destination": "/learn/options/index.html"
+    },
+    {
+      "source": "/learn/futures",
+      "destination": "/learn/futures/index.html"
     },
     {
       "source": "/api/:path*",
@@ -97,7 +145,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 60,
-      "includeFiles": "{api/*_snapshot.json,catalog/*.json}",
+      "includeFiles": "{api/*_snapshot.json,api/data/*.json,catalog/*.json,stocks-preview/taxonomy.json}",
       "memory": 1024
     }
   },
@@ -161,6 +209,10 @@
     {
       "path": "/api/cron/macro",
       "schedule": "*/5 12-23 * * *"
+    },
+    {
+      "path": "/api/cron/earnings",
+      "schedule": "15 * * * *"
     }
   ],
   "redirects": [
@@ -191,18 +243,31 @@
       "permanent": true
     },
     {
-      "source": "/today/qdii-limits",
-      "destination": "/tools?view=query&kind=funds",
+      "source": "/index.html",
+      "destination": "https://www.wise-etf.com/",
       "permanent": true
     },
     {
-      "source": "/today/etf-premium",
-      "destination": "/etf?sort=premium&direction=desc",
+      "source": "/stocks",
+      "has": [
+        {
+          "type": "query",
+          "key": "view",
+          "value": "earnings"
+        }
+      ],
+      "destination": "/stocks/earnings",
       "permanent": true
     },
     {
       "source": "/chooser",
       "destination": "/tools?view=cost",
+      "permanent": true
+    },
+    {
+      "source": "/crypto",
+      "has": [{"type": "query", "key": "view", "value": "learn"}],
+      "destination": "/learn/futures",
       "permanent": true
     },
     {

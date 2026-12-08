@@ -2,22 +2,50 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {LEGACY_ROUTES,legacyDestination} from './legacy-routes.js';
+import {CRYPTO_VIEWS,activeSection} from '../platform/platform-model.js';
+import {LEARNING_DIRECTIONS} from '../learn/learning-route-meta.js';
 
-test('each retired screen has one permanent deployed redirect and no competing rewrite',()=>{
+test('contracts live in Learning while old Web3 bookmarks redirect without changing other crypto views',()=>{
+  assert.equal(legacyDestination('/crypto','?view=learn'),'/learn/futures');
+  assert.equal(legacyDestination('/crypto','?view=analysis&asset=BTC'),null);
+  assert.equal(activeSection('/learn/futures'),'学习');
+  assert.deepEqual(CRYPTO_VIEWS.map(([key])=>key),['news','market','analysis']);
+  assert.ok(LEARNING_DIRECTIONS.some(item=>item.path==='/learn/futures'));
   const config=JSON.parse(readFileSync(new URL('../../vercel.json',import.meta.url)));
-  for(const route of LEGACY_ROUTES){
+  assert.ok(config.redirects.some(item=>item.source==='/crypto'&&item.destination==='/learn/futures'&&item.has?.some(rule=>rule.key==='view'&&rule.value==='learn')));
+  assert.ok(config.rewrites.some(item=>item.source==='/learn/futures'&&item.destination==='/learn/futures/index.html'));
+});
+
+test('retired screens without translated parameters use permanent deployed redirects',()=>{
+  const config=JSON.parse(readFileSync(new URL('../../vercel.json',import.meta.url)));
+  for(const route of LEGACY_ROUTES.filter(item=>item.source!=='/today/etf-premium')){
     assert.ok(config.redirects.some(value=>value.source===route.source&&value.destination===route.destination&&value.permanent));
     assert.equal(config.rewrites.some(value=>value.source===route.source),false);
   }
 });
-test('old calculator links discard financial assumptions instead of retaining them in the new URL',()=>{
-  assert.equal(legacyDestination('/chooser','?amount=8888&years=20&return=30&premium=8'),'/tools?view=cost');
-  assert.equal(legacyDestination('/export'),'/tools?view=query&kind=funds');
-  assert.equal(legacyDestination('/lazy/'),'/learn/etf');
+test('index.html permanently redirects to the www home URL',()=>{
+  const config=JSON.parse(readFileSync(new URL('../../vercel.json',import.meta.url)));
+  assert.ok(config.redirects.some(value=>value.source==='/index.html'&&value.destination==='https://www.wise-etf.com/'&&value.permanent));
 });
-test('public quota filters and premium index context survive old bookmarks',()=>{
-  const destination=new URL(legacyDestination('/today/qdii-limits','?category=nasdaq_passive&status=limited&amount=999'), 'https://www.wise-etf.com');
-  assert.equal(destination.searchParams.get('category'),'nasdaq_passive');assert.equal(destination.searchParams.get('status'),'limited');assert.equal(destination.searchParams.has('amount'),false);
+test('old calculator links discard financial assumptions instead of retaining them in the new URL',()=>{
+  assert.equal(legacyDestination('/export'),'/tools?view=query&kind=funds');
+  assert.equal(legacyDestination('/chooser','?amount=5000&premium=15'),'/tools?view=cost');
+  assert.equal(legacyDestination('/today/qdii-limits'),null);
+  assert.equal(legacyDestination('/lazy'),'/learn/etf');
+});
+test('old earnings links redirect while other stock views retain their route',()=>{
+  const config=JSON.parse(readFileSync(new URL('../../vercel.json',import.meta.url)));
+  const redirect=config.redirects.find(value=>value.source==='/stocks');
+  assert.equal(redirect.destination,'/stocks/earnings');
+  assert.equal(redirect.permanent,true);
+  assert.deepEqual(redirect.has,[{type:'query',key:'view',value:'earnings'}]);
+  assert.ok(config.rewrites.some(value=>value.source==='/stocks/earnings'&&value.destination==='/stocks/earnings/index.html'));
+  assert.ok(config.rewrites.some(value=>value.source==='/stocks'&&value.destination==='/stocks/index.html'));
+});
+test('public premium index context survives old bookmarks',()=>{
+  const config=JSON.parse(readFileSync(new URL('../../vercel.json',import.meta.url)));
+  assert.ok(config.rewrites.some(value=>value.source==='/today/etf-premium'&&value.destination==='/today/etf-premium/index.html'));
+  assert.ok(!config.redirects.some(value=>value.source==='/today/etf-premium'));
   const premium=new URL(legacyDestination('/today/etf-premium','?category=sp500&direction=asc'),'https://www.wise-etf.com');
   assert.equal(premium.pathname,'/etf');assert.equal(premium.searchParams.get('q'),'标普');assert.equal(premium.searchParams.get('direction'),'asc');
   assert.equal(legacyDestination('/fund/019172'),null);

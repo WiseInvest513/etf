@@ -69,7 +69,7 @@ export function NewsStreamContent({ feed, channel, coin = '', query = '', compac
         <div className={compact ? 'cm-move-list' : 'cn-timeline'}>{items.map(item => compact ? <MarketMoveRow key={item.id} item={item} channel={channel} time={clockText(item.published_at)} onOpen={() => { setSelected(item); setEnglish(false); }} /> : <article key={item.id} className="cn-story">
           <time dateTime={item.published_at}>{clockText(item.published_at)}</time>
           <div className="cn-story-content">
-            <img className="cn-timeline-mark" src="/wiseticks/brand/wiseticks-icon.svg" width="18" height="18" alt="WiseTicks" />
+            <img className="cn-timeline-mark" src="/wiseticks/brand/wiseticks-icon.svg?v=orbit-c1" width="18" height="18" alt="WiseTicks" />
             <div className="cn-story-heading">
               <h3><button className="cn-story-title" onClick={() => { setSelected(item); setEnglish(false); }}>{item.title}</button></h3>
               <a className="cn-story-open" href={item.source_url || item.url} target="_blank" rel="noopener noreferrer" title="查看原文" aria-label={`查看原文：${item.title}`}><Arrow external /></a>

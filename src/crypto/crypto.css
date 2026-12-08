@@ -16,8 +16,10 @@
 .crypto-workspace .cn-view-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 20px;min-height:40px;min-width:100px;border:0;border-radius:8px;background:transparent;color:#42608c;font-size:16px;font-weight:650}
 .crypto-workspace .cn-view-tabs button[aria-pressed=true]{background:var(--wt-ui-accent);color:#fff;box-shadow:0 2px 5px #4164ed25}
 .cn-view-tabs svg{width:19px;height:19px}
-.cn-tickers{display:flex;gap:24px;min-width:0;flex-wrap:wrap}
-.crypto-workspace .cn-tickers button{display:flex;align-items:center;gap:7px;font-size:14px;font-variant-numeric:tabular-nums;background:none;border:0;color:var(--cn-muted);padding:0}
+.cn-tickers{display:flex;gap:12px;min-width:0;flex-wrap:wrap}
+.crypto-workspace .cn-tickers button{display:flex;align-items:center;gap:7px;min-height:44px;font-size:14px;font-variant-numeric:tabular-nums;background:var(--wt-ui-surface);border:1px solid var(--cn-line);border-radius:var(--wt-control-radius);color:var(--cn-muted);padding:6px 10px}
+.crypto-workspace .cn-tickers button:is(:hover,:focus-visible){border-color:var(--wt-ui-accent);background:#f8faff}
+.cn-ticker-detail{display:inline-flex;align-items:center;gap:4px;margin-left:5px;color:var(--wt-ui-accent);white-space:nowrap}.cn-ticker-detail .wt-arrow{width:15px;height:15px}
 .cn-tickers .wt-brand-icon{width:22px;height:22px;min-width:22px;padding:0}
 .cn-tickers .wt-brand-icon img{width:22px;height:22px}
 .cn-news-layout{display:grid;grid-template-columns:252px minmax(0,1fr) 280px;align-items:start;gap:20px}
@@ -137,7 +139,7 @@
 }
 @media(max-width:1000px){.cn-observation-sidebar{grid-template-columns:1fr 1fr}.cn-observation-sidebar>.wt-card:last-child{grid-column:1/-1}.cm-overview-grid{grid-template-columns:1fr}.cm-sentiment{grid-template-columns:125px auto 1fr;gap:16px}.cm-sentiment-dial{grid-row:auto}.cm-sentiment>div{grid-column:auto}.cm-metric-line>span{display:inline}.co-analysis-grid{grid-template-columns:1fr}}
 @media(max-width:760px){
- .wt-platform .crypto-workspace{padding-bottom:32px}.wt-platform .crypto-workspace .wt-card{padding:18px}.cn-topbar{gap:12px;margin-bottom:14px}.cn-view-tabs{width:100%}.crypto-workspace .cn-view-tabs button{flex:1;min-height:44px;font-size:16px}.cn-tickers{gap:16px;width:100%;flex-wrap:nowrap;overflow-x:auto;padding:2px 0 5px}.crypto-workspace .cn-tickers button{font-size:14px;flex-shrink:0}
+ .wt-platform .crypto-workspace{padding-bottom:32px}.wt-platform .crypto-workspace .wt-card{padding:18px}.cn-topbar{gap:12px;margin-bottom:14px}.cn-view-tabs{width:100%}.crypto-workspace .cn-view-tabs button{flex:1;min-height:44px;font-size:16px}.cn-tickers{gap:6px;width:100%;flex-direction:column;padding:0}.crypto-workspace .cn-tickers button{display:grid;grid-template-columns:22px auto 1fr auto auto;width:100%;font-size:14px;gap:6px}.cn-tickers button>span:nth-child(3){text-align:right}.cn-ticker-detail{margin-left:2px}
  .cn-news-layout{display:flex;flex-direction:column;gap:14px}.cn-channels{position:static;max-height:none;width:100%;padding:6px;border-radius:12px;overflow:hidden}.cn-channel-heading,.cn-channel-note,.cn-channel-group>p{display:none}.cn-channels nav{display:flex;overflow:auto;gap:4px;scrollbar-width:thin}.cn-channel-group{display:flex;flex-shrink:0;margin:0;gap:3px}.crypto-workspace .cn-channel-group button{width:max-content;flex-shrink:0;font-size:15px;min-height:56px;grid-template-columns:28px auto;gap:0 7px;padding:6px 10px}.cn-channel-mark{grid-row:1/3}.cn-channel-time{grid-column:2;text-align:left;font-size:14px}
  .cn-feed-panel{padding:18px;width:100%}.cn-feed-header h1{font-size:24px}.cn-update-label{font-size:13px}.cn-feed-actions{gap:10px}.crypto-workspace .cn-search-toggle{min-height:44px;min-width:44px}.cn-search-toggle>span{display:none}.cn-filters{padding:12px 0}.cn-filters select{max-width:116px}.cn-filters form{flex-basis:100%}.crypto-workspace .cn-filters :is(.wt-button,.wt-input){min-height:44px;font-size:16px}.cn-feed-state{align-items:flex-start;font-size:13px}.cn-day>header{align-items:baseline;flex-wrap:wrap;gap:12px}.cn-day>header>span{font-size:13px}.cn-day>header h2{font-size:22px}
  .cn-story{grid-template-columns:1fr;gap:0;padding-left:10px;border-left:1px solid #a4b6dc;margin-left:10px;position:relative}.cn-story time{padding:14px 48px 3px 9px;font-size:14px}.cn-story-content{border-left:0;padding:0 0 14px 9px;position:static}.cn-timeline-mark{width:18px;height:18px;left:-9px;top:14px;transform:translateX(-3px)}.crypto-workspace .cn-story-title{font-size:17px;line-height:1.65}.crypto-workspace .cn-story-open{position:absolute;top:2px;right:0;min-height:44px;width:44px}.cn-story-links{margin-top:8px}.cn-excerpt{font-size:14px}
@@ -150,7 +152,12 @@
 }
 
 /* Size-aware labels keep small market tiles legible instead of clipping words. */
-.crypto-workspace .cm-tile{container-type:size;padding:4px;border-width:1.5px;gap:0}
+.crypto-workspace .cm-tile{container-type:size;padding:4px;border-width:1.5px;gap:0;cursor:pointer;transition:box-shadow 160ms}
+.crypto-workspace .cm-tile:is(:hover,:focus-visible){box-shadow:inset 0 0 0 2px var(--wt-ui-accent);z-index:1}
+.crypto-workspace .cm-tile-entry{display:none;align-items:center;gap:4px;margin-top:6px;font-size:14px;font-weight:500;line-height:1.5;white-space:nowrap}.cm-tile-entry .wt-arrow{width:14px;height:14px}
+.cm-matrix-note .cm-matrix-hint{font-size:14px;color:var(--wt-ui-accent)}
+@container (min-width:110px) and (min-height:120px){.crypto-workspace .cm-tile-entry{display:flex}}
+@media(prefers-reduced-motion:reduce){.crypto-workspace .cm-tile{transition:none}}
 .crypto-workspace .cm-tile-heading{display:none;align-items:center;gap:5px;max-width:100%;min-width:0}
 .crypto-workspace .cm-tile-heading b{font-size:clamp(11px,17cqw,18px);font-weight:600;line-height:1.15;white-space:nowrap}
 .crypto-workspace .cm-tile .wt-brand-icon{display:none}
@@ -199,8 +206,11 @@
 .ca-table tr>*:nth-child(2){text-align:left;min-width:185px;max-width:235px}
 .ca-table tbody tr:hover td,.ca-table tbody tr:hover th{background:#f7faff}
 .crypto-workspace .ca-asset{display:flex;align-items:center;gap:9px;max-width:100%;border:0;background:none;padding:0;text-align:left;color:var(--cn-text);font-size:15px;white-space:nowrap}
-.ca-asset b{font-weight:750}.ca-asset>span:last-child:not(.ca-icon){font-size:14px;font-weight:400;color:#718097;max-width:112px;overflow:hidden;text-overflow:ellipsis}
+.ca-asset b{font-weight:750}.ca-asset>.ca-name{font-size:14px;font-weight:400;color:#718097;max-width:112px;overflow:hidden;text-overflow:ellipsis}
 .ca-asset:hover b{color:var(--wt-ui-accent)}
+.crypto-workspace .ca-asset{min-height:44px;margin:-11px 0;width:100%}
+.ca-asset .ca-open{display:inline-flex;align-items:center;gap:2px;font-size:14px;font-weight:400;color:var(--wt-ui-accent);margin-left:auto}.ca-open .wt-arrow{width:14px;height:14px}
+.ca-asset:is(:hover,:focus-visible) .ca-open{text-decoration:underline;text-underline-offset:3px}
 .ca-icon{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#eef2f8;color:#61728b;flex-shrink:0;font-size:14px;font-weight:700}
 .ca-icon img{width:26px;height:26px;object-fit:contain;border-radius:50%}
 .ca-price{font-weight:650!important}.ca-price small{display:block;font-size:10px;color:#9b7229}
@@ -210,14 +220,12 @@
 .ca-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:19px;font-size:14px;color:#617087}
 .ca-footer small{display:block;font-size:14px;margin-top:6px;color:#718097}.ca-footer nav{display:flex;align-items:center;gap:14px;white-space:nowrap}
 .crypto-workspace .ca-footer .wt-button{font-size:14px;padding:8px 13px}
-.ca-detail-trend .ca-trend{width:100%;height:100px;margin:18px 0}
-.ca-dialog .cm-main-value{font-size:32px}.ca-dialog .cm-stats dd{font-size:15px}
 @media(max-width:1200px){.ca-table{font-size:14px}.ca-table tr>*:nth-child(2){min-width:190px}.ca-search{flex-grow:1}.ca-anchor{scroll-margin-top:145px}}
 @media(max-width:760px){
  .crypto-workspace .ca-panel{padding:18px}.ca-anchor{margin-top:18px;scroll-margin-top:130px}.ca-panel .wt-panel-header{flex-wrap:wrap;gap:8px;margin-bottom:16px}.ca-count{font-size:14px}
  .ca-toolbar{gap:12px;margin-bottom:15px}.ca-categories{width:100%;flex-shrink:0}.crypto-workspace .ca-categories button{font-size:14px;padding:8px 10px}.ca-search{flex-basis:100%;min-width:0}
  .ca-table-scroll{max-height:580px}.ca-table{min-width:1030px;font-size:14px}.ca-table td,.ca-table th{padding:11px 10px}.ca-table tr>*:first-child{display:none}
  .ca-table tr>*:nth-child(2){position:sticky;left:0;min-width:132px;max-width:132px;z-index:1;border-right:1px solid var(--cn-line);padding-left:5px}.ca-table thead tr>*:nth-child(2){z-index:3}
- .crypto-workspace .ca-asset{font-size:14px;gap:7px}.ca-asset>span:last-child:not(.ca-icon){display:none}.ca-asset b{max-width:95px;overflow:hidden;text-overflow:ellipsis}.ca-icon,.ca-icon img{width:22px;height:22px}
+ .crypto-workspace .ca-asset{font-size:14px;gap:7px}.ca-asset>.ca-name{display:none}.ca-asset b{max-width:95px;overflow:hidden;text-overflow:ellipsis}.ca-icon,.ca-icon img{width:22px;height:22px}
  .ca-footer{align-items:flex-start;flex-direction:column;font-size:14px}.ca-footer nav{width:100%;justify-content:space-between}.crypto-workspace .ca-footer .wt-button{font-size:14px}
 }

@@ -2,36 +2,44 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   CATEGORY_PAGE_META,
+  EARNINGS_SEO,
   GUIDE_SEO,
   HOME_SEO,
   MAIN_SITE_TUTORIALS,
   ONCHAIN_SEO,
   TODAY_FAQS,
   TODAY_PAGE_META,
-  DECISION_PAGE_META,
   productSeoTitle,
   SITE_ORIGIN,
 } from "./seo-content.js";
+import { PLATFORM_ROUTE_META } from "../platform/platform-model.js";
 
 test("core SEO pages have unique intent-led titles and descriptions", () => {
-  const pages = [HOME_SEO, GUIDE_SEO, ONCHAIN_SEO, ...Object.values(CATEGORY_PAGE_META), ...Object.values(TODAY_PAGE_META)];
+  const pages = [HOME_SEO, GUIDE_SEO, ONCHAIN_SEO, ...Object.values(CATEGORY_PAGE_META), ...PLATFORM_ROUTE_META];
   assert.equal(new Set(pages.map((page) => page.path)).size, pages.length);
   assert.equal(new Set(pages.map((page) => page.title)).size, pages.length);
   for (const page of pages) {
     if (page.path === "/") {
-      assert.equal(page.title, "美股、指数、加密，一站式资讯获取平台");
+      assert.match(page.title, /美股、指数与加密/);
+      assert.match(page.heading, /美股、指数与加密/);
     } else {
       assert.ok(page.title.endsWith("WiseTicks") || page.path.startsWith("/today/"));
     }
     assert.ok(page.description.length >= 35);
   }
   assert.match(GUIDE_SEO.heading, /场外 QDII、场内 ETF、美股直购对比/);
+  assert.match(ONCHAIN_SEO.title, /链上美股现货/);
   assert.equal(MAIN_SITE_TUTORIALS.length, 3);
 });
 
-test("retired daily and chooser pages are no longer published as independent SEO pages", () => {
-  assert.deepEqual(TODAY_PAGE_META, {});
-  assert.deepEqual(DECISION_PAGE_META, {});
+test("earnings and fund limits share metadata between the build and navigation", () => {
+  assert.equal(TODAY_PAGE_META.limits.path, "/today/qdii-limits");
+  assert.equal(EARNINGS_SEO.path, "/stocks/earnings");
+  assert.strictEqual(PLATFORM_ROUTE_META.find(page => page.path === EARNINGS_SEO.path), EARNINGS_SEO);
+  assert.strictEqual(PLATFORM_ROUTE_META.find(page => page.path === TODAY_PAGE_META.limits.path), TODAY_PAGE_META.limits);
+  assert.equal(PLATFORM_ROUTE_META.find(page => page.path === "/tools").robots, "noindex,follow");
+  assert.ok(!PLATFORM_ROUTE_META.some(page => ["/chooser", "/lazy"].includes(page.path)));
+  assert.equal(TODAY_PAGE_META.premium, undefined);
   assert.ok(TODAY_FAQS.limits.some((item) => item.question.includes("限购10元")));
   assert.ok(TODAY_FAQS.premium.some((item) => item.question.includes("溢价率高")));
 });

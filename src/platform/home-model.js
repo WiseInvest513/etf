@@ -34,6 +34,3 @@ export function homeNews(stockItems = [], cryptoItems = [], channel = 'all', lim
   }).slice(0, limit);
 }
 
-export function stockResearchHref(view, params = {}, preview = false) {
-  return preview ? `/stocks-preview/?${new URLSearchParams({ view, ...params })}` : '/stocks';
-}

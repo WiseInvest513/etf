@@ -1,17 +1,36 @@
-import {useSyncExternalStore} from 'react';
-import {STOCK_VIEWS,STOCK_CALENDAR_VIEW} from '../src/platform/platform-model.js';
-const valid=new Set([...STOCK_VIEWS.map(([key])=>key),STOCK_CALENDAR_VIEW[0]]);
-const subscribe=notify=>{window.addEventListener('popstate',notify);return()=>window.removeEventListener('popstate',notify);};
-const snapshot=()=>window.location.search;
-export function useStockRoute(){
- const search=useSyncExternalStore(subscribe,snapshot,()=>''),params=new URLSearchParams(search);
- const requested=params.get('view')==='recap'?'observations':params.get('view');
- const view=valid.has(requested)?requested:'news';
- return {view,symbol:params.get('symbol')?.toUpperCase()||'',tab:params.get('tab')||'overview',sector:params.get('sector')||'ai_chip',mode:params.get('mode')||'',topic:params.get('topic')||'',kind:params.get('kind')||'all',date:params.get('date')||''};
+import {useEffect,useSyncExternalStore} from 'react';
+import {PAGE_NAVIGATION_EVENT} from '../src/navigation/page-navigation.js';
+import {SITE_ORIGIN} from '../src/seo/seo-content.js';
+import {canonicalEarningsHref,stockRoute,stockViewHref} from './stock-routing.js';
+
+const events = ['popstate',PAGE_NAVIGATION_EVENT];
+const subscribe = notify => {
+  events.forEach(event => window.addEventListener(event,notify));
+  return () => events.forEach(event => window.removeEventListener(event,notify));
+};
+const snapshot = () => `${window.location.pathname}${window.location.search}`;
+const serverSnapshot = () => '/stocks';
+
+export function useStockRoute() {
+  const location = useSyncExternalStore(subscribe,snapshot,serverSnapshot);
+  const {pathname,search} = new URL(location,SITE_ORIGIN);
+
+  useEffect(() => {
+    const href = canonicalEarningsHref(pathname,search,window.location.hash);
+    if (!href) return;
+    window.history.replaceState(window.history.state,'',href);
+    window.dispatchEvent(new Event(PAGE_NAVIGATION_EVENT));
+  },[pathname,search]);
+
+  return stockRoute(pathname,search);
 }
-export function navigateStock(view,params={},options={}){
- const url=new URL(window.location.href);url.search='';url.searchParams.set('view',view==='recap'?'observations':view);
- for(const [key,value] of Object.entries(params))if(value)url.searchParams.set(key,value);
- if(url.search!==window.location.search){window.history[options.replace?'replaceState':'pushState'](null,'',url);window.dispatchEvent(new PopStateEvent('popstate'));}
- if(options.scroll!==false)window.scrollTo({top:0,behavior:'instant'});
+
+export function navigateStock(view,params = {},options = {}) {
+  const href = stockViewHref(view,params);
+  if (href !== snapshot()) {
+    if (options.replace) window.history.replaceState(window.history.state,'',href);
+    else window.history.pushState(null,'',href);
+    window.dispatchEvent(new Event(PAGE_NAVIGATION_EVENT));
+  }
+  if (options.scroll !== false) window.scrollTo({top:0,behavior:'instant'});
 }

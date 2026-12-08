@@ -5,7 +5,7 @@ export function mergeEarningsEvents(rows){
  return [...dedup.values()].flatMap(e=>{
   const base={...e,kind:'earnings',symbols:[e.symbol],original:e};
   const release={...base,id:`earnings-${e.symbol}-${e.date}`,title:`${e.symbol} 财报发布`,at:e.releaseAt||null,subtype:'release'};
-  const call={...base,id:`call-${e.symbol}-${e.date}`,title:`${e.symbol} 财报电话会议`,at:e.callAt,subtype:'call'};
+  const call={...base,id:`call-${e.symbol}-${e.date}`,title:`${e.symbol} 财报电话会议`,at:e.callAt,subtype:'call',confirmation:e.callConfirmation||e.confirmation,url:e.callSource||e.url};
   return e.eventType==='call'?[call]:e.callAt?[release,call]:[release];
  });
 }

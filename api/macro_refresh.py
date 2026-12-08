@@ -10,10 +10,10 @@ import time
 import requests
 
 from api.macro_calendar import (
-    NASDAQ_API, NY, content_hash, due_days, merge_records, nasdaq_query_day,
-    normalize_day, validate_release_day,
+    NASDAQ_API, NY, content_hash, due_days, fed_releases, merge_records, nasdaq_query_day,
+    normalize_day, releases_with_fed_schedule, validate_release_day, with_fed_release_seed,
 )
-from api.macro_data import CALENDARS, KEY, METRIC_SERIES, PARSERS, SERIES, parse_fred_csv
+from api.macro_data import CALENDARS, KEY, METRIC_SERIES, PARSERS, SERIES, fed_release_month, fed_release_url, parse_fred_csv
 
 LOCK_KEY = "wise:job-lock:macro"
 
@@ -50,7 +50,8 @@ def collect_day(day, now):
 
 
 def _fetch_schedule(key, now):
-    response = requests.get(CALENDARS[key], timeout=(3, 8))
+    url = fed_release_url(fed_release_month(now)) if key == "fed_releases" else CALENDARS[key]
+    response = requests.get(url, timeout=(3, 8))
     response.raise_for_status()
     return PARSERS[key](response.text, now)
 
@@ -132,7 +133,7 @@ def collect_snapshot(record, state, now, *, bootstrap=None, cloud=False):
     }
     fed_due = any(
         item["metric"] == "fomc" and item["date"] in release_days and item["date"] in days
-        for item in record.get("releases", [])
+        for item in releases_with_fed_schedule(record.get("releases", []), fed_releases(record))
     )
     if fed_due and _ready(schedule_retries.get("fed_policy", {}), now):
         schedule_keys.add("fed_policy")
@@ -161,6 +162,14 @@ def collect_snapshot(record, state, now, *, bootstrap=None, cloud=False):
                 _fail(schedule_retries, key, error, now, 1800)
                 continue
             old_events = calendars.get(key, {}).get("events", [])
+            if key == "fed_releases":
+                month = fed_release_month(now).isoformat()[:7]
+                old_month = [event for event in old_events if event["date"].startswith(month)]
+                if old_month and not events:
+                    schedule_failures[key] = "Official schedule no longer lists previously confirmed events"
+                    _fail(schedule_retries, key, "Calendar changed", now, 1800)
+                    continue
+                old_events = [event for event in old_events if event not in old_month]
             merged = {event["id"]: event for event in old_events}
             merged.update({event["id"]: event for event in events})
             calendars[key] = {"events": sorted(merged.values(), key=lambda event: event["date"]), "checked_at": stamp}
@@ -189,7 +198,7 @@ def collect_snapshot(record, state, now, *, bootstrap=None, cloud=False):
         # Check official series around known disclosures even when the vendor result
         # is delayed, ambiguous or temporarily unavailable.
         affected = {
-            item["metric"] for item in [*record.get("releases", []), *incoming]
+            item["metric"] for item in releases_with_fed_schedule([*record.get("releases", []), *incoming], fed_releases(record))
             if item["date"] in days and item.get("at") and item["at"] <= stamp and not item.get("text_event")
         }
         series.update(symbol for key in affected for symbol in METRIC_SERIES.get(key, []))
@@ -248,7 +257,7 @@ def run_cloud_tick(redis, seed, now=None):
         if stored is None:
             record = deepcopy(seed)
         elif isinstance(stored, dict) and stored.get("schema_version") == 2 and isinstance(stored.get("releases"), list):
-            record = stored
+            record = with_fed_release_seed(stored, seed)
         else:
             raise ValueError("Invalid persisted macro snapshot")
         state = record.pop("_scheduler", {})

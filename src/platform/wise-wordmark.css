@@ -1,1 +1,1 @@
-.wt-wordmark .wt-brand-lettering,.wise-login-brand .wt-brand-lettering{display:block;flex:0 0 auto;width:var(--wt-lettering-width,160px);height:auto;max-width:none;object-fit:contain}
+.wt-brand-lettering,.wt-wordmark .wt-brand-lettering,.wise-login-brand .wt-brand-lettering,.learn-logo .wt-brand-lettering,.pd-brand .wt-brand-lettering,.uc-brand .wt-brand-lettering{display:block;flex:0 0 auto;width:var(--wt-lettering-width,160px);height:auto;max-width:none;object-fit:contain;border-radius:0}

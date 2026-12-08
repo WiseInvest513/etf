@@ -11,10 +11,23 @@ https://ethereum.org/images/assets/svgs/eth-diamond-glyph.svg
 
 Brand marks identify the respective assets; ownership remains with their owners.
 
+Market ticker icon update (2026-12-09):
+NVIDIA, Apple and Microsoft reuse stocks-preview/assets/nvidia.ico, aapl.ico and microsoft.ico.
+Existing company asset provenance: stocks-preview/assets/sources.json.
+QQQ / S&P / DJI are compact text identifiers, not official logo artwork.
+
+solana.svg and bnb.svg: Cryptocurrency Icons by Spot / Christopher Downer, CC0-1.0.
+https://github.com/spothq/cryptocurrency-icons
+https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/svg/color/sol.svg
+https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/svg/color/bnb.svg
+License included as cryptocurrency-icons-LICENSE.md.
+
 Wise ecosystem icons retrieved from official site icon declarations (2026-11-25):
 
 wise-invest.svg
-https://www.wise-invest.org/wise-invest-icon.svg
+2026-12-09: updated to the user-approved Wise Orbit C mark shared with WiseTicks.
+Master: MyBlog/assets/brand/wise-orbit-c.json
+Export: MyBlog/scripts/sync-wise-brand.mjs (all other official product marks retain their source).
 
 wise-hold.svg
 https://www.wise-hold.com/favicon.svg

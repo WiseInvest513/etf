@@ -112,6 +112,14 @@
 
 ## 6. 财报、宏观与新闻从哪里来
 
+**2026-12-09 财报刷新发布候选：**`/api/market/earnings-calendar` 与 `/api/market/earnings-results` 只读快照。生产读现有 Redis 的 `wise:earnings:snapshot:v1`，无可用云端快照时回退到随包的 `api/data/earnings-calendar.json` 和 `api/data/earnings-results.json`，仍按各条记录的采集时间判断过期。开发预览读取本地快照，文件修改后自动读取更新版本。两条接口支持 ETag，访问时不向 Nasdaq 发请求。
+
+新增 `/api/cron/earnings`，Vercel 每小时第 15 分钟调用，使用现有 `CRON_SECRET` 和 Upstash 配置。每次最多检查 6 个日历日期和 10 家公司，优先核对当天事件，其余额度用于更新后续日期与研究目录。近一周日历按 6 小时到期，远期按 24 小时到期，失败间隔至少 1 小时。财报结果通常每日复核，已进入预计披露时段且尚无当天结果时优先短间隔复查，单公司失败退避 6 小时。只有 Nasdaq 结果记录能确认实际发布。Redis 独占锁防并发，校验持锁者后一次发布完整快照，抓取失败保留最后成功内容。日历采集超过 36 小时、结果采集超过 48 小时显示历史状态。保留原定时任务路径和频率，发布候选尚未部署。
+
+本地可用 `python3 scripts/refresh_earnings_calendar.py --week this` 补抓当前美东周，或使用 `--watch` 在前台按小时维护滚动日程。`python3 scripts/refresh_earnings_results.py` 刷新研究目录和日历大型公司，`--symbols AVGO,MU` 可点查，结果仍只保留每公司近四季、最多 200 家。两条命令只写对应本地文件，可通过 `EARNINGS_CALENDAR_FILE` 和 `EARNINGS_RESULTS_FILE` 指向临时快照。
+
+该接口属于 Nasdaq 网站使用的公开端点，实测可用不代表稳定性承诺。来源的 EPS 配对口径未逐条标明 GAAP/调整后，页面因此与公司原文财务区分；收入、分部、指引与财报事件窗口股价仍需各自核验，不能由 EPS 或日常涨跌补造。
+
 | 内容 | 基础来源与候选 | 如何使用 |
 | --- | --- | --- |
 | 财报原文、实际财务 | 公司 IR + [SEC EDGAR submissions / XBRL](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | IR 核对发布时间、业绩稿和管理层指引；SEC 取披露记录与结构化数字。公告时间、提交时间、财季结束日和电话会议时间分开存 |

@@ -1,0 +1,79 @@
+"""The calendar must survive outages without inventing empty or confirmed days."""
+from datetime import date, datetime, timezone
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from api.earnings_calendar import parse_day, merge_days, public_snapshot, read_snapshot, write_snapshot, create_earnings_router
+from scripts.refresh_earnings_calendar import due, refresh
+
+AT = "2026-12-06T00:00:00+00:00"
+DAY = "2026-12-08"
+NOW = datetime(2026, 12, 6, tzinfo=timezone.utc)
+
+
+def source(rows=None):
+    return {"status": {"rCode": 200}, "data": {"asOf": "Tue, Dec 8, 2026", "rows": rows if rows is not None else [
+        {"symbol": "EXAMPLE", "name": "Test fixture", "time": "time-after-hours", "marketCap": "$12,000,000,000"}]}}
+
+
+class CalendarTests(unittest.TestCase):
+    def test_day_is_not_an_official_confirmation(self):
+        event = parse_day(DAY, source(), AT)["events"][0]
+        self.assertEqual((event["session"], event["confirmation"]), ("after", "estimated"))
+        self.assertEqual(event["marketCap"], 12e9)
+        self.assertNotIn("releaseAt", event)
+
+    def test_wrong_date_and_malformed_rows_cannot_erase_success(self):
+        for payload in [source([None]), source([{}]), {"data": None}, source()]:
+            with self.assertRaises(ValueError):
+                parse_day("2026-12-09", payload, AT)
+        old = {"coverage": [parse_day(DAY, source(), AT)]}
+        failed = {"date": DAY, "status": "unavailable", "checkedAt": "2026-12-06T01:00:00+00:00"}
+        result = merge_days(old, [failed], NOW.date())["coverage"][0]
+        self.assertEqual(result["status"], "stale")
+        self.assertEqual(result["lastSuccessAt"], AT)
+        self.assertEqual(len(result["events"]), 1)
+
+    def test_empty_success_replaces_old_rows_and_old_update_is_ignored(self):
+        old = {"coverage": [parse_day(DAY, source(), AT)]}
+        empty = parse_day(DAY, source([]), "2026-12-06T01:00:00+00:00")
+        result = merge_days(old, [empty], NOW.date())
+        self.assertEqual(result["coverage"][0]["events"], [])
+        self.assertEqual(merge_days(result, old["coverage"], NOW.date()), result)
+
+    def test_retention_and_staleness(self):
+        old = {"coverage": [parse_day(DAY, source(), AT)]}
+        self.assertEqual(public_snapshot(old, NOW)["status"], "available")
+        late = datetime(2026, 12, 8, tzinfo=timezone.utc)
+        self.assertEqual(public_snapshot(old, late)["data"]["coverage"][0]["status"], "stale")
+        self.assertEqual(merge_days(old, [], date(2027, 1, 1))["coverage"], [])
+        self.assertEqual(public_snapshot({"coverage": [{"date": DAY, "events": []}]}, NOW)["status"], "unavailable")
+
+    def test_snapshot_read_is_bounded_and_api_is_read_only_with_etag(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "calendar.json"
+            write_snapshot(path, {"schemaVersion": 1, "coverage": [parse_day(DAY, source(), AT)]})
+            app = FastAPI(); app.include_router(create_earnings_router())
+            with patch("api.earnings_calendar.snapshot_path", return_value=path), patch("urllib.request.urlopen") as upstream:
+                client = TestClient(app)
+                response = client.get("/api/market/earnings-calendar")
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(client.get("/api/market/earnings-calendar", headers={"If-None-Match": response.headers["etag"]}).status_code, 304)
+                upstream.assert_not_called()
+            path.write_text(json.dumps({"schemaVersion": 1, "coverage": [None]}))
+            self.assertEqual(read_snapshot(path), {"coverage": []})
+
+    def test_ttl_and_circuit_breaker(self):
+        self.assertFalse(due(date.fromisoformat(DAY), {"checkedAt": AT, "status": "unavailable"}, NOW))
+        with tempfile.TemporaryDirectory() as directory, patch("scripts.refresh_earnings_calendar.fetch_day", side_effect=TimeoutError), patch("scripts.refresh_earnings_calendar.time.sleep"):
+            path = Path(directory) / "calendar.json"
+            success, attempts = refresh(path, NOW.date(), count=14, force=True)
+            self.assertEqual((success, attempts), (0, 3))
+
+
+if __name__ == '__main__':
+    unittest.main()

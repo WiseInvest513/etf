@@ -53,7 +53,7 @@ function FocusCard({item:r,zone,onOpen,recent=false}){
    <div className="mi-focus-main"><div><span>{expected?'日历隐含变动':'计划发布日期'}</span><strong className="mi-focus-value">{expected?<>{expected.value}<small>bp</small></>:releaseDay(r,zone).slice(5).replace('-','/')}</strong></div>
     <dl><div><dt>日历前值</dt><dd>{humanPoint(r.previous,r.metric)}</dd></div><Arrow/><div><dt>日历预期</dt><dd>{humanPoint(r.consensus,r.metric)}</dd></div></dl>
    </div>
-   <footer><span><time dateTime={r.at||r.date}>{macroReleaseTime(r,zone)}</time><small>{expected?'单值口径，尚非官方决议':'安排可能调整，以原始公告为准'}</small></span><button className="wt-button wt-primary" onClick={onOpen}>读懂这次{r.metric==='fomc'?'决议':'发布'}<Arrow/></button></footer>
+   <footer><span><time dateTime={r.at||r.date}>{macroReleaseTime(r,zone)}</time><small>{r.schedule_source||(expected?'单值口径，尚非官方决议':'安排可能调整，以原始公告为准')}</small></span><button className="wt-button wt-primary" onClick={onOpen}>读懂这次{r.metric==='fomc'?'决议':'发布'}<Arrow/></button></footer>
   </>}
  </Panel>;
 }
@@ -83,7 +83,7 @@ function MetricOverview({metrics,group,openMacro}){
 function Sources({snapshot,zone}){
  const issues=snapshot.meta?.collection_issues||{},limited=Boolean(issues.failed_days?.length||issues.schedule_sources?.length||issues.failed_series?.length);
  return <details className="mi-source-details mi-page-sources"><summary><span>来源、口径与采集状态</span><small>{snapshot.error?'快照读取失败':snapshot.meta?.collection_status==='stale'?'采集延迟，保留原日期':limited?'部分自动读取受限':snapshot.meta?.last_checked_at?'查询于 '+macroTimestamp(snapshot.meta.last_checked_at,zone):''}</small></summary>
-  <p>只收录美国。发布安排、预期和结果来自 Nasdaq；核心序列来自 FRED，政策调整日期来自美联储。网页读取共用快照，不触发上游采集。</p>
+  <p>只收录美国。美联储官方月历提供已核验的决议和发布会时间。预期和日历结果来自 Nasdaq，核心序列来自 FRED。页面读取共用快照。</p>
   <p>高于或低于预期不等于利好或利空。同比、环比或统计口径无法识别时不计算预期差。没有提前保存的预期标注为发布后收录；历史曲线采用当前修订版本。</p>
   {snapshot.meta?.last_checked_at&&(limited||snapshot.meta.collection_status==='stale'||snapshot.error)&&<p>最近一次采集检查：{macroTimestamp(snapshot.meta.last_checked_at,zone)}。</p>}
   {limited&&<p>本次未能复核的日程日期：{issues.failed_days?.join('、')||'无'}；受限的官方自动日程：{issues.schedule_sources?.join('、')||'无'}。原值和人工核验日期继续保留。</p>}

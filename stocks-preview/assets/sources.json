@@ -151,6 +151,104 @@
       "source": "https://www.teradyne.com/favicon.ico",
       "type": "image/x-icon",
       "bytes": 3774
+    },
+    {
+      "symbol": "META",
+      "file": "meta.ico",
+      "source": "https://static.xx.fbcdn.net/rsrc.php/y5/r/m4nf26cLQxS.ico",
+      "type": "image/x-icon",
+      "bytes": 5558
+    },
+    {
+      "symbol": "ORCL",
+      "file": "orcl.ico",
+      "source": "https://www.oracle.com/favicon.ico",
+      "type": "unknown",
+      "bytes": 15406
+    },
+    {
+      "symbol": "ENTG",
+      "file": "entg.ico",
+      "source": "https://www.entegris.com/favicon.ico",
+      "type": "image/vnd.microsoft.icon",
+      "bytes": 4682
+    },
+    {
+      "symbol": "ASML",
+      "file": "asml.ico",
+      "source": "https://www.asml.com/favicon.ico",
+      "type": "image/vnd.microsoft.icon",
+      "bytes": 7406
+    },
+    {
+      "symbol": "ANET",
+      "file": "anet.ico",
+      "source": "https://www.arista.com/templates/arista_v2/favicon.ico",
+      "type": "image/vnd.microsoft.icon",
+      "bytes": 4286
+    },
+    {
+      "symbol": "SMCI",
+      "file": "smci.ico",
+      "source": "https://www.supermicro.com/sites/default/files/favicon_0.ico",
+      "type": "image/vnd.microsoft.icon",
+      "bytes": 1150
+    },
+    {
+      "symbol": "DELL",
+      "file": "dell.ico",
+      "source": "https://www.dell.com/favicon.ico",
+      "type": "image/x-icon",
+      "bytes": 7406
+    },
+    {
+      "symbol": "PLTR",
+      "file": "pltr.ico",
+      "source": "https://www.palantir.com/favicon.ico",
+      "type": "image/vnd.microsoft.icon",
+      "bytes": 6518
+    },
+    {
+      "symbol": "RMBS",
+      "file": "rmbs.png",
+      "source": "https://www.rambus.com/wp-content/themes/genesis-sample-develop/images/favicon.ico",
+      "type": "image/x-icon",
+      "bytes": 1633
+    },
+    {
+      "symbol": "SIMO",
+      "file": "simo.png",
+      "source": "https://www.siliconmotion.com/images/touch-icon-57.png",
+      "type": "image/png",
+      "bytes": 21494
+    },
+    {
+      "symbol": "PSTG",
+      "file": "pstg.ico",
+      "source": "https://www.everpuredata.com/etc.clientlibs/purestorage-com/clientlibs/clientlib-page/resources/img/favicon.ico",
+      "type": "image/vnd.microsoft.icon",
+      "bytes": 15406
+    },
+    {
+      "symbol": "MDB",
+      "file": "mdb.ico",
+      "source": "https://www.mongodb.com/favicon.ico",
+      "type": "image/x-icon",
+      "bytes": 32988
+    },
+    {
+      "symbol": "DDOG",
+      "file": "ddog.ico",
+      "source": "https://www.datadoghq.com/favicon.ico",
+      "type": "image/vnd.microsoft.icon",
+      "bytes": 40436
+    },
+    {
+      "symbol": "TSM",
+      "file": "tsm.png",
+      "source": "/Users/balala/Persona/图标/企业图标/台积电-TSMC.png",
+      "type": "image/png",
+      "bytes": 357336
     }
   ]
 }

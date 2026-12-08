@@ -28,6 +28,7 @@ class MigrationContracts(unittest.TestCase):
         actual={}
         for job in config['crons']:actual.setdefault(job['path'],[]).append(job['schedule'])
         self.assertEqual(actual.pop('/api/cron/macro', None), ['*/5 12-23 * * *'])
+        self.assertEqual(actual.pop('/api/cron/earnings', None), ['15 * * * *'])
         self.assertEqual(actual,expected)
 
     def test_new_routes_reject_unsupported_queries_before_calling_eqn(self):

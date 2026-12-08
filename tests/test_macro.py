@@ -8,11 +8,26 @@ from unittest.mock import patch
 
 import requests
 from api.macro_calendar import normalize_day, number, surprise, merge_records, due_days, content_hash, nasdaq_query_day, validate_release_day
-from api.macro_data import MacroData, normalize_observations, parse_fred_csv, parse_fed_policy, reading
+from api.macro_data import MacroData, normalize_observations, parse_fred_csv, parse_fed_policy, parse_fed_release_calendar, reading
 from scripts.refresh_local_macro import refresh
 
 NOW = datetime(2026, 12, 6, tzinfo=timezone.utc).timestamp()
 STAMP = "2026-12-06T00:00:00+00:00"
+FOMC_AT = datetime(2026, 12, 9, 19, tzinfo=timezone.utc).timestamp()
+
+
+def fed_monthly_calendar(month="December", day=9):
+    def card(clock, title, release_day):
+        return f'''<div class="panel border panel-unstyled col-xs-12">
+            <div class="col-xs-2"><p>{clock}</p></div>
+            <div class="col-xs-7"><p>{title}</p></div>
+            <div class="col-xs-3"><p>{release_day}</p></div>
+        </div>'''
+
+    return (f'<h4>{month} 2026</h4><h4 class="col-md-12">FOMC Meetings </h4>'
+            + card("2:00 p.m.", "FOMC Minutes", 30)
+            + card("2:30 p.m.", '<a href="/live-broadcast.htm">FOMC Press Conference</a>', day)
+            + card("2:00 p.m.", "FOMC Meeting", day))
 
 
 def row(name="Nonfarm Payrolls", **extra):
@@ -125,6 +140,15 @@ class ReleaseTests(unittest.TestCase):
 
 
 class SchedulerTests(unittest.TestCase):
+    def test_official_fomc_schedule_triggers_when_nasdaq_has_no_events(self):
+        schedule = parse_fed_release_calendar(fed_monthly_calendar(), NOW)
+        snapshot = {"releases": [], "calendars": {"fed_releases": {"events": schedule}}}
+        state = {"calendar_day": "2026-12-09", "checked_days": {"2026-12-09": FOMC_AT - 60}}
+        self.assertEqual(due_days(snapshot, state, FOMC_AT + 119), [])
+        self.assertEqual(due_days(snapshot, state, FOMC_AT + 121), ["2026-12-09"])
+        state["checked_days"]["2026-12-09"] = FOMC_AT + 1801
+        self.assertEqual(due_days(snapshot, state, FOMC_AT + 1921), ["2026-12-09"])
+
     def test_idle_does_not_poll_and_release_window_checks_are_bounded(self):
         release = normalize_day(payload([row(actual=" ")]), "2026-12-04", STAMP)[0][0]
         at = datetime.fromisoformat(release["at"]).timestamp()
@@ -157,6 +181,42 @@ class SchedulerTests(unittest.TestCase):
 
 
 class OfficialSeriesTests(unittest.TestCase):
+    def test_fed_monthly_clock_identifies_releases_and_respects_dst(self):
+        releases = parse_fed_release_calendar(fed_monthly_calendar(), NOW)
+        self.assertEqual({row["subtype"]: row["at"] for row in releases}, {
+            "decision": "2026-12-09T19:00:00+00:00",
+            "statement": "2026-12-09T19:00:00+00:00",
+            "press_conference": "2026-12-09T19:30:00+00:00",
+        })
+        self.assertTrue(all(row["confirmation"] == "confirmed" and not row["actual"] for row in releases))
+        summer = datetime(2026, 7, 1, 14, tzinfo=timezone.utc).timestamp()
+        summer_releases = parse_fed_release_calendar(fed_monthly_calendar("July", 29), summer)
+        self.assertEqual(summer_releases[0]["at"], "2026-07-29T18:00:00+00:00")
+        with self.assertRaises(ValueError):
+            parse_fed_release_calendar(fed_monthly_calendar("July", 29), NOW)
+
+    def test_bundled_fed_clock_joins_newer_snapshot_without_inventing_values(self):
+        schedule = parse_fed_release_calendar(fed_monthly_calendar(), NOW)
+        seed = {"schema_version": 2, "releases": [], "calendars": {"fed_releases": {"events": schedule}}}
+        vendor_rows, _ = normalize_day(
+            payload([row("Fed Interest Rate Decision", gmt="13:30", actual="", consensus="3.75%")]),
+            "2026-12-09", "2026-12-09T18:45:00+00:00",
+        )
+        meeting = {"id": "meeting", "metric": "fomc", "date": "2026-12-08", "endDate": "2026-12-09"}
+        cloud = {"schema_version": 2, "updated_at": STAMP, "releases": vendor_rows,
+                 "calendars": {"fed": {"events": [meeting]}}}
+        result = MacroData(read=lambda key: cloud, clock=lambda: NOW, seed=seed).get()
+        self.assertEqual(result["snapshot_source"], "cloud")
+        self.assertEqual(result["data"]["events"], [meeting])
+        self.assertEqual(len(result["data"]["releases"]), 3)
+        decision = next(row for row in result["data"]["releases"] if row["name"] == "Fed Interest Rate Decision")
+        self.assertEqual(decision["id"], vendor_rows[0]["id"])
+        self.assertEqual(decision["at"], "2026-12-09T19:00:00+00:00")
+        self.assertEqual(decision["consensus"]["value"], 3.75)
+        self.assertEqual(decision["consensus_timing"], "pre_release")
+        self.assertEqual(decision["source"], "Nasdaq 经济日历")
+        self.assertIsNone(decision["actual"])
+
     def test_policy_changes_use_official_effective_dates_and_stated_basis_points(self):
         html = '<h4>2026</h4><table><tr><th>Date</th><th>Increase</th><th>Decrease</th><th>Level</th></tr><tr><td>September 17</td><td>25</td><td>0</td><td>3.75-4.00</td></tr></table><h4>2025</h4><table><tr><td>December 11</td><td>0</td><td>25</td><td>3.50-3.75</td></tr></table>'
         events = parse_fed_policy(html, NOW)

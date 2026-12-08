@@ -3,6 +3,8 @@ import quoteSnapshot from './data/quotes.json';
 import calendarSnapshot from './data/calendar.json';
 import newsSnapshot from './data/news.json';
 import {HEADLINE_ZH} from './headline-translations.js';
+import {OFFICIAL_EVENTS} from './earnings-official-events.js';
+export {OFFICIAL_EVENTS} from './earnings-official-events.js';
 
 export const RESEARCH_DATE='2026-11-25';
 export const QUOTE_SNAPSHOT=quoteSnapshot;
@@ -11,10 +13,6 @@ export const CALENDAR_COVERAGE=calendarSnapshot.coverage;
 export const SNAPSHOT_AT=calendarSnapshot.fetchedAt;
 export const MARKET_NOTES={'2026-11-26':{title:'感恩节 · 美股休市',text:'交易休市，财报披露仍以公司公告为准。'},'2026-11-27':{title:'提前收市',text:'常规交易于美东 13:00 结束。'}};
 export const MU_REPORT_URL='https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/';
-export const OFFICIAL_EVENTS=[
-  {symbol:'AVGO',date:'2026-12-09',session:'after',confirmation:'confirmed',fiscalPeriod:'FY2026 Q4',source:'博通 IR',url:'https://investors.broadcom.com/node/64841/pdf',callAt:'2026-12-09T22:00:00Z',releaseAt:null,epsEstimate:null},
-  {symbol:'MU',date:'2026-12-17',session:'after',confirmation:'confirmed',eventType:'call',fiscalPeriod:'FY2027 Q1',source:'美光 IR',url:'https://micron.gcs-web.com/node/51226/pdf',callAt:'2026-12-17T21:30:00Z',releaseAt:null,epsEstimate:null},
-];
 export const EVENTS=[...CALENDAR_COVERAGE.flatMap(d=>d.events),...OFFICIAL_EVENTS];
 export const MU_FINANCIALS={period:'FY2026 Q4',released:'2026-09-30',periodEnd:'2026-09-03',currency:'USD',basis:'GAAP',revenueB:54.229,eps:32.87,netIncomeB:37.701,grossMargin:86.8,operatingCashflowB:43.97,source:MU_REPORT_URL,
   segments:[{name:'云存储 CMBU',value:16.283},{name:'核心数据中心 CDBU',value:18.002},{name:'移动与客户端 MCBU',value:13.114},{name:'汽车与嵌入式 AEBU',value:6.824}],

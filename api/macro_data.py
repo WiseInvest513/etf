@@ -14,7 +14,7 @@ import time
 from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Response
-from api.macro_calendar import CATALOG
+from api.macro_calendar import CATALOG, fed_releases, releases_with_fed_schedule, with_fed_release_seed
 
 PREFIX = "wiseticks:macro:v1:"
 KEY = PREFIX + "snapshot"
@@ -40,6 +40,7 @@ CALENDARS = {
     "bls": "https://www.bls.gov/schedule/news_release/bls.ics",
     "bea": "https://www.bea.gov/news/schedule",
     "fed": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "fed_releases": "https://www.federalreserve.gov/newsevents/{year}-{month}.htm",
     "fed_policy": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
 }
 METRIC_SERIES = {
@@ -247,6 +248,60 @@ def parse_fed_calendar(text, now):
     return rows
 
 
+def fed_release_month(now):
+    return datetime.fromtimestamp(now, timezone.utc).astimezone(NY).date().replace(day=1)
+
+
+def fed_release_url(month):
+    return CALENDARS["fed_releases"].format(year=month.year, month=calendar.month_name[month.month])
+
+
+def parse_fed_release_calendar(text, now):
+    """Parse the Fed's published Eastern-clock release times, without deriving times from meeting ranges."""
+    month = fed_release_month(now)
+    month_title = f"{calendar.month_name[month.month]} {month.year}"
+    headers = [plain(value) for value in re.findall(r"<h4\b[^>]*>(.*?)</h4>", text, re.S | re.I)]
+    if month_title not in headers:
+        raise ValueError("Unexpected Federal Reserve calendar month")
+    section = re.search(r"<h4\b[^>]*>\s*FOMC Meetings\s*</h4>(.*?)(?=<h4\b|$)", text, re.S | re.I)
+    if section is None:
+        return []
+
+    releases = {
+        "FOMC Meeting": (("Fed Interest Rate Decision", "decision"), ("FOMC Statement", "statement")),
+        "FOMC Press Conference": (("FOMC Press Conference", "press_conference"),),
+    }
+    rows = {}
+    for card in re.split(r'<div class="[^"]*\bpanel-unstyled\b[^"]*">', section[1])[1:]:
+        title = re.search(r'<div class="col-xs-7">\s*<p>(.*?)</p>', card, re.S)
+        matches = releases.get(plain(title[1])) if title else None
+        if not matches:
+            continue
+        stamp = re.search(r'<div class="col-xs-2">\s*<p>(\d{1,2}:\d{2})\s*([ap])\.m\.</p>', card, re.I)
+        day = re.search(r'<div class="col-xs-3">\s*<p>\s*(\d{1,2})\s*</p>', card)
+        if not day or not stamp:
+            raise ValueError("Timed FOMC release markup changed")
+        release_date = month.replace(day=int(day[1]))
+        clock = datetime.strptime(f"{stamp[1]} {stamp[2].upper()}M", "%I:%M %p").time()
+        at = datetime.combine(release_date, clock, NY).astimezone(timezone.utc).isoformat()
+        url = fed_release_url(month)
+        for name, subtype in matches:
+            day_iso = release_date.isoformat()
+            spec = CATALOG[name.casefold()]
+            row = event("fomc", day_iso, spec["title"], "Federal Reserve", iso_time(now)[:10], at=at)
+            identity = f"fed-release-{subtype}-{day_iso}"
+            row.update(spec)
+            row.update(id=identity, name=name, subtype=subtype, country="US",
+                url=url, official_url=url, source="美联储官方月历", schedule_source="美联储官方月历",
+                date_precision="minute", text_event=spec["basis"] == "文本事件", basis_status="identified",
+                actual=None, previous=None, consensus=None, surprise=None, variants=[],
+                note="美联储官方发布时间。公布值与市场预期分别核对。")
+            if identity in rows and rows[identity]["at"] != at:
+                raise ValueError("Conflicting FOMC release times")
+            rows[identity] = row
+    return sorted(rows.values(), key=lambda row: (row["at"], row["id"]))
+
+
 def parse_fed_policy(text, now):
     """Official effective dates and stated bp changes, not sampled daily dates."""
     parts = re.split(r"<h4>\s*(\d{4})\s*</h4>", text)
@@ -279,7 +334,8 @@ def parse_fed_policy(text, now):
     return sorted(rows, key=lambda r: r["date"])
 
 
-PARSERS = {"bls": parse_bls_calendar, "bea": parse_bea_calendar, "fed": parse_fed_calendar, "fed_policy": parse_fed_policy}
+PARSERS = {"bls": parse_bls_calendar, "bea": parse_bea_calendar, "fed": parse_fed_calendar,
+           "fed_releases": parse_fed_release_calendar, "fed_policy": parse_fed_policy}
 
 
 def shifted_month(day, amount):
@@ -389,6 +445,7 @@ class MacroData:
                       if isinstance(value, dict) and value.get("schema_version") == 2 and isinstance(value.get("releases"), list)]
         source, record = max(candidates, key=lambda item: max(item[1].get("updated_at") or "", item[1].get("last_attempt_at") or ""),
                              default=("unavailable", {}))
+        record = with_fed_release_seed(record, self.seed)
         metrics = metrics_from(record.get("series", {}), self.clock())
         policy = (record.get("calendars", {}).get("fed_policy") or self.seed.get("calendars", {}).get("fed_policy") or {}).get("events", [])
         reading_fed = metrics.get("fomc", {}).get("readings", [])
@@ -396,7 +453,7 @@ class MacroData:
             reading_fed[0].update(period=policy[-1]["period"], previous=policy[-2], history=policy,
                 frequency="Policy", seasonal="官方公布的生效日期", vintage="official_policy_changes",
                 change_bps=policy[-1]["change_bps"], source_urls=[CALENDARS["fed_policy"], *reading_fed[0]["source_urls"]])
-        releases = record.get("releases", [])
+        releases = releases_with_fed_schedule(record.get("releases", []), fed_releases(record))
         # Calendar releases supplement missing groups. These are release-dated
         # values, never disguised as a reference month or a FRED series.
         for spec in CATALOG.values():
@@ -417,7 +474,8 @@ class MacroData:
                     "vintage": "calendar_release", "status": "available",
                 } for item in latest.values()]}
         available = sum(bool(row.get("readings")) for row in metrics.values())
-        official = [e for v in record.get("calendars", {}).values() for e in v.get("events", [])]
+        official = [e for key, value in record.get("calendars", {}).items()
+                    if key != "fed_releases" for e in value.get("events", [])]
         days = record.get("calendar_days", {})
         pending = [r for r in releases if r.get("at") and datetime.fromisoformat(r["at"]).timestamp() < self.clock() - 7200 and not r.get("actual") and r["basis_status"] == "identified" and not r["text_event"]]
         last_checked = record.get("last_checked_at")

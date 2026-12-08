@@ -5372,7 +5372,7 @@
           "url": "https://www.bea.gov/news/schedule",
           "confirmation": "confirmed",
           "symbols": [],
-          "checkedOn": "2026-12-05",
+          "checkedOn": "2026-12-08",
           "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
         },
         {
@@ -5388,303 +5388,14 @@
           "url": "https://www.bea.gov/news/schedule",
           "confirmation": "confirmed",
           "symbols": [],
-          "checkedOn": "2026-12-05",
+          "checkedOn": "2026-12-08",
           "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
         }
       ],
-      "checked_at": 1796510253.7845068,
-      "fetched_at": "2026-12-05T22:37:33.784507+00:00"
+      "checked_at": "2026-12-08T19:00:40.183340+00:00"
     },
     "fed": {
       "events": [
-        {
-          "id": "macro-fomc-2026-01-27",
-          "kind": "fed",
-          "metric": "fomc",
-          "date": "2026-01-27",
-          "endDate": "2026-01-28",
-          "at": null,
-          "title": "FOMC 会议",
-          "referencePeriod": null,
-          "source": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "confirmation": "confirmed",
-          "symbols": [],
-          "checkedOn": "2026-12-05",
-          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
-        },
-        {
-          "id": "macro-fomc-2026-04-28",
-          "kind": "fed",
-          "metric": "fomc",
-          "date": "2026-04-28",
-          "endDate": "2026-04-29",
-          "at": null,
-          "title": "FOMC 会议",
-          "referencePeriod": null,
-          "source": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "confirmation": "confirmed",
-          "symbols": [],
-          "checkedOn": "2026-12-05",
-          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
-        },
-        {
-          "id": "macro-fomc-2026-07-28",
-          "kind": "fed",
-          "metric": "fomc",
-          "date": "2026-07-28",
-          "endDate": "2026-07-29",
-          "at": null,
-          "title": "FOMC 会议",
-          "referencePeriod": null,
-          "source": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "confirmation": "confirmed",
-          "symbols": [],
-          "checkedOn": "2026-12-05",
-          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
-        },
-        {
-          "id": "macro-fomc-2026-10-27",
-          "kind": "fed",
-          "metric": "fomc",
-          "date": "2026-10-27",
-          "endDate": "2026-10-28",
-          "at": null,
-          "title": "FOMC 会议",
-          "referencePeriod": null,
-          "source": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "confirmation": "confirmed",
-          "symbols": [],
-          "checkedOn": "2026-12-05",
-          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
-        },
-        {
-          "id": "macro-fomc-2025-01-28",
-          "kind": "fed",
-          "metric": "fomc",
-          "date": "2025-01-28",
-          "endDate": "2025-01-29",
-          "at": null,
-          "title": "FOMC 会议",
-          "referencePeriod": null,
-          "source": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "confirmation": "confirmed",
-          "symbols": [],
-          "checkedOn": "2026-12-05",
-          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
-        },
-        {
-          "id": "macro-fomc-2025-05-06",
-          "kind": "fed",
-          "metric": "fomc",
-          "date": "2025-05-06",
-          "endDate": "2025-05-07",
-          "at": null,
-          "title": "FOMC 会议",
-          "referencePeriod": null,
-          "source": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "confirmation": "confirmed",
-          "symbols": [],
-          "checkedOn": "2026-12-05",
-          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
-        },
-        {
-          "id": "macro-fomc-2025-07-29",
-          "kind": "fed",
-          "metric": "fomc",
-          "date": "2025-07-29",
-          "endDate": "2025-07-30",
-          "at": null,
-          "title": "FOMC 会议",
-          "referencePeriod": null,
-          "source": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "confirmation": "confirmed",
-          "symbols": [],
-          "checkedOn": "2026-12-05",
-          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
-        },
-        {
-          "id": "macro-fomc-2025-09-16",
-          "kind": "fed",
-          "metric": "fomc",
-          "date": "2025-09-16",
-          "endDate": "2025-09-17",
-          "at": null,
-          "title": "FOMC 会议 · 经济预测",
-          "referencePeriod": null,
-          "source": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "confirmation": "confirmed",
-          "symbols": [],
-          "checkedOn": "2026-12-05",
-          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
-        },
-        {
-          "id": "macro-fomc-2025-12-09",
-          "kind": "fed",
-          "metric": "fomc",
-          "date": "2025-12-09",
-          "endDate": "2025-12-10",
-          "at": null,
-          "title": "FOMC 会议 · 经济预测",
-          "referencePeriod": null,
-          "source": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "confirmation": "confirmed",
-          "symbols": [],
-          "checkedOn": "2026-12-05",
-          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
-        },
-        {
-          "id": "macro-fomc-2024-01-30",
-          "kind": "fed",
-          "metric": "fomc",
-          "date": "2024-01-30",
-          "endDate": "2024-01-31",
-          "at": null,
-          "title": "FOMC 会议",
-          "referencePeriod": null,
-          "source": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "confirmation": "confirmed",
-          "symbols": [],
-          "checkedOn": "2026-12-05",
-          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
-        },
-        {
-          "id": "macro-fomc-2024-07-30",
-          "kind": "fed",
-          "metric": "fomc",
-          "date": "2024-07-30",
-          "endDate": "2024-07-31",
-          "at": null,
-          "title": "FOMC 会议",
-          "referencePeriod": null,
-          "source": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "confirmation": "confirmed",
-          "symbols": [],
-          "checkedOn": "2026-12-05",
-          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
-        },
-        {
-          "id": "macro-fomc-2024-11-06",
-          "kind": "fed",
-          "metric": "fomc",
-          "date": "2024-11-06",
-          "endDate": "2024-11-07",
-          "at": null,
-          "title": "FOMC 会议",
-          "referencePeriod": null,
-          "source": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "confirmation": "confirmed",
-          "symbols": [],
-          "checkedOn": "2026-12-05",
-          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
-        },
-        {
-          "id": "macro-fomc-2023-05-02",
-          "kind": "fed",
-          "metric": "fomc",
-          "date": "2023-05-02",
-          "endDate": "2023-05-03",
-          "at": null,
-          "title": "FOMC 会议",
-          "referencePeriod": null,
-          "source": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "confirmation": "confirmed",
-          "symbols": [],
-          "checkedOn": "2026-12-05",
-          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
-        },
-        {
-          "id": "macro-fomc-2023-07-25",
-          "kind": "fed",
-          "metric": "fomc",
-          "date": "2023-07-25",
-          "endDate": "2023-07-26",
-          "at": null,
-          "title": "FOMC 会议",
-          "referencePeriod": null,
-          "source": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "confirmation": "confirmed",
-          "symbols": [],
-          "checkedOn": "2026-12-05",
-          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
-        },
-        {
-          "id": "macro-fomc-2022-01-25",
-          "kind": "fed",
-          "metric": "fomc",
-          "date": "2022-01-25",
-          "endDate": "2022-01-26",
-          "at": null,
-          "title": "FOMC 会议",
-          "referencePeriod": null,
-          "source": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "confirmation": "confirmed",
-          "symbols": [],
-          "checkedOn": "2026-12-05",
-          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
-        },
-        {
-          "id": "macro-fomc-2022-05-03",
-          "kind": "fed",
-          "metric": "fomc",
-          "date": "2022-05-03",
-          "endDate": "2022-05-04",
-          "at": null,
-          "title": "FOMC 会议",
-          "referencePeriod": null,
-          "source": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "confirmation": "confirmed",
-          "symbols": [],
-          "checkedOn": "2026-12-05",
-          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
-        },
-        {
-          "id": "macro-fomc-2022-07-26",
-          "kind": "fed",
-          "metric": "fomc",
-          "date": "2022-07-26",
-          "endDate": "2022-07-27",
-          "at": null,
-          "title": "FOMC 会议",
-          "referencePeriod": null,
-          "source": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "confirmation": "confirmed",
-          "symbols": [],
-          "checkedOn": "2026-12-05",
-          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
-        },
-        {
-          "id": "macro-fomc-2022-11-01",
-          "kind": "fed",
-          "metric": "fomc",
-          "date": "2022-11-01",
-          "endDate": "2022-11-02",
-          "at": null,
-          "title": "FOMC 会议",
-          "referencePeriod": null,
-          "source": "Federal Reserve",
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "confirmation": "confirmed",
-          "symbols": [],
-          "checkedOn": "2026-12-05",
-          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
-        },
         {
           "id": "macro-fomc-2021-01-26",
           "kind": "fed",
@@ -5698,7 +5409,23 @@
           "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
           "confirmation": "confirmed",
           "symbols": [],
-          "checkedOn": "2026-12-05",
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2021-03-16",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2021-03-16",
+          "endDate": "2021-03-17",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
           "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
         },
         {
@@ -5714,7 +5441,23 @@
           "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
           "confirmation": "confirmed",
           "symbols": [],
-          "checkedOn": "2026-12-05",
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2021-06-15",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2021-06-15",
+          "endDate": "2021-06-16",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
           "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
         },
         {
@@ -5730,7 +5473,23 @@
           "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
           "confirmation": "confirmed",
           "symbols": [],
-          "checkedOn": "2026-12-05",
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2021-09-21",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2021-09-21",
+          "endDate": "2021-09-22",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
           "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
         },
         {
@@ -5746,7 +5505,615 @@
           "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
           "confirmation": "confirmed",
           "symbols": [],
-          "checkedOn": "2026-12-05",
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2021-12-14",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2021-12-14",
+          "endDate": "2021-12-15",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2022-01-25",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2022-01-25",
+          "endDate": "2022-01-26",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2022-03-15",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2022-03-15",
+          "endDate": "2022-03-16",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2022-05-03",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2022-05-03",
+          "endDate": "2022-05-04",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2022-06-14",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2022-06-14",
+          "endDate": "2022-06-15",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2022-07-26",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2022-07-26",
+          "endDate": "2022-07-27",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2022-09-20",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2022-09-20",
+          "endDate": "2022-09-21",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2022-11-01",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2022-11-01",
+          "endDate": "2022-11-02",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2022-12-13",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2022-12-13",
+          "endDate": "2022-12-14",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2023-03-21",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2023-03-21",
+          "endDate": "2023-03-22",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2023-05-02",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2023-05-02",
+          "endDate": "2023-05-03",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2023-06-13",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2023-06-13",
+          "endDate": "2023-06-14",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2023-07-25",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2023-07-25",
+          "endDate": "2023-07-26",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2023-09-19",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2023-09-19",
+          "endDate": "2023-09-20",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2023-12-12",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2023-12-12",
+          "endDate": "2023-12-13",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2024-01-30",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2024-01-30",
+          "endDate": "2024-01-31",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2024-03-19",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2024-03-19",
+          "endDate": "2024-03-20",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2024-06-11",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2024-06-11",
+          "endDate": "2024-06-12",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2024-07-30",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2024-07-30",
+          "endDate": "2024-07-31",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2024-09-17",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2024-09-17",
+          "endDate": "2024-09-18",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2024-11-06",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2024-11-06",
+          "endDate": "2024-11-07",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2024-12-17",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2024-12-17",
+          "endDate": "2024-12-18",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2025-01-28",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2025-01-28",
+          "endDate": "2025-01-29",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2025-03-18",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2025-03-18",
+          "endDate": "2025-03-19",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2025-05-06",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2025-05-06",
+          "endDate": "2025-05-07",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2025-06-17",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2025-06-17",
+          "endDate": "2025-06-18",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2025-07-29",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2025-07-29",
+          "endDate": "2025-07-30",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2025-09-16",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2025-09-16",
+          "endDate": "2025-09-17",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2025-10-28",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2025-10-28",
+          "endDate": "2025-10-29",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2025-12-09",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2025-12-09",
+          "endDate": "2025-12-10",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2026-01-27",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2026-01-27",
+          "endDate": "2026-01-28",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2026-03-17",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2026-03-17",
+          "endDate": "2026-03-18",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2026-04-28",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2026-04-28",
+          "endDate": "2026-04-29",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2026-06-16",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2026-06-16",
+          "endDate": "2026-06-17",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2026-07-28",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2026-07-28",
+          "endDate": "2026-07-29",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2026-09-15",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2026-09-15",
+          "endDate": "2026-09-16",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2026-10-27",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2026-10-27",
+          "endDate": "2026-10-28",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2026-12-08",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2026-12-08",
+          "endDate": "2026-12-09",
+          "at": null,
+          "title": "FOMC 会议 · 经济预测",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
           "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
         },
         {
@@ -5762,7 +6129,23 @@
           "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
           "confirmation": "confirmed",
           "symbols": [],
-          "checkedOn": "2026-12-05",
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2027-03-16",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2027-03-16",
+          "endDate": "2027-03-17",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
           "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
         },
         {
@@ -5778,7 +6161,23 @@
           "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
           "confirmation": "confirmed",
           "symbols": [],
-          "checkedOn": "2026-12-05",
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2027-06-08",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2027-06-08",
+          "endDate": "2027-06-09",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
           "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
         },
         {
@@ -5794,7 +6193,23 @@
           "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
           "confirmation": "confirmed",
           "symbols": [],
-          "checkedOn": "2026-12-05",
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2027-09-14",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2027-09-14",
+          "endDate": "2027-09-15",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
           "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
         },
         {
@@ -5810,12 +6225,27 @@
           "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
           "confirmation": "confirmed",
           "symbols": [],
-          "checkedOn": "2026-12-05",
+          "checkedOn": "2026-12-08",
+          "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
+        },
+        {
+          "id": "macro-fomc-2027-11-16",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2027-11-16",
+          "endDate": "2027-11-17",
+          "at": null,
+          "title": "FOMC 会议",
+          "referencePeriod": null,
+          "source": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
           "note": "官方发布安排；日期可能调整。市场一致预期尚未接入。"
         }
       ],
-      "checked_at": 1796510253.7845068,
-      "fetched_at": "2026-12-05T22:37:33.784507+00:00"
+      "checked_at": "2026-12-08T19:00:40.183340+00:00"
     },
     "fed_policy": {
       "events": [
@@ -5835,7 +6265,7 @@
           "source": "Federal Reserve",
           "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
           "confirmation": "confirmed",
-          "checkedOn": "2026-12-06",
+          "checkedOn": "2026-12-08",
           "note": "官方生效日期，不是会议开始日。"
         },
         {
@@ -5854,7 +6284,7 @@
           "source": "Federal Reserve",
           "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
           "confirmation": "confirmed",
-          "checkedOn": "2026-12-06",
+          "checkedOn": "2026-12-08",
           "note": "官方生效日期，不是会议开始日。"
         },
         {
@@ -5873,7 +6303,7 @@
           "source": "Federal Reserve",
           "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
           "confirmation": "confirmed",
-          "checkedOn": "2026-12-06",
+          "checkedOn": "2026-12-08",
           "note": "官方生效日期，不是会议开始日。"
         },
         {
@@ -5892,7 +6322,7 @@
           "source": "Federal Reserve",
           "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
           "confirmation": "confirmed",
-          "checkedOn": "2026-12-06",
+          "checkedOn": "2026-12-08",
           "note": "官方生效日期，不是会议开始日。"
         },
         {
@@ -5911,7 +6341,7 @@
           "source": "Federal Reserve",
           "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
           "confirmation": "confirmed",
-          "checkedOn": "2026-12-06",
+          "checkedOn": "2026-12-08",
           "note": "官方生效日期，不是会议开始日。"
         },
         {
@@ -5930,7 +6360,7 @@
           "source": "Federal Reserve",
           "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
           "confirmation": "confirmed",
-          "checkedOn": "2026-12-06",
+          "checkedOn": "2026-12-08",
           "note": "官方生效日期，不是会议开始日。"
         },
         {
@@ -5949,7 +6379,7 @@
           "source": "Federal Reserve",
           "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
           "confirmation": "confirmed",
-          "checkedOn": "2026-12-06",
+          "checkedOn": "2026-12-08",
           "note": "官方生效日期，不是会议开始日。"
         },
         {
@@ -5968,7 +6398,7 @@
           "source": "Federal Reserve",
           "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
           "confirmation": "confirmed",
-          "checkedOn": "2026-12-06",
+          "checkedOn": "2026-12-08",
           "note": "官方生效日期，不是会议开始日。"
         },
         {
@@ -5987,7 +6417,7 @@
           "source": "Federal Reserve",
           "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
           "confirmation": "confirmed",
-          "checkedOn": "2026-12-06",
+          "checkedOn": "2026-12-08",
           "note": "官方生效日期，不是会议开始日。"
         },
         {
@@ -6006,7 +6436,7 @@
           "source": "Federal Reserve",
           "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
           "confirmation": "confirmed",
-          "checkedOn": "2026-12-06",
+          "checkedOn": "2026-12-08",
           "note": "官方生效日期，不是会议开始日。"
         },
         {
@@ -6025,11 +6455,115 @@
           "source": "Federal Reserve",
           "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
           "confirmation": "confirmed",
-          "checkedOn": "2026-12-06",
+          "checkedOn": "2026-12-08",
           "note": "官方生效日期，不是会议开始日。"
         }
       ],
-      "checked_at": "2026-12-06T00:25:05.966994+00:00"
+      "checked_at": "2026-12-08T19:00:40.183340+00:00"
+    },
+    "fed_releases": {
+      "events": [
+        {
+          "id": "fed-release-decision-2026-12-09",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2026-12-09",
+          "endDate": null,
+          "at": "2026-12-09T19:00:00+00:00",
+          "title": "美联储利率决议",
+          "referencePeriod": null,
+          "source": "美联储官方月历",
+          "url": "https://www.federalreserve.gov/newsevents/2026-December.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "美联储官方发布时间。公布值与市场预期分别核对。",
+          "category": "美联储",
+          "priority": 1,
+          "agency": "Federal Reserve",
+          "basis": "日历所列利率（非完整目标区间）",
+          "official_url": "https://www.federalreserve.gov/newsevents/2026-December.htm",
+          "name": "Fed Interest Rate Decision",
+          "subtype": "decision",
+          "country": "US",
+          "schedule_source": "美联储官方月历",
+          "date_precision": "minute",
+          "text_event": false,
+          "basis_status": "identified",
+          "actual": null,
+          "previous": null,
+          "consensus": null,
+          "surprise": null,
+          "variants": []
+        },
+        {
+          "id": "fed-release-statement-2026-12-09",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2026-12-09",
+          "endDate": null,
+          "at": "2026-12-09T19:00:00+00:00",
+          "title": "FOMC 政策声明",
+          "referencePeriod": null,
+          "source": "美联储官方月历",
+          "url": "https://www.federalreserve.gov/newsevents/2026-December.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "美联储官方发布时间。公布值与市场预期分别核对。",
+          "category": "美联储",
+          "priority": 1,
+          "agency": "Federal Reserve",
+          "basis": "文本事件",
+          "official_url": "https://www.federalreserve.gov/newsevents/2026-December.htm",
+          "name": "FOMC Statement",
+          "subtype": "statement",
+          "country": "US",
+          "schedule_source": "美联储官方月历",
+          "date_precision": "minute",
+          "text_event": true,
+          "basis_status": "identified",
+          "actual": null,
+          "previous": null,
+          "consensus": null,
+          "surprise": null,
+          "variants": []
+        },
+        {
+          "id": "fed-release-press_conference-2026-12-09",
+          "kind": "fed",
+          "metric": "fomc",
+          "date": "2026-12-09",
+          "endDate": null,
+          "at": "2026-12-09T19:30:00+00:00",
+          "title": "美联储新闻发布会",
+          "referencePeriod": null,
+          "source": "美联储官方月历",
+          "url": "https://www.federalreserve.gov/newsevents/2026-December.htm",
+          "confirmation": "confirmed",
+          "symbols": [],
+          "checkedOn": "2026-12-08",
+          "note": "美联储官方发布时间。公布值与市场预期分别核对。",
+          "category": "美联储",
+          "priority": 1,
+          "agency": "Federal Reserve",
+          "basis": "文本事件",
+          "official_url": "https://www.federalreserve.gov/newsevents/2026-December.htm",
+          "name": "FOMC Press Conference",
+          "subtype": "press_conference",
+          "country": "US",
+          "schedule_source": "美联储官方月历",
+          "date_precision": "minute",
+          "text_event": true,
+          "basis_status": "identified",
+          "actual": null,
+          "previous": null,
+          "consensus": null,
+          "surprise": null,
+          "variants": []
+        }
+      ],
+      "checked_at": "2026-12-08T19:00:40.183340+00:00"
     }
   },
   "checked_at": 1796510253.7845068,
@@ -9170,16 +9704,20 @@
       "date": "2026-12-08",
       "at": "2026-12-08T13:30:00+00:00",
       "date_precision": "minute",
-      "actual": null,
+      "actual": {
+        "value": -2.0,
+        "unit": "%",
+        "display": "-2.0%"
+      },
       "consensus": {
         "value": -1.4,
         "unit": "%",
         "display": "-1.4%"
       },
       "previous": {
-        "value": -0.7,
+        "value": 1.2,
         "unit": "%",
-        "display": "-0.7%"
+        "display": "1.2%"
       },
       "basis_status": "identified",
       "text_event": false,
@@ -9187,13 +9725,33 @@
       "source": "Nasdaq 经济日历",
       "url": "https://www.nasdaq.com/market-activity/economic-calendar",
       "confirmation": "calendar",
-      "provider_as_of": "Sat, Dec 5, 2026",
-      "fetched_at": "2026-12-05T23:06:05.169692+00:00",
-      "checkedOn": "2026-12-05",
+      "provider_as_of": "Tue, Dec 8, 2026",
+      "fetched_at": "2026-12-08T19:00:40.183340+00:00",
+      "checkedOn": "2026-12-08",
       "consensus_timing": "pre_release",
       "variants": [],
-      "surprise": null,
-      "note": "公开日历数据；未知参考期不推算。"
+      "surprise": "below",
+      "note": "公开日历数据；未知参考期不推算。",
+      "consensus_recorded_at": "2026-12-05T23:06:05.169692+00:00",
+      "revisions": [
+        {
+          "observed_at": "2026-12-05T23:06:05.169692+00:00",
+          "actual": null,
+          "consensus": {
+            "value": -1.4,
+            "unit": "%",
+            "display": "-1.4%"
+          },
+          "previous": {
+            "value": -0.7,
+            "unit": "%",
+            "display": "-0.7%"
+          },
+          "at": "2026-12-08T13:30:00+00:00",
+          "referencePeriod": null,
+          "variants": []
+        }
+      ]
     },
     {
       "metric": "trade",
@@ -9210,16 +9768,20 @@
       "date": "2026-12-08",
       "at": "2026-12-08T13:30:00+00:00",
       "date_precision": "minute",
-      "actual": null,
+      "actual": {
+        "value": -120.3,
+        "unit": "B",
+        "display": "-120.30B"
+      },
       "consensus": {
         "value": -119.4,
         "unit": "B",
         "display": "-119.40B"
       },
       "previous": {
-        "value": -105.0,
+        "value": -104.5,
         "unit": "B",
-        "display": "-105.00B"
+        "display": "-104.50B"
       },
       "basis_status": "identified",
       "text_event": false,
@@ -9227,13 +9789,33 @@
       "source": "Nasdaq 经济日历",
       "url": "https://www.nasdaq.com/market-activity/economic-calendar",
       "confirmation": "calendar",
-      "provider_as_of": "Sat, Dec 5, 2026",
-      "fetched_at": "2026-12-05T23:06:05.169692+00:00",
-      "checkedOn": "2026-12-05",
+      "provider_as_of": "Tue, Dec 8, 2026",
+      "fetched_at": "2026-12-08T19:00:40.183340+00:00",
+      "checkedOn": "2026-12-08",
       "consensus_timing": "pre_release",
       "variants": [],
-      "surprise": null,
-      "note": "公开日历数据；未知参考期不推算。"
+      "surprise": "below",
+      "note": "公开日历数据；未知参考期不推算。",
+      "consensus_recorded_at": "2026-12-05T23:06:05.169692+00:00",
+      "revisions": [
+        {
+          "observed_at": "2026-12-05T23:06:05.169692+00:00",
+          "actual": null,
+          "consensus": {
+            "value": -119.4,
+            "unit": "B",
+            "display": "-119.40B"
+          },
+          "previous": {
+            "value": -105.0,
+            "unit": "B",
+            "display": "-105.00B"
+          },
+          "at": "2026-12-08T13:30:00+00:00",
+          "referencePeriod": null,
+          "variants": []
+        }
+      ]
     },
     {
       "metric": "productivity",
@@ -9250,16 +9832,20 @@
       "date": "2026-12-08",
       "at": "2026-12-08T13:30:00+00:00",
       "date_precision": "minute",
-      "actual": null,
+      "actual": {
+        "value": 4.9,
+        "unit": "%",
+        "display": "4.9%"
+      },
       "consensus": {
         "value": 4.3,
         "unit": "%",
         "display": "4.3%"
       },
       "previous": {
-        "value": 3.6,
+        "value": 1.4,
         "unit": "%",
-        "display": "3.6%"
+        "display": "1.4%"
       },
       "basis_status": "identified",
       "text_event": false,
@@ -9267,13 +9853,33 @@
       "source": "Nasdaq 经济日历",
       "url": "https://www.nasdaq.com/market-activity/economic-calendar",
       "confirmation": "calendar",
-      "provider_as_of": "Sat, Dec 5, 2026",
-      "fetched_at": "2026-12-05T23:06:05.169692+00:00",
-      "checkedOn": "2026-12-05",
+      "provider_as_of": "Tue, Dec 8, 2026",
+      "fetched_at": "2026-12-08T19:00:40.183340+00:00",
+      "checkedOn": "2026-12-08",
       "consensus_timing": "pre_release",
       "variants": [],
-      "surprise": null,
-      "note": "公开日历数据；未知参考期不推算。"
+      "surprise": "above",
+      "note": "公开日历数据；未知参考期不推算。",
+      "consensus_recorded_at": "2026-12-05T23:06:05.169692+00:00",
+      "revisions": [
+        {
+          "observed_at": "2026-12-05T23:06:05.169692+00:00",
+          "actual": null,
+          "consensus": {
+            "value": 4.3,
+            "unit": "%",
+            "display": "4.3%"
+          },
+          "previous": {
+            "value": 3.6,
+            "unit": "%",
+            "display": "3.6%"
+          },
+          "at": "2026-12-08T13:30:00+00:00",
+          "referencePeriod": null,
+          "variants": []
+        }
+      ]
     },
     {
       "metric": "housing",
@@ -9678,25 +10284,47 @@
       "source": "Nasdaq 经济日历",
       "url": "https://www.nasdaq.com/market-activity/economic-calendar",
       "confirmation": "calendar",
-      "provider_as_of": "Sat, Dec 5, 2026",
-      "fetched_at": "2026-12-05T23:06:05.203930+00:00",
-      "checkedOn": "2026-12-05",
-      "consensus_timing": "pre_release",
+      "provider_as_of": "Tue, Dec 8, 2026",
+      "fetched_at": "2026-12-08T19:00:40.183340+00:00",
+      "checkedOn": "2026-12-08",
+      "consensus_timing": null,
       "variants": [
         {
           "actual": "",
           "consensus": "",
-          "previous": "5.0%"
+          "previous": "0.3%"
         },
         {
           "actual": "",
           "consensus": "",
-          "previous": "0.3%"
+          "previous": "5.0%"
         }
       ],
       "surprise": null,
       "note": "同名条目的同比、环比或统计口径尚未区分，暂不计算预期差。",
-      "reference_source_url": "https://www.bls.gov/schedule/2026/12_sched.htm"
+      "reference_source_url": "https://www.bls.gov/schedule/2026/12_sched.htm",
+      "revisions": [
+        {
+          "observed_at": "2026-12-05T23:06:05.203930+00:00",
+          "actual": null,
+          "consensus": null,
+          "previous": null,
+          "at": "2026-12-15T13:30:00+00:00",
+          "referencePeriod": "2026年11月",
+          "variants": [
+            {
+              "actual": "",
+              "consensus": "",
+              "previous": "5.0%"
+            },
+            {
+              "actual": "",
+              "consensus": "",
+              "previous": "0.3%"
+            }
+          ]
+        }
+      ]
     },
     {
       "metric": "regional",
@@ -9758,25 +10386,47 @@
       "source": "Nasdaq 经济日历",
       "url": "https://www.nasdaq.com/market-activity/economic-calendar",
       "confirmation": "calendar",
-      "provider_as_of": "Sat, Dec 5, 2026",
-      "fetched_at": "2026-12-05T23:06:05.203930+00:00",
-      "checkedOn": "2026-12-05",
-      "consensus_timing": "pre_release",
+      "provider_as_of": "Tue, Dec 8, 2026",
+      "fetched_at": "2026-12-08T19:00:40.183340+00:00",
+      "checkedOn": "2026-12-08",
+      "consensus_timing": null,
       "variants": [
         {
           "actual": "",
           "consensus": "",
-          "previous": "4.9%"
+          "previous": "0.5%"
         },
         {
           "actual": "",
           "consensus": "",
-          "previous": "0.5%"
+          "previous": "4.9%"
         }
       ],
       "surprise": null,
       "note": "同名条目的同比、环比或统计口径尚未区分，暂不计算预期差。",
-      "reference_source_url": "https://www.bls.gov/schedule/2026/12_sched.htm"
+      "reference_source_url": "https://www.bls.gov/schedule/2026/12_sched.htm",
+      "revisions": [
+        {
+          "observed_at": "2026-12-05T23:06:05.203930+00:00",
+          "actual": null,
+          "consensus": null,
+          "previous": null,
+          "at": "2026-12-15T13:30:00+00:00",
+          "referencePeriod": "2026年11月",
+          "variants": [
+            {
+              "actual": "",
+              "consensus": "",
+              "previous": "4.9%"
+            },
+            {
+              "actual": "",
+              "consensus": "",
+              "previous": "0.5%"
+            }
+          ]
+        }
+      ]
     },
     {
       "metric": "ppi",
@@ -10355,6 +11005,38 @@
       "note": "同名条目的同比、环比或统计口径尚未区分，暂不计算预期差。"
     },
     {
+      "metric": "claims",
+      "title": "续请失业金人数",
+      "category": "就业",
+      "priority": 2,
+      "agency": "DOL",
+      "basis": "季调 · 周度人数",
+      "official_url": "https://www.dol.gov/ui/data.pdf",
+      "id": "us-889d9ca0787dc4ccd23a",
+      "name": "Continuing Jobless Claims",
+      "kind": "macro",
+      "country": "US",
+      "date": "2026-12-17",
+      "at": "2026-12-17T13:30:00+00:00",
+      "date_precision": "minute",
+      "actual": null,
+      "consensus": null,
+      "previous": null,
+      "basis_status": "identified",
+      "text_event": false,
+      "referencePeriod": null,
+      "source": "Nasdaq 经济日历",
+      "url": "https://www.nasdaq.com/market-activity/economic-calendar",
+      "confirmation": "calendar",
+      "provider_as_of": "Tue, Dec 8, 2026",
+      "fetched_at": "2026-12-08T19:00:40.183340+00:00",
+      "checkedOn": "2026-12-08",
+      "consensus_timing": null,
+      "variants": [],
+      "surprise": null,
+      "note": "公开日历数据；未知参考期不推算。"
+    },
+    {
       "metric": "trade_prices",
       "title": "进出口价格",
       "category": "通胀",
@@ -10429,6 +11111,70 @@
       ],
       "surprise": null,
       "note": "同名条目的同比、环比或统计口径尚未区分，暂不计算预期差。"
+    },
+    {
+      "metric": "claims",
+      "title": "初请失业金人数",
+      "category": "就业",
+      "priority": 2,
+      "agency": "DOL",
+      "basis": "季调 · 周度人数",
+      "official_url": "https://www.dol.gov/ui/data.pdf",
+      "id": "us-9c102ea5b6a4c1cfbe28",
+      "name": "Initial Jobless Claims",
+      "kind": "macro",
+      "country": "US",
+      "date": "2026-12-17",
+      "at": "2026-12-17T13:30:00+00:00",
+      "date_precision": "minute",
+      "actual": null,
+      "consensus": null,
+      "previous": null,
+      "basis_status": "identified",
+      "text_event": false,
+      "referencePeriod": null,
+      "source": "Nasdaq 经济日历",
+      "url": "https://www.nasdaq.com/market-activity/economic-calendar",
+      "confirmation": "calendar",
+      "provider_as_of": "Tue, Dec 8, 2026",
+      "fetched_at": "2026-12-08T19:00:40.183340+00:00",
+      "checkedOn": "2026-12-08",
+      "consensus_timing": null,
+      "variants": [],
+      "surprise": null,
+      "note": "公开日历数据；未知参考期不推算。"
+    },
+    {
+      "metric": "claims",
+      "title": "初请四周均值",
+      "category": "就业",
+      "priority": 3,
+      "agency": "DOL",
+      "basis": "季调 · 人数",
+      "official_url": "https://www.dol.gov/ui/data.pdf",
+      "id": "us-a737cee8206150f2e8ff",
+      "name": "Jobless Claims 4-Week Avg.",
+      "kind": "macro",
+      "country": "US",
+      "date": "2026-12-17",
+      "at": "2026-12-17T13:30:00+00:00",
+      "date_precision": "minute",
+      "actual": null,
+      "consensus": null,
+      "previous": null,
+      "basis_status": "identified",
+      "text_event": false,
+      "referencePeriod": null,
+      "source": "Nasdaq 经济日历",
+      "url": "https://www.nasdaq.com/market-activity/economic-calendar",
+      "confirmation": "calendar",
+      "provider_as_of": "Tue, Dec 8, 2026",
+      "fetched_at": "2026-12-08T19:00:40.183340+00:00",
+      "checkedOn": "2026-12-08",
+      "consensus_timing": null,
+      "variants": [],
+      "surprise": null,
+      "note": "公开日历数据；未知参考期不推算。"
     },
     {
       "metric": "housing",
@@ -11137,6 +11883,42 @@
       ],
       "surprise": null,
       "note": "同名条目的同比、环比或统计口径尚未区分，暂不计算预期差。"
+    },
+    {
+      "metric": "regional",
+      "title": "地区制造业调查",
+      "category": "增长",
+      "priority": 3,
+      "agency": "地区调查机构",
+      "basis": "调查指数",
+      "official_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "id": "us-fb25f876b18a1d247997",
+      "name": "Dallas Fed Mfg Business Index",
+      "kind": "macro",
+      "country": "US",
+      "date": "2026-12-28",
+      "at": "2026-12-28T15:30:00+00:00",
+      "date_precision": "minute",
+      "actual": null,
+      "consensus": null,
+      "previous": {
+        "value": 6.8,
+        "unit": "",
+        "display": "6.8"
+      },
+      "basis_status": "identified",
+      "text_event": false,
+      "referencePeriod": null,
+      "source": "Nasdaq 经济日历",
+      "url": "https://www.nasdaq.com/market-activity/economic-calendar",
+      "confirmation": "calendar",
+      "provider_as_of": "Tue, Dec 8, 2026",
+      "fetched_at": "2026-12-08T19:00:40.183340+00:00",
+      "checkedOn": "2026-12-08",
+      "consensus_timing": null,
+      "variants": [],
+      "surprise": null,
+      "note": "公开日历数据；未知参考期不推算。"
     }
   ],
   "calendar_days": {
@@ -11217,102 +11999,132 @@
       "events": 0
     },
     "2026-11-30": {
-      "checked_at": "2026-12-05T23:06:04.937507+00:00",
+      "checked_at": "2026-12-06T00:10:29.012085+00:00",
       "events": 2
     },
     "2026-12-01": {
-      "checked_at": "2026-12-05T23:06:04.941047+00:00",
+      "checked_at": "2026-12-06T00:10:29.012085+00:00",
       "events": 3
     },
     "2026-12-02": {
-      "checked_at": "2026-12-05T23:06:04.970529+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 1
     },
     "2026-12-03": {
-      "checked_at": "2026-12-05T23:06:04.974979+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 6
     },
     "2026-12-04": {
-      "checked_at": "2026-12-05T23:06:04.998214+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 8
     },
     "2026-12-05": {
-      "checked_at": "2026-12-05T23:06:04.997280+00:00",
+      "checked_at": "2026-12-06T00:09:56.639212+00:00",
       "events": 0
     },
     "2026-12-06": {
-      "checked_at": "2026-12-05T23:06:05.037707+00:00",
+      "checked_at": "2026-12-06T00:09:56.639212+00:00",
       "events": 0
     },
     "2026-12-07": {
-      "checked_at": "2026-12-05T23:06:05.045182+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 0
     },
     "2026-12-08": {
-      "checked_at": "2026-12-05T23:06:05.169692+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 3
     },
     "2026-12-09": {
-      "checked_at": "2026-12-05T23:06:05.067307+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 5
     },
     "2026-12-10": {
-      "checked_at": "2026-12-05T23:06:05.102262+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 5
     },
     "2026-12-11": {
-      "checked_at": "2026-12-05T23:06:05.114380+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 0
     },
     "2026-12-13": {
-      "checked_at": "2026-12-05T23:06:05.169893+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 0
     },
     "2026-12-14": {
-      "checked_at": "2026-12-05T23:06:05.179418+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 0
     },
     "2026-12-15": {
-      "checked_at": "2026-12-05T23:06:05.203930+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 4
     },
     "2026-12-16": {
-      "checked_at": "2026-12-05T23:06:05.235685+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 11
     },
     "2026-12-17": {
-      "checked_at": "2026-12-05T23:06:05.240690+00:00",
-      "events": 6
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
+      "events": 9
     },
     "2026-12-18": {
-      "checked_at": "2026-12-05T23:06:05.250000+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 6
     },
     "2026-12-20": {
-      "checked_at": "2026-12-05T23:06:05.478426+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 0
     },
     "2026-12-21": {
-      "checked_at": "2026-12-05T23:06:05.335352+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 0
     },
     "2026-12-22": {
-      "checked_at": "2026-12-05T23:06:05.326227+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 2
     },
     "2026-12-23": {
-      "checked_at": "2026-12-05T23:06:05.328369+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 10
     },
     "2026-12-24": {
-      "checked_at": "2026-12-05T23:06:05.590868+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 0
     },
     "2026-12-25": {
-      "checked_at": "2026-12-05T23:06:05.598458+00:00",
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
+      "events": 0
+    },
+    "2026-12-19": {
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
+      "events": 0
+    },
+    "2026-12-26": {
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
+      "events": 0
+    },
+    "2026-12-27": {
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
+      "events": 0
+    },
+    "2026-12-28": {
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
+      "events": 1
+    },
+    "2026-12-29": {
+      "checked_at": "2026-12-08T19:00:40.183340+00:00",
       "events": 0
     }
   },
-  "updated_at": "2026-12-06T00:25:05.966994+00:00",
-  "last_checked_at": "2026-12-05T23:20:36.220757+00:00"
+  "updated_at": "2026-12-08T19:00:40.183340+00:00",
+  "last_checked_at": "2026-12-08T19:00:40.183340+00:00",
+  "last_attempt_at": "2026-12-08T19:00:40.183340+00:00",
+  "collection_issues": {
+    "failed_days": [
+      "2026-12-12"
+    ],
+    "failed_series": [],
+    "schedule_sources": [
+      "bls"
+    ]
+  }
 }

@@ -45,17 +45,18 @@ export function buildTickerItems({scope,path='/',quotes={},board,market,sentimen
     const row=(data?.universe||data?.assets||[]).find(item=>item.symbol===symbol);
     const available=dated(row?.price_usd,row?.as_of)&&row.price_usd>0;
     const stale=available&&(market.status!=='fresh'||failed.crypto||old(row.as_of,1,now));
-    return {id:symbol,symbol,name:symbol,group:'crypto',href:'/crypto?view=market',value:available?priceText(row.price_usd):'—',change:available?row.change_24h_pct:null,
-      note:available?`24h · ${time(row.as_of)}${stale?' · 历史快照':''}`:'报价暂缺',detail:`${market?.source||'EquationNews'} · 滚动 24 小时涨跌 · ${time(row?.as_of)}`};
+    return {id:symbol,symbol,name:symbol,group:'crypto',href:`/crypto?view=analysis&asset=${symbol==='ETH'?'ETH':'BTC'}`,value:available?priceText(row.price_usd):'—',change:available?row.change_24h_pct:null,
+      note:available?`24h · ${time(row.as_of)}${stale?' · 历史快照':''}`:'报价暂缺',detail:`${market?.source||'EquationNews'} · 美元报价 · 滚动 24 小时涨跌 · ${time(row?.as_of)}${stale?' · 历史快照':''}`};
   }).map(item=>['BTC','ETH'].includes(item.id)?item:{...item,href:'/crypto?view=market'});
   const category={'/nasdaq':'nasdaq_passive','/sp500':'sp500_passive','/active':'us_active'}[path];
   const funds=(board?.funds?.data||[]).filter(row=>!category||row.daily_board_category===category);
   const fundGroups=Object.keys(CATEGORY).map(key=>funds.filter(row=>row.daily_board_category===key).sort((a,b)=>a.code.localeCompare(b.code)));
   const fundRows=interleave(...fundGroups).slice(0,6).map(row=>{
     const model=fundOverview(row,{referenceDate:new Date(now)}),fresh=model.fresh&&!failed.board;
-    const limit=!fresh?'限购待确认':model.status==='suspended'?'暂停申购':model.status==='open'?'不限额':`限购 ${model.limit}`;
+    const limit=!fresh?'限购待确认':model.status==='suspended'?'暂停申购':!model.subscribable?'额度待确认':model.status==='open'?model.limit:`限购 ${model.limit}`;
+    const state=!fresh&&model.date?' · 历史快照':'';
     return {id:row.code,name:row.name,group:'etf',href:model.href,symbol:row.code,value:limit,kind:'quota',
-      note:`${row.code} · 代销额度 · ${time(model.date)}${!fresh&&model.date?' · 历史快照':''}`,detail:`${row.name} · ${row.subscription_source_label||'东方财富基金接口'} · 代销 / 平台展示额度，非全部渠道 · ${time(model.date)}`};
+      note:`${row.code} · 代销额度 · ${time(model.date)}${state}`,detail:`${row.name} · ${row.subscription_source_label||'东方财富基金接口'} · 代销 / 平台展示额度，非全部渠道 · ${time(model.date)}${state}`};
   });
   const etfRows=(board?.etfs?.data||[]).slice().sort((a,b)=>a.code.localeCompare(b.code)).slice(0,6).map(row=>{
     const view=etfPremiumView(row),available=view.available&&view.kind!=='unavailable'&&Boolean(view.quoteAsOf)&&Boolean(view.referenceAsOf);
@@ -66,7 +67,7 @@ export function buildTickerItems({scope,path='/',quotes={},board,market,sentimen
   });
   const fear=data?.sentiment?.at(-1),vix=sentiment?.vix,cnn=sentiment?.fear_greed;
   const fearRows=[
-    ['VIX','VIX 恐慌指数',vix?.value,vix?.as_of||vix?.date,vix?.source,'/indices','波动率',7,failed.sentiment],
+    ['VIX','VIX 恐慌指数',vix?.value,vix?.as_of||vix?.date,vix?.source,'/indices','波动率',7,failed.sentiment||vix?.status==='stale'||vix?.status==='partial'],
     ['CNN','美股恐惧贪婪',cnn?.score,cnn?.as_of,cnn?.source,'/indices','情绪',3,failed.sentiment],
     ['CRYPTO-FG','加密恐惧贪婪',fear?.value,fear?.as_of,market?.source,'/crypto?view=market','情绪',3,failed.crypto],
   ].map(([id,name,value,asOf,source,href,label,maxDays,fail])=>{

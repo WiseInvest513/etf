@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Arrow, Panel } from './PlatformUI.jsx';
+import { homeLearningHref } from './home-learning-links.js';
 
 // Verified against the public series directory on 2026-11-25. Covers: learning/SOURCES.txt.
 const SERIES = [
@@ -47,13 +48,13 @@ export default function HomeLearningCarousel() {
     onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)}
     onFocusCapture={()=>setFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocused(false);}}>
     <Panel title="从这里开始学习" icon="📚" className={`wh-learning wh-learning-${SERIES[active].tone}`}
-      action={<a href="https://www.wise-invest.org/articles?view=series" target="_blank" rel="noopener noreferrer">全部专栏<Arrow external/></a>}>
+      action={<a href={homeLearningHref('/articles?view=series')} target="_blank" rel="noopener noreferrer">全部专栏<Arrow external/></a>}>
       <div className="wh-learning-viewport" onPointerDown={event=>{if(event.pointerType==='touch'){swiped.current=false;start.current={x:event.clientX,y:event.clientY};}}}
         onPointerUp={pointerUp} onPointerCancel={()=>{start.current=null;}}
         onClickCapture={event=>{if(swiped.current){event.preventDefault();swiped.current=false;}}}>
         <div className="wh-learning-track" style={{transform:`translateX(-${active*100}%)`}} aria-live={playing?'off':'polite'}>
           {SERIES.map((series,index)=><article key={series.slug} className={`wh-learning-slide wh-learning-${series.tone}`} inert={index!==active} aria-hidden={index!==active} aria-label={`${index+1} / ${SERIES.length}`} aria-roledescription="幻灯片">
-            <a href={`https://www.wise-invest.org/articles/series/${series.slug}`} target="_blank" rel="noopener noreferrer">
+            <a href={homeLearningHref(`/articles/series/${series.slug}`)} target="_blank" rel="noopener noreferrer">
               <div className="wh-learning-cover"><img src={`/wiseticks/learning/${series.cover}`} alt="" width="640" height="360" loading="lazy" decoding="async"/></div>
               <h3>{series.title}</h3><p>{series.description}</p>
               <div className="wh-learning-steps">{series.steps.map((step,i)=><span key={step}>{i>0&&<i aria-hidden="true">›</i>}{step}</span>)}</div>

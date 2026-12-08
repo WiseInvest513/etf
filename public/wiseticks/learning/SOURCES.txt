@@ -17,3 +17,17 @@ hk-stock-funding.webp
 Series: https://www.wise-invest.org/articles/series/hk-stock-funding
 Cover: https://www.wise-invest.org/_next/image?url=%2Fimages%2Farticles%2Fcovers%2Fseries-hk-stock-funding-title-v2.webp&w=640&q=75
 Verified: 2026-11-25
+
+stock-course-hero.webp
+Original editorial illustration generated for the WiseTicks /learn/stocks introductory course, 2026-12-07.
+
+etf-course-hero.webp
+Original editorial illustration generated for the WiseTicks /learn/etf introductory course, 2026-12-07.
+
+crypto-course-hero.webp
+Original editorial illustration generated for the WiseTicks /learn/crypto introductory course, 2026-12-07.
+
+crypto-basics.webp
+Series: https://www.wise-invest.org/articles/series/crypto-basics
+Cover: Wise Invest main-site repository, public/images/articles/covers/series-crypto-basics-title-v2.webp
+Verified: 2026-12-07

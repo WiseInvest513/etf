@@ -183,6 +183,32 @@ class CloudMacroTests(unittest.TestCase):
         self.assertEqual(self.redis.record()["_scheduler"]["calendar_pending"], [])
         self.assertEqual(idle["status"], "idle")
 
+    def test_bundled_official_fed_time_drives_cloud_checks_without_vendor_rows(self):
+        release_day = "2026-12-09"
+        release_at = datetime(2026, 12, 9, 19, tzinfo=timezone.utc).timestamp()
+        cloud = snapshot(self.pending, tick_day=release_day)
+        cloud["releases"] = []
+        cloud["_scheduler"]["checked_days"] = {release_day: release_at - 300}
+        redis = InMemoryRedis(cloud)
+        seed = {**cloud, "calendars": {"fed_releases": {"events": [{
+            "id": "verified-decision", "metric": "fomc", "date": release_day,
+            "name": "Fed Interest Rate Decision", "at": timestamp(release_at),
+            "text_event": False,
+        }]}}}
+        now = release_at + 180
+
+        with patch("api.macro_refresh.collect_day", return_value=([], {})) as vendor:
+            with patch("api.macro_refresh._fetch_schedule", return_value=[]) as schedule:
+                with patch("api.macro_refresh._fetch_series", return_value={"observations": []}) as series:
+                    tick = run_cloud_tick(redis, seed, now=now)
+
+        vendor.assert_called_once_with(release_day, now)
+        schedule.assert_called_once_with("fed_policy", now)
+        self.assertEqual({call.args[0] for call in series.call_args_list}, {"DFEDTARL", "DFEDTARU"})
+        self.assertEqual(tick["provider_requests"], 4)
+        self.assertEqual(redis.record()["_scheduler"]["checked_days"], {release_day: now})
+        self.assertEqual(redis.record()["releases"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

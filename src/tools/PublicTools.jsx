@@ -1,14 +1,17 @@
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
 import { toolEntry, subscribeToolLocation, toolSearch } from './tool-routing.js';
 import { Arrow, Emoji, Panel } from '../platform/PlatformUI.jsx';
+import { DirectoryWorkspace, DirectorySidebar } from '../platform/DirectoryWorkspace.jsx';
 import { usePublicSnapshot } from '../data/usePublicSnapshot.js';
 import { productRoute, subscriptionState } from '../product/product-detail-model.js';
+import { TODAY_FAQS, TODAY_PAGE_META } from '../seo/seo-content.js';
 import catalog from '../../catalog/products.v1.json';
 import { TOOLS } from './tool-definitions.js';
 import { feeDifference, isCoreIndexProduct } from './tool-public-data.js';
 import PublicQueries from './PublicQueries.jsx';
 import PurchasePaths from './PurchasePaths.jsx';
+import ToolGuide from './ToolGuide.jsx';
 import './public-tools.css';
 import '../platform/learning-tools.css';
 import './purchase-paths.css';
@@ -32,27 +35,76 @@ function Field({ field, value, onChange }) {
 }
 
 function Metric({ label, value, unit, prominent = false }) {
-  return <div className={`pt-metric ${prominent ? 'is-prominent' : ''}`}><span>{label}</span><strong>{value}<small>{unit}</small></strong></div>;
+  return <div className={`pt-metric ${prominent ? 'is-prominent' : ''}`}><span>{label}</span><strong>{value}{unit && <small>{unit}</small>}</strong></div>;
 }
 function Details({ rows }) {
   return <dl className="pt-result-rows">{rows.map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>;
 }
-function FeeChart({ result }) {
-  const width=440,height=160,left=75,right=15,top=20,bottom=28;
-  const max=Math.max(...result.scenarios.flatMap(row=>row.points));
-  const y = value => height-bottom-value/max*(height-top-bottom);
-  const x = index => left+index/result.years*(width-left-right);
-  return <svg className="pt-fee-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="两种年费率下的数学情景曲线，不是历史行情">
-    {[0,max/2,max].map(value=><g key={value}><line x1={left} x2={width-right} y1={y(value)} y2={y(value)} stroke="#e1e7f1"/><text x={left-7} y={y(value)+4} textAnchor="end">{number(value,0)}</text></g>)}
-    {result.scenarios.map((row,index)=><path key={index} d={row.points.map((value,i)=>`${i?'L':'M'}${x(i)},${y(value)}`).join(' ')} fill="none" stroke={index?'#8b6bc4':'#4164ed'} strokeWidth="2.5"/>)}
-    <text x={left} y={height-6}>现在</text><text x={width-right} y={height-6} textAnchor="end">第 {result.years} 年</text>
-  </svg>;
+const chartNumber = new Intl.NumberFormat('zh-CN', { notation: 'compact', maximumFractionDigits: 1 });
+function ProjectionChart({ series, years, label }) {
+  const width = 440, height = 140, left = 66, right = 12, top = 14, bottom = 24;
+  const max = Math.max(1, ...series.flatMap(row => row.points));
+  const y = value => height - bottom - value / max * (height - top - bottom);
+  const x = year => left + year / years * (width - left - right);
+  return <figure className="pt-projection-chart">
+    <figcaption>{series.map(row => <span key={row.name} className={row.dashed ? 'is-dashed' : undefined}>{row.name}</span>)}</figcaption>
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
+      {[0, max / 2, max].map(value => <g key={value}>
+        <line x1={left} x2={width-right} y1={y(value)} y2={y(value)}/>
+        <text x={left-7} y={y(value)+4} textAnchor="end">{chartNumber.format(value)}</text>
+      </g>)}
+      {series.map(row => <path key={row.name} d={row.points.map((value, i) => `${i ? 'L' : 'M'}${x(i)},${y(value)}`).join(' ')} fill="none" className={row.dashed ? 'is-dashed' : undefined}/>)}
+      <text x={left} y={height-5}>现在</text><text x={width-right} y={height-5} textAnchor="end">第 {years} 年</text>
+    </svg>
+  </figure>;
 }
-function CalculationResult({ tool, result }) {
+
+function durationLabel(months) {
+  if (months === null) return '60 年内未达标';
+  if (months === 0) return '起始本金已达标';
+  const years = Math.floor(months / 12);
+  const remainder = months % 12;
+  return [years ? `${years} 年` : null, remainder ? `${remainder} 个月` : null].filter(Boolean).join(' ');
+}
+
+function DcaResult({ result, target }) {
+  const years = result.months / 12;
+  const series = [
+    { name: '估算资产', points: result.points.map(point => point.balance) },
+    { name: '累计投入', points: result.points.map(point => point.invested), dashed: true },
+  ];
+  return <>
+    <Metric label={`${years} 年后估算金额`} value={number(result.endBalance)} unit="元" prominent/>
+    <div className="pt-two-metrics">
+      <Metric label="累计投入（元）" value={number(result.invested)}/>
+      <Metric label="情景损益（元）" value={signed(result.gain)}/>
+    </div>
+    <section className="pt-dca-target" aria-label="目标倒推">
+      <h4>目标 {number(Number(target), Number(target) % 1 === 0 ? 0 : 2)} 元</h4>
+      <dl>
+        <div>
+          <dt>{years} 年达标所需月投</dt>
+          <dd>{number(result.targetContribution)} <small>元 / 月</small><small className="pt-dca-plan-total">累计投入 {number(result.targetPlanInvested)} 元</small></dd>
+        </div>
+        <div>
+          <dt>按当前月投首次达标</dt>
+          <dd>{durationLabel(result.targetMonths)}{result.investedAtGoal !== null && <small className="pt-dca-plan-total">累计投入 {number(result.investedAtGoal)} 元</small>}</dd>
+        </div>
+      </dl>
+    </section>
+    <ProjectionChart series={series} years={years} label="估算资产与累计投入的逐年对照，按填写的假设计算"/>
+    <p className="pt-result-caption">按固定净年化回报与月末投入估算。实际回报会波动。</p>
+  </>;
+}
+function CalculationResult({ tool, result, values }) {
+  if (tool.id === 'dca') return <DcaResult result={result} target={values.target}/>;
+  if(tool.id==='risk')return <><Metric label="按输入条件折算的数量" value={result.quantity.toLocaleString('zh-CN',{maximumSignificantDigits:8})} unit="股 / 币" prominent/><div className="pt-two-metrics"><Metric label="对应名义金额" value={number(result.notional)}/><Metric label="预设风险预算" value={number(result.budget)}/></div><Details rows={[["每股 / 币止损距离",number(result.distance,4)],["止损距离 / 入场价",percent(result.stopPercent)]]}/><p className="pt-result-caption">这是数量测算，金额均以输入的报价币计算。费用、滑点与跳空可能使实际损失超过预算。</p></>;
+  if(tool.id==='reward')return <><Metric label="风险 : 目标回报" value={`1 : ${number(result.ratio)}`} prominent/><div className="pt-two-metrics"><Metric label="每股 / 币预设风险" value={number(result.distance,4)}/><Metric label="每股 / 币目标回报" value={number(result.reward,4)}/></div><Details rows={[["固定盈亏条件下的理论保本胜率",percent(result.breakeven)]]}/><p className="pt-result-caption">理论保本胜率是数学门槛，不是这次交易的成功概率。</p></>;
+  if(tool.id==='leverage')return <><Metric label="假设平仓损益" value={signed(result.pnl)} prominent/><div className="pt-two-metrics"><Metric label="初始保证金" value={number(result.margin)}/><Metric label="相对初始保证金" value={`${signed(result.roe)}%`}/></div><Details rows={[["按交易方向计算的价格变化",`${signed(result.move)}%`],["折算数量",result.quantity.toLocaleString('zh-CN',{maximumSignificantDigits:8})]]}/><p className="pt-result-caption">未计费用、资金费率与强平。固定名义金额时，提高杠杆会减少保证金，不改变同一价格波动下的绝对损益。</p></>;
   if(tool.id==='entry')return <><p className="pt-result-context">同样花 {number(result.amount,0)} 元，按当前参数计算</p><Metric label={Math.abs(result.difference)<.005?'场内外买入成本基本相同':result.difference<0?'场内比场外多付的成本':'场内比场外少付的成本'} value={number(Math.abs(result.difference))} unit="元" prominent/><div className="pt-two-metrics"><Metric label="场外买入成本" value={number(result.fundCost)} unit="元"/><Metric label="场内买入成本" value={number(result.etfCost)} unit="元"/></div><Details rows={[
     ['场外对应净值金额',`${number(result.fundExposure)} 元`],['场内对应净值金额',`${number(result.etfExposure)} 元`],['场内佣金',`${number(result.commission)} 元`],['折溢价影响（折价为负）',`${signed(result.premiumCost)} 元`],
   ]}/><p className="pt-result-caption">成本包含填写的申购费、佣金及折溢价影响。这里不判断哪种产品未来收益更好。</p></>;
-  if(tool.id==='fees')return <><Metric label="期末金额差额 · A 减 B" value={signed(result.difference)} unit="元" prominent/><div className="pt-two-metrics">{result.scenarios.map((row,i)=><Metric key={i} label={`方案 ${i?'B':'A'} · 年费率 ${row.rate}%`} value={number(row.balance)} unit="元"/>)}</div><FeeChart result={result}/><Details rows={result.scenarios.map((row,i)=>[`方案 ${i?'B':'A'} 累计扣费`,`${number(row.paid)} 元`])}/></>;
+  if(tool.id==='fees')return <><Metric label="期末金额差额 · A 减 B" value={signed(result.difference)} unit="元" prominent/><div className="pt-two-metrics">{result.scenarios.map((row,i)=><Metric key={i} label={`方案 ${i?'B':'A'} · 年费率 ${row.rate}%`} value={number(row.balance)} unit="元"/>)}</div><ProjectionChart series={result.scenarios.map((row, index) => ({name: index ? '方案 B' : '方案 A', points: row.points, dashed: index === 1}))} years={result.years} label="两种年费率下的假设金额曲线"/><Details rows={result.scenarios.map((row,i)=>[`方案 ${i?'B':'A'} 累计扣费`,`${number(row.paid)} 元`])}/></>;
   if(tool.id==='stocks')return <><Metric label="本次交易名义金额" value={`$${number(result.amount)}`} prominent/><div className="pt-two-metrics">{result.scenarios.map(row=><Metric key={row.key} label={`方案 ${row.key} · 买卖合计费用`} value={`$${number(row.roundTrip)}`}/>)}</div><Details rows={result.scenarios.flatMap(row=>[
     [`方案 ${row.key} · 单次费用`, `$${number(row.oneWay)}`],[`方案 ${row.key} · 往返费用 / 成交额`,percent(row.effective)],[`方案 ${row.key} · 覆盖填写费用的卖出价`,`$${number(row.breakEven,4)} / 股`],
   ])}/></>;
@@ -76,15 +128,32 @@ function Calculator({ tool, initialValues }) {
   };
   let result,error;
   try { result=tool.calculate(values); } catch(exception) { error=exception.message; }
-  return <>
-    <div className="pt-scenario-caption"><span>{initialValues?'已带入所选产品的年费率，其余是可调整的示例。':'已填好一组示例，改一个数字就能看到结果变化。'}</span><button className="wt-text-button" type="button" onClick={()=>setValues({...tool.initial})}>恢复示例</button></div>
-    <div className="pt-calculator-grid">
-      <form ref={formRef} tabIndex="-1" className="pt-calculator-fields" autoComplete="off" onSubmit={event=>event.preventDefault()}>{tool.id==='entry'&&<div className="pt-budget-presets"><span>先试一个金额</span>{[10000,50000,100000].map(amount=><button className="wt-button" key={amount} type="button" aria-pressed={Number(values.amount)===amount} onClick={()=>setValues(previous=>({...previous,amount:String(amount)}))}>{amount/10000} 万元</button>)}</div>}<div className="tl-form-grid">{tool.fields.map(field=><Field key={field.key} field={field} value={values[field.key]} onChange={(key,value)=>setValues(previous=>({...previous,[key]:value}))}/>)}</div>{tool.id==='entry'&&<p className="pt-parameter-help">不知道费率？先用示例理解费用差异。实际费率请到购买渠道核对；这里的溢价也是假设值。</p>}<button className="wt-button wt-primary pt-mobile-calculation-action" type="button" onClick={()=>showPart(resultRef)}>查看计算结果<Arrow/></button><p className="pt-temporary-note">输入仅用于当前计算，离开或刷新页面后清空。</p></form>
-      <section ref={resultRef} tabIndex="-1" className="pt-results" aria-label="计算结果"><div className="pt-result-content" aria-live="polite">{error ? <p className="pt-error" role="status">{error}</p> : <CalculationResult tool={tool} result={result}/>}</div><button className="wt-button pt-mobile-calculation-action" type="button" onClick={()=>showPart(formRef)}>调整金额与参数<Arrow/></button></section>
-    </div>
-    <details className="pt-method"><summary>计算口径与说明</summary><p>{tool.note}</p>{tool.source ? <Link href={tool.source[1]}>{tool.source[0]}</Link> : null}</details>
-    {tool.learn ? <div className="pt-learn-link"><Link href={tool.learn}>到主站阅读相关教程</Link></div> : null}
-  </>;
+  const changeValue = (key, value) => setValues(previous => ({ ...previous, [key]: value }));
+  return <div className="pt-calculator-grid">
+    <form ref={formRef} tabIndex="-1" className="pt-calculator-fields" aria-label="测算参数" autoComplete="off" onSubmit={event=>event.preventDefault()}>
+      <div className="pt-calc-section-heading">
+        <h3>测算参数</h3>
+        <button className="wt-text-button" type="button" onClick={()=>setValues({...tool.initial})}>恢复示例</button>
+      </div>
+      {initialValues && <p className="pt-parameter-help">已带入所选产品的年费率，其余是可调整的示例。</p>}
+      {tool.id==='entry' && <div className="pt-budget-presets"><span>先试一个金额</span>{[10000,50000,100000].map(amount=><button className="wt-button" key={amount} type="button" aria-pressed={Number(values.amount)===amount} onClick={()=>changeValue('amount',String(amount))}>{amount/10000} 万元</button>)}</div>}
+      <div className="tl-form-grid">
+        {tool.fields.map(field => <Field key={field.key} field={field} value={values[field.key]} onChange={changeValue}/>)}
+      </div>
+      {tool.id==='dca' && <div className="pt-budget-presets pt-return-presets" role="group" aria-label="比较不同回报假设">
+        <span>试算净年化回报</span>
+        {[0, 4, 6, 8].map(rate => <button className="wt-button" key={rate} type="button" aria-pressed={values.annualReturn !== '' && Number(values.annualReturn) === rate} onClick={() => changeValue('annualReturn', String(rate))}>{rate}%</button>)}
+      </div>}
+      {tool.id==='entry' && <p className="pt-parameter-help">不知道费率？先用示例理解费用差异。实际费率请到购买渠道核对；这里的溢价也是假设值。</p>}
+      <button className="wt-button wt-primary pt-mobile-calculation-action" type="button" onClick={()=>showPart(resultRef)}>查看计算结果<Arrow/></button>
+      <p className="pt-temporary-note">输入仅用于当前计算，离开或刷新页面后清空。</p>
+    </form>
+    <section ref={resultRef} tabIndex="-1" className="pt-results" aria-label="计算结果">
+      <div className="pt-calc-section-heading"><h3>测算结果</h3></div>
+      <div className="pt-result-content" aria-live="polite">{error ? <p className="pt-error" role="status">{error}</p> : <CalculationResult tool={tool} result={result} values={values}/>}</div>
+      <button className="wt-button pt-mobile-calculation-action" type="button" onClick={()=>showPart(formRef)}>调整金额与参数<Arrow/></button>
+    </section>
+  </div>;
 }
 
 const defaultCodes={nasdaq:['019172','016452','019524'],sp500:['017641','050025','161125']};
@@ -121,74 +190,109 @@ function ProductCompare({ snapshot, initialSelection, onSelect }) {
   </>;
 }
 
-const mainTasks = [
-  {id:'paths',tone:'blue',icon:'🛒',question:'买什么，从哪开始？',action:'购买路径'},
-  {id:'compare',tone:'purple',icon:'📊',question:'几只基金，差别在哪里？',action:'产品对比'},
-  {id:'availability',tone:'teal',icon:'💰',question:'限额多少？溢价有多高？',action:'额度与溢价'},
-  {id:'entry',tone:'blue',icon:'⚖️',question:'买入要多付哪些费用？',action:'买入成本'},
+const toolsById = new Map(TOOLS.map(tool => [tool.id, tool]));
+const riskTools = ['risk', 'reward', 'leverage'].map(id => toolsById.get(id));
+const toolGroups = [
+  { title: '查询与比较', tone: 'blue', tools: [
+    { id: 'paths', title: '购买路径', icon: '🛒' },
+    { ...toolsById.get('compare'), title: '产品对比', icon: '📊' },
+    { id: 'availability', title: '额度与溢价', icon: '💰' },
+    { ...toolsById.get('entry'), title: '买入成本' },
+  ] },
+  { title: '风险与杠杆', tone: 'purple', tools: riskTools },
+  { title: '费用与收益', tone: 'teal', tools: ['dca', 'fees', 'stocks', 'fx', 'crypto', 'yield'].map(id => toolsById.get(id)) },
 ];
-const extraQuestions = {
-  fees:'费率只差一点，长期差多少？',
-  stocks:'买卖一笔美股，手续费多少？',
-  fx:'美元资产涨了，人民币收益多少？',
-  crypto:'买币再提币，总共扣了多少钱？',
-  yield:'APR 和 APY，能直接比吗？',
-};
-function ToolSelector({ selected, onSelect }) {
-  return <section className="pt-selector" aria-label="选择你想解决的问题">
-    <div className="pt-featured-tools">{mainTasks.map(item=><button className={`wt-card wt-tone-${item.tone} pt-feature-tool`} type="button" key={item.id} data-tool={item.id} aria-pressed={selected===item.id} onClick={()=>onSelect(item.id)}>
-      <span className="pt-tool-icon"><Emoji>{item.icon}</Emoji></span><span className="pt-feature-copy"><b>{item.action}</b><small>{item.question}</small></span><Arrow/>
-    </button>)}</div>
-  </section>;
+
+function ToolDirectory({ selected, onSelect, limitsPage }) {
+  return <DirectorySidebar className="pt-tool-directory" aria-label="投资工具目录">
+    {limitsPage ? <b className="pt-directory-title">投资工具</b> : <h1 className="pt-directory-title">投资工具</h1>}
+    <div className="pt-directory-groups">
+      {toolGroups.map(group => <section className={`pt-directory-group wt-tone-${group.tone}`} key={group.title}>
+        <h2>{group.title}</h2>
+        <ul>{group.tools.map(tool => <li key={tool.id}>
+          <button type="button" data-tool={tool.id} aria-pressed={selected === tool.id} onClick={() => onSelect(tool.id)}>
+            <Emoji>{tool.icon}</Emoji><span>{tool.title}</span>
+          </button>
+        </li>)}</ul>
+      </section>)}
+    </div>
+    <select className="wt-input pt-directory-select" aria-label="选择工具" value={selected} onChange={event => onSelect(event.target.value)}>
+      {toolGroups.map(group => <optgroup label={group.title} key={group.title}>
+        {group.tools.map(tool => <option value={tool.id} key={tool.id}>{tool.title}</option>)}
+      </optgroup>)}
+    </select>
+  </DirectorySidebar>;
 }
 
-export default function PublicTools() {
+export default function PublicTools({ landing } = {}) {
   const search=useSyncExternalStore(subscribeToolLocation,toolSearch);
-  const entry=toolEntry(search);
+  const entry=useMemo(()=>toolEntry(search, landing),[search,landing]);
   useEffect(()=>{
     if(entry.search!==search){
       window.history.replaceState(window.history.state,'',`${window.location.pathname}${entry.search}${window.location.hash}`);
       window.dispatchEvent(new Event('wise:page-navigation'));
     }
   },[entry.search,search]);
-  return <PublicToolsWorkspace key={search} entry={entry}/>;
+  const limitsPage=landing==='limits'?TODAY_PAGE_META.limits:null;
+  return <PublicToolsWorkspace key={`${landing || 'tools'}:${entry.search}`} entry={entry} limitsPage={limitsPage}/>;
 }
 
-function PublicToolsWorkspace({entry}) {
+function PublicToolsWorkspace({entry, limitsPage}) {
   const [selected,setSelected]=useState(entry.selected),[visit,setVisit]=useState(0);
   const [seed,setSeed]=useState(entry.seed);
   const workspaceRef=useRef(null);
   const snapshot=usePublicSnapshot('/api/daily-board',{interval:300000});
-  const selectTool=(id,initialValues=null)=>{
-    setSelected(id);setSeed(initialValues);setVisit(value=>value+1);
-    requestAnimationFrame(()=>{
-      workspaceRef.current?.focus({preventScroll:true});
-      workspaceRef.current?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-    });
+  const selectTool = (id, initialValues = null, fromWorkspace = false) => {
+    if (id === selected && initialValues === null) return;
+    const workspace = workspaceRef.current;
+    const offset = parseFloat(getComputedStyle(workspace).scrollMarginTop);
+    const startAboveViewport = workspace.getBoundingClientRect().top < offset - 2;
+    const changeTool = () => {
+      setSelected(id);
+      setSeed(initialValues);
+      setVisit(value => value + 1);
+    };
+    if (startAboveViewport || fromWorkspace) {
+      flushSync(changeTool);
+      if (startAboveViewport) workspace.scrollIntoView({ behavior: 'instant', block: 'start' });
+      if (fromWorkspace) workspace.focus({ preventScroll: true });
+    } else {
+      changeTool();
+    }
   };
+  const openRelatedTool = (id, initialValues) => selectTool(id, initialValues, true);
   const compareProduct=row=>{
     const index=isCoreIndexProduct(row,'nasdaq')?'nasdaq':'sp500';
     const codes=[...new Set([row.code,...defaultCodes[index]])].slice(0,3);
-    selectTool('compare',{index,codes});
+    openRelatedTool('compare',{index,codes});
   };
   // Browsers may restore a page from bfcache without remounting React.
   useEffect(()=>{
-    const reset=event=>{if(event.persisted){const next=toolEntry(window.location.search);setSelected(next.selected);setSeed(next.seed);setVisit(value=>value+1);}};
-    const leaving=()=>flushSync(()=>{setSelected(entry.selected);setSeed(entry.seed);setVisit(value=>value+1);});
-    window.addEventListener('pageshow',reset);
+    const reset=()=>{
+      setSelected(entry.selected);
+      setSeed(entry.seed);
+      setVisit(value=>value+1);
+    };
+    const restore=event=>{if(event.persisted)reset();};
+    const leaving=()=>flushSync(reset);
+    window.addEventListener('pageshow',restore);
     window.addEventListener('pagehide',leaving);
-    return()=>{window.removeEventListener('pageshow',reset);window.removeEventListener('pagehide',leaving);};
+    return()=>{window.removeEventListener('pageshow',restore);window.removeEventListener('pagehide',leaving);};
   },[entry.selected,entry.seed]);
-  const tool=TOOLS.find(item=>item.id===selected);
+  const tool = toolsById.get(selected);
   return <main className="wt-main tl-page pt-page pt-task-page">
-    <div className="wt-page-heading"><div><h1>投资工具</h1><p>选产品、找渠道、算清费用。</p></div><nav className="pt-calculator-shortcuts" aria-label="更多计算工具">{TOOLS.filter(item=>extraQuestions[item.id]).map(item=><button key={item.id} type="button" data-tool={item.id} aria-pressed={selected===item.id} onClick={()=>selectTool(item.id)}><Emoji>{item.icon}</Emoji>{item.title}</button>)}</nav></div>
-    <ToolSelector selected={selected} onSelect={selectTool}/>
-    <div ref={workspaceRef} className="pt-workspace-anchor" tabIndex="-1" aria-label="当前工具结果">
-      <Panel className={`pt-workspace pt-tool-${selected}`} tone="blue">
-        {tool?.calculate&&<div className="pt-calculator-heading"><h2><Emoji>{tool.icon}</Emoji>{tool.title}</h2><p>{tool.description}</p></div>}
-        <div key={`${selected}-${visit}`}>{selected==='paths'?<PurchasePaths onTool={selectTool}/>:selected==='compare'?<ProductCompare snapshot={snapshot} initialSelection={seed} onSelect={selectTool}/>:selected==='availability'?<PublicQueries snapshot={snapshot} initialSelection={seed} onCompare={compareProduct} onCost={()=>selectTool('entry')}/>:<Calculator tool={tool} initialValues={seed}/>}</div>
-      </Panel>
-    </div>
-    <div className="pt-learning-help"><b>继续了解</b><Link href="https://www.wise-invest.org/articles/series/nasdaq-investing">ETF 基础与费用</Link><Link href="https://www.wise-invest.org/articles/index/gCSTzdEB">购买方式教程</Link><Link href="/learn">更多学习内容</Link><span className="pt-privacy">无需提交持仓 · 输入不上传、不保存</span></div>
+    {limitsPage && <div className="wt-page-heading"><div><h1>{limitsPage.heading}</h1><p>{limitsPage.description}</p></div></div>}
+    <DirectoryWorkspace className="pt-workbench">
+      <ToolDirectory selected={selected} onSelect={selectTool} limitsPage={limitsPage}/>
+      <div className="pt-work-column">
+        <div ref={workspaceRef} className="pt-workspace-anchor" tabIndex="-1" aria-label="当前工具">
+          <Panel className={`pt-workspace pt-tool-${selected}`} tone="blue">
+            {tool?.calculate && <div className="pt-calculator-heading"><h2><Emoji>{tool.icon}</Emoji>{tool.title}</h2><p>{tool.description}</p></div>}
+            <div key={`${selected}-${visit}`}>{selected==='paths'?<PurchasePaths onTool={openRelatedTool} initialCategory={seed?.category}/>:selected==='compare'?<ProductCompare snapshot={snapshot} initialSelection={seed} onSelect={openRelatedTool}/>:selected==='availability'?<PublicQueries snapshot={snapshot} initialSelection={seed} limitsLanding={Boolean(limitsPage)} onCompare={compareProduct} onCost={()=>openRelatedTool('entry')}/>:<Calculator tool={tool} initialValues={seed}/>}</div>
+          </Panel>
+        </div>
+        <ToolGuide key={selected} selected={selected} tool={tool} limitsFaq={limitsPage && selected === 'availability' ? TODAY_FAQS.limits : null}/>
+      </div>
+    </DirectoryWorkspace>
   </main>;
 }

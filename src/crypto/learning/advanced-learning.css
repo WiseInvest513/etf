@@ -1,0 +1,46 @@
+/* Local teaching figures share the reader's controls, scale and colour roles. */
+.fl-page .fl-lab-chart {margin:12px 0;min-width:0;padding:12px;background:var(--wt-ui-surface);border:1px solid var(--wt-ui-border);border-radius:var(--wt-control-radius)}
+.fl-page .fl-lab-chart figcaption {font-size:var(--wt-font-caption);color:var(--wt-ui-muted);line-height:1.6;margin-bottom:8px}
+.fl-page .fl-lab-chart svg {display:block;width:100%;height:180px;overflow:visible}
+.fl-page .fl-lab-grid {stroke:var(--wt-ui-border);fill:none;stroke-dasharray:4 5}
+.fl-page .fl-lab-line {stroke:currentColor;fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.fl-page .fl-lab-level {stroke:currentColor;stroke-width:1.5;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.fl-page .fl-lab-blue {color:var(--wt-ui-accent);fill:var(--wt-ui-accent)}
+.fl-page .fl-lab-purple {color:var(--wt-tone);fill:var(--wt-tone)}
+.fl-page .fl-lab-teal {color:var(--wt-tone);fill:var(--wt-tone)}
+.fl-page .fl-lab-band {fill:var(--wt-ui-accent);opacity:.1}
+.fl-page .fl-lab-up {fill:var(--wt-ui-positive);stroke:var(--wt-ui-positive)}
+.fl-page .fl-lab-down {fill:var(--wt-ui-negative);stroke:var(--wt-ui-negative)}
+.fl-page .fl-lab-legend {display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--wt-font-caption);line-height:1.6;color:var(--wt-ui-muted)}
+.fl-page .fl-lab-legend span {display:inline-flex;align-items:center;gap:6px}.fl-page .fl-lab-legend i {width:16px;border-top:2px solid currentColor}
+.fl-page .fl-lab-two {display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.7fr);gap:20px;align-items:center}
+.fl-page .fl-lab-two .fl-metrics {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fl-page .fl-data-scroll {max-width:100%;overflow:auto;overscroll-behavior-x:contain}
+.fl-page .fl-lab-table {width:100%;border-collapse:collapse;font-size:var(--wt-font-caption);font-variant-numeric:tabular-nums}
+.fl-page .fl-lab-table caption {text-align:left;color:var(--wt-ui-muted);padding:8px 0}
+.fl-page .fl-lab-table :is(th,td) {padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--wt-ui-border)}
+.fl-page .fl-lab-table th {font-weight:550}.fl-page .fl-lab-table :is(th,td):first-child {text-align:left}
+.fl-page .fl-volume-bars {display:flex;gap:16px;align-items:end;min-height:150px;padding:12px 16px;background:white;border-radius:var(--wt-control-radius);margin:12px 0}
+.fl-page .fl-volume-bars>div {flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:var(--wt-font-caption);font-variant-numeric:tabular-nums}
+.fl-page .fl-volume-bars i {display:block;width:100%;max-width:60px;background:color-mix(in srgb,var(--wt-ui-accent) 35%,white);border-radius:4px 4px 0 0}.fl-page .fl-volume-bars .is-current {background:var(--wt-ui-accent)}
+.fl-page .fl-volume-bars small {font-size:var(--wt-font-caption);color:var(--wt-ui-muted);white-space:nowrap}
+.fl-page .fl-lab-checklist {display:grid;gap:8px;margin:12px 0}
+.fl-page .fl-lab-checklist label {display:flex;align-items:start;gap:10px;background:white;border:1px solid var(--wt-ui-border);border-radius:var(--wt-control-radius);padding:12px;min-height:44px;font-size:var(--wt-font-label);line-height:1.6;cursor:pointer}
+.fl-page .fl-lab-checklist label:has(:checked) {border-color:color-mix(in srgb,var(--wt-ui-accent) 50%,white);background:color-mix(in srgb,var(--wt-ui-accent) 5%,white)}
+.fl-page .fl-lab-checklist input {width:18px;height:18px;flex:none;margin-top:3px;accent-color:var(--wt-ui-accent)}
+.fl-page .fl-lab-checklist b {display:block;font-weight:550}.fl-page .fl-lab-checklist small {display:block;font-size:var(--wt-font-caption);color:var(--wt-ui-muted)}
+.fl-page .fl-lab-timeline {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.fl-page .fl-lab-timeline button {display:flex;gap:8px;align-items:center;text-align:left;min-height:44px;padding:10px;font:inherit;font-size:var(--wt-font-caption);color:var(--wt-ui-text);border:1px solid var(--wt-ui-border);border-radius:var(--wt-control-radius);background:white;cursor:pointer}
+.fl-page .fl-lab-timeline button[aria-pressed=true] {color:white;background:var(--wt-ui-accent);border-color:var(--wt-ui-accent)}
+.fl-page .fl-lab-plan {border:0;padding:0;min-width:0;margin:0}.fl-page .fl-lab-plan legend {font-size:var(--wt-font-label);font-weight:600;margin-bottom:12px}.fl-page .fl-lab-plan:disabled {opacity:.65}
+.fl-page .fl-lab-plan .wt-tabs {flex-wrap:wrap}
+.fl-page .fl-lab-actions {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.fl-page .fl-case-brief {font-size:var(--wt-font-body);line-height:1.7;margin:14px 0;padding:12px 14px;background:white;border-left:3px solid var(--wt-ui-accent)}
+@media(max-width:1100px){.fl-page .fl-lab-timeline {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .fl-page .fl-lab-two {grid-template-columns:1fr;gap:0}
+  .fl-page .fl-lab-chart {padding:10px}.fl-page .fl-lab-chart svg {height:150px}
+  .fl-page .fl-volume-bars {gap:8px;padding:12px 8px}
+  .fl-page .fl-practice>.wt-tabs {display:flex;flex-wrap:wrap;width:fit-content;max-width:100%}
+  .fl-page .fl-lab-table :is(th,td) {padding:8px}
+}

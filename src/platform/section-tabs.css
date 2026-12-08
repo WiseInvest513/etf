@@ -1,0 +1,14 @@
+/* Shared ETF / stocks / Web3 categories, based on the approved stock tabs. */
+.wt-platform .wt-section-tabs{display:inline-flex;align-items:stretch;gap:5px;max-width:100%;padding:4px;border:1px solid #d8e2f5;border-radius:12px;background:#eaf0fc;overflow-x:auto;scrollbar-width:none;scroll-padding-inline:4px;}
+.wt-section-tabs::-webkit-scrollbar{display:none;}
+.wt-platform .wt-section-tabs > :is(a,button){display:flex;align-items:center;justify-content:center;flex:0 0 auto;gap:8px;min-width:76px;min-height:40px;padding:8px 15px;border:0;border-radius:8px;background:transparent;color:#42608c;font-size:var(--wt-font-control);font-weight:650;line-height:1.55;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s;}
+.wt-platform .wt-section-tabs > :is(a,button):hover{background:#dfe8fc;color:var(--wt-ui-accent);}
+.wt-platform .wt-section-tabs > :is(a,button):is([aria-current=page],[aria-pressed=true]){background:var(--wt-ui-accent);color:white;box-shadow:0 2px 5px #4164ed25;}
+.wt-platform .wt-section-tabs > :is(a,button):focus-visible{outline:2px solid var(--wt-ui-accent);outline-offset:1px;}
+.wt-section-tabs svg{width:19px;height:19px;flex-shrink:0;}
+@media(max-width:760px){
+  .wt-platform .wt-section-tabs > :is(a,button){min-height:44px;padding:8px 12px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .wt-platform .wt-section-tabs > :is(a,button){transition:none;}
+}

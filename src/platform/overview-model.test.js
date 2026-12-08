@@ -25,6 +25,9 @@ test('misaligned ETF premium retains its historical-reference meaning',()=>{
   const model=premiumOverview({code:'513100',premium:12,premium_status:'misaligned',premium_quote_as_of:'2026-11-24',premium_nav_as_of:'2026-11-20'});
   assert.equal(model.label,'历史参考');assert.equal(model.referenceAsOf,'2026-11-20');assert.notEqual(model.status,'fresh');
 });
+test('an explicitly unavailable premium never supplies a homepage value',()=>{
+  assert.equal(premiumOverview({code:'513100',premium:9,premium_status:'unavailable',premium_quote_as_of:'2026-12-08',premium_nav_as_of:'2026-12-07'}).premium,null);
+});
 test('watchlist uses real product codes and keeps ordering',()=>{
   assert.deepEqual(sortedWatchRows(['2','missing','1'],[{code:'1'},{code:'2'}]),[{code:'2'},{code:'1'}]);
 });

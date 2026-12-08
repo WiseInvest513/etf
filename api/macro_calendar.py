@@ -246,6 +246,49 @@ def merge_records(existing, incoming, now):
     return sorted(merged.values(), key=lambda r: (r["date"], r.get("at") or "", r["id"]))
 
 
+def fed_releases(snapshot):
+    return snapshot.get("calendars", {}).get("fed_releases", {}).get("events", [])
+
+
+def with_fed_release_seed(snapshot, seed):
+    """Supply missing official months on read/startup without replacing collected months."""
+    bundled = fed_releases(seed)
+    if not bundled:
+        return snapshot
+    live = snapshot.get("calendars", {}).get("fed_releases", {})
+    covered_months = {r["date"][:7] for r in live.get("events", [])}
+    missing = [r for r in bundled if r["date"][:7] not in covered_months]
+    if not missing:
+        return snapshot
+    return {**snapshot, "calendars": {**snapshot.get("calendars", {}),
+        "fed_releases": {**live, "events": [*live.get("events", []), *missing]}}}
+
+
+def releases_with_fed_schedule(releases, official):
+    """Use the Fed's clock and the vendor's independently attributed values."""
+    official_by_key = {(r["date"], r["name"].casefold()): r for r in official}
+    used = set()
+    result = []
+    for row in releases:
+        key = (row["date"], row["name"].casefold())
+        event = official_by_key.get(key)
+        if event is None:
+            result.append(row)
+            continue
+        used.add(key)
+        combined = {**row, "at": event["at"], "date_precision": "minute", "confirmation": "confirmed",
+            "official_url": event["official_url"], "schedule_source": event["schedule_source"],
+            "schedule_checked_on": event["checkedOn"]}
+        recorded = row.get("consensus_recorded_at") or row.get("fetched_at")
+        if row.get("consensus") and recorded:
+            combined["consensus_timing"] = "pre_release" if recorded < event["at"] else "post_release"
+        if row.get("actual") and row.get("fetched_at", "") < event["at"]:
+            combined.update(actual=None, surprise=None)
+        result.append(combined)
+    result.extend(row for key, row in official_by_key.items() if key not in used)
+    return sorted(result, key=lambda r: (r["date"], r.get("at") or "", r["id"]))
+
+
 def due_days(snapshot, state, now):
     """Daily schedule upkeep plus bounded +2/+10/+30/+120m release checks."""
     dt = datetime.fromtimestamp(now, timezone.utc)
@@ -254,7 +297,7 @@ def due_days(snapshot, state, now):
     if daily:
         return [(today + timedelta(days=i)).isoformat() for i in range(-1, 22)]
     due = set()
-    for item in snapshot.get("releases", []):
+    for item in releases_with_fed_schedule(snapshot.get("releases", []), fed_releases(snapshot)):
         if not item.get("at"):
             continue
         at = datetime.fromisoformat(item["at"]).timestamp()

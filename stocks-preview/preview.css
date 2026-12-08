@@ -1,7 +1,5 @@
 /* Stock composition only. Shell, typography, controls, cards and colors use
    PlatformLayout, ui-tokens.css, PlatformUI and the approved Web3 workspace. */
-.stocks-preview .sp-view-tabs{max-width:100%;overflow-x:auto;flex-shrink:0}
-.stocks-preview .sp-view-tabs button{min-width:76px;padding:8px 15px}
 .stocks-preview .sp-preview-label{margin-left:auto;font-size:var(--wt-font-caption);color:var(--cn-muted)}
 .stocks-preview .sp-muted{font-size:var(--wt-font-caption);color:var(--cn-muted);font-weight:400}
 .stocks-preview .wt-text-button{color:var(--cn-muted);font-weight:400}
@@ -183,7 +181,8 @@
 
 @media(max-width:1200px){.stocks-preview .sp-sector-layout{grid-template-columns:252px minmax(0,1fr)}}
 @media(max-width:760px){
- .stocks-preview .sp-view-tabs{width:100%;flex-shrink:1}.stocks-preview .sp-view-tabs button{flex:1;min-width:62px;gap:5px;padding:7px 8px}.stocks-preview .sp-view-tabs svg{display:none}
+ .stocks-preview .sp-view-tabs svg{display:none}
+ 
  .stocks-preview .sp-preview-label{margin-left:0}.stocks-preview .cn-topbar>.wt-text-button{margin-left:auto}
  .stocks-preview .sp-watched-companies,.stocks-preview .sp-connected-links{display:none}
  .stocks-preview .sp-news-channels .cn-channel-group{margin:0;gap:3px}.stocks-preview .sp-news-channels .cn-channel-group button{min-height:46px;padding:7px 10px;grid-template-columns:28px auto;gap:8px}.stocks-preview .sp-news-channels .cn-channel-mark{grid-row:auto}

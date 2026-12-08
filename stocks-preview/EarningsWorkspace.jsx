@@ -1,44 +1,143 @@
 import {useState} from 'react';
-import {Arrow,Panel} from '../src/platform/PlatformUI.jsx';
+import {Arrow,Dialog,Panel} from '../src/platform/PlatformUI.jsx';
+import {EARNINGS_SEO} from '../src/seo/seo-content.js';
 import {CompanyMark,Icon,Note,Segments,WorkspaceHeading} from './StockPrimitives.jsx';
+import {useReferencePortfolios} from '../src/etf/useReferencePortfolios.js';
 import {NAMES} from './stock-content.js';
-import {EVENTS,EXTRA_NAMES,CALENDAR_COVERAGE,OFFICIAL_EVENTS,MU_FINANCIALS,MARKET_NOTES,addDays,weekDates,monthDates,dateTime} from './stock-model.js';
+import {EXTRA_NAMES,OFFICIAL_EVENTS,MARKET_NOTES,addDays,weekDates,monthDates,dateTime} from './stock-model.js';
 import catalog from './taxonomy.json';
 import EarningsCountdown from './EarningsCountdown.jsx';
 import {useMarketDate} from './useCountdownClock.js';
-const SESSION={before:'盘前',after:'盘后',unknown:'时段待定'};
+import {useEarningsCalendar} from './useEarningsCalendar.js';
+import {EARNINGS_SOURCE_URL,earningsUniverse,filterCalendarEvents,initialCalendarDate,periodHealth,rankCalendarEvents,SESSION_LABELS} from './earnings-calendar-model.js';
+import EarningsPoster from './EarningsPoster.jsx';
+import EarningsResearch from './EarningsResearch.jsx';
+import EarningsResults from './EarningsResults.jsx';
+import {etfHoldingsBySymbol} from './earnings-research-model.js';
+import {EarningsCompanyMark} from './EarningsCompanyMark.jsx';
+import {EARNINGS_LOGO_ATTRIBUTION,getEarningsLogo} from './earnings-logo-sources.js';
+import './earnings-calendar.css';
+import './earnings-research.css';
 const companyName=s=>NAMES[s]||EXTRA_NAMES[s]||s;
-function EventButton({event,onOpen,small=false}){return <button className={`sp-calendar-company ${small?'is-small':''}`} onClick={()=>onOpen(event.symbol,'earnings',event)} title={`${event.symbol} · ${companyName(event.symbol)} · ${event.confirmation==='confirmed'?'官方确认':'日历估计'}`}><CompanyMark symbol={event.symbol}/><span><b>{event.symbol}</b><small>{companyName(event.symbol)}</small></span><i className={event.confirmation==='confirmed'?'is-confirmed':''} aria-label={event.confirmation==='confirmed'?'官方确认':'日历估计'}/></button>;}
+const TRACKED=earningsUniverse(catalog);
+function CalendarEtfs({holdings}){
+  if (!holdings?.length) return null;
+  return <span className="sp-calendar-etfs" title={holdings.map(item=>`${item.ticker} · ${item.source} · ${item.asOf}`).join(' / ')}>
+    ETF · {holdings.map(item=>item.ticker).join(' / ')}
+  </span>;
+}
+
+function EventButton({event,onOpen,small=false,inDialog=false,holdings}){
+  const name=NAMES[event.symbol]||EXTRA_NAMES[event.symbol]||event.name;
+  const confirmed=event.confirmation==='confirmed';
+  const status=confirmed?'官方确认':'日历估计';
+  return <button className={`sp-calendar-company ${small?'is-small':''}`} onClick={()=>onOpen(event.symbol,'earnings',event)}
+    title={[event.symbol,name,status,event.dataStatus==='stale'&&'待更新'].filter(Boolean).join(' · ')}>
+    <EarningsCompanyMark event={event} hideFallback/>
+    <span className="sp-calendar-company-title">
+      <span><b>{event.symbol}</b>{TRACKED.has(event.symbol)&&<> <small>赛道重点</small></>}</span>
+      {name&&name!==event.symbol&&<small>{name}</small>}
+      {event.eventType==='call'&&<small>电话会议</small>}
+      {TRACKED.has(event.symbol)&&<CalendarEtfs holdings={holdings}/>}
+    </span>
+    {inDialog?<span className={`sp-day-event-status ${confirmed?'is-confirmed':''}`}>{status}</span>:
+      <i className={confirmed?'is-confirmed':''} aria-label={status}/>}
+  </button>;
+}
+
+function EarningsLogoCredit({events}){
+  if (!events.some(e=>getEarningsLogo(e.symbol,e.name)?.attribution)) return null;
+  return <div className="sp-calendar-logo-credit"><a href={EARNINGS_LOGO_ATTRIBUTION} target="_blank" rel="noopener">部分公司标识由 AllInvestView 提供<Arrow external/></a></div>;
+}
+
+function CalendarSessions({events,shown=events,onOpen,inDialog=false,etfHoldings}){
+  return Object.entries(SESSION_LABELS).map(([session,label])=>{
+    const rows=shown.filter(e=>e.session===session);
+    if (!rows.length) return null;
+    return <div className={`sp-session-group is-${session}`} key={session}>
+      <div className="sp-session-label">
+        <Icon type={session==='before'?'sun':session==='after'?'moon':'calendar'}/>
+        <span>{label}</span><small>{events.filter(e=>e.session===session).length}</small>
+      </div>
+      {rows.map(event=><EventButton key={event.symbol} event={event} onOpen={onOpen} inDialog={inDialog} holdings={etfHoldings?.get(event.symbol)}/>)}
+    </div>;
+  });
+}
+
+function EarningsDayDialog({date,events,onClose,onOpen}){
+  const [,month,day]=date.split('-').map(Number);
+  return <Dialog title={`${month} 月 ${day} 日财报日程`} onClose={onClose} className="sp-earnings-day-dialog">
+    <p className="sp-day-dialog-meta">美东日期 · {events.length} 家</p>
+    <div className="sp-day-dialog-list" role="region" aria-label="当天公司名单" tabIndex={0}>
+      <CalendarSessions events={events} onOpen={onOpen} inDialog/>
+      <EarningsLogoCredit events={events}/>
+    </div>
+  </Dialog>;
+}
+
 export default function EarningsWorkspace({openCompany}){
  const today=useMarketDate();
- const [mode,setMode]=useState('周历'),[anchor,setAnchor]=useState(today),[query,setQuery]=useState(''),[session,setSession]=useState('all'),[focus,setFocus]=useState(false),[timezone,setTimezone]=useState('Asia/Shanghai');
+ const [view,setView]=useState('发布安排');
+ const [mode,setMode]=useState('周历'),[chosenDate,setAnchor]=useState(null),[query,setQuery]=useState(''),[session,setSession]=useState('all'),[timezone,setTimezone]=useState('Asia/Shanghai');
+ const [sector,setSector]=useState('all'),[showPoster,setShowPoster]=useState(false),[openDate,setOpenDate]=useState(null);
+ const anchor=chosenDate||initialCalendarDate(today),calendar=useEarningsCalendar();
+ const portfolios=useReferencePortfolios({enabled:view==='发布安排'});
+ const etfHoldings=etfHoldingsBySymbol(portfolios);
  const openEvent=(symbol,tab,event)=>openCompany(symbol,tab,event?{...event,displayTimezone:timezone}:event);
- const tracked=new Set(catalog.companies.filter(x=>x.observation_status==='重点').map(x=>x.symbol));
- // The selected universe is explicit; a partial calendar is never a market-wide count.
- const selected=EVENTS.filter(e=>(session==='all'||e.session===session)&&(!focus||tracked.has(e.symbol)||['NVDA','MU','MSFT','AVGO','DELL'].includes(e.symbol))&&`${e.symbol} ${companyName(e.symbol)} ${e.name||''}`.toLowerCase().includes(query.trim().toLowerCase()));
- const days=mode==='月历'?monthDates(anchor):weekDates(anchor);
- const move=amount=>setAnchor(mode==='月历'?new Date(Date.UTC(Number(anchor.slice(0,4)),Number(anchor.slice(5,7))-1+amount,15)).toISOString().slice(0,10):addDays(anchor,7*amount));
+ const days=view==='发布安排'&&mode==='月历'?monthDates(anchor):weekDates(anchor);
+ const health=periodHealth(calendar.coverage,days.filter(d=>![0,6].includes(new Date(`${d}T12:00:00Z`).getUTCDay())));
+ const period=calendar.events.filter(e=>days.includes(e.date));
+ const search=query.trim();
+ const dayList=rankCalendarEvents(filterCalendarEvents(period,{companies:catalog.companies,sector,session,query:search,nameFor:companyName}),TRACKED);
+ const limit=mode==='月历'?4:8;
+ const visibleMarks=days.flatMap(day=>dayList.filter(event=>event.date===day).slice(0,limit));
+ const focusCount=dayList.filter(event=>TRACKED.has(event.symbol)).length;
+ const move=amount=>setAnchor(view==='发布安排'&&mode==='月历'?new Date(Date.UTC(Number(anchor.slice(0,4)),Number(anchor.slice(5,7))-1+amount,15)).toISOString().slice(0,10):addDays(anchor,7*amount));
  const labels=['周一','周二','周三','周四','周五','周六','周日'];
- const dayStatus=day=>CALENDAR_COVERAGE.some(x=>x.date===day&&x.status==='available')?'本次快照未收录匹配公司':'尚未收录该日数据';
+ const dayStatus=day=>calendar.coverage.some(x=>x.date===day&&x.lastSuccessAt)?'快照中无匹配公司':'该日数据尚未取得';
  return <>
-  <WorkspaceHeading title="财报日历" description="发布安排 · 业绩结果 · 基金持仓关联" action={<a className="wt-text-button" href="/learn">财报学习<Arrow/></a>}/>
-  <div className="sp-calendar-controls">
-   <div className="sp-calendar-period"><div className="sp-period-buttons"><button className="wt-button sp-prev" aria-label="上一期" onClick={()=>move(-1)}><Arrow/></button><button className="wt-button" onClick={()=>setAnchor(today)}>本周</button><button className="wt-button" aria-label="下一期" onClick={()=>move(1)}><Arrow/></button></div><strong>{mode==='结果'?'已核验财报':mode==='月历'?`${anchor.slice(0,4)} 年 ${Number(anchor.slice(5,7))} 月`:`${days[0].slice(5).replace('-','月')}日 — ${days.at(-1).slice(5).replace('-','月')}日`}</strong><span>美东日期</span><Segments items={['周历','月历','结果']} label="财报展示方式" value={mode} onChange={setMode}/></div>
-   <div className="sp-list-toolbar"><label className="sp-list-search"><Icon type="search"/><input aria-label="搜索财报公司" value={query} onChange={e=>setQuery(e.target.value)} placeholder="搜索公司名称或代码，如 MU、英伟达"/></label><select aria-label="财报时段" value={session} onChange={e=>setSession(e.target.value)}><option value="all">全部时段</option><option value="before">盘前</option><option value="after">盘后</option><option value="unknown">时段待定</option></select><button className="wt-button" aria-pressed={focus} onClick={()=>setFocus(!focus)}>只看重点</button><select aria-label="详情时区" value={timezone} onChange={e=>setTimezone(e.target.value)}><option value="Asia/Shanghai">详情：北京时间</option><option value="America/New_York">详情：美东时间</option></select></div>
-  </div>
-  {mode==='结果'?<Panel className="sp-table-panel sp-data-panel"><div className="sp-table-scroll"><table className="sp-table"><thead><tr><th>公司 / 财务季度</th><th>营收</th><th>稀释 EPS</th><th>市场预期差</th><th>财报后表现</th><th>详情</th></tr></thead><tbody>{(!query||`MU 美光科技`.toLowerCase().includes(query.toLowerCase()))&&<tr><td><button className="sp-result-company" onClick={()=>openCompany('MU','earnings')}><CompanyMark symbol="MU"/><span><b>MU 美光科技</b><small>{MU_FINANCIALS.period} · {MU_FINANCIALS.released}</small></span></button></td><td>$54.229B</td><td>$32.87 <small>GAAP</small></td><td>—<small>同口径预期待接入</small></td><td>—<small>事件窗口行情待接入</small></td><td><button className="wt-text-button" onClick={()=>openCompany('MU','earnings')}>财报拆解<Arrow/></button></td></tr>}</tbody></table></div><Note>仅展示已核验财报。日常股价涨跌与财报发布后的价格反应分开；历史预期口径缺失时，不计算超预期幅度。</Note></Panel>:
+  <WorkspaceHeading title={EARNINGS_SEO.heading} action={<a className="wt-text-button" href="/learn/stocks">财报学习<Arrow/></a>}/>
+  <div className="sp-earnings-workflow"><Segments items={['发布安排','财报复盘','指数关联']} label="财报研究视角" value={view} onChange={setView}/></div>
+  {view!=='财报复盘'&&<div className="sp-calendar-controls">
+   <div className="sp-calendar-period"><div className="sp-period-buttons"><button className="wt-button sp-prev" aria-label="上一期" onClick={()=>move(-1)}><Arrow/></button><button className="wt-button" onClick={()=>{setAnchor(today);setMode('周历');}}>本周</button><button className="wt-button" onClick={()=>{setAnchor(addDays(weekDates(today)[0],7));setMode('周历');}}>下周</button><button className="wt-button" aria-label="下一期" onClick={()=>move(1)}><Arrow/></button></div><strong>{view==='发布安排'&&mode==='月历'?`${anchor.slice(0,4)} 年 ${Number(anchor.slice(5,7))} 月`:`${days[0].slice(5).replace('-','月')}日 — ${days.at(-1).slice(5).replace('-','月')}日`}</strong><span>美东日期</span>{view==='发布安排'&&<Segments items={['周历','月历']} label="财报展示方式" value={mode} onChange={setMode}/>}</div>
+   {view==='发布安排'&&<>
+    <div className="sp-list-toolbar">
+      <label className="sp-list-search"><Icon type="search"/><input aria-label="搜索财报公司" value={query} onChange={e=>setQuery(e.target.value)} placeholder="搜索公司名称或代码，如 MU、英伟达"/></label>
+      <select aria-label="财报时段" value={session} onChange={e=>setSession(e.target.value)}><option value="all">全部时段</option><option value="before">盘前</option><option value="after">盘后</option><option value="unknown">时段待定</option></select>
+      <select aria-label="财报赛道" value={sector} onChange={e=>setSector(e.target.value)}><option value="all">全部赛道</option>{catalog.sectors.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}</select>
+      <select aria-label="详情时区" value={timezone} onChange={e=>setTimezone(e.target.value)}><option value="Asia/Shanghai">详情：北京时间</option><option value="America/New_York">详情：美东时间</option></select>
+    </div>
+    <div className="sp-earnings-status" role="status"><span>{search&&`搜索匹配 ${dayList.length} 家 · `}日历预览 <b>{visibleMarks.length}</b> 家 · 赛道重点 {focusCount} 家 · 本期已收录 {period.length} 家<span className="sp-earnings-updated">{calendar.loading?'读取日程…':health.oldest?`快照 ${dateTime(health.oldest)} 北京`:'批量日程尚未更新'}</span>{!calendar.loading&&(health.missing>0||health.stale>0||calendar.error)&&<em>{health.missing>0?`${health.missing} 个工作日未取得数据`:''}{health.stale>0?` · ${health.stale} 个工作日待更新`:''}{calendar.error?' · 暂用已有快照':''}</em>}</span><div><button className="wt-text-button" onClick={calendar.refresh} disabled={calendar.loading}>刷新快照</button>{mode==='周历'&&<button className="wt-button" disabled={!dayList.length} onClick={()=>setShowPoster(true)}>导出周历图片<Arrow/></button>}</div></div>
+   </>}
+  </div>}
+  {view==='财报复盘'?<EarningsResults openCompany={openCompany}/>:view==='指数关联'?<EarningsResearch events={calendar.events} days={days} health={health} calendarLoading={calendar.loading} calendarError={calendar.error} openCompany={openEvent}/>:
    <div className={`sp-calendar-board ${mode==='月历'?'is-month':'is-week'}`}>
     {mode==='月历'&&labels.map(label=><div className="sp-weekday-label" key={label}>{label}</div>)}
-    {days.map((day,i)=>{const events=selected.filter(e=>e.date===day),isToday=day===today;return <section className={`sp-calendar-day ${isToday?'is-today':''} ${mode==='月历'&&day.slice(0,7)!==anchor.slice(0,7)?'is-other-month':''}`} key={day}>
-     <header><b>{mode==='月历'?Number(day.slice(8)):`${labels[i]} ${day.slice(5).replace('-','/')}`}</b>{isToday&&<span>今日</span>}<small>{events.length?`${events.length} 家`:''}</small></header>
-     {mode==='周历'?['before','after','unknown'].map(s=>{const rows=events.filter(e=>e.session===s);return <div className={`sp-session-group is-${s}`} key={s}><div className="sp-session-label"><Icon type={s==='before'?'sun':s==='after'?'moon':'calendar'}/><span>{SESSION[s]}</span><small>{rows.length||'—'}</small></div>{rows.map(e=><EventButton key={e.symbol+e.date} event={e} onOpen={openEvent}/>)}{!rows.length&&<div className="sp-calendar-quiet">未收录</div>}</div>}):<div className="sp-month-events">{events.slice(0,4).map(e=><EventButton small key={e.symbol} event={e} onOpen={openEvent}/>)}{events.length>4&&<button className="wt-text-button" onClick={()=>{setAnchor(day);setMode('周历');}}>查看其余 {events.length-4} 家<Arrow/></button>}{!events.length&&<span className="sp-calendar-quiet">未收录</span>}</div>}
-     {MARKET_NOTES[day]&&<div className="sp-market-note"><Icon type="calendar"/><b>{MARKET_NOTES[day].title}</b><p>{MARKET_NOTES[day].text}</p></div>}
-     {mode==='周历'&&!events.length&&<p className="sp-calendar-day-note">{dayStatus(day)}</p>}
-    </section>;})}
+    {days.map((day,i)=>{
+      const events=dayList.filter(e=>e.date===day);
+      const shown=events.slice(0,limit);
+      const isToday=day===today;
+      return <section className={`sp-calendar-day ${isToday?'is-today':''} ${mode==='月历'&&day.slice(0,7)!==anchor.slice(0,7)?'is-other-month':''}`} key={day}>
+        <header><b>{mode==='月历'?Number(day.slice(8)):`${labels[i]} ${day.slice(5).replace('-','/')}`}</b>{isToday&&<span>今日</span>}<small>{events.length?`${events.length} 家`:''}</small></header>
+        {mode==='周历'?<CalendarSessions events={events} shown={shown} onOpen={openEvent} etfHoldings={etfHoldings}/>:
+          <div className="sp-month-events">{shown.map(e=><EventButton small key={e.symbol} event={e} onOpen={openEvent} holdings={etfHoldings.get(e.symbol)}/>)}</div>}
+        {!events.length&&<p className="sp-calendar-day-note">{dayStatus(day)}</p>}
+        {events.length>shown.length&&<button className="wt-text-button sp-calendar-more" aria-haspopup="dialog" aria-label={`${day.slice(5).replace('-','/')} 查看当天 ${events.length} 家`} onClick={()=>setOpenDate(day)}>
+          查看当天 {events.length} 家<Arrow/>
+        </button>}
+        {MARKET_NOTES[day]&&<div className="sp-market-note"><Icon type="calendar"/><b>{MARKET_NOTES[day].title}</b><p>{MARKET_NOTES[day].text}</p></div>}
+      </section>;
+    })}
    </div>}
-  {mode!=='结果'&&!selected.some(e=>days.includes(e.date))&&<p className="sp-note">所选期间没有已收录的匹配公司。可以清除搜索、切换时段或浏览其他日期。</p>}
-  <div className="sp-calendar-legend"><span><i className="is-confirmed"/>官方确认</span><span><i/>日历估计，可能调整</span><span>当前仅覆盖关注公司 · 非全市场日历</span></div>
-  <Panel title="接下来重点跟踪" tone="purple"><div className="sp-upcoming-events">{OFFICIAL_EVENTS.map(e=><button key={e.symbol} onClick={()=>openEvent(e.symbol,'earnings',{...e,eventType:'call'})}><CompanyMark symbol={e.symbol}/><span><b>{e.symbol} {companyName(e.symbol)}</b><small>{dateTime(e.callAt,timezone)} {timezone==='Asia/Shanghai'?'北京':'美东'} · 电话会议 · 官方确认</small><EarningsCountdown event={{...e,eventType:'call'}} showTarget/></span><Arrow/></button>)}</div></Panel>
-  <details className="sp-list-notes"><summary>日期、数据覆盖与财报口径</summary><p>周历、月历按美东自然日排列。盘前、盘后是市场时段，不能当作精确发布时间；电话会议另记时间。Nasdaq 日程按估计处理，官方确认优先。当前为手动采集快照，尚未接入自动刷新；未收录不代表当天没有财报。</p><p>已核验：美光电话会议为美东 12 月 17 日 16:30，北京 12 月 18 日 05:30；博通为美东 12 月 9 日 17:00，北京 12 月 10 日 06:00。电话会议时间与财报发布时刻分开。</p><a href="https://www.nyse.com/trade/hours-calendars" target="_blank" rel="noreferrer">休市与提前收市：NYSE 官方日历<Arrow external/></a></details>
+  {view==='发布安排'&&!dayList.length&&<Note>暂无匹配日程。可调整筛选或日期。</Note>}
+  {view==='发布安排'&&<div className="sp-calendar-legend"><span><i className="is-confirmed"/>公司官方确认</span><span><i/>日历估计，可能调整</span><span><a href="/stocks?view=sectors">赛道重点名单</a></span></div>}
+  {view==='发布安排'&&<EarningsLogoCredit events={visibleMarks}/>}
+  {view==='发布安排'&&OFFICIAL_EVENTS.some(e=>e.date>=today&&TRACKED.has(e.symbol))&&<Panel title="已确认的公司电话会议" tone="purple"><div className="sp-upcoming-events">{OFFICIAL_EVENTS.filter(e=>e.date>=today&&TRACKED.has(e.symbol)).map(e=><button key={e.symbol} onClick={()=>openEvent(e.symbol,'earnings',{...e,eventType:'call'})}><CompanyMark symbol={e.symbol}/><span><b>{e.symbol} {companyName(e.symbol)}</b><small>{dateTime(e.callAt,timezone)} {timezone==='Asia/Shanghai'?'北京':'美东'} · 电话会议 · 官方确认</small><CalendarEtfs holdings={etfHoldings.get(e.symbol)}/><EarningsCountdown event={{...e,eventType:'call'}} showTarget/></span><Arrow/></button>)}</div></Panel>}
+  <details className="sp-list-notes"><summary>日程与 ETF 持仓来源</summary><p>日历优先展示美股赛道页的代表公司，每天预览部分已收录日程。可点击日期下方的名单入口或搜索查询其余公司。日期按美东排列，盘前与盘后是时段，电话会议使用单独披露的时间。</p><p>ETF 标签匹配发行商披露的前十大持仓样本。持仓日期和来源可在「指数关联」查看。</p><a href={EARNINGS_SOURCE_URL} target="_blank" rel="noreferrer">日程来源：Nasdaq<Arrow external/></a></details>
+  {openDate&&<EarningsDayDialog date={openDate} events={dayList.filter(e=>e.date===openDate)} onClose={()=>setOpenDate(null)} onOpen={(symbol,tab,event)=>{
+    setOpenDate(null);
+    openEvent(symbol,tab,event);
+  }}/>}
+  {showPoster&&<EarningsPoster events={dayList} anchor={anchor} coverage={calendar.coverage} tracked={TRACKED} etfHoldings={etfHoldings} filtered={Boolean(search)||sector!=='all'||session!=='all'} selectionLabel={[search?`搜索 ${search}`:'赛道重点优先',sector!=='all'&&catalog.sectors.find(s=>s.id===sector)?.label,session!=='all'&&SESSION_LABELS[session]].filter(Boolean).join(' · ')} onClose={()=>setShowPoster(false)}/>}
  </>;
 }

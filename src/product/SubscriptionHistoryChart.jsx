@@ -5,6 +5,7 @@ const COLORS = {
   agency: "#2878ff",
   direct: "#0f9f73",
 };
+const initialChartSize = { width: 0, height: 220 };
 
 function formatAmount(value) {
   if (value == null || !Number.isFinite(Number(value))) return "—";
@@ -48,7 +49,7 @@ export default function SubscriptionHistoryChart({
         <>
           {hasNumeric ? (
             <div className="subhist-chart">
-              <ResponsiveContainer width="100%" height={220}>
+              <ResponsiveContainer width="100%" height={220} initialDimension={initialChartSize}>
                 <BarChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                   <CartesianGrid stroke="#e8eaf1" strokeDasharray="4 5" vertical={false} />
                   <XAxis dataKey="label" tick={{ fill: "#7c8598", fontSize: 11 }} axisLine={false} tickLine={false} />

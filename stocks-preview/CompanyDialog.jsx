@@ -4,47 +4,65 @@ import {CompanyMark,Note,Segments,Icon} from './StockPrimitives.jsx';
 import {Quote,Sparkline,QuoteStamp} from './StockQuotes.jsx';
 import {useStockQuotes} from '../src/data/useStockQuotes.js';
 import {NAMES} from './stock-content.js';
-import {EXTRA_NAMES,EVENTS,MU_FINANCIALS,PUBLIC_NEWS,relatedHoldings,dateTime,money} from './stock-model.js';
+import {EXTRA_NAMES,MU_FINANCIALS,PUBLIC_NEWS,relatedHoldings,dateTime,money} from './stock-model.js';
+import {useEarningsCalendar} from './useEarningsCalendar.js';
+import {EarningsHistory} from './EarningsResults.jsx';
+import {EarningsFocus,EarningsQuestions} from './EarningsStudy.jsx';
+import EarningsFollowThrough from './EarningsFollowThrough.jsx';
 import {useStockHoldings} from './useStockHoldings.js';
 import catalog from './taxonomy.json';
 import EarningsCountdown from './EarningsCountdown.jsx';
 import {useMarketDate} from './useCountdownClock.js';
 import {nextEarningsEvent} from './stock-data-helpers.js';
+import {CompanyIndustryContext} from './IndustryRelationships.jsx';
+import {matchEarningsResources} from './earnings-resource-model.js';
+import {learningHref} from '../src/learn/learning-content.js';
 const TABS={overview:'公司概览',earnings:'财报拆解',funds:'国内基金',news:'相关新闻'};
 
 export default function CompanyDialog({symbol,initialTab='overview',event,close,goSector,openProfile}){
  const name=NAMES[symbol]||EXTRA_NAMES[symbol]||symbol;
+ const [tab,setTab]=useState(initialTab);
  return <Dialog title={`${symbol} · ${name}`} className="sp-dialog sp-company-dialog" onClose={close}>
-  {openProfile&&<div className="sp-profile-entry"><button className="wt-text-button" onClick={()=>openProfile(symbol,initialTab)}>打开完整公司档案<Arrow/></button></div>}
-  <CompanyContent symbol={symbol} initialTab={initialTab} event={event} goSector={goSector}/>
+  {openProfile&&<div className="sp-profile-entry"><button className="wt-text-button" onClick={()=>openProfile(symbol,tab)}>打开完整公司档案<Arrow/></button></div>}
+  <CompanyContent symbol={symbol} initialTab={tab} event={event} goSector={goSector} onTabChange={setTab}/>
  </Dialog>;
 }
 export function CompanyContent({symbol,initialTab='overview',event,goSector,onTabChange}){
  const [localTab,setLocalTab]=useState(TABS[initialTab]||'公司概览');
  const tab=onTabChange?(TABS[initialTab]||'公司概览'):localTab;
+ const mainResearch=matchEarningsResources(symbol,[],undefined,[])[0];
  const setTab=value=>onTabChange?onTabChange(Object.entries(TABS).find(([,label])=>label===value)?.[0]||'overview'):setLocalTab(value);
  const holdingState=useStockHoldings();
  const company=catalog.companies.find(x=>x.symbol===symbol),sector=catalog.sectors.find(s=>s.id===company?.primary_sector_id);
  const products=catalog.sectors.flatMap(s=>s.products).filter(p=>p.company_symbols.includes(symbol));
  const related=relatedHoldings(holdingState.data?.funds,symbol);
  const today=useMarketDate();
- const upcoming=event||nextEarningsEvent(EVENTS,symbol,today);
+ const calendar=useEarningsCalendar();
+ const upcoming=event||nextEarningsEvent(calendar.events,symbol,today);
  const {quotes}=useStockQuotes();
  const quote=quotes[symbol];
- const name=NAMES[symbol]||EXTRA_NAMES[symbol]||quote?.name||symbol;
+ const name=NAMES[symbol]||EXTRA_NAMES[symbol]||quote?.name||upcoming?.name||symbol;
  return <>
   <div className="sp-company-summary"><div className="sp-company-brand"><CompanyMark symbol={symbol}/><div><strong>{name}</strong><span>{quote?.name||sector?.label||'公司资料'}</span></div></div><div className="sp-company-price"><Quote symbol={symbol}/><QuoteStamp quote={quote}/></div><Sparkline symbol={symbol}/></div>
   <Segments items={Object.values(TABS)} label="公司详情栏目" value={tab} onChange={setTab}/>
   {tab==='公司概览'&&<>
    <div className="sp-company-intro"><h3>这家公司做什么</h3><p>{symbol==='MU'?'美光面向数据中心、终端与汽车等场景，提供 DRAM、NAND 和 NOR 存储产品。观察它时，需要分别看 HBM 的交付、传统存储价格和资本开支。':products.length?`在当前研究目录中，${name}关联${products.slice(0,4).map(p=>p.label).join('、')}。下列产品帮助定位业务，完整经营范围仍以公司披露为准。`:'公司概览待补充，可先查看已收录财报日程与相关新闻。'}</p>{sector&&<button className="wt-text-button" onClick={()=>goSector(sector.id)}>{sector.label}<Arrow/></button>}</div>
+   {mainResearch && <a className="sp-profile-reading" href={learningHref(mainResearch.url)} target="_blank" rel="noopener noreferrer">
+    <div><small>Wise Invest · 历史财报案例 · {mainResearch.casePeriod}</small><b>{mainResearch.title}</b><p>{mainResearch.reason}</p></div>
+    <Arrow external/>
+   </a>}
    {upcoming&&<EventStrip event={upcoming}/>}
    <div className="sp-company-product-tags">{products.slice(0,6).map(p=><span key={p.id}>{p.label}</span>)}</div>
+   <CompanyIndustryContext symbol={symbol} onSector={goSector}/>
    <FundExposure symbol={symbol} related={related} state={holdingState} compact onMore={()=>setTab('国内基金')}/>
   </>}
   {tab==='财报拆解'&&<>
    {upcoming&&<EventStrip event={upcoming}/>}
-   {symbol==='MU'?<MicronEarnings/>:<div className="sp-financial-pending"><Icon type="earnings"/><div><h3>先看发布安排，再核验财报</h3><p>{upcoming?`已收录 ${upcoming.date} 的日程。营收、EPS、业务分部与管理层指引将按公司原文补充。`:'这家公司尚未收录已核验财报。'} 市场一致预期与公司指引分开展示。</p>{upcoming&&<a href={upcoming.url} target="_blank" rel="noreferrer">查看日程原始来源<Arrow external/></a>}</div></div>}
-   <FundExposure symbol={symbol} related={related} state={holdingState} compact onMore={()=>setTab('国内基金')}/>
+   <EarningsFocus symbol={symbol} sector={company?.primary_sector_id}/>
+   <EarningsHistory symbol={symbol}/>
+   {symbol==='MU'&&<MicronEarnings/>}
+   <EarningsQuestions symbol={symbol} sector={company?.primary_sector_id}/>
+   <EarningsFollowThrough key={symbol} symbol={symbol} sector={sector} related={related} holdingState={holdingState} onSector={goSector} onFunds={()=>setTab('国内基金')}/>
   </>}
   {tab==='国内基金'&&<FundExposure symbol={symbol} related={related} state={holdingState}/>}
   {tab==='相关新闻'&&<div className="sp-company-news">{PUBLIC_NEWS.filter(n=>n.symbols.includes(symbol)).map(n=><article key={n.id}><a href={n.url} target="_blank" rel="noreferrer">{n.titleZh||n.title}<Arrow external/></a><small>{n.source} · {n.datePrecision==='day'?n.publishedAt:dateTime(n.publishedAt)} {n.datePrecision==='day'?'发布':'北京时间'}</small></article>)}{!PUBLIC_NEWS.some(n=>n.symbols.includes(symbol))&&<Note>本次新闻快照没有收录该公司标题，可先查看财报或公司公告。</Note>}</div>}

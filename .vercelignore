@@ -14,3 +14,4 @@ biyapay-first4/
 **/__pycache__/
 **/*.pyc
 **/*.log
+api/data/*.json.lock

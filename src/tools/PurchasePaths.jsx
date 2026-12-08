@@ -87,8 +87,8 @@ function CryptoPaths({ asset, onTool }) {
     <div className="pp-custody"><Art kind="wallet"/><div><h3>买到以后，放哪里？</h3><p>服务范围与可用产品因地区和账户而异。</p></div><Jump href={article('crypto/kYI0KszR?series=crypto-basics')}>留在交易所：了解账户安全</Jump><Jump href={article('crypto/oWHIVCLt?series=crypto-basics')}>转入自己的钱包：学习网络、地址与备份</Jump></div>
   </>;
 }
-export default function PurchasePaths({ onTool }) {
-  const [category,setCategory]=useState('indices');
+export default function PurchasePaths({ onTool, initialCategory = 'indices' }) {
+  const [category,setCategory]=useState(initialCategory);
   const [ticker,setTicker]=useState('QQQ');
   const [stockKind,setStockKind]=useState('shares');
   const [crypto,setCrypto]=useState('BTC');

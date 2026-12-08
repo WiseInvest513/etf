@@ -102,12 +102,12 @@
 .pp-crypto-next {gap:18px;flex-wrap:wrap}.pp-crypto-next>div {display:flex;flex-direction:row;flex-wrap:wrap;margin-left:auto;gap:6px}.pp-crypto-next>h3 {margin-right:0}.pp-crypto-next .pp-link {font-size:14px;min-height:28px}
 .pp-custody {display:flex;gap:20px;align-items:center;margin-top:14px;padding:8px 16px;border:1px solid var(--wt-ui-border);border-radius:var(--wt-control-radius);background:#fff;flex-wrap:wrap}
 .pp-custody .pp-art {width:68px;margin-left:-10px}.pp-custody h3 {font-size:18px}.pp-custody p {font-size:14px;color:#75849a}.pp-custody>.pp-link {margin-left:auto;font-size:14px}
-.pp-coverage-note {font-size:14px;color:#6c7d95;margin-top:8px!important;margin-bottom:44px!important}
+.pp-coverage-note {font-size:14px;color:#6c7d95;margin-top:8px!important}
 .pp-sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .pp-state {animation:pp-enter .25s ease-out}
-@keyframes pp-enter {from {opacity:0;transform:translateY(5px)}to {opacity:1;transform:none}}
+@keyframes pp-enter {from {opacity:0}to {opacity:1}}
 @keyframes pp-pulse {50% {transform:translateX(16px);opacity:.4}}
-@media(max-width:1200px) {
+@container tool-workspace (max-width:1070px) {
  .pp-selection-bar {gap:10px}.pp-toolbar {flex-wrap:wrap;gap:12px}
  .pp-target {margin:12px auto 0}.pp-path-heading {max-width:none;min-height:0}
  .pp-routes {gap:12px}.pp-route {padding:16px}.pp-route header .pp-art {width:80px;right:-10px}
@@ -146,7 +146,6 @@
  .pp-exchange>header {padding:14px 18px}.pp-exchange h4 {font-size:18px}.pp-exchange>ol {padding:14px 18px 0}.pp-exchange li {font-size:16px;line-height:1.7}.pp-exchange>.pp-link {margin:8px 18px 18px;min-height:44px}.pp-exchange>.pp-card-note {padding:0 18px}
  .pp-crypto-next .pp-process {flex-direction:column;align-items:flex-start;gap:12px;font-size:16px}.pp-crypto-next>div {width:100%;gap:0}.pp-crypto-next .pp-link {font-size:15px;min-height:44px}
  .pp-custody {gap:10px;padding:16px}.pp-custody>div {flex:1;min-width:0}.pp-custody .pp-art {width:60px;margin:0}.pp-custody>.pp-link {width:100%;min-height:44px;font-size:15px}
- .pp-coverage-note {margin-bottom:0!important}
 }
 @media(prefers-reduced-motion:reduce) {
  .pp-state,.pp-tree path,.pp-flow-dot,.pp-broker-process>li::after {animation:none!important}

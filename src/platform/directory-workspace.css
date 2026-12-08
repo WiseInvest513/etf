@@ -1,0 +1,23 @@
+/* Shared left directory / right workspace for tools and learning. */
+.wt-directory-workspace {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+.wt-directory-workspace > :not(.wt-directory-sidebar) { min-width: 0 }
+.wt-directory-sidebar {
+  position: sticky;
+  top: calc(var(--wt-header-height) + var(--wt-header-gap));
+  max-block-size: calc(100svh - var(--wt-header-height) - 2 * var(--wt-header-gap));
+  overflow-y: auto;
+  scrollbar-width: thin;
+  border: 1px solid var(--wt-ui-border);
+  border-radius: var(--wt-panel-radius);
+  background: var(--wt-ui-surface);
+  padding: 14px 8px 8px;
+}
+@media (max-width: 1050px) {
+  .wt-directory-workspace { grid-template-columns: minmax(0, 1fr); gap: 8px }
+  .wt-directory-sidebar { position: static; max-block-size: none; overflow: visible }
+}

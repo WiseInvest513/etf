@@ -1,6 +1,9 @@
 // Shared UI contract: docs/ui-constraints.md. All pages reuse these two nav levels.
 import {legacyDestination} from '../navigation/legacy-routes.js';
+import {EARNINGS_SEO,TODAY_PAGE_META} from '../seo/seo-content.js';
+import {LEARNING_ROUTE_META} from '../learn/learning-route-meta.js';
 export const PRIMARY_NAV=[['ETF','/indices'],['美股','/stocks'],['Web3','/crypto'],['工具','/tools'],['学习','/learn']];
+export const CRYPTO_VIEWS=[['news','快讯'],['market','行情'],['analysis','深入分析']];
 // Stock research views share this model; the event calendar is a utility entry.
 export const STOCK_VIEWS=[['news','快讯'],['macro','宏观'],['earnings','财报'],['sectors','赛道'],['companies','公司'],['observations','观察']];
 export const STOCK_CALENDAR_VIEW=['events','事件日历'];
@@ -8,21 +11,29 @@ export const PLATFORM_PAGE_META=[
   {path:'/etf/encyclopedia',title:'ETF百科：三大指数40年走势、回撤与回本时间 - WiseTicks',heading:'ETF 百科',description:'详细了解纳斯达克100、标普500、道琼斯，查看40年真实日线统计、累计涨幅、最大回撤、历史高点回本时间及参考ETF持仓。'},
   {path:'/indices',title:'ETF 总览：指数表现、估值与基金筛选 - WiseTicks',heading:'ETF 总览',description:'查看指数表现、估值、基金申购与场内溢价，从纳指、标普和主动基金进入产品比较。'},
   {path:'/crypto',title:'加密快讯、人物动态与市场状态 - WiseTicks',heading:'加密快讯与行情',description:'跟踪加密新闻、CZ 与何一、马斯克推文和理财提醒；查看市值矩阵、恐惧与贪婪指数、清算数据及有依据的市场阶段观察。'},
-  {path:'/learn',title:'ETF、美股与加密学习入口 - WiseTicks',heading:'从信息，走向理解。',description:'从 ETF 学习目录、CHAIN 美股知识体系到主站加密入门和完整教程，选择适合自己的学习路线，理解数据背后的问题。'},
+  {path:'/learn',title:'ETF、美股、加密、期权与合约学习路线 - WiseTicks',heading:'从零读懂 ETF',description:'在 WiseTicks 学习 ETF、美股、加密资产、期权与合约，从基础概念读起，按章节做练习，并前往 Wise Invest 阅读进阶教程。'},
   {path:'/tools',title:'基金查询、产品对比与买入成本计算 - WiseTicks',heading:'投资工具',description:'查询跨分类基金申购额度，并排比较基金与ETF的公开资料，按示例参数计算申购费、佣金与溢价成本。数据保留原始日期，不预测收益。',robots:'noindex,follow'},
-  {path:'/stocks',title:'美股快讯、财报与公司研究 - WiseTicks',heading:'美股研究',description:'查看美股快讯、宏观日程、财报、赛道、公司档案与持续观察。行情和新闻保留来源与快照日期，区分官方确认、日历估计和研究底稿。',robots:'noindex,follow'},
+  {path:'/stocks',title:'美股快讯、财报与公司研究 - WiseTicks',heading:'美股研究',description:'查看美股快讯、宏观日程、财报、赛道、公司档案与持续观察。行情和新闻保留来源与快照日期，区分官方确认、日历估计和研究底稿。'},
+  EARNINGS_SEO,
 ];
+export const PLATFORM_ROUTE_META=[...PLATFORM_PAGE_META,...Object.values(TODAY_PAGE_META),...LEARNING_ROUTE_META];
 export const ETF_NAV=[['纳指基金','/nasdaq'],['标普基金','/sp500'],['主动基金','/active'],['场内 ETF','/etf'],['QDII 估值','/qdii'],['ETF 百科','/etf/encyclopedia'],['购买路径','/guide'],['链上美股','/onchain']];
+// Functional icons for the shared category navigation (not product brands).
+export const SECTION_NAV_ICONS={
+  '/nasdaq':'market','/sp500':'funds','/active':'active','/etf':'macro',
+  '/qdii':'estimate','/etf/encyclopedia':'learn','/guide':'buy','/onchain':'network',
+  news:'news',market:'market',analysis:'search',learn:'learn',
+};
 export const TOOL_LINKS=[
   {icon:'⚖️',tone:'blue',title:'比较基金与 ETF',description:'并排查看公开资料、费率与数据日期。',href:'/tools?view=compare'},
-  {icon:'💰',tone:'teal',title:'跨分类查申购额度',description:'查询纳指、标普、主动基金并导出当前筛选。',href:'/tools?view=query&kind=funds'},
+  {icon:'💰',tone:'teal',title:'跨分类查申购额度',description:'查询纳指、标普、主动基金并导出当前筛选。',href:'/today/qdii-limits'},
   {icon:'📊',tone:'amber',title:'按溢价查看场内 ETF',description:'在场内 ETF 列表直接排序，保留两侧日期。',href:'/etf?sort=premium&direction=desc'},
   {icon:'🧮',tone:'blue',title:'买入成本计算',description:'按示例参数计算申购费、佣金和溢价。',href:'/tools?view=cost'},
 ];
 export const LEARNING_LINKS=[
-  {icon:'🧺',tone:'blue',title:'ETF 与指数学习',description:'从 ETF、纳指与标普开始，理解购买渠道、费用和风险。',href:'/learn/etf',label:'浏览 ETF 学习目录'},
-  {icon:'📈',tone:'purple',title:'美股知识体系',description:'在 CHAIN 系统学习美股和企业分析。',href:'https://chain.wise-invest.org/learn/stocks',label:'前往 CHAIN 学习'},
-  {icon:'🪙',tone:'amber',title:'加密资产入门',description:'到主站阅读交易所、钱包、链上操作和风险教程。',href:'https://www.wise-invest.org/articles/series/crypto-basics',label:'前往主站学习'},
+  {icon:'🧺',tone:'blue',title:'ETF 与指数学习',description:'理解指数与基金、净值与溢价，再用站内工具对比产品和购买路径。',href:'/learn/etf',label:'开始 ETF 学习'},
+  {icon:'📈',tone:'purple',title:'美股入门',description:'从认识股票和读财报，到了解账户、资金和第一笔订单。',href:'/learn/stocks',label:'开始美股学习'},
+  {icon:'🪙',tone:'amber',title:'加密资产入门',description:'认识加密资产和钱包，学习核对现货订单与链上到账。',href:'/learn/crypto',label:'开始加密学习'},
   {icon:'📚',tone:'teal',title:'教程与深入研究',description:'信息在这里汇合，完整文章和教程在主站继续。',href:'https://www.wise-invest.org/articles',label:'前往 Wise Invest'},
 ];
 
@@ -31,7 +42,7 @@ export const FOOTER_NAV_GROUPS=[
   {id:'etf',title:'ETF 与基金',links:[
     ...ETF_NAV.filter(([,href])=>['/nasdaq','/sp500','/etf'].includes(href)).map(([label,href])=>({label,href})),
     {label:'QDII 估值',href:'/qdii',separate:true},
-    {label:'申购额度查询',href:'/tools?view=query&kind=funds'},
+    {label:'申购额度查询',href:'/today/qdii-limits'},
     {label:'ETF 百科',href:'/etf/encyclopedia'},
   ]},
   {id:'markets',title:'市场与工具',links:[
@@ -43,7 +54,7 @@ export const FOOTER_NAV_GROUPS=[
     {label:'学习中心',href:'/learn'},
   ]},
   {id:'wise',title:'我的生态',links:[
-    {label:'Wise 主站',href:'https://www.wise-invest.org/',description:'文章、教程与系统学习',icon:'/wiseticks/brands/wise-invest.svg'},
+    {label:'Wise 主站',href:'https://www.wise-invest.org/',description:'文章、教程与系统学习',icon:'/wiseticks/brands/wise-invest.svg?v=orbit-c1'},
     {label:'Wise HOLD',href:'https://www.wise-hold.com/',description:'公开持仓与投资智慧',icon:'/wiseticks/brands/wise-hold.svg'},
     {label:'Wise VIP',href:'https://vip.wise-invest.org/join',description:'会员内容与研究服务',icon:'/wiseticks/brands/wise-vip.webp'},
   ]},
@@ -58,10 +69,10 @@ export function activeSection(path) {
   const destination=legacyDestination(path);
   if(destination)return activeSection(destination.split('?')[0]);
   if(path==='/'||path==='/overview')return '总览';
-  if(path.startsWith('/learn'))return '学习';
+  if(path==='/lazy'||path.startsWith('/learn'))return '学习';
   if(path.startsWith('/crypto'))return 'Web3';
   if(path.startsWith('/stocks'))return '美股';
-  if(path==='/tools')return '工具';
+  if(path==='/tools'||path==='/chooser'||path.startsWith('/today/'))return '工具';
   return 'ETF';
 }
 

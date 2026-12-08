@@ -1,10 +1,10 @@
+import WiseWordmark from "./platform/WiseWordmark.jsx";
 import CompareModal from './etf/ProductCompareDialog.jsx';
 import { lazy, Suspense, useState, useEffect, useMemo, useRef, useCallback, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Legend, Area, AreaChart, ReferenceLine, ComposedChart, Line, LineChart, PieChart, Pie, Cell } from "recharts";
+import DeferredChart from "./etf/DeferredChart.jsx";
 import { Analytics } from "@vercel/analytics/react";
-import { AuthProvider, useAuth } from "./auth/AuthProvider.jsx";
-import WiseLoginGate from "./auth/WiseLoginGate.jsx";
+import { useAuth } from "./auth/AuthProvider.jsx";
 import { currentReturnTo } from "./auth/auth-client.js";
 import { withMainSiteAttribution } from "./auth/main-site-attribution.js";
 import UserCenter, { UserAvatar } from "./user/UserCenter.jsx";
@@ -12,10 +12,8 @@ import { CATEGORY_PAGE_META, GUIDE_SEO, HOME_SEO, ONCHAIN_SEO, SITE_ORIGIN } fro
 import { DesktopNavigation, MobileNavigation } from "./navigation/SiteNavigation.jsx";
 import { FOOTER_NAV_ITEMS, VIP_JOIN_URL } from "./navigation/navigationConfig.js";
 import { navigateWithinSite, pageVisits, PAGE_NAVIGATION_EVENT } from "./navigation/page-navigation.js";
-import {legacyDestination} from './navigation/legacy-routes.js';
-import PlatformLayout from "./platform/PlatformLayout.jsx";
 import PlatformOverview from "./platform/PlatformOverview.jsx";
-import { ToolsPage,LearningPage } from "./platform/PlatformPages.jsx";
+import DeferredPage from "./platform/DeferredPage.jsx";
 import { PLATFORM_PAGE_META } from "./platform/platform-model.js";
 import {EstimateCell} from './product/ProductMonitoringPanels.jsx';
 import {FundListHeader,FundListToolbar,FundListNotes} from './product/FundListControls.jsx';
@@ -25,13 +23,7 @@ import {useMonitoringSnapshots} from './product/useMonitoringSnapshots.js';
 import {useRiskSnapshots,drawdownTitle} from './product/useRiskSnapshots.js';
 import {ReferenceHoldingsCard} from './etf/ReferencePortfolio.jsx';
 import PurchasePath from './etf/PurchasePath.jsx';
-import './platform/wiseticks-v2.css';
-import './platform/ui-tokens.css';
 import productCatalog from '../catalog/products.v1.json';
-import './product/product-monitoring.css';
-import './etf/etf-research.css';
-import './etf/etf-typography.css';
-import './platform/platform-header.css';
 import {
   DATASET_STATE,
   deriveDatasetState,
@@ -47,19 +39,12 @@ import {
   premiumDisplayModel,
   etfPremiumView,
   premiumHistoryView,
-  resolveLocalAuthBypass,
   shouldRequireAuth,
 } from "./data/model.js";
 
-const QDIIPage = lazy(() => import("./QDIIPage.jsx"));
 const OnchainStocksPage = lazy(() => import("./onchain/OnchainStocksPage.jsx"));
-const ProductDetailPage = lazy(() => import("./product/ProductDetailPage.jsx"));
 const ProductPreview = lazy(() => import('./product/ProductPreview.jsx'));
 const PRODUCTS_BY_CODE=new Map(productCatalog.products.map(product=>[product.code,product]));
-const EtfLearningPage = lazy(() => import("./learn/EtfLearningPage.jsx"));
-const CryptoPage = lazy(() => import("./crypto/CryptoPage.jsx"));
-const StocksPage = lazy(() => import('./stocks/StocksPage.jsx'));
-const IndexEncyclopedia = lazy(() => import('./etf/IndexEncyclopedia.jsx'));
 
 // ─── Community Mode ───────────────────────────────────────────────────────────
 // "telegram" → 弹窗显示电报图片 + 点击加入群聊按钮
@@ -67,12 +52,8 @@ const IndexEncyclopedia = lazy(() => import('./etf/IndexEncyclopedia.jsx'));
 const COMMUNITY_MODE = "telegram";
 
 const API_BASE = import.meta.env.VITE_API_BASE || "/api";
-const LOCAL_AUTH_BYPASS = resolveLocalAuthBypass({
-  isDev: import.meta.env.DEV,
-  flag: import.meta.env.VITE_LOCAL_AUTH_BYPASS,
-  hostname: typeof window === "undefined" ? "" : window.location.hostname,
-});
 const MARKET_SENTIMENT_FIELDS = ["vix","fear_greed","pe","nasdaq_pe","ndx_price","spx_price"];
+const INDEX_OVERVIEW_SEO = PLATFORM_PAGE_META.find(({ path }) => path === "/indices");
 const MAIN_TAB_SEO = {
   overview: HOME_SEO,
   ...CATEGORY_PAGE_META,
@@ -639,39 +620,46 @@ function IndexPriceRow({sentiment, aiInsight, aiLoading, isMobile}) {
             <div style={{fontSize:10,color:C.textDim,marginBottom:8}}>以区间首日为基准 · 累计涨幅（%）</div>
             {hasData ? (
               <div style={{flex:1, minHeight:130}}>
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={merged} margin={{top:2,right:4,left:-20,bottom:0}}>
-                  <defs>
-                    <linearGradient id="ndx-grad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor={C.accent} stopOpacity={0.18}/>
-                      <stop offset="95%" stopColor={C.accent} stopOpacity={0}/>
-                    </linearGradient>
-                    <linearGradient id="spx-grad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor={C.orange} stopOpacity={0.18}/>
-                      <stop offset="95%" stopColor={C.orange} stopOpacity={0}/>
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
-                  <XAxis dataKey="date" tick={{fill:C.textDim,fontSize:9}} axisLine={false} tickLine={false} interval="preserveStartEnd"/>
-                  <YAxis tick={{fill:C.textDim,fontSize:9}} axisLine={false} tickLine={false} unit="%" tickFormatter={v=>`${v>0?"+":""}${v}`}/>
-                  <ReferenceLine y={0} stroke={C.border} strokeDasharray="3 3"/>
-                  <Tooltip content={({active,payload,label})=>active&&payload?.length?(
-                    <div style={{background:C.card,border:`1px solid ${C.border}`,borderRadius:10,padding:"8px 12px",fontSize:11,minWidth:160}}>
-                      <div style={{color:C.textDim,marginBottom:4,fontWeight:600}}>{label}</div>
-                      {payload.filter(p=>p.value!=null).map(p=>(
-                        <div key={p.dataKey} style={{display:"flex",alignItems:"center",gap:6,marginBottom:2}}>
-                          <div style={{width:6,height:6,borderRadius:"50%",background:p.color,flexShrink:0}}/>
-                          <span style={{color:C.textMuted,flex:1}}>{p.dataKey==='ndx'?'纳指100':'标普500'}</span>
-                          <span style={{color:p.color,fontWeight:700}}>{p.value>=0?"+":""}{p.value}%</span>
-                        </div>
-                      ))}
-                    </div>
-                  ):null}/>
-                  <Area type="monotone" dataKey="ndx" name="纳指100" stroke={C.accent} strokeWidth={1.5} fill="url(#ndx-grad)" dot={false} activeDot={{r:3,fill:C.accent}} connectNulls/>
-                  <Area type="monotone" dataKey="spx" name="标普500" stroke={C.orange} strokeWidth={1.5} fill="url(#spx-grad)" dot={false} activeDot={{r:3,fill:C.orange}} connectNulls/>
-                  <Legend wrapperStyle={{fontSize:10,paddingTop:4}}/>
-                </AreaChart>
-              </ResponsiveContainer>
+              <DeferredChart height={130}>
+                {chartComponents => {
+                  const { ResponsiveContainer, AreaChart, CartesianGrid, XAxis, YAxis, ReferenceLine, Tooltip, Area, Legend } = chartComponents;
+                  return (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart data={merged} margin={{top:2,right:4,left:-20,bottom:0}}>
+                        <defs>
+                          <linearGradient id="ndx-grad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor={C.accent} stopOpacity={0.18}/>
+                            <stop offset="95%" stopColor={C.accent} stopOpacity={0}/>
+                          </linearGradient>
+                          <linearGradient id="spx-grad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor={C.orange} stopOpacity={0.18}/>
+                            <stop offset="95%" stopColor={C.orange} stopOpacity={0}/>
+                          </linearGradient>
+                        </defs>
+                        <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
+                        <XAxis dataKey="date" tick={{fill:C.textDim,fontSize:9}} axisLine={false} tickLine={false} interval="preserveStartEnd"/>
+                        <YAxis tick={{fill:C.textDim,fontSize:9}} axisLine={false} tickLine={false} unit="%" tickFormatter={v=>`${v>0?"+":""}${v}`}/>
+                        <ReferenceLine y={0} stroke={C.border} strokeDasharray="3 3"/>
+                        <Tooltip content={({active,payload,label})=>active&&payload?.length?(
+                          <div style={{background:C.card,border:`1px solid ${C.border}`,borderRadius:10,padding:"8px 12px",fontSize:11,minWidth:160}}>
+                            <div style={{color:C.textDim,marginBottom:4,fontWeight:600}}>{label}</div>
+                            {payload.filter(p=>p.value!=null).map(p=>(
+                              <div key={p.dataKey} style={{display:"flex",alignItems:"center",gap:6,marginBottom:2}}>
+                                <div style={{width:6,height:6,borderRadius:"50%",background:p.color,flexShrink:0}}/>
+                                <span style={{color:C.textMuted,flex:1}}>{p.dataKey==='ndx'?'纳指100':'标普500'}</span>
+                                <span style={{color:p.color,fontWeight:700}}>{p.value>=0?"+":""}{p.value}%</span>
+                              </div>
+                            ))}
+                          </div>
+                        ):null}/>
+                        <Area type="monotone" dataKey="ndx" name="纳指100" stroke={C.accent} strokeWidth={1.5} fill="url(#ndx-grad)" dot={false} activeDot={{r:3,fill:C.accent}} connectNulls/>
+                        <Area type="monotone" dataKey="spx" name="标普500" stroke={C.orange} strokeWidth={1.5} fill="url(#spx-grad)" dot={false} activeDot={{r:3,fill:C.orange}} connectNulls/>
+                        <Legend wrapperStyle={{fontSize:10,paddingTop:4}}/>
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  );
+                }}
+              </DeferredChart>
               </div>
             ) : (
               <div style={{flex:1,minHeight:130,display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,color:C.textDim}}>数据加载中…</div>
@@ -693,10 +681,11 @@ function MarketSentimentRow({sentiment, isMobile}) {
   const fg  = sentiment?.fear_greed;
   const pe  = sentiment?.pe;
   const vixValue = Number.isFinite(vix?.value) ? vix.value : null;
-  const vixColor = vixValue==null ? C.textDim : vixValue>=40 ? C.red : vixValue>=30 ? "#ff6b35" : vixValue>=20 ? C.orange : C.green;
-  const vixLabel = vixValue==null ? '--' : vixValue>=40 ? '极度恐慌' : vixValue>=30 ? '高度恐慌' : vixValue>=20 ? '市场警惕' : vixValue>=12 ? '相对平静' : '极度平静';
+  const vixCurrent = vix?.status === 'fresh';
+  const vixColor = vixValue==null || !vixCurrent ? C.textDim : vixValue>=40 ? C.red : vixValue>=30 ? "#ff6b35" : vixValue>=20 ? C.orange : C.green;
+  const vixLabel = vixValue==null ? '--' : !vixCurrent ? '历史参考' : vixValue>=40 ? '极度恐慌' : vixValue>=30 ? '高度恐慌' : vixValue>=20 ? '市场警惕' : vixValue>=12 ? '相对平静' : '极度平静';
   const vixChg = Number.isFinite(vix?.change_pct) ? vix.change_pct : null;
-  const vixSub = vixValue!=null ? `CBOE延迟行情 · ${vixChg!=null?(vixChg>=0?'+':'')+vixChg+'% · ':''}${vix.as_of||'日期未知'}` : '当前数据不可用';
+  const vixSub = vixValue!=null ? `${vix.source||'来源待确认'} · ${vixChg!=null?(vixChg>=0?'+':'')+vixChg+'% · ':''}${vix.as_of||'日期未知'}` : '当前数据不可用';
   const fgScore = Number.isFinite(fg?.score) ? fg.score : null;
   const fgColor = fgScore==null ? C.textDim : fgScore<=25 ? C.red : fgScore<=45 ? C.orange : fgScore<=55 ? C.textMuted : fgScore<=75 ? C.green : "#1a9e4a";
   const fgLabelMap = {'extreme fear':'极度恐慌','fear':'恐慌','neutral':'中性','greed':'贪婪','extreme greed':'极度贪婪'};
@@ -710,9 +699,9 @@ function MarketSentimentRow({sentiment, isMobile}) {
   const nqPe = sentiment?.nasdaq_pe;
   const nqPeValue = Number.isFinite(nqPe?.pe) ? nqPe.pe : null;
   const nqPct = Number.isFinite(nqPe?.percentile) ? nqPe.percentile : null;
-  const nqPeIsReference = nqPe?.data_status === 'reference';
+  const nqPeIsReference = nqPe?.data_status === 'reference' || nqPe?.data_status === 'stale';
   const nqPeColor = nqPeValue==null ? C.textDim : nqPct==null ? C.blue : nqPct>=85 ? C.red : nqPct>=70 ? C.orange : nqPct>=45 ? C.textMuted : C.green;
-  const nqPeLabel = nqPeValue==null ? '--' : nqPct==null ? (nqPeIsReference ? '官方季度参考' : '官方组合口径') : nqPct>=85 ? '高估' : nqPct>=70 ? '偏高' : nqPct>=45 ? '合理' : '低估';
+  const nqPeLabel = nqPeValue==null ? '--' : nqPct==null ? (nqPeIsReference ? '历史披露参考' : '官方组合口径') : nqPct>=85 ? '高估' : nqPct>=70 ? '偏高' : nqPct>=45 ? '合理' : '低估';
   const nqPeSub = nqPeValue!=null
     ? `Invesco 官方披露 · ${nqPe.as_of||'日期未知'}${nqPct==null?' · 暂无同口径分位':''}`
     : '等待官方组合数据';
@@ -857,37 +846,44 @@ function PEHistoryChart({peHistory, currentPE, currentNQPE, isMobile}) {
         </div>
       </div>
       {hasData ? (
-        <ResponsiveContainer width="100%" height={isMobile?200:260}>
-          <LineChart data={filtered} margin={{top:8,right:16,left:0,bottom:0}}>
-            <defs>
-              <linearGradient id="spGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%"  stopColor={C.accent} stopOpacity={0.15}/>
-                <stop offset="100%" stopColor={C.accent} stopOpacity={0}/>
-              </linearGradient>
-            </defs>
-            <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
-            <XAxis dataKey="date" ticks={xTicks}
-              tick={{fill:C.textDim,fontSize:10}} axisLine={false} tickLine={false}
-              tickFormatter={v=>v.slice(0,4)} interval={0}/>
-            <YAxis tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false}
-              tickFormatter={v=>`${v}x`} domain={[0,"auto"]} width={36}/>
-            <Tooltip content={<PEChartTooltip/>}/>
-            {/* 关键参考线 */}
-            <ReferenceLine y={25} stroke={C.green}  strokeDasharray="4 3" strokeWidth={1}
-              label={{value:"25x",fill:C.green, fontSize:10,position:"insideTopLeft"}}/>
-            <ReferenceLine y={30} stroke={C.orange} strokeDasharray="4 3" strokeWidth={1}
-              label={{value:"30x",fill:C.orange,fontSize:10,position:"insideTopLeft"}}/>
-            <ReferenceLine y={40} stroke={C.red}    strokeDasharray="4 3" strokeWidth={1}
-              label={{value:"40x",fill:C.red,   fontSize:10,position:"insideTopLeft"}}/>
-            {/* 数据线 */}
-            <Line type="monotone" dataKey="sp500"  name="标普500"
-              stroke={C.accent}  strokeWidth={1.8} dot={false}
-              activeDot={{r:4,fill:C.accent}}  connectNulls/>
-            <Line type="monotone" dataKey="nasdaq" name="纳指100"
-              stroke={C.purple}  strokeWidth={1.8} dot={false}
-              activeDot={{r:4,fill:C.purple}}  connectNulls/>
-          </LineChart>
-        </ResponsiveContainer>
+        <DeferredChart height={isMobile?200:260}>
+          {chartComponents => {
+            const { ResponsiveContainer, LineChart, CartesianGrid, XAxis, YAxis, Tooltip, ReferenceLine, Line } = chartComponents;
+            return (
+              <ResponsiveContainer width="100%" height={isMobile?200:260}>
+                <LineChart data={filtered} margin={{top:8,right:16,left:0,bottom:0}}>
+                  <defs>
+                    <linearGradient id="spGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%"  stopColor={C.accent} stopOpacity={0.15}/>
+                      <stop offset="100%" stopColor={C.accent} stopOpacity={0}/>
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
+                  <XAxis dataKey="date" ticks={xTicks}
+                    tick={{fill:C.textDim,fontSize:10}} axisLine={false} tickLine={false}
+                    tickFormatter={v=>v.slice(0,4)} interval={0}/>
+                  <YAxis tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false}
+                    tickFormatter={v=>`${v}x`} domain={[0,"auto"]} width={36}/>
+                  <Tooltip content={<PEChartTooltip/>}/>
+                  {/* 关键参考线 */}
+                  <ReferenceLine y={25} stroke={C.green}  strokeDasharray="4 3" strokeWidth={1}
+                    label={{value:"25x",fill:C.green, fontSize:10,position:"insideTopLeft"}}/>
+                  <ReferenceLine y={30} stroke={C.orange} strokeDasharray="4 3" strokeWidth={1}
+                    label={{value:"30x",fill:C.orange,fontSize:10,position:"insideTopLeft"}}/>
+                  <ReferenceLine y={40} stroke={C.red}    strokeDasharray="4 3" strokeWidth={1}
+                    label={{value:"40x",fill:C.red,   fontSize:10,position:"insideTopLeft"}}/>
+                  {/* 数据线 */}
+                  <Line type="monotone" dataKey="sp500"  name="标普500"
+                    stroke={C.accent}  strokeWidth={1.8} dot={false}
+                    activeDot={{r:4,fill:C.accent}}  connectNulls/>
+                  <Line type="monotone" dataKey="nasdaq" name="纳指100"
+                    stroke={C.purple}  strokeWidth={1.8} dot={false}
+                    activeDot={{r:4,fill:C.purple}}  connectNulls/>
+                </LineChart>
+              </ResponsiveContainer>
+            );
+          }}
+        </DeferredChart>
       ) : (
         <div style={{height:200,display:"flex",alignItems:"center",justifyContent:"center",color:C.textDim,fontSize:14}}>
           历史参考数据不可用
@@ -975,7 +971,7 @@ function MarketTemperature({sentiment, isMobile}) {
   const spPct = Number.isFinite(pe?.percentile) ? pe.percentile : null;
   const nqPct = Number.isFinite(nqPe?.percentile) ? nqPe.percentile : null;
   const fearGreed = Number.isFinite(fg?.score) ? fg.score : null;
-  const vixValue = Number.isFinite(vix?.value) ? vix.value : null;
+  const vixValue = vix?.status === 'fresh' && Number.isFinite(vix?.value) ? vix.value : null;
   const spScore  = spPct==null ? null : spPct>=85?2   : spPct>=70?1   : spPct>=45?0 : -1;
   const nqScore  = nqPct==null ? null : nqPct>=85?2 : nqPct>=70?1 : nqPct>=45?0 : -1;
   const fgScore  = fearGreed==null ? null : fearGreed>=75?2 : fearGreed>=55?1 : fearGreed>=45?0 : fearGreed>=25?-1 : -2;
@@ -1655,21 +1651,28 @@ function IndexHistoryCard() {
         </div>
 
         {/* Bar chart */}
-        <ResponsiveContainer width="100%" height={300}>
-          <BarChart data={annualRows} barGap={2} barCategoryGap="18%" margin={{top:16,right:8,left:0,bottom:0}}>
-            <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
-            <XAxis dataKey="year" tick={{fill:C.textDim,fontSize:10}} axisLine={false} tickLine={false}
-              tickFormatter={v=>v.slice(2)} interval={1}/>
-            <YAxis tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false} unit="%" domain={[-50,110]}/>
-            <ReferenceLine y={0} stroke={C.border} strokeWidth={1.5}/>
-            <Tooltip content={<ChartTooltip unit="%"/>} cursor={{fill:"rgba(0,0,0,0.04)",rx:3}}/>
-            {(mode==="compare"||mode==="nasdaq")&&
-              <Bar dataKey="nasdaq" name="纳指100" shape={<NasdaqBar/>} onClick={handleBarClick} style={{cursor:"pointer"}}/>}
-            {(mode==="compare"||mode==="sp500")&&
-              <Bar dataKey="sp500"  name="标普500" shape={<Sp500Bar/>} onClick={handleBarClick} style={{cursor:"pointer"}}/>}
-            {mode==="compare"&&<Legend wrapperStyle={{fontSize:11,paddingTop:10}}/>}
-          </BarChart>
-        </ResponsiveContainer>
+        <DeferredChart height={300}>
+          {chartComponents => {
+            const { ResponsiveContainer, BarChart, CartesianGrid, XAxis, YAxis, ReferenceLine, Tooltip, Bar, Legend } = chartComponents;
+            return (
+              <ResponsiveContainer width="100%" height={300}>
+                <BarChart data={annualRows} barGap={2} barCategoryGap="18%" margin={{top:16,right:8,left:0,bottom:0}}>
+                  <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
+                  <XAxis dataKey="year" tick={{fill:C.textDim,fontSize:10}} axisLine={false} tickLine={false}
+                    tickFormatter={v=>v.slice(2)} interval={1}/>
+                  <YAxis tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false} unit="%" domain={[-50,110]}/>
+                  <ReferenceLine y={0} stroke={C.border} strokeWidth={1.5}/>
+                  <Tooltip content={<ChartTooltip unit="%"/>} cursor={{fill:"rgba(0,0,0,0.04)",rx:3}}/>
+                  {(mode==="compare"||mode==="nasdaq")&&
+                    <Bar dataKey="nasdaq" name="纳指100" shape={<NasdaqBar/>} onClick={handleBarClick} style={{cursor:"pointer"}}/>}
+                  {(mode==="compare"||mode==="sp500")&&
+                    <Bar dataKey="sp500"  name="标普500" shape={<Sp500Bar/>} onClick={handleBarClick} style={{cursor:"pointer"}}/>}
+                  {mode==="compare"&&<Legend wrapperStyle={{fontSize:11,paddingTop:10}}/>}
+                </BarChart>
+              </ResponsiveContainer>
+            );
+          }}
+        </DeferredChart>
 
         {/* 点击负收益年显示原因面板 */}
         {selectedYear && CRASH_REASONS[selectedYear] && (()=>{
@@ -1738,49 +1741,56 @@ function IndexHistoryCard() {
                   )}
                 </div>
               </div>
-              <ResponsiveContainer width="100%" height={280}>
-                <AreaChart data={cumulativeRows} margin={{top:8,right:8,left:0,bottom:0}}>
-                  <defs>
-                    <linearGradient id="cumulNQ" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%"  stopColor={NQ_COLOR} stopOpacity={0.22}/>
-                      <stop offset="100%" stopColor={NQ_COLOR} stopOpacity={0}/>
-                    </linearGradient>
-                    <linearGradient id="cumulSP" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%"  stopColor={SP_COLOR} stopOpacity={0.18}/>
-                      <stop offset="100%" stopColor={SP_COLOR} stopOpacity={0}/>
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
-                  <XAxis dataKey="year" tick={{fill:C.textDim,fontSize:10}} axisLine={false} tickLine={false}
-                    tickFormatter={v=>v.slice(2)} interval={3}/>
-                  <YAxis scale="log" domain={["auto","auto"]} allowDataOverflow
-                    tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false}
-                    tickFormatter={v=>v>=1000?`${(v/1000).toFixed(0)}k`:String(v)}
-                    ticks={[100,200,500,1000,2000,5000,10000]}/>
-                  <Tooltip content={({active,payload,label})=>{
-                    if(!active||!payload?.length) return null;
-                    return (
-                      <div style={{background:"rgba(255,255,255,0.97)",border:`1px solid ${C.border}`,borderRadius:12,padding:"10px 14px",fontSize:12,boxShadow:"0 8px 24px rgba(0,0,0,0.12)"}}>
-                        <div style={{color:C.textDim,marginBottom:6,fontWeight:600}}>{label}年</div>
-                        {payload.map((p,i)=>(
-                          <div key={i} style={{display:"flex",alignItems:"center",gap:8,marginBottom:3}}>
-                            <span style={{width:8,height:8,borderRadius:"50%",background:p.color,display:"inline-block"}}/>
-                            <span style={{color:C.textMuted}}>{p.name}</span>
-                            <span style={{fontWeight:700,color:p.color,marginLeft:"auto",paddingLeft:12}}>
-                              {p.value?.toLocaleString()}
-                              <span style={{fontSize:10,color:C.textDim,fontWeight:400}}> ×{(p.value/100).toFixed(1)}</span>
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    );
-                  }}/>
-                  {(mode==="compare"||mode==="nasdaq")&&
-                    <Area type="monotone" dataKey="nasdaq" name="纳指100" stroke={NQ_COLOR} fill="url(#cumulNQ)" strokeWidth={2.5} dot={false}/>}
-                  {(mode==="compare"||mode==="sp500")&&
-                    <Area type="monotone" dataKey="sp500"  name="标普500" stroke={SP_COLOR} fill="url(#cumulSP)" strokeWidth={2.5} dot={false}/>}
-                </AreaChart>
-              </ResponsiveContainer>
+              <DeferredChart height={280}>
+                {chartComponents => {
+                  const { ResponsiveContainer, AreaChart, CartesianGrid, XAxis, YAxis, Tooltip, Area } = chartComponents;
+                  return (
+                    <ResponsiveContainer width="100%" height={280}>
+                      <AreaChart data={cumulativeRows} margin={{top:8,right:8,left:0,bottom:0}}>
+                        <defs>
+                          <linearGradient id="cumulNQ" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%"  stopColor={NQ_COLOR} stopOpacity={0.22}/>
+                            <stop offset="100%" stopColor={NQ_COLOR} stopOpacity={0}/>
+                          </linearGradient>
+                          <linearGradient id="cumulSP" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%"  stopColor={SP_COLOR} stopOpacity={0.18}/>
+                            <stop offset="100%" stopColor={SP_COLOR} stopOpacity={0}/>
+                          </linearGradient>
+                        </defs>
+                        <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
+                        <XAxis dataKey="year" tick={{fill:C.textDim,fontSize:10}} axisLine={false} tickLine={false}
+                          tickFormatter={v=>v.slice(2)} interval={3}/>
+                        <YAxis scale="log" domain={["auto","auto"]} allowDataOverflow
+                          tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false}
+                          tickFormatter={v=>v>=1000?`${(v/1000).toFixed(0)}k`:String(v)}
+                          ticks={[100,200,500,1000,2000,5000,10000]}/>
+                        <Tooltip content={({active,payload,label})=>{
+                          if(!active||!payload?.length) return null;
+                          return (
+                            <div style={{background:"rgba(255,255,255,0.97)",border:`1px solid ${C.border}`,borderRadius:12,padding:"10px 14px",fontSize:12,boxShadow:"0 8px 24px rgba(0,0,0,0.12)"}}>
+                              <div style={{color:C.textDim,marginBottom:6,fontWeight:600}}>{label}年</div>
+                              {payload.map((p,i)=>(
+                                <div key={i} style={{display:"flex",alignItems:"center",gap:8,marginBottom:3}}>
+                                  <span style={{width:8,height:8,borderRadius:"50%",background:p.color,display:"inline-block"}}/>
+                                  <span style={{color:C.textMuted}}>{p.name}</span>
+                                  <span style={{fontWeight:700,color:p.color,marginLeft:"auto",paddingLeft:12}}>
+                                    {p.value?.toLocaleString()}
+                                    <span style={{fontSize:10,color:C.textDim,fontWeight:400}}> ×{(p.value/100).toFixed(1)}</span>
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          );
+                        }}/>
+                        {(mode==="compare"||mode==="nasdaq")&&
+                          <Area type="monotone" dataKey="nasdaq" name="纳指100" stroke={NQ_COLOR} fill="url(#cumulNQ)" strokeWidth={2.5} dot={false}/>}
+                        {(mode==="compare"||mode==="sp500")&&
+                          <Area type="monotone" dataKey="sp500"  name="标普500" stroke={SP_COLOR} fill="url(#cumulSP)" strokeWidth={2.5} dot={false}/>}
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  );
+                }}
+              </DeferredChart>
             </div>
           );
         })()}
@@ -1923,41 +1933,48 @@ function FXAnalysisCard() {
             正在加载月度历史数据…
           </div>
         ):(
-          <ResponsiveContainer width="100%" height={280}>
-            <ComposedChart data={data} margin={{top:8,right:54,left:4,bottom:0}}>
-              <defs>
-                <linearGradient id="fxCnyGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%"  stopColor={C.green}  stopOpacity={0.18}/>
-                  <stop offset="95%" stopColor={C.green}  stopOpacity={0}/>
-                </linearGradient>
-                <linearGradient id="fxUsdGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%"  stopColor={color1}   stopOpacity={0.2}/>
-                  <stop offset="95%" stopColor={color1}   stopOpacity={0}/>
-                </linearGradient>
-              </defs>
-              <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
-              <XAxis dataKey="month" tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false}
-                ticks={yearTicks}
-                tickFormatter={v=>isMonthly?v?.slice(0,4):v}/>
-              <YAxis yAxisId="ret" tick={{fill:C.textDim,fontSize:10}} axisLine={false} tickLine={false}
-                tickFormatter={v=>`${v}`} domain={["auto","auto"]} width={38}
-                label={{value:"基准=100",angle:-90,position:"insideLeft",fill:C.textDim,fontSize:10,dy:30}}/>
-              <YAxis yAxisId="fx" orientation="right" tick={{fill:C.orange,fontSize:10}} axisLine={false} tickLine={false}
-                domain={[5.8,7.8]} tickFormatter={v=>`¥${v.toFixed(1)}`} width={46}/>
-              <Tooltip
-                formatter={(v,name)=>{
-                  if(name==="USD/CNY汇率") return [`¥${v}`,name];
-                  return [`${v}（基准100）`,name];
-                }}
-                labelFormatter={v=>isMonthly?v:v+"年"}
-                contentStyle={{borderRadius:10,fontSize:12,border:`1px solid ${C.border}`,boxShadow:"0 4px 20px rgba(0,0,0,0.08)"}}/>
-              <Legend wrapperStyle={{fontSize:11,paddingTop:10}}/>
-              <ReferenceLine yAxisId="ret" y={100} stroke={C.border} strokeDasharray="3 3"/>
-              <Area yAxisId="ret" type="monotone" dataKey="cny" name="人民币口径" stroke={C.green} fill="url(#fxCnyGrad)" strokeWidth={2.5} dot={false}/>
-              <Area yAxisId="ret" type="monotone" dataKey="usd" name="美元口径" stroke={color1} fill="url(#fxUsdGrad)" strokeWidth={2} dot={false}/>
-              <Line yAxisId="fx" type="monotone" dataKey="fx" name="USD/CNY汇率" stroke={C.orange} strokeWidth={1.5} dot={false} strokeDasharray="5 3"/>
-            </ComposedChart>
-          </ResponsiveContainer>
+          <DeferredChart height={280}>
+            {chartComponents => {
+              const { ResponsiveContainer, ComposedChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ReferenceLine, Area, Line } = chartComponents;
+              return (
+                <ResponsiveContainer width="100%" height={280}>
+                  <ComposedChart data={data} margin={{top:8,right:54,left:4,bottom:0}}>
+                    <defs>
+                      <linearGradient id="fxCnyGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%"  stopColor={C.green}  stopOpacity={0.18}/>
+                        <stop offset="95%" stopColor={C.green}  stopOpacity={0}/>
+                      </linearGradient>
+                      <linearGradient id="fxUsdGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%"  stopColor={color1}   stopOpacity={0.2}/>
+                        <stop offset="95%" stopColor={color1}   stopOpacity={0}/>
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
+                    <XAxis dataKey="month" tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false}
+                      ticks={yearTicks}
+                      tickFormatter={v=>isMonthly?v?.slice(0,4):v}/>
+                    <YAxis yAxisId="ret" tick={{fill:C.textDim,fontSize:10}} axisLine={false} tickLine={false}
+                      tickFormatter={v=>`${v}`} domain={["auto","auto"]} width={38}
+                      label={{value:"基准=100",angle:-90,position:"insideLeft",fill:C.textDim,fontSize:10,dy:30}}/>
+                    <YAxis yAxisId="fx" orientation="right" tick={{fill:C.orange,fontSize:10}} axisLine={false} tickLine={false}
+                      domain={[5.8,7.8]} tickFormatter={v=>`¥${v.toFixed(1)}`} width={46}/>
+                    <Tooltip
+                      formatter={(v,name)=>{
+                        if(name==="USD/CNY汇率") return [`¥${v}`,name];
+                        return [`${v}（基准100）`,name];
+                      }}
+                      labelFormatter={v=>isMonthly?v:v+"年"}
+                      contentStyle={{borderRadius:10,fontSize:12,border:`1px solid ${C.border}`,boxShadow:"0 4px 20px rgba(0,0,0,0.08)"}}/>
+                    <Legend wrapperStyle={{fontSize:11,paddingTop:10}}/>
+                    <ReferenceLine yAxisId="ret" y={100} stroke={C.border} strokeDasharray="3 3"/>
+                    <Area yAxisId="ret" type="monotone" dataKey="cny" name="人民币口径" stroke={C.green} fill="url(#fxCnyGrad)" strokeWidth={2.5} dot={false}/>
+                    <Area yAxisId="ret" type="monotone" dataKey="usd" name="美元口径" stroke={color1} fill="url(#fxUsdGrad)" strokeWidth={2} dot={false}/>
+                    <Line yAxisId="fx" type="monotone" dataKey="fx" name="USD/CNY汇率" stroke={C.orange} strokeWidth={1.5} dot={false} strokeDasharray="5 3"/>
+                  </ComposedChart>
+                </ResponsiveContainer>
+              );
+            }}
+          </DeferredChart>
         )}
 
         {/* Insight text */}
@@ -2019,7 +2036,7 @@ function CompareBar({list,onOpen,onRemove,onClear}) {
 // ─── Admin Page ───────────────────────────────────────────────────────────────
 
 // ─── Admin Page ───────────────────────────────────────────────────────────────
-function AdminPage() {
+export function AdminPage() {
   return (
     <div style={{minHeight:"100vh",background:C.bg,display:"flex",alignItems:"center",justifyContent:"center",fontFamily:"'SF Pro Display',-apple-system,sans-serif"}}>
       <div style={{width:"100%",maxWidth:520,padding:"0 24px"}}>
@@ -2216,27 +2233,34 @@ function FeeDragChart({index}) {
         ))}
       </div>
 
-      <ResponsiveContainer width="100%" height={220}>
-        <LineChart data={DCA_CHART_DATA} margin={{top:4,right:8,left:4,bottom:0}}>
-          <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
-          <XAxis dataKey="year" tick={{fill:C.textDim,fontSize:9}} axisLine={false} tickLine={false}
-            ticks={["首投","5年","10年","15年","20年"]}/>
-          <YAxis tick={{fill:C.textDim,fontSize:9}} axisLine={false} tickLine={false}
-            tickFormatter={v=>`${(v/10000).toFixed(0)}万`} width={36}/>
-          <Tooltip
-            formatter={(v, n) => [`¥${v.toLocaleString()}`, n === "已投本金" ? n : n]}
-            contentStyle={{background:C.card,border:`1px solid ${C.border}`,borderRadius:8,fontSize:11}}/>
-          <Legend wrapperStyle={{fontSize:10,paddingTop:8}}/>
-          {/* 已投本金参考线 */}
-          <Line dataKey="invested" name="已投本金" stroke={C.borderLight} strokeWidth={1.5}
-            strokeDasharray="4 3" dot={false} legendType="plainline"/>
-          {strategies.map(s => (
-            <Line key={s.key} type="monotone" dataKey={`${index}_${s.key}`}
-              name={s.name} stroke={s.color} strokeWidth={2.5} dot={false}
-              activeDot={{r:4, fill:s.color}}/>
-          ))}
-        </LineChart>
-      </ResponsiveContainer>
+      <DeferredChart height={220}>
+        {chartComponents => {
+          const { ResponsiveContainer, LineChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, Line } = chartComponents;
+          return (
+            <ResponsiveContainer width="100%" height={220}>
+              <LineChart data={DCA_CHART_DATA} margin={{top:4,right:8,left:4,bottom:0}}>
+                <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
+                <XAxis dataKey="year" tick={{fill:C.textDim,fontSize:9}} axisLine={false} tickLine={false}
+                  ticks={["首投","5年","10年","15年","20年"]}/>
+                <YAxis tick={{fill:C.textDim,fontSize:9}} axisLine={false} tickLine={false}
+                  tickFormatter={v=>`${(v/10000).toFixed(0)}万`} width={36}/>
+                <Tooltip
+                  formatter={(v, n) => [`¥${v.toLocaleString()}`, n === "已投本金" ? n : n]}
+                  contentStyle={{background:C.card,border:`1px solid ${C.border}`,borderRadius:8,fontSize:11}}/>
+                <Legend wrapperStyle={{fontSize:10,paddingTop:8}}/>
+                {/* 已投本金参考线 */}
+                <Line dataKey="invested" name="已投本金" stroke={C.borderLight} strokeWidth={1.5}
+                  strokeDasharray="4 3" dot={false} legendType="plainline"/>
+                {strategies.map(s => (
+                  <Line key={s.key} type="monotone" dataKey={`${index}_${s.key}`}
+                    name={s.name} stroke={s.color} strokeWidth={2.5} dot={false}
+                    activeDot={{r:4, fill:s.color}}/>
+                ))}
+              </LineChart>
+            </ResponsiveContainer>
+          );
+        }}
+      </DeferredChart>
 
       {/* 差距总结 */}
       <div style={{marginTop:12,padding:"12px 14px",borderRadius:10,
@@ -2392,100 +2416,8 @@ function GuideTab({isMobile,resourcesOnly=false}) {
   );
 }
 
-// ─── UserCenter ───────────────────────────────────────────────────────────────
 // ─── Main App ─────────────────────────────────────────────────────────────────
-function DeferredPage({ children, compact = false }) {
-  return (
-    <Suspense fallback={(
-      <div role="status" aria-live="polite" style={{
-        minHeight:compact?280:"100dvh",
-        display:"grid", placeItems:"center",
-        padding:24, background:compact?"transparent":"#f7f9fc",
-      }}>
-        <div style={{ display:"flex", alignItems:"center", gap:10, color:"#64748b", fontSize:13, fontWeight:650 }}>
-          <span aria-hidden="true" style={{ width:18, height:18, borderRadius:"50%", border:"2px solid #dbe4f4", borderTopColor:"#315bd6", animation:"routeLoadingSpin .7s linear infinite" }}/>
-          正在加载页面…
-        </div>
-        <style>{`@keyframes routeLoadingSpin{to{transform:rotate(360deg)}}`}</style>
-      </div>
-    )}>
-      {children}
-    </Suspense>
-  );
-}
-
-
-function NoIndexShell({title,description,children}) {
-  useEffect(()=>{
-    document.title=title;
-    const upsert=(selector,tag,attrs)=>{
-      let node=document.head.querySelector(selector);
-      if(!node){node=document.createElement(tag);document.head.appendChild(node);}
-      Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,value));
-    };
-    upsert('meta[name="robots"]','meta',{name:"robots",content:"noindex,follow"});
-    if(description) upsert('meta[name="description"]','meta',{name:"description",content:description});
-  },[title,description]);
-  return children;
-}
-
-function NotFoundPage() {
-  useEffect(()=>{
-    document.title="页面不存在 - WiseTicks";
-    const upsert=(selector,tag,attrs)=>{
-      let node=document.head.querySelector(selector);
-      if(!node){node=document.createElement(tag);document.head.appendChild(node);}
-      Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,value));
-    };
-    upsert('meta[name="robots"]','meta',{name:"robots",content:"noindex,follow"});
-    upsert('meta[name="description"]','meta',{name:"description",content:"这个地址在 WiseTicks 上不存在。"});
-    const canonical=document.head.querySelector('link[rel="canonical"]');
-    if(canonical) canonical.remove();
-  },[]);
-  return (
-    <main style={{maxWidth:720,margin:"80px auto",padding:"0 24px",fontFamily:'Inter,"PingFang SC","Microsoft YaHei",sans-serif',color:"#182238"}}>
-      <p style={{color:"#2d68dc",fontWeight:800,fontSize:12,letterSpacing:".12em"}}>404</p>
-      <h1 style={{fontSize:36,letterSpacing:"-0.04em"}}>页面不存在</h1>
-      <p style={{color:"#667389",lineHeight:1.8}}>这个地址没有对应的页面。请回到首页，或从今日额度和今日溢价继续查看公开数据。</p>
-      <p><a href="/" style={{color:"#2164d7"}}>回到首页</a> · <a href="/guide" style={{color:"#2164d7"}}>怎么买</a> · <a href="/tools?view=query&kind=funds" style={{color:"#2164d7"}}>今日额度</a> · <a href="/etf?sort=premium&direction=desc" style={{color:"#2164d7"}}>今日溢价</a></p>
-    </main>
-  );
-}
-
-export default function App() {
-  return <AuthProvider localBypass={LOCAL_AUTH_BYPASS}><PlatformLayout><AppRoutes/></PlatformLayout></AuthProvider>;
-}
-
-function LegacyPageRedirect({destination}){
-  useEffect(()=>{
-    window.history.replaceState(null,'',destination);
-    window.dispatchEvent(new Event(PAGE_NAVIGATION_EVENT));
-  },[destination]);
-  return <main className="wt-main"><p role="status">正在打开合并后的页面… <a href={destination}>继续查看</a></p></main>;
-}
-
-function AppRoutes() {
-  const {pathname:path,visit}=useSyncExternalStore(pageVisits.subscribe,pageVisits.getSnapshot);
-  const destination=legacyDestination(path,window.location.search);
-  if(destination)return <LegacyPageRedirect destination={destination}/>;
-  if(path==='/etf/encyclopedia')return <DeferredPage><IndexEncyclopedia/></DeferredPage>;
-  if(path==="/crypto")return <DeferredPage><CryptoPage/></DeferredPage>;
-  if(path==="/tools")return <ToolsPage key={visit}/>;
-  if(path==="/learn")return <LearningPage/>;
-  if(path==="/stocks")return <DeferredPage><StocksPage/></DeferredPage>;
-  if(path.replace(/\/$/, "") === "/learn/etf" || path.startsWith("/learn/etf/articles/")) return <DeferredPage><EtfLearningPage path={path}/></DeferredPage>;
-  const productMatch=path.match(/^\/(fund|etf)\/(\d{6})\/?$/);
-  if(productMatch) return <DeferredPage><ProductDetailPage key={path} type={productMatch[1]} code={productMatch[2]}/></DeferredPage>;
-  if(path==="/admin") return <AdminPage/>;
-  if(path==="/login") return <NoIndexShell title="登录 - WiseTicks" description="登录后查看 QDII 估值。公开额度和溢价无需登录。"><WiseLoginGate><MainApp/></WiseLoginGate></NoIndexShell>;
-  if(path==="/qdii") return <NoIndexShell title="登录后查看 QDII 估值 - WiseTicks" description="登录后查看 QDII 估值。公开额度和溢价无需登录。"><WiseLoginGate title="登录后查看 QDII 估值"><DeferredPage><QDIIPage/></DeferredPage></WiseLoginGate></NoIndexShell>;
-  const normalized=path.replace(/\/$/, "") || "/";
-  const publicTabs=["/","/guide","/nasdaq","/sp500","/etf","/active","/watchlist","/onchain","/indices"];
-  if(publicTabs.includes(normalized)) return <MainApp/>;
-  return <NotFoundPage/>;
-}
-
-function MainApp() {
+export default function MainApp({ localAuthBypass }) {
   const {pathname}=useSyncExternalStore(pageVisits.subscribe,pageVisits.getSnapshot);
   const {user,loading:authChecking,login,logout,isLocalPreview}=useAuth();
   const getInitialTab = () => {
@@ -2504,7 +2436,7 @@ function MainApp() {
   const [showBackToTop,setShowBackToTop]=useState(false);
   const [mobileMenuOpen,setMobileMenuOpen]=useState(false);
   const [showDisclaimer,setShowDisclaimer]=useState(()=>{
-    if(LOCAL_AUTH_BYPASS)return false;
+    if(localAuthBypass)return false;
     if(typeof window!=="undefined"&&window.innerWidth<=768){
       localStorage.setItem("etf-disclaimer","1");
       return false;
@@ -2529,7 +2461,8 @@ function MainApp() {
     etfs:{status:DATASET_STATE.LOADING,data:[],source:null,asOf:null,error:null},
     monthly:{status:DATASET_STATE.LOADING,data:[],source:null,asOf:null,error:null},
   });
-  const [usdcny,setUsdcny]=useState(null);
+  const [fxQuote,setFxQuote]=useState(null);
+  const usdcny=fxQuote?.value ?? null;
   const [sentimentDataset,setSentimentDataset]=useState({status:DATASET_STATE.LOADING,data:null,source:null,asOf:null,error:null});
   const sentiment=sentimentDataset.data;
   const sentimentRequestRef=useRef(0);
@@ -2546,7 +2479,7 @@ function MainApp() {
   const [showWechat,setShowWechat]=useState(false);
 
   useEffect(()=>{
-    const meta=(pathname==="/indices"?PLATFORM_PAGE_META.find(item=>item.path===pathname):null)||MAIN_TAB_SEO[activeTab]||HOME_SEO;
+    const meta=(pathname==="/indices"?INDEX_OVERVIEW_SEO:null)||MAIN_TAB_SEO[activeTab]||HOME_SEO;
     const path=activeTab==="watchlist"?"/watchlist":meta.path;
     document.title=activeTab==="watchlist"?"我的自选 - WiseTicks":meta.title;
     const upsert=(selector,tag,attrs)=>{
@@ -2697,18 +2630,23 @@ function MainApp() {
       }catch{/* 由规则引擎降级 */}
       finally{if(!cancelled)setAiLoading(false);}
 
-      if(cancelled) return;
-      try{
-        const fx=await apiFetch("/fx/usdcny");
-        const value=fx?.data?.value;
-        if(!cancelled&&Number.isFinite(value))setUsdcny(value.toFixed(4));
-      }catch{if(!cancelled)setUsdcny(null);}
       if(!cancelled)setStartupReady(true);
     };
 
     runStartupQueue();
     return()=>{cancelled=true;};
   },[loadSentiment]);
+
+  useEffect(()=>{
+    const controller=new AbortController();
+    apiFetch("/fx/usdcny",{signal:controller.signal})
+      .then(({data,status,as_of})=>{
+        if(controller.signal.aborted || !Number.isFinite(data?.value)) return;
+        setFxQuote({...data,value:data.value.toFixed(4),status,as_of:data.as_of||as_of});
+      })
+      .catch(()=>{if(!controller.signal.aborted)setFxQuote(null);});
+    return()=>controller.abort();
+  },[]);
 
   const handleSort = k => {
     if(sortKey===k) setSortDir(d=>d==="asc"?"desc":"asc");
@@ -2730,7 +2668,7 @@ function MainApp() {
   const _PROTECTED_TABS = ["qdii"];
   const switchTab = id=>{
     if(authChecking)return;
-    if(shouldRequireAuth({isProtected:_PROTECTED_TABS.includes(id),hasUser:Boolean(user),localBypass:LOCAL_AUTH_BYPASS})){
+    if(shouldRequireAuth({isProtected:_PROTECTED_TABS.includes(id),hasUser:Boolean(user),localBypass:localAuthBypass})){
       login(id === "overview" ? "/" : `/${id}`);
       return;
     }
@@ -2743,8 +2681,9 @@ function MainApp() {
   const [premHist, setPremHist] = useState([]);
   const [premHistLoading, setPremHistLoading] = useState(false);
   const [premHistMeta,setPremHistMeta]=useState({status:"loading",source:null,asOf:null});
+  const showsPremiumHistory = pathname === "/indices" || pathname === "/etf";
   useEffect(()=>{
-    if(!startupReady)return;
+    if(!startupReady || !showsPremiumHistory)return;
     const controller=new AbortController();
     setPremHistLoading(true);
     setPremHist([]);
@@ -2757,7 +2696,7 @@ function MainApp() {
       if(error.name!=="AbortError")setPremHistMeta({status:"error",source:null,asOf:null});
     }).finally(()=>{if(!controller.signal.aborted)setPremHistLoading(false);});
     return()=>controller.abort();
-  },[selETF,startupReady]);
+  },[selETF,showsPremiumHistory,startupReady]);
   const selectedEtfPremium = etfPremiumView((etfs || []).find((item) => item.code === selETF) || {}, { warningAt: 1, dangerAt: 3 });
   const premHistView = premiumHistoryView(premHist, {
     currentPremium: selectedEtfPremium.value,
@@ -3008,8 +2947,8 @@ function MainApp() {
         }}>
           {/* Logo */}
           <a href="/" onClick={e=>{e.preventDefault();switchTab("overview");}} style={{textDecoration:"none",display:"flex",alignItems:"center",gap:8,flexShrink:0,marginRight:8}}>
-            <img src="/wiseticks/brand/wiseticks-icon.svg" width="30" height="30" alt=""/>
-            <span style={{fontSize:15,fontWeight:800,letterSpacing:-0.3,color:C.text}}>WISE<span style={{color:C.accent}}>TICKS</span></span>
+            <img src="/wiseticks/brand/wiseticks-icon.svg?v=orbit-c1" width="30" height="30" alt=""/>
+            <WiseWordmark/>
           </a>
 
           <DesktopNavigation activeTab={activeTab} onNavigate={switchTab}/>
@@ -3108,19 +3047,20 @@ function MainApp() {
         )}
 
         {/* ════ OVERVIEW ════ */}
+        {activeTab === "overview" && pathname === "/" && <h1 className="wt-sr-only">{HOME_SEO.heading}</h1>}
         {activeTab==="overview"&&window.location.pathname!=="/indices"&&<PlatformOverview
           sentiment={sentiment} datasets={datasets} funds={[...nasdaqM.map(row=>({...row,_category:'nasdaq'})),...sp500M.map(row=>({...row,_category:'sp500'})),...activeM.map(row=>({...row,_category:'active'}))]}
-          etfs={etfsM} favorites={favorites} usdcny={usdcny}
+          etfs={etfsM} favorites={favorites} fxQuote={fxQuote}
           analysis={<MarketSentimentRow sentiment={sentiment} isMobile={isMobile}/>}
           holdings={<div className="wt-home-reference-grid"><ReferenceHoldingsCard indexKey="NDX"/><ReferenceHoldingsCard indexKey="SPX"/><ReferenceHoldingsCard indexKey="DJI"/></div>}
         />}
         {activeTab==="overview"&&window.location.pathname==="/indices"&&(
           <>
+            <h1 className="wt-sr-only">{INDEX_OVERVIEW_SEO.heading}</h1>
             {[["nasdaq","纳指被动"],["sp500","标普被动"],["active","主动基金"],["etfs","场内ETF"]].map(([key,label])=>(
               <DataStatusBanner key={key} dataset={datasets[key]} label={label}/>
             ))}
             <DataStatusBanner dataset={sentimentDataset} label="市场概览与情绪"/>
-            <div className="er-overview-queries"><strong>ETF 查询</strong><a href="/tools?view=query&kind=funds">跨分类查申购额度 →</a><a href="/etf?sort=premium&direction=desc">按溢价查看场内 ETF →</a><a href="/tools?view=cost">算买入成本 →</a></div>
             <a href="/learn/etf" style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:18,marginBottom:isMobile?20:28,padding:isMobile?"16px 18px":"17px 24px",border:`1px solid ${C.border}`,borderRadius:12,background:C.card,color:C.text,textDecoration:"none"}}>
               <span style={{fontSize:isMobile?12:13,lineHeight:1.8}}><strong style={{color:C.accent}}>ETF 学习</strong><span style={{marginLeft:12}}>从 ETF 是什么，到纳指100与标普500，先弄清楚自己买的是什么。</span></span>
               <span style={{fontSize:12,color:C.accent,fontWeight:750,whiteSpace:"nowrap"}}>开始阅读 →</span>
@@ -3155,18 +3095,27 @@ function MainApp() {
                   <DataStatusBanner dataset={datasets.monthly} label="月度收益"/>
                   {monthlyReturns.length===0?(
                     <div style={{height:220,display:"flex",alignItems:"center",justifyContent:"center",color:C.textDim,fontSize:13}}>暂无可用月度收益</div>
-                  ):(<ResponsiveContainer width="100%" height={220}>
-                    <BarChart data={monthlyReturns} barGap={3} barCategoryGap="25%">
-                      <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
-                      <XAxis dataKey="month" tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false}/>
-                      <YAxis tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false} unit="%"/>
-                      <Tooltip content={<ChartTooltip/>}/>
-                      <ReferenceLine y={0} stroke={C.border}/>
-                      <Legend wrapperStyle={{fontSize:11,paddingTop:12}}/>
-                      <Bar dataKey="nasdaq" name="纳斯达克100" fill={C.accent} radius={[4,4,0,0]}/>
-                      <Bar dataKey="sp500"  name="标普500"    fill={C.cyan}   radius={[4,4,0,0]}/>
-                    </BarChart>
-                  </ResponsiveContainer>)}
+                  ):(
+                    <DeferredChart height={220}>
+                      {chartComponents => {
+                        const { ResponsiveContainer, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, ReferenceLine, Legend, Bar } = chartComponents;
+                        return (
+                          <ResponsiveContainer width="100%" height={220}>
+                            <BarChart data={monthlyReturns} barGap={3} barCategoryGap="25%">
+                              <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
+                              <XAxis dataKey="month" tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false}/>
+                              <YAxis tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false} unit="%"/>
+                              <Tooltip content={<ChartTooltip/>}/>
+                              <ReferenceLine y={0} stroke={C.border}/>
+                              <Legend wrapperStyle={{fontSize:11,paddingTop:12}}/>
+                              <Bar dataKey="nasdaq" name="纳斯达克100" fill={C.accent} radius={[4,4,0,0]}/>
+                              <Bar dataKey="sp500"  name="标普500"    fill={C.cyan}   radius={[4,4,0,0]}/>
+                            </BarChart>
+                          </ResponsiveContainer>
+                        );
+                      }}
+                    </DeferredChart>
+                  )}
                 </Card>
               </Reveal>
 
@@ -3200,22 +3149,29 @@ function MainApp() {
                       暂无历史数据
                     </div>
                   ):(
-                  <ResponsiveContainer width="100%" height={220}>
-                    <AreaChart data={premHist} margin={{top:16,right:0,left:0,bottom:0}}>
-                      <defs>
-                        <linearGradient id="premGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%"  stopColor={C.orange} stopOpacity={0.18}/>
-                          <stop offset="95%" stopColor={C.orange} stopOpacity={0}/>
-                        </linearGradient>
-                      </defs>
-                      <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
-                      <XAxis dataKey="date" tick={{fill:C.textDim,fontSize:10}} axisLine={false} tickLine={false}/>
-                      <YAxis tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false} unit="%"/>
-                      <ReferenceLine y={1.5} stroke={C.orange} strokeDasharray="3 3" label={{value:"警戒线",fill:C.orange,fontSize:10,position:"right"}}/>
-                      <Tooltip content={<ChartTooltip/>}/>
-                      <Area type="monotone" dataKey="premium" name="溢价率" stroke={C.orange} fill="url(#premGrad)" strokeWidth={2} dot={false}/>
-                    </AreaChart>
-                  </ResponsiveContainer>
+                  <DeferredChart height={220}>
+                    {chartComponents => {
+                      const { ResponsiveContainer, AreaChart, CartesianGrid, XAxis, YAxis, ReferenceLine, Tooltip, Area } = chartComponents;
+                      return (
+                        <ResponsiveContainer width="100%" height={220}>
+                          <AreaChart data={premHist} margin={{top:16,right:0,left:0,bottom:0}}>
+                            <defs>
+                              <linearGradient id="premGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="5%"  stopColor={C.orange} stopOpacity={0.18}/>
+                                <stop offset="95%" stopColor={C.orange} stopOpacity={0}/>
+                              </linearGradient>
+                            </defs>
+                            <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
+                            <XAxis dataKey="date" tick={{fill:C.textDim,fontSize:10}} axisLine={false} tickLine={false}/>
+                            <YAxis tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false} unit="%"/>
+                            <ReferenceLine y={1.5} stroke={C.orange} strokeDasharray="3 3" label={{value:"警戒线",fill:C.orange,fontSize:10,position:"right"}}/>
+                            <Tooltip content={<ChartTooltip/>}/>
+                            <Area type="monotone" dataKey="premium" name="溢价率" stroke={C.orange} fill="url(#premGrad)" strokeWidth={2} dot={false}/>
+                          </AreaChart>
+                        </ResponsiveContainer>
+                      );
+                    }}
+                  </DeferredChart>
                   )}
                   {!premHistLoading && premHistView.caption && (
                     <div style={{fontSize:12,color:C.textDim,marginTop:10,lineHeight:1.65}}>{premHistView.caption}</div>
@@ -3376,23 +3332,30 @@ function MainApp() {
                   暂无历史数据
                 </div>
               ):(
-              <ResponsiveContainer width="100%" height={280}>
-                <AreaChart data={premHist} margin={{top:20,right:0,left:0,bottom:0}}>
-                  <defs>
-                    <linearGradient id="premGrad2" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%"  stopColor={C.orange} stopOpacity={0.2}/>
-                      <stop offset="95%" stopColor={C.orange} stopOpacity={0}/>
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
-                  <XAxis dataKey="date" tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false}/>
-                  <YAxis tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false} unit="%" domain={["auto","auto"]}/>
-                  <ReferenceLine y={1.5} stroke={C.orange} strokeDasharray="3 3" label={{value:"1.5%",fill:C.orange,fontSize:10,position:"right"}}/>
-                  <ReferenceLine y={3} stroke={C.red} strokeDasharray="3 3" label={{value:"3%",fill:C.red,fontSize:10,position:"right"}}/>
-                  <Tooltip content={<ChartTooltip/>}/>
-                  <Area type="monotone" dataKey="premium" name="溢价率" stroke={C.orange} fill="url(#premGrad2)" strokeWidth={2} dot={{r:2,fill:C.orange,strokeWidth:0}}/>
-                </AreaChart>
-              </ResponsiveContainer>
+              <DeferredChart height={280}>
+                {chartComponents => {
+                  const { ResponsiveContainer, AreaChart, CartesianGrid, XAxis, YAxis, ReferenceLine, Tooltip, Area } = chartComponents;
+                  return (
+                    <ResponsiveContainer width="100%" height={280}>
+                      <AreaChart data={premHist} margin={{top:20,right:0,left:0,bottom:0}}>
+                        <defs>
+                          <linearGradient id="premGrad2" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%"  stopColor={C.orange} stopOpacity={0.2}/>
+                            <stop offset="95%" stopColor={C.orange} stopOpacity={0}/>
+                          </linearGradient>
+                        </defs>
+                        <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
+                        <XAxis dataKey="date" tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false}/>
+                        <YAxis tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false} unit="%" domain={["auto","auto"]}/>
+                        <ReferenceLine y={1.5} stroke={C.orange} strokeDasharray="3 3" label={{value:"1.5%",fill:C.orange,fontSize:10,position:"right"}}/>
+                        <ReferenceLine y={3} stroke={C.red} strokeDasharray="3 3" label={{value:"3%",fill:C.red,fontSize:10,position:"right"}}/>
+                        <Tooltip content={<ChartTooltip/>}/>
+                        <Area type="monotone" dataKey="premium" name="溢价率" stroke={C.orange} fill="url(#premGrad2)" strokeWidth={2} dot={{r:2,fill:C.orange,strokeWidth:0}}/>
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  );
+                }}
+              </DeferredChart>
               )}
               {!premHistLoading && premHistView.caption && (
                 <div style={{fontSize:12,color:C.textDim,marginTop:12,lineHeight:1.65}}>{premHistView.caption}</div>
@@ -3427,8 +3390,8 @@ function MainApp() {
         <div style={{maxWidth:1440,margin:"0 auto",padding:isMobile?"32px 16px 24px":"56px 40px 48px",display:"grid",gridTemplateColumns:isMobile?"1fr":"1fr auto auto",gap:isMobile?"32px":"60px 80px"}}>
           <div style={{maxWidth:340}}>
             <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:16}}>
-              <img src="/wiseticks/brand/wiseticks-icon.svg" width="32" height="32" alt=""/>
-              <span style={{fontSize:19,fontWeight:800,letterSpacing:-0.5,color:C.text}}>WISE<span style={{color:C.accent}}>TICKS</span></span>
+              <img src="/wiseticks/brand/wiseticks-icon.svg?v=orbit-c1" width="32" height="32" alt=""/>
+              <WiseWordmark/>
             </div>
             <p style={{fontSize:14,color:C.textMuted,lineHeight:1.85,marginBottom:10}}>
               中国投资者的美股ETF与QDII基金追踪平台，覆盖纳斯达克100、标普500被动指数及主动型QDII基金，提供费率对比、溢价监控与申购状态追踪。

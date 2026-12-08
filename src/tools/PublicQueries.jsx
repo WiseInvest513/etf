@@ -60,13 +60,13 @@ function QueryCell({column,row,mode,onCompare}) {
   return <span title={row[key]}>{row[key]||'—'}</span>;
 }
 
-export default function PublicQueries({snapshot,onCompare,onCost,initialSelection}) {
+export default function PublicQueries({snapshot,onCompare,onCost,initialSelection,limitsLanding}) {
   const initialMode=initialSelection?.mode==='premium'?'premium':'quota';
   const [mode,setMode]=useState(initialMode);
-  const [index,setIndex]=useState(['all','sp500'].includes(initialSelection?.index)?initialSelection.index:'nasdaq');
+  const [index,setIndex]=useState(initialSelection?.index||'nasdaq');
   const [search,setSearch]=useState('');
-  const [status,setStatus]=useState('all');
-  const [sort,setSort]=useState({key:initialMode==='premium'?'premium':'subscription_status',direction:initialMode==='premium'?'desc':'asc'});
+  const [status,setStatus]=useState(initialSelection?.status||'all');
+  const [sort,setSort]=useState(initialSelection?.sort||{key:initialMode==='premium'?'premium':'subscription_status',direction:initialMode==='premium'?'desc':'asc'});
   const [hidden,setHidden]=useState({quota:[],premium:COLUMNS.premium.filter(col=>col.optional).map(col=>col.key)});
   const [settings,setSettings]=useState(false);
   const [history,setHistory]=useState(null);
@@ -85,11 +85,16 @@ export default function PublicQueries({snapshot,onCompare,onCost,initialSelectio
   };
   const section=snapshot.meta?.[mode==='quota'?'funds':'etfs'];
   const scoped=(section?.data||[]).map(row=>({...identities.get(row.code),...row,product_type:mode==='quota'?'fund':'etf'}))
-    .filter(row=>(index==='all'||isCoreIndexProduct(row,index))&&`${row.code} ${row.name}`.toLowerCase().includes(search.trim().toLowerCase()));
-  const rows=sortQueryRows(scoped.filter(row=>status==='all'||querySnapshotState(row,mode)===status),sort.key,sort.direction);
+    .filter(row=>{
+      const matchesIndex=index==='us_active'?row.categories?.includes(index):index==='all'||isCoreIndexProduct(row,index);
+      return matchesIndex&&`${row.code} ${row.name}`.toLowerCase().includes(search.trim().toLowerCase());
+    });
+  const matchesStatus=(row,key)=>key==='all'||(key==='stale'?row.subscription_snapshot_status==='stale':querySnapshotState(row,mode)===key);
+  const statuses=limitsLanding&&mode==='quota'?[...STATES.quota,['stale','历史']]:STATES[mode];
+  const rows=sortQueryRows(scoped.filter(row=>matchesStatus(row,status)),sort.key,sort.direction);
   const columns=COLUMNS[mode].filter(col=>!hidden[mode].includes(col.key));
   const tableWidth=columns.reduce((sum,col)=>sum+col.width,0);
-  const changeMode=value=>{setMode(value);setStatus('all');setSort({key:value==='premium'?'premium':'subscription_status',direction:value==='premium'?'desc':'asc'});};
+  const changeMode=value=>{setMode(value);setStatus('all');if(value==='premium'&&index==='us_active')setIndex('all');setSort({key:value==='premium'?'premium':'subscription_status',direction:value==='premium'?'desc':'asc'});};
   const sortColumn=key=>setSort(previous=>({key,direction:previous.key===key&&previous.direction==='asc'?'desc':'asc'}));
   const clearFilters=()=>{setSearch('');setStatus('all');setIndex('all');};
   const download=()=>{
@@ -101,14 +106,14 @@ export default function PublicQueries({snapshot,onCompare,onCost,initialSelectio
     <div className="pt-query-top">
     <header className="pt-query-heading">
       <div className="pt-query-title"><h2>{mode==='quota'?'基金申购额度':'场内 ETF 折溢价'}</h2><span>{rows.length} 只</span><small>{section?.status==='stale'?'历史快照':'数据截至'} · {date(section?.as_of)}</small></div>
-      <div className="pt-query-heading-actions"><button className="wt-text-button" type="button" onClick={download} disabled={!rows.length}>导出 CSV</button><button className="wt-text-button" type="button" onClick={snapshot.refresh} disabled={snapshot.loading}>{snapshot.loading?'读取数据…':'刷新数据'}</button><a href={mode==='premium'?'/etf':index==='sp500'?'/sp500':index==='all'?'/indices':'/nasdaq'}>{mode==='premium'?'完整 ETF 列表':index==='all'?'ETF 总览':'完整基金列表'}<Arrow/></a></div>
+      <div className="pt-query-heading-actions"><button className="wt-text-button" type="button" onClick={download} disabled={!rows.length}>导出 CSV</button><button className="wt-text-button" type="button" onClick={snapshot.refresh} disabled={snapshot.loading}>{snapshot.loading?'读取数据…':'刷新数据'}</button><a href={mode==='premium'?'/etf':index==='sp500'?'/sp500':index==='us_active'?'/active':index==='all'?'/indices':'/nasdaq'}>{mode==='premium'?'完整 ETF 列表':index==='all'?'ETF 总览':'完整基金列表'}<Arrow/></a></div>
     </header>
     <div className="pt-query-scope">
       <div className="wt-tabs" role="group" aria-label="查询内容"><button type="button" aria-pressed={mode==='quota'} onClick={()=>changeMode('quota')}>场外申购额度</button><button type="button" aria-pressed={mode==='premium'} onClick={()=>changeMode('premium')}>场内折溢价</button></div>
-      <label><span>查看范围</span><select className="wt-input" value={index} onChange={event=>setIndex(event.target.value)}><option value="nasdaq">纳指 100</option><option value="sp500">标普 500</option><option value="all">全部产品</option></select></label>
+      <label><span>查看范围</span><select className="wt-input" value={index} onChange={event=>setIndex(event.target.value)}><option value="nasdaq">纳指 100</option><option value="sp500">标普 500</option>{limitsLanding&&mode==='quota'&&<option value="us_active">主动管理</option>}<option value="all">全部产品</option></select></label>
     </div>
     </div>
-    <div className="pt-query-controls"><FundListToolbar onSettings={()=>setSettings(true)} search={<div className="pt-query-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input className="wt-input" aria-label="搜索名称或代码" placeholder="搜索基金名称或代码…" autoComplete="off" value={search} onChange={event=>setSearch(event.target.value)}/></div>} status={<div className="pt-query-filters" role="group" aria-label={mode==='quota'?'快照申购状态':'快照折溢价'}>{STATES[mode].map(([key,label])=><button key={key} type="button" aria-pressed={status===key} onClick={()=>setStatus(key)}>{label}<span>{key==='all'?scoped.length:scoped.filter(row=>querySnapshotState(row,mode)===key).length}</span></button>)}</div>}/></div>
+    <div className="pt-query-controls"><FundListToolbar onSettings={()=>setSettings(true)} search={<div className="pt-query-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input className="wt-input" aria-label="搜索名称或代码" placeholder="搜索基金名称或代码…" autoComplete="off" value={search} onChange={event=>setSearch(event.target.value)}/></div>} status={<div className="pt-query-filters" role="group" aria-label={mode==='quota'?'快照申购状态':'快照折溢价'}>{statuses.map(([key,label])=><button key={key} type="button" aria-pressed={status===key} onClick={()=>setStatus(key)}>{label}<span>{key==='all'?scoped.length:scoped.filter(row=>matchesStatus(row,key)).length}</span></button>)}</div>}/></div>
     <p className="pt-query-notice" role="status">{snapshot.error?'公开数据暂时无法刷新，已有数据保留原日期。':snapshot.loading?'正在读取公开快照…':section?.status==='stale'?`历史快照（${date(section.as_of)}）仅供对照，不代表当前申购状态或实时交易溢价。`:mode==='quota'?'代销平台展示口径，实际额度以购买渠道为准。':'价格与净值可能不同日，请结合各自日期查看。'}</p>
     <div className="wt-data-table pt-query-scroll" role="region" tabIndex="0" aria-label={mode==='quota'?'公开申购额度表，可横向滚动':'公开折溢价表，可横向滚动'}>
       <table className={`pt-query-table is-${mode}`} style={{minWidth:tableWidth}}>

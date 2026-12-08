@@ -23,6 +23,10 @@ test('quota preserves dated agency limits; stale, suspended and zero never becom
  assert.equal(item({subscription_as_of:'2026-12-01'}).value,'限购待确认');
  assert.equal(item({subscription_status:'suspended',daily_limit:'暂停申购'}).value,'暂停申购');
  assert.notEqual(item({daily_limit_cny:0,daily_limit:'0元'}).value,'不限额');
+ assert.equal(item({subscription_status:'open',daily_limit_cny:0,daily_limit:null}).value,'额度待确认');
+ assert.equal(item({subscription_status:'open',daily_limit_cny:null,daily_limit:null}).value,'额度未披露');
+ assert.equal(item({subscription_status:'open',daily_limit_cny:null,daily_limit:'不限额'}).value,'不限额');
+ assert.match(item({subscription_as_of:'2026-12-01'}).detail,/历史快照/);
  assert.equal(build({failed:{board:true}}).find(i=>i.id==='000001').value,'限购待确认');
 });
 test('premium preserves both dates and labels historical/misaligned values',()=>{

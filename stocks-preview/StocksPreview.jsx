@@ -10,6 +10,7 @@ import EventsWorkspace from './EventsWorkspace.jsx';
 import ObservationsWorkspace from './ObservationsWorkspace.jsx';
 import {useStockRoute,navigateStock} from './useStockRoute.js';
 import {STOCK_CALENDAR_VIEW} from '../src/platform/platform-model.js';
+import {EARNINGS_SEO} from '../src/seo/seo-content.js';
 import {NEXT_EVENTS} from './research-events.js';
 import {eventTime} from './event-helpers.js';
 import PreviewDialog from './StockDialogs.jsx';
@@ -31,8 +32,8 @@ export default function StocksPreview() {
   const {quotes}=useStockQuotes();
   const today=useMarketDate();
   const viewTabs=useRef(null);
-  useLayoutEffect(()=>{const nav=viewTabs.current,selected=nav?.querySelector('[aria-pressed=true]');if(!selected)return;const n=nav.getBoundingClientRect(),s=selected.getBoundingClientRect();if(s.left<n.left||s.right>n.right)nav.scrollLeft+=s.left-n.left-(nav.clientWidth-s.width)/2;},[view]);
-  useEffect(()=>{document.title=`${route.symbol?route.symbol+' · ':''}${VIEWS.find(([key])=>key===view)?.[1]||'事件日历'} · 美股 - WiseTicks`;},[view,route.symbol]);
+  useLayoutEffect(()=>{const nav=viewTabs.current,selected=nav?.querySelector('[aria-pressed=true],[aria-current=page]');if(!selected)return;const n=nav.getBoundingClientRect(),s=selected.getBoundingClientRect();if(s.left<n.left||s.right>n.right)nav.scrollLeft+=s.left-n.left-(nav.clientWidth-s.width)/2;},[view]);
+  useEffect(()=>{document.title=view==='earnings'?EARNINGS_SEO.title:`${route.symbol?route.symbol+' · ':''}${VIEWS.find(([key])=>key===view)?.[1]||'事件日历'} · 美股 - WiseTicks`;},[view,route.symbol]);
   const [channel,setChannel]=useState('all');
   const [query,setQuery]=useState('');
   const [filterOpen,setFilterOpen]=useState(false);
@@ -42,8 +43,13 @@ export default function StocksPreview() {
   const sectorId=route.sector;
   const [feedMode,setFeedMode]=useState('新闻');
   const go=(key,params={},options={})=>{setDialog(null);navigateStock(key,params,options);};
+  const openEarningsView=event=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    go('earnings');
+  };
   const openCompany=(symbol,tab='overview',event=null)=>setDialog({type:'company',symbol,tab,event});
-  const goSector=id=>go('sectors',{sector:id});
+  const goSector=(id,product)=>go('sectors',{sector:id,product});
   const openProfile=(symbol,tab='overview')=>go('companies',{symbol,tab});
   const openEvent=(event,zone='Asia/Shanghai')=>setDialog({type:'event',event,zone});
   const openMacro=(key,zone)=>setDialog({type:'macro',key,zone});
@@ -53,8 +59,10 @@ export default function StocksPreview() {
 
   return <main className="wt-main crypto-workspace stocks-preview">
     <div className="cn-topbar">
-      <div ref={viewTabs} className="cn-view-tabs sp-view-tabs" role="group" aria-label="美股内容视图">
-        {VIEWS.map(([key,label])=><button key={key} aria-pressed={view===key} onClick={()=>go(key)}><Icon type={key}/>{label}</button>)}
+      <div ref={viewTabs} className="wt-section-tabs sp-view-tabs" role="group" aria-label="美股内容视图">
+        {VIEWS.map(([key,label])=>key==='earnings'?
+          <a key={key} href={EARNINGS_SEO.path} aria-current={view===key?'page':undefined} onClick={openEarningsView}><Icon type={key}/>{label}</a>:
+          <button key={key} aria-pressed={view===key} onClick={()=>go(key)}><Icon type={key}/>{label}</button>)}
       </div>
       <button className="wt-button sp-event-entry" aria-pressed={view==='events'} onClick={()=>go(STOCK_CALENDAR_VIEW[0])}><Icon type="calendar"/>{STOCK_CALENDAR_VIEW[1]}</button>
       <TextButton onClick={()=>setDialog({type:'model'})}>内容模型 <Arrow/></TextButton>
@@ -110,12 +118,12 @@ export default function StocksPreview() {
       </aside>
     </div> : view==='macro' ? <MacroWorkspace openMacro={openMacro} go={go} snapshot={macroSnapshot}/>
       : view==='earnings' ? <EarningsWorkspace openCompany={openCompany} openEarnings={(company,status)=>setDialog({type:'earnings',company,status})} goSector={goSector}/>
-      : view==='sectors' ? <SectorWorkspace sectorId={sectorId} setSectorId={id=>go('sectors',{sector:id},{scroll:false,replace:true})} openCompany={openCompany} go={go} onNews={()=>{chooseChannel('company');go('news');}}/>
+      : view==='sectors' ? <SectorWorkspace sectorId={sectorId} productId={route.product} setSectorId={id=>go('sectors',{sector:id},{scroll:false,replace:true})} openCompany={openCompany} go={go} onNews={()=>{chooseChannel('company');go('news');}}/>
       : view==='companies' ? <CompaniesWorkspace route={route} go={go} goSector={goSector} openCompany={openCompany} openEvent={openEvent}/>
       : view==='events' ? <EventsWorkspace route={route} go={go} openEvent={openEvent} macroSnapshot={macroSnapshot}/>
       : <ObservationsWorkspace route={route} go={go} goSector={goSector} openEvent={openEvent}/>}
 
-    <div className="sp-prototype-foot"><Note>行情保留共享缓存与历史归档标识，宏观读取公开聚合快照；财报与新闻保留收录日期，基金持仓保留披露日期与权限。</Note><TextButton onClick={()=>setDialog({type:'model'})}>内容模型 <Arrow/></TextButton></div>
+    <div className="sp-prototype-foot"><Note>{view==='earnings'?'财报日程读取 Nasdaq 批量快照，公司公告用于确认；保留来源、更新时间与缺失提示。':view==='macro'?'宏观读取已核验快照，保留来源、统计参考期与采集状态。':'行情保留共享缓存与历史归档标识，事件日历与新闻保留各自核验日期。'}基金持仓读取现有接口，保留披露日期与权限。</Note><TextButton onClick={()=>setDialog({type:'model'})}>内容模型 <Arrow/></TextButton></div>
     {dialog&&<PreviewDialog dialog={dialog} close={()=>setDialog(null)} go={go} goSector={goSector} openCompany={openCompany} openProfile={openProfile} openMacro={openMacro} macroSnapshot={macroSnapshot}/>}
   </main>;
 }

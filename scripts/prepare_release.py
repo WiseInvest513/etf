@@ -38,7 +38,7 @@ def prepare(destination, root=ROOT):
         relative = file.relative_to(root)
         if file.is_symlink() or any(part in SKIP for part in relative.parts):
             continue
-        if file.suffix in {'.pyc','.log','.db','.sqlite','.xlsx'} or file.name.endswith('.local'):
+        if file.suffix in {'.pyc','.log','.db','.sqlite','.xlsx'} or file.name.endswith(('.local','.json.lock')):
             continue
         if file.name.startswith('.env') and str(relative) not in {'.env.example','.env.production'}:
             continue

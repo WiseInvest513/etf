@@ -4,7 +4,7 @@ import WiseWordmark from "../platform/WiseWordmark.jsx";
 import "./auth.css";
 
 export function WiseMark() {
-  return <img className="wise-login-mark" src="/wiseticks/brand/wiseticks-icon.svg" width="42" height="42" alt="" aria-hidden="true"/>;
+  return <img className="wise-login-mark" src="/wiseticks/brand/wiseticks-icon.svg?v=orbit-c1" width="42" height="42" alt="" aria-hidden="true"/>;
 }
 
 export default function WiseLoginGate({ children, title = "使用 Wise ID 继续" }) {

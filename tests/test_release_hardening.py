@@ -2,6 +2,7 @@
 import asyncio
 from datetime import datetime, timezone
 from email.utils import format_datetime
+from fnmatch import fnmatchcase
 import importlib.util
 import json
 import tempfile
@@ -229,10 +230,17 @@ class ReleasePreflightTests(unittest.TestCase):
 
     def test_serverless_package_includes_catalog_and_all_seed_snapshots(self):
         config=json.loads(Path('vercel.json').read_text())
-        self.assertEqual(config['functions']['api/index.py']['includeFiles'],'{api/*_snapshot.json,catalog/*.json}')
-        for name in ['crypto_history_snapshot.json','index_history_snapshot.json','index_reference_snapshot.json']:
-            self.assertTrue((Path('api')/name).is_file())
-        self.assertTrue(Path('catalog/products.v1.json').is_file())
+        patterns = config['functions']['api/index.py']['includeFiles'].strip('{}').split(',')
+        required = (
+            'api/crypto_history_snapshot.json', 'api/index_history_snapshot.json',
+            'api/index_reference_snapshot.json', 'api/macro_snapshot.json',
+            'api/data/earnings-calendar.json', 'api/data/earnings-results.json',
+            'catalog/products.v1.json', 'stocks-preview/taxonomy.json',
+        )
+        for name in required:
+            with self.subTest(name=name):
+                self.assertTrue(Path(name).is_file())
+                self.assertTrue(any(fnmatchcase(name, pattern) for pattern in patterns))
 
 
 class ReleaseExportTests(unittest.TestCase):

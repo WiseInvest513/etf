@@ -1,0 +1,105 @@
+/* Coin detail only: the shared Dialog, tokens and existing dashboard stay intact. */
+.wt-dialog.ca-dialog{box-sizing:border-box;width:min(640px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 48px);padding:0;border-radius:var(--wt-panel-radius);color:var(--wt-ui-text);font-size:var(--wt-font-body);line-height:1.55;scrollbar-width:thin;scrollbar-color:#cbd5e4 transparent}
+.ca-dialog *{box-sizing:border-box}
+.ca-dialog :is(button,a,summary):focus-visible{outline:3px solid #abc0ff;outline-offset:3px}
+.ca-dialog button{font:inherit;cursor:pointer}
+.ca-dialog>.wt-dialog-header{position:sticky;top:0;z-index:2;margin:0;padding:12px var(--wt-panel-padding);background:var(--wt-ui-surface);border-bottom:1px solid var(--wt-ui-border)}
+.ca-dialog .wt-dialog-header h2{font-size:22px;font-weight:600;line-height:1.35;min-width:0}
+.ca-dialog .wt-icon-button{min-width:44px;min-height:44px;flex-shrink:0;border-radius:var(--wt-control-radius)}
+.ca-dialog .wt-icon-button:hover{background:var(--wt-ui-bg)}
+.cad-identity{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}
+.cad-identity .wt-brand-icon{width:32px;height:32px}
+.cad-identity small{display:inline-block;margin-left:10px;font-size:var(--wt-font-body);font-weight:400;color:var(--wt-ui-muted)}
+.cad-body{padding:16px var(--wt-panel-padding) 8px}
+.ca-dialog .cm-main-value{font-size:32px;font-weight:600;margin:0;line-height:1.25}
+.cad-price-line{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.cad-price-line>span{font-size:var(--wt-font-caption)}
+.cad-price-line small{margin-left:5px;color:var(--wt-ui-muted);font-size:inherit}
+.cad-trend-label{display:flex;justify-content:space-between;gap:12px;font-size:var(--wt-font-caption);color:var(--wt-ui-muted);margin-top:12px}
+.ca-dialog .ca-detail-trend{min-height:74px;display:flex;align-items:center}
+.ca-dialog .ca-detail-trend .ca-trend{height:62px;width:100%;margin:6px 0}
+.ca-dialog .cm-stats{margin:0;padding:8px 0;border-color:var(--wt-ui-border)}
+.ca-dialog .cm-stats dd{font-size:var(--wt-font-body);font-weight:500;overflow-wrap:anywhere}
+.ca-dialog .cm-stats dt{font-size:var(--wt-font-caption);color:var(--wt-ui-muted)}
+.ca-dialog .cm-stats dd small{margin-left:4px;font-size:var(--wt-font-caption);color:var(--wt-ui-muted)}
+.ca-dialog .cad-facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ca-dialog .cad-note{margin:0;color:var(--wt-ui-muted);font-size:var(--wt-font-caption);line-height:1.55}
+.ca-dialog .cad-quote-time{margin-top:6px;font-variant-numeric:tabular-nums}
+.cad-supply{font-size:var(--wt-font-caption);color:var(--wt-ui-muted)}
+.cad-supply summary{cursor:pointer;padding:4px 0;min-height:32px}
+.cad-supply summary span{float:right;font-variant-numeric:tabular-nums}
+.cad-supply-track{height:4px;background:var(--wt-ui-bg);border-radius:4px;overflow:hidden;margin:8px 0}
+.cad-supply-track i{display:block;height:100%;background:var(--wt-ui-accent)}
+.cad-section{margin-top:12px;padding-top:10px;border-top:1px solid var(--wt-ui-border)}
+.cad-section>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cad-section h3{margin:0;font-size:18px;font-weight:600;line-height:1.5}
+.ca-dialog .cad-link{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:4px 0;background:none;border:0;color:var(--wt-ui-accent);font-size:var(--wt-font-caption);line-height:1.5;text-decoration:none;flex-shrink:0}
+.cad-link .wt-arrow{width:15px;height:15px}
+.ca-dialog .cad-link:hover{text-decoration:underline;text-underline-offset:4px}
+.cad-story{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding:8px 0}
+.cad-story time{font-size:var(--wt-font-caption);color:var(--wt-ui-muted);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px}
+.ca-dialog .cad-story-title{display:flex;align-items:flex-start;gap:10px;width:100%;border:0;padding:0;background:none;color:var(--wt-ui-text);font-size:var(--wt-font-body);line-height:1.6;text-align:left;overflow-wrap:anywhere}
+.cad-story-title>span{margin-left:auto;color:var(--wt-ui-muted);font-size:18px;font-weight:400;flex-shrink:0}
+.ca-dialog .cad-story-title:hover{color:var(--wt-ui-accent)}
+.cad-story-body{margin-top:8px}
+.cad-story-body p{margin:0;font-size:var(--wt-font-body);line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
+.cad-story-body>div{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:var(--wt-font-caption);color:var(--wt-ui-muted);margin-top:8px}
+.cad-story-body a{display:inline-flex;gap:4px;align-items:center;min-height:36px;color:var(--wt-ui-accent);text-decoration:none}
+.cad-news-status,.cad-thread-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.cad-topic{font-size:var(--wt-font-body);font-weight:500;margin:2px 0 12px}
+.cad-timeline{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cad-timeline li{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;gap:2px 8px;border-left:2px solid var(--wt-ui-border);padding-left:12px;min-width:0}
+.cad-timeline li:last-child{border-color:var(--wt-ui-accent)}
+.cad-timeline time{display:flex;align-items:center;font-size:var(--wt-font-caption);color:var(--wt-ui-muted);font-variant-numeric:tabular-nums}
+.cad-timeline a{display:inline-flex;align-items:center;gap:5px;min-height:32px;color:var(--wt-ui-text);text-decoration:none;font-size:var(--wt-font-caption);font-weight:500}
+.cad-timeline a:hover{color:var(--wt-ui-accent)}
+.cad-timeline .wt-arrow{width:14px;height:14px;color:var(--wt-ui-muted)}
+.cad-timeline p{grid-column:1/-1;margin:2px 0 0;font-size:var(--wt-font-caption);color:var(--wt-ui-muted);line-height:1.6}
+.cad-contract-head,.cad-contract{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(0,1fr);gap:4px 14px}
+.cad-contract-head{padding:6px 0;font-size:var(--wt-font-caption);color:var(--wt-ui-muted)}
+.cad-contract{padding:10px 0;border-bottom:1px solid var(--wt-ui-border);font-variant-numeric:tabular-nums}
+.cad-venue{display:flex;align-items:center;align-self:start;gap:6px;min-height:26px;font-size:var(--wt-font-caption)}
+.cad-venue img{object-fit:contain;border-radius:4px;flex-shrink:0}
+.cad-venue strong{font-weight:600}
+.cad-contract-value{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;font-size:var(--wt-font-caption)}
+.cad-contract-value>strong{font-size:var(--wt-font-body);font-weight:600;color:var(--wt-ui-text);overflow-wrap:anywhere}
+.cad-contract-value small,.cad-contract-value>span{font-size:var(--wt-font-caption);color:var(--wt-ui-muted);font-weight:400}
+.cad-contract-value .cad-contract-mobile-label{display:none}
+.cad-contract-time{grid-column:2/-1;margin:2px 0 0;font-size:var(--wt-font-caption);color:var(--wt-ui-muted);line-height:1.6}
+.cad-liquidation-context{padding:10px 0;border-bottom:1px solid var(--wt-ui-border)}
+.cad-liquidation-context>div{display:flex;align-items:baseline;gap:12px;font-size:var(--wt-font-caption);color:var(--wt-ui-muted)}
+.cad-liquidation-context strong{font-weight:600;font-size:var(--wt-font-body);color:var(--wt-ui-text);font-variant-numeric:tabular-nums}
+.cad-liquidation-context p{margin:3px 0 0;font-size:var(--wt-font-caption);color:var(--wt-ui-muted);font-variant-numeric:tabular-nums}
+.cad-liquidation-context p>span{margin-left:16px}
+.cad-derivatives-help{font-size:var(--wt-font-caption)}
+.cad-derivatives-help summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;color:var(--wt-ui-accent);cursor:pointer;list-style:none}
+.cad-derivatives-help summary::-webkit-details-marker{display:none}
+.cad-derivatives-help[open] summary>span{transform:rotate(45deg)}
+.cad-derivatives-help dl{margin:0;display:grid;gap:10px}
+.cad-derivatives-help dt{font-weight:500;color:var(--wt-ui-text)}
+.cad-derivatives-help dd{margin:2px 0 0;color:var(--wt-ui-muted);line-height:1.7}
+.cad-derivative-sources{display:flex;flex-wrap:wrap;gap:16px;margin-top:6px}
+.cad-derivative-sources a{display:inline-flex;align-items:center;min-height:44px;color:var(--wt-ui-accent);text-decoration:none}
+.cad-derivative-sources a:hover{text-decoration:underline}
+.cad-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:12px;border-top:1px solid var(--wt-ui-border);padding-top:5px}
+.cad-compare table{border-collapse:collapse;width:100%;font-size:var(--wt-font-body);font-variant-numeric:tabular-nums;margin:8px 0}
+.cad-compare :is(th,td){text-align:right;padding:8px 0;border-bottom:1px solid var(--wt-ui-border);font-weight:500}
+.cad-compare th:first-child{text-align:left;color:var(--wt-ui-muted);font-size:var(--wt-font-caption)}
+@media(max-width:760px){
+ .wt-dialog.ca-dialog{--wt-panel-padding:18px;max-height:calc(100dvh - 24px)}
+ .ca-dialog>.wt-dialog-header{padding-top:10px;padding-bottom:10px}
+ .ca-dialog .wt-dialog-header h2{font-size:20px}
+ .cad-identity small{display:block;margin-left:0;font-size:var(--wt-font-caption)}
+ .ca-dialog .cad-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cad-story{grid-template-columns:1fr;gap:4px}
+ .cad-story-title{min-height:44px}
+ .cad-timeline{grid-template-columns:1fr;gap:12px}
+ .cad-timeline a,.ca-dialog .cad-link,.cad-supply summary,.cad-story-body a{min-height:44px}
+ .cad-news-status,.cad-thread-foot{align-items:flex-start;flex-wrap:wrap;gap:2px}
+ .cad-links{gap:4px 18px}
+ .cad-derivatives>header{flex-wrap:wrap;gap:2px 10px}
+ .cad-contract-head{display:none}
+ .cad-contract{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}
+ .cad-venue,.cad-contract-time{grid-column:1/-1}
+ .cad-contract-value .cad-contract-mobile-label{display:block;margin-bottom:2px}
+}

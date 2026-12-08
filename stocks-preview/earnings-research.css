@@ -1,0 +1,68 @@
+.stocks-preview .sp-earnings-workflow{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:16px 0}
+.stocks-preview .sp-earnings-workflow>span{font-size:var(--wt-font-caption);color:var(--cn-muted)}
+.stocks-preview .sp-earnings-workflow .cm-controls{margin:0}
+.stocks-preview .sp-index-lenses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.stocks-preview .sp-index-lenses button{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;min-width:0;padding:16px;border:1px solid var(--cn-line);border-radius:var(--wt-control-radius);background:var(--wt-ui-surface);color:var(--cn-text);font:inherit}
+.stocks-preview .sp-index-lenses button[aria-pressed=true]{border-color:var(--wt-ui-accent);background:#edf2ff}
+.stocks-preview .sp-index-lenses b{font-size:var(--wt-font-body);font-weight:600}
+.stocks-preview .sp-index-lenses strong{font-size:18px;white-space:nowrap;text-align:right;color:var(--wt-ui-accent)}
+.stocks-preview .sp-index-lenses small{display:block;font-size:var(--wt-font-caption);font-weight:400;line-height:1.6;color:var(--cn-muted);margin-top:4px}
+.stocks-preview .sp-earnings-research-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:var(--wt-section-gap);align-items:start}
+.stocks-preview .sp-earnings-research-layout>.wt-card{min-width:0}
+.stocks-preview .sp-earnings-research-layout>aside{display:grid;gap:var(--wt-section-gap);min-width:0}
+.stocks-preview .sp-index-coverage{display:flex;flex-wrap:wrap;gap:8px 24px;padding:14px 0;border-block:1px solid var(--cn-line);font-size:var(--wt-font-caption)}
+.stocks-preview .sp-index-coverage b{font-size:18px;font-weight:600;color:var(--wt-ui-accent)}
+.stocks-preview .sp-index-earnings .sp-table{min-width:640px}
+.stocks-preview .sp-index-earnings .sp-table td{padding:14px 12px}
+.stocks-preview .sp-index-event{display:grid;gap:8px;margin:4px 0}
+.stocks-preview .sp-index-event b{font-size:var(--wt-font-caption);font-weight:500}
+.stocks-preview .sp-index-empty{display:flex;gap:14px;align-items:center;padding:28px 0}
+.stocks-preview .sp-index-empty>svg{width:28px;height:28px;flex-shrink:0;color:var(--cn-muted)}
+.stocks-preview .sp-index-empty p{font-size:var(--wt-font-caption);color:var(--cn-muted);margin:6px 0 0}
+.stocks-preview .sp-index-destinations{display:flex;flex-wrap:wrap;gap:8px 24px;border-block:1px solid var(--cn-line);padding:12px 0;margin:12px 0}
+.stocks-preview :is(.sp-index-destinations a,.sp-results-source a){display:inline-flex;align-items:center;gap:6px;font-size:var(--wt-font-caption);color:var(--wt-ui-accent);text-decoration:none;min-height:32px}
+.stocks-preview .sp-earnings-path{margin:0;padding-left:24px;display:grid;gap:18px}
+.stocks-preview .sp-earnings-path li::marker{color:var(--wt-tone);font-weight:600}
+.stocks-preview .sp-earnings-path b{display:block;font-size:var(--wt-font-body);font-weight:600}
+.stocks-preview .sp-earnings-path span{display:block;font-size:var(--wt-font-caption);line-height:1.75;color:var(--cn-muted);margin-top:4px}
+.stocks-preview .sp-earnings-reading a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cn-text);padding:14px 0;border-bottom:1px solid var(--cn-line)}
+.stocks-preview .sp-earnings-reading a:first-child{padding-top:0}
+.stocks-preview .sp-earnings-reading a:last-child{border-bottom:0;padding-bottom:0}
+.stocks-preview .sp-earnings-reading b{font-size:var(--wt-font-body);font-weight:500}
+.stocks-preview .sp-earnings-reading small{display:block;font-size:var(--wt-font-caption);line-height:1.75;color:var(--cn-muted);margin-top:5px}
+.stocks-preview .sp-earnings-reading .wt-arrow{flex-shrink:0;margin-left:auto}
+.stocks-preview .sp-earnings-results{margin-top:16px}
+.stocks-preview :is(.sp-earnings-results,.sp-index-earnings) .sp-table{width:100%;border-collapse:collapse}
+.stocks-preview :is(.sp-earnings-results,.sp-index-earnings) .sp-table-scroll{overflow-x:auto;max-width:100%}
+.stocks-preview :is(.sp-earnings-results,.sp-index-earnings) .sp-table small{display:block}
+.stocks-preview :is(.sp-earnings-results,.sp-index-earnings) .sp-table :is(th,td){vertical-align:middle}
+.stocks-preview .sp-earnings-results .sp-table td:nth-child(2){white-space:nowrap}
+.stocks-preview .sp-earnings-results .sp-table td:nth-child(3),.stocks-preview .sp-earnings-results .sp-table td:nth-child(4){text-align:right}
+.stocks-preview .sp-results-controls select{border:1px solid var(--cn-line);border-radius:var(--wt-control-radius);background:var(--wt-ui-surface);color:var(--cn-text);font-size:var(--wt-font-label);min-height:40px;padding:6px 10px;max-width:100%}
+.stocks-preview .sp-results-controls .sp-list-search{flex:1 1 280px;min-width:0}
+.stocks-preview .sp-results-controls .cm-controls{margin:0}
+.stocks-preview .sp-earnings-results .sp-table{min-width:900px}
+.stocks-preview .sp-results-more{margin:14px 20px}
+:is(.stocks-preview,.sp-company-dialog) .sp-eps-outcome{display:inline-flex;flex-direction:column;gap:4px;font-size:14px;white-space:nowrap;color:var(--cn-muted,#617087)}
+:is(.stocks-preview,.sp-company-dialog) .sp-eps-outcome b{font-variant-numeric:tabular-nums;font-size:16px;font-weight:600}
+:is(.stocks-preview,.sp-company-dialog) .sp-eps-outcome.is-beat{color:var(--wt-ui-positive,#369764)}
+:is(.stocks-preview,.sp-company-dialog) .sp-eps-outcome.is-miss{color:var(--wt-ui-negative,#d64d51)}
+.sp-company-dialog .sp-earnings-history .sp-table{min-width:550px}
+.sp-company-dialog .sp-results-source{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--cn-muted,#617087);margin:12px 0}
+.sp-company-dialog .sp-results-source a{display:inline-flex;align-items:center;gap:6px;color:var(--wt-ui-accent,#4164ed);text-decoration:none}
+.sp-company-dialog .sp-latest-result{border:1px solid var(--cn-line,#e1e7f1);border-radius:var(--wt-control-radius,9px);padding:14px 16px}
+.sp-company-dialog .sp-latest-period{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:var(--wt-font-caption,14px);line-height:1.7}
+.sp-company-dialog .sp-latest-period b{font-weight:500}.sp-company-dialog .sp-latest-period span{color:var(--cn-muted,#617087)}
+.sp-company-dialog .sp-latest-result dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 0}
+.sp-company-dialog .sp-latest-result dl>div{min-width:0;padding:0 16px;border-left:1px solid var(--cn-line,#e1e7f1)}
+.sp-company-dialog .sp-latest-result dl>div:first-child{padding-left:0;border-left:0}
+.sp-company-dialog .sp-latest-result dt{font-size:var(--wt-font-caption,14px);color:var(--cn-muted,#617087);line-height:1.7}
+.sp-company-dialog .sp-latest-result dd{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;margin:6px 0 0;line-height:1.5}
+.sp-company-dialog .sp-history-disclosure{margin-top:8px}
+.sp-company-dialog .sp-history-disclosure summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;min-height:44px;color:var(--wt-ui-accent,#4164ed);font-size:var(--wt-font-caption,14px);list-style:none}
+.sp-company-dialog .sp-history-disclosure summary::-webkit-details-marker{display:none}
+.sp-company-dialog .sp-history-disclosure[open] summary .wt-arrow{transform:rotate(90deg)}
+.sp-company-dialog p.sp-result-context{font-size:var(--wt-font-caption,14px);line-height:1.8;margin:8px 0;color:var(--cn-muted,#617087)}
+@media(max-width:760px){.sp-company-dialog .sp-latest-result dl{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-company-dialog .sp-latest-result dl>div{padding-inline:12px}.sp-company-dialog .sp-latest-result dl>div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--cn-line,#e1e7f1);padding:10px 0 0;margin-top:12px}.sp-company-dialog .sp-latest-result dl>div:last-child dd .sp-eps-outcome{flex-direction:row;align-items:center;gap:12px}}
+@media(max-width:1100px){.stocks-preview .sp-earnings-research-layout{grid-template-columns:minmax(0,1fr)}.stocks-preview .sp-earnings-research-layout>aside{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.stocks-preview .sp-earnings-workflow{flex-direction:column;align-items:stretch;gap:8px}.stocks-preview .sp-earnings-workflow .cm-controls{width:100%}.stocks-preview .sp-earnings-workflow .cm-controls button{flex:1;min-height:44px;padding-inline:8px}.stocks-preview .sp-index-lenses{grid-template-columns:1fr;gap:8px}.stocks-preview .sp-index-lenses button{padding:12px 14px}.stocks-preview .sp-earnings-research-layout>aside{grid-template-columns:1fr}.stocks-preview .sp-index-destinations a{min-height:44px}.stocks-preview .sp-index-coverage{gap:8px}.stocks-preview .sp-index-earnings .wt-panel-header{align-items:flex-start;gap:8px;flex-wrap:wrap}.sp-company-dialog .sp-results-source a{min-height:44px}}

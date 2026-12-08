@@ -9,7 +9,7 @@ test("eligible public entry pages share the optional login prompt", () => {
   }
 });
 
-test("stocks uses its content notice without queuing another automatic login prompt", () => {
+test("stocks opens without an automatic login prompt", () => {
   assert.equal(shouldShowLoginPrompt({ pathname:"/stocks", loading:false, user:null, dismissed:false }), false);
 });
 

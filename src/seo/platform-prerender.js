@@ -1,0 +1,145 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { INDEX_CONTENT } from "../etf/index-content.js";
+import { NEWS_CHANNELS } from "../crypto/news-channels.js";
+import { LEARN_INDEX_PAGES } from "../learn/learning-index-model.js";
+import { LEARNING_DIRECTIONS } from "../learn/learning-route-meta.js";
+import { learningCatalogFallback } from "../learn/learning-seo.js";
+import { EARNINGS_SEO } from "./seo-content.js";
+import { formatAsOf } from "./daily-snapshot.js";
+import { EARNINGS_SOURCE_URL, earningsUniverse, earningsWeekSummary, SESSION_LABELS } from "../../stocks-preview/earnings-calendar-model.js";
+import { OFFICIAL_EVENTS } from "../../stocks-preview/earnings-official-events.js";
+import { NAMES } from "../../stocks-preview/stock-content.js";
+import { dateKey } from "../../stocks-preview/stock-data-helpers.js";
+
+const escapeHtml = (value) => String(value ?? "")
+  .replaceAll("&", "&amp;")
+  .replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;")
+  .replaceAll('"', "&quot;")
+  .replaceAll("'", "&#39;");
+
+async function readJson(root, relative) {
+  try {
+    return JSON.parse(await readFile(path.join(root, relative), "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+function cumulativeReturn(rows) {
+  if (!Array.isArray(rows) || rows.length < 2) return null;
+  const first = rows[0];
+  const last = rows[rows.length - 1];
+  const start = Array.isArray(first) ? first[1] : first?.close;
+  const end = Array.isArray(last) ? last[1] : last?.close;
+  const startDate = Array.isArray(first) ? first[0] : first?.date;
+  const endDate = Array.isArray(last) ? last[0] : last?.date;
+  if (![start, end].every((value) => Number.isFinite(Number(value))) || !start) return null;
+  return {
+    startDate: formatAsOf(startDate),
+    endDate: formatAsOf(endDate),
+    pct: ((Number(end) / Number(start)) - 1) * 100,
+  };
+}
+
+export async function loadHubAssets(root) {
+  const [holdings, history, calendar, news, taxonomy] = await Promise.all([
+    readJson(root, "api/index_reference_snapshot.json"),
+    readJson(root, "api/index_history_snapshot.json"),
+    readJson(root, "api/data/earnings-calendar.json"),
+    readJson(root, "stocks-preview/data/news.json"),
+    readJson(root, "stocks-preview/taxonomy.json"),
+  ]);
+  const tracked = Array.isArray(taxonomy?.sectors) ? earningsUniverse(taxonomy) : new Set();
+  return { holdings, history, calendar, news, tracked };
+}
+
+export function platformFallback({ page, navHtml, assets, escape = escapeHtml, now = new Date() }) {
+  const pathName = page.path;
+  if (pathName === "/stocks") return stocksFallback(page, navHtml, assets, escape, now);
+  if (pathName === EARNINGS_SEO.path) return earningsFallback(page, navHtml, assets, escape, now);
+  if (pathName === "/crypto") return cryptoFallback(page, navHtml, escape);
+  if (pathName === "/indices") return indicesFallback(page, navHtml, assets, escape);
+  if (pathName === "/etf/encyclopedia") return encyclopediaFallback(page, navHtml, assets, escape);
+  if (pathName === "/learn") return learnFallback(page, navHtml, escape);
+  if (pathName === "/tools") {
+    return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section><div class="links"><a href="/today/qdii-limits">今日额度落地页</a><a href="/tools?view=cost">买入成本计算</a><a href="/etf?sort=premium&amp;direction=desc">场内溢价列表</a><a href="/tools?view=compare">打开交互工具台</a></div>`;
+  }
+  return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section>`;
+}
+
+function stocksFallback(page, navHtml, assets, escape, now) {
+  const fetched = formatAsOf(assets?.news?.fetchedAt);
+  const newsLinks = (assets?.news?.items || []).slice(0, 8).map((item) => {
+    const when = formatAsOf(item.publishedAt) || "";
+    const href = item.url ? escape(item.url) : "/stocks?view=news";
+    const external = item.url ? ` rel="noopener noreferrer"` : "";
+    return `<a href="${href}"${external}>${escape(item.title || "美股快讯")}${when ? ` · ${escape(when)}` : ""}</a>`;
+  }).join("");
+  return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section>${earningsSummary(assets, escape, now)}<div class="links"><a href="${EARNINGS_SEO.path}">查看完整美股财报日历</a><a href="/stocks?view=events">事件日历</a></div><h2>美股快讯摘要${fetched ? ` · 快照 ${escape(fetched)}` : ""}</h2><div class="links">${newsLinks || "<span>快讯快照待更新</span>"}<a href="/stocks?view=news">打开快讯</a></div><div class="links"><a href="/stocks?view=macro">宏观</a><a href="/stocks?view=companies">公司档案</a><a href="/learn/stocks">美股学习入口</a></div>`;
+}
+
+function earningsFallback(page, navHtml, assets, escape, now) {
+  return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section>${earningsSummary(assets, escape, now)}<div class="links"><a href="/stocks?view=companies">查看公司档案</a><a href="/stocks?view=sectors">查看赛道重点公司</a><a href="/learn/stocks">美股学习入口</a></div>`;
+}
+
+function earningsSummary(assets, escape, now) {
+  const { days, health } = earningsWeekSummary(assets?.calendar, OFFICIAL_EVENTS, assets?.tracked, now);
+  const start = days[0].date;
+  const end = days.at(-1).date;
+  const snapshot = dateKey(health.oldest, "Asia/Shanghai");
+  const list = days.map(({ date, events, total, coverage }) => {
+    const status = !coverage?.lastSuccessAt ? "批量快照尚未收录" : coverage.status === "stale" ? "快照待更新" : `${total} 家已收录`;
+    const items = events.map(event => {
+      const period = event.eventType === "call" ? "电话会议" : SESSION_LABELS[event.session] || SESSION_LABELS.unknown;
+      const confirmation = event.confirmation === "confirmed" ? "公司官方确认" : "日历估计";
+      const source = event.source ? ` · ${escape(event.source)}` : "";
+      const eventSource = typeof event.url === "string" && event.url.startsWith("https://") ? `<a href="${escape(event.url)}">原始来源</a>` : "";
+      const stale = event.dataStatus === "stale" ? " · 快照待更新" : "";
+      const companyName = NAMES[event.symbol] || event.name;
+      const name = companyName && companyName !== event.symbol ? ` ${escape(companyName)}` : "";
+      return `<li><b>${escape(event.symbol)}${name}</b> · ${escape(period)} · ${confirmation}${stale}${source} ${eventSource}</li>`;
+    }).join("");
+    const rows = items ? `<ul>${items}</ul>` : `<p>${coverage?.lastSuccessAt ? "已取得快照，未收录公司" : "暂无可核对日程"}</p>`;
+    return `<section data-earnings-date="${date}"><h3><time datetime="${date}">${date}</time> · ${status}</h3>${rows}</section>`;
+  }).join("");
+  return `<section data-stock-earnings-summary="true" data-earnings-week-start="${start}" data-earnings-week-end="${end}"><h2>本期财报安排</h2><p>美东日期 ${start} 至 ${end}。每天展示部分已收录公司，估计日程可能调整。</p>${snapshot ? `<p>本期批量快照最早核对于 ${snapshot}（北京时间）。</p>` : ""}${list}<p>日程来源：<a href="${EARNINGS_SOURCE_URL}">Nasdaq 财报日历</a>及公司投资者关系公告。</p></section>`;
+}
+
+function cryptoFallback(page, navHtml, escape) {
+  const channels = NEWS_CHANNELS.map((item) => `<article class="card"><small>${escape(item.group)}</small><b>${escape(item.label)}</b><p class="lead" style="margin:12px 0 0;font-size:14px">${escape(item.description)}</p></article>`).join("");
+  return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section><p class="note">本页预渲染频道说明与入口。实时行情、恐惧贪婪与清算数字在页面加载后按接口日期展示；没有当日快照时不会用旧数字冒充今日。</p><h2>快讯与监控频道</h2><section class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${channels}</section><div class="links"><a href="/crypto?view=market">打开行情矩阵</a><a href="/learn/crypto">加密学习入口</a><a href="https://www.wise-invest.org/articles/series/crypto-basics" rel="noopener noreferrer">主站加密入门</a></div>`;
+}
+
+function indicesFallback(page, navHtml, assets, escape) {
+  const cards = INDEX_CONTENT.map((item) => {
+    const holding = assets?.holdings?.[item.key];
+    const asOf = formatAsOf(holding?.as_of);
+    const top = (holding?.holdings || []).slice(0, 3).map((row) => `${row.symbol || row.name}`).filter(Boolean).join("、");
+    return `<article class="card"><small>${escape(item.tagline)}</small><b>${escape(item.name)}</b><p class="lead" style="margin:12px 0 0;font-size:14px">${escape(item.summary)}</p><p class="lead" style="margin:12px 0 0;font-size:13px">参考 ETF ${escape(item.ticker)}${asOf ? ` · 持仓日期 ${escape(asOf)}` : ""}${top ? ` · 前三大 ${escape(top)}` : ""}</p><p><a href="${escape(item.list)}">查看相关基金</a> · <a href="/etf/encyclopedia?index=${escape(item.key)}">打开百科</a></p></article>`;
+  }).join("");
+  return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section><section class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${cards}</section><div class="links"><a href="/nasdaq">纳指基金</a><a href="/sp500">标普基金</a><a href="/active">主动基金</a><a href="/etf?sort=premium&amp;direction=desc">场内溢价</a><a href="/today/qdii-limits">今日额度</a></div>`;
+}
+
+function encyclopediaFallback(page, navHtml, assets, escape) {
+  const sections = INDEX_CONTENT.map((item) => {
+    const holding = assets?.holdings?.[item.key];
+    const history = assets?.history?.[item.key];
+    const ret = cumulativeReturn(history?.rows || []);
+    const asOf = formatAsOf(holding?.as_of) || ret?.endDate;
+    const holdings = (holding?.holdings || []).slice(0, 5).map((row) => `<li>${escape(row.symbol || "")} ${escape(row.name || row.issuer_name || "")}${Number.isFinite(Number(row.weight)) ? ` · ${Number(row.weight).toFixed(2)}%` : ""}</li>`).join("");
+    const stats = ret
+      ? `<p>日线样本自 ${escape(ret.startDate || "—")} 至 ${escape(ret.endDate || "—")}，累计点位变化约 ${escape(ret.pct.toFixed(2))}%。最大回撤与回本时间在交互页按同一日线口径展开，本页不另编造分段数字。</p>`
+      : `<p>历史日线统计在页面加载后展示；本页先提供指数说明与参考持仓。</p>`;
+    return `<section><h2>${escape(item.name)}（${escape(item.ticker)}）</h2><p>${escape(item.summary)}</p><p>编制：${escape(item.method)}。风险提示：${escape(item.risk)}</p>${stats}<h3>参考持仓${asOf ? ` · ${escape(asOf)}` : ""}</h3><ul>${holdings || "<li>持仓快照待更新</li>"}</ul><p><a href="${escape(item.list)}">相关产品列表</a> · <a href="${escape(item.sourceUrl)}" rel="noopener noreferrer">指数方法来源</a></p></section>`;
+  }).join("");
+  return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section>${sections}<div class="links"><a href="/indices">回到指数总览</a><a href="/learn/etf">ETF 学习路线</a></div>`;
+}
+
+function learnFallback(page, navHtml, escape) {
+  const course = LEARN_INDEX_PAGES.find(item => item.path === "/learn/etf");
+  const directions = LEARNING_DIRECTIONS.map(item => `<a href="${escape(item.path)}">${escape(item.heading)}</a>`).join("");
+  const lessons = course.stages.map(stage => `<section id="${escape(stage.id)}"><h2>${escape(stage.title)}</h2><p>${escape(stage.description)}</p><p>${escape(stage.explanation)}</p><ul>${stage.checklist.map(item => `<li>${escape(item)}</li>`).join("")}</ul><div class="links">${stage.links.map(link => `<a href="${escape(link.href)}">${escape(link.label)}</a>`).join("")}</div></section>`).join("");
+  return `${navHtml}<nav class="links" aria-label="学习目录">${directions}</nav><section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(course.description)}</p></section>${lessons}${learningCatalogFallback()}`;
+}

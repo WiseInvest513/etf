@@ -5,12 +5,12 @@ import {stockQuoteLabel} from '../src/data/stock-quotes.js';
 
 export function Change({value,className=''}){return <span className={`sp-change ${value>0?'is-up':value<0?'is-down':'is-flat'} ${className}`}>{pct(value)}</span>;}
 export function QuoteStamp({quote}){
- return <small className={`sp-quote-stamp ${quote?.status==='cached'?'':'is-dated'}`} title={quote?.asOf?`${dateTime(quote.asOf)} 北京时间 · 常规时段 · ${quote.currency} · ${quote.source}`:'尚无带时点的有效报价'}>{stockQuoteLabel(quote)}{quote?.asOf?` · ${dateKey(quote.asOf)}`:''}</small>;
+ return <small className={`sp-quote-stamp ${quote?.status==='cached'?'':'is-dated'}`} title={quote?.asOf?`${dateTime(quote.asOf)} 北京时间 · 常规时段 · ${quote.currency} · ${quote.source}`:'尚无带时点的有效报价'}>{stockQuoteLabel(quote)}{quote?.asOf?` · ${dateKey(quote.asOf)} 美东`:''}</small>;
 }
 export function QuoteCoverage(){
  const {quotes,loading,error,sharedCount,archiveCount}=useStockQuotes();
  const dates=Object.values(quotes).map(q=>dateKey(q.asOf)).filter(Boolean).sort();
- return <span className="sp-quote-coverage" role="status">{loading?'正在读取共享行情':error?'共享行情暂不可用':`共享 ${sharedCount} 家`}{archiveCount?` · 历史归档 ${archiveCount} 家`:''}<small>常规时段{dates.length?` · ${dates[0]}${dates[0]!==dates.at(-1)?` 至 ${dates.at(-1)}`:''}`:' · 报价暂缺'}</small></span>;
+ return <span className="sp-quote-coverage" role="status">{loading?'正在读取共享行情':error?'共享行情暂不可用':`共享快照 ${sharedCount} 家`}{archiveCount?` · 历史归档 ${archiveCount} 家`:''}<small>常规时段{dates.length?` · ${dates[0]}${dates[0]!==dates.at(-1)?` 至 ${dates.at(-1)}`:''} 美东`:' · 报价暂缺'}</small></span>;
 }
 export function Quote({symbol,compact=false}){
  const {quotes}=useStockQuotes(),q=quotes[symbol];

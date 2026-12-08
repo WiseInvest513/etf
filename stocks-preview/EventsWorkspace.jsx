@@ -6,16 +6,18 @@ import {EVENT_KINDS,RESEARCH_EVENTS,EVENT_CHECKED_ON} from './research-events.js
 import {eventTime,filterEvents} from './event-helpers.js';
 import {companyName} from './company-directory.js';
 import {useMarketDate} from './useCountdownClock.js';
+import {useResearchEarnings} from './useEarningsCalendar.js';
 const validDate=value=>/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(new Date(value+'T12:00:00Z').getTime())&&new Date(value+'T12:00:00Z').toISOString().slice(0,10)===value;
 export default function EventsWorkspace({route,go,openEvent,macroSnapshot}){
  const today=useMarketDate();
+ const {researchEvents}=useResearchEarnings();
  const [query,setQuery]=useState(''),[range,setRange]=useState('未来30天'),[confirmed,setConfirmed]=useState(false),[zone,setZone]=useState('Asia/Shanghai');
  const [filtersOpen,setFiltersOpen]=useState(false);
  const anchor=validDate(route.date)?route.date:today,kind=EVENT_KINDS[route.kind]?route.kind:'all';
  const week=weekDates(anchor),from=range==='全部已收录'?null:range==='本周'?week[0]:anchor,to=range==='全部已收录'?null:range==='本周'?addDays(week[0],6):addDays(anchor,29);
  const live=macroSnapshot?.data?.releases||[],official=macroSnapshot?.data?.events||[];
  const replace=new Set([...live,...official].map(e=>e.metric+':'+e.date));
- const merged=[...RESEARCH_EVENTS.filter(e=>!e.metric||!replace.has(e.metric+':'+e.date)),...official,...live];
+ const merged=[...RESEARCH_EVENTS.filter(e=>e.kind!=='earnings'&&(!e.metric||!replace.has(e.metric+':'+e.date))),...official,...live,...researchEvents];
  const unique=[...new Map(merged.map(e=>[e.id,e])).values()];
  const events=filterEvents(unique,{from,to,kind,query,confirmed});
  const days=[...new Set(events.map(e=>e.date))];

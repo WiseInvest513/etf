@@ -1,0 +1,2514 @@
+{
+  "id": "futures-intro",
+  "version": "futures-intro-v4",
+  "title": "合约入门",
+  "chapters": [
+    {
+      "id": "chapter-1-contract-basics",
+      "title": "合约基础",
+      "summary": "先分清交易对象、盈亏方向和订单价格，再理解仓位是怎样建立的。",
+      "lessons": [
+        {
+          "id": "lesson-01-spot-vs-perpetual",
+          "order": 1,
+          "title": "现货与永续合约",
+          "summary": "比较账户现货余额与衍生品仓位的区别。",
+          "takeaway": "普通现货交易通常增加账户现货余额；永续合约记录的是围绕价格变化结算的衍生品仓位。",
+          "keyPoints": [
+            "普通现货对应账户现货余额，永续对应衍生品仓位",
+            "永续可做多或做空，并可能使用杠杆",
+            "资金费率和强平风险属于合约的重要边界"
+          ],
+          "isQuickPath": true,
+          "interaction": {
+            "kind": "spot-perpetual-comparison",
+            "instruction": "将“账户现货余额、可使用杠杆、存在资金费率”放入对应交易方式。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-01-spot-vs-perpetual-concept",
+              "kind": "concept",
+              "title": "概念检查：现货与永续合约",
+              "question": "永续合约与普通现货最核心的区别是什么？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "永续合约记录衍生品仓位，普通现货对应资产余额"
+                },
+                {
+                  "id": "b",
+                  "label": "永续合约会在平仓时自动变成现货余额"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "先看持有关系：现货是资产余额，永续是按合约规则计算盈亏的仓位。平仓不会自动获得对应的现货。",
+              "incorrectExplanation": "先看持有关系：现货是资产余额，永续是按合约规则计算盈亏的仓位。平仓不会自动获得对应的现货。"
+            },
+            {
+              "id": "lesson-01-spot-vs-perpetual-scenario",
+              "kind": "scenario",
+              "title": "情境应用：现货与永续合约",
+              "question": "两人都看涨 BTC。甲买普通现货，乙开永续多仓，谁还需要核对资金费率和维持保证金？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "只需要甲核对"
+                },
+                {
+                  "id": "b",
+                  "label": "乙需要额外核对这些永续机制"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "看涨方向相同，持有的产品不同。永续仓位还涉及资金结算、保证金与强平规则。",
+              "incorrectExplanation": "看涨方向相同，持有的产品不同。永续仓位还涉及资金结算、保证金与强平规则。"
+            },
+            {
+              "id": "lesson-01-spot-vs-perpetual-boundary",
+              "kind": "boundary",
+              "title": "能力边界：现货与永续合约",
+              "question": "分清现货和永续之后，能直接知道什么？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "不同产品的持有关系与需要核对的机制"
+                },
+                {
+                  "id": "b",
+                  "label": "接下来 BTC 会上涨还是下跌"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "产品知识帮助你理解持有的对象和规则，并不能预测价格方向。普通现货也仍有价格波动和保管风险。",
+              "incorrectExplanation": "产品知识帮助你理解持有的对象和规则，并不能预测价格方向。普通现货也仍有价格波动和保管风险。"
+            }
+          ],
+          "riskNote": "永续合约可能使用杠杆并产生资金费率，风险结构与现货不同。",
+          "question": "账户里都有 BTC 字样，就代表持有一样的东西吗？",
+          "tryThis": "切换普通现货与永续合约，先找出持有关系的区别。",
+          "whyItMatters": "交易对象不同，后面要核对的费用、保证金与退出方式也不同。"
+        },
+        {
+          "id": "lesson-02-long-short-pnl",
+          "order": 2,
+          "title": "做多、做空与盈亏方向",
+          "summary": "用价格变化方向理解多仓与空仓的机械盈亏。",
+          "takeaway": "多仓通常随价格上涨产生正向盈亏，空仓通常随价格下跌产生正向盈亏。",
+          "keyPoints": [
+            "多仓与价格变化同向，空仓与价格变化反向",
+            "盈亏方向不等于行情预测",
+            "多空都需要事先定义风险和退出条件"
+          ],
+          "isQuickPath": true,
+          "interaction": {
+            "kind": "direction-scenario",
+            "instruction": "切换价格上涨或下跌，观察多仓与空仓的盈亏方向如何改变。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-02-long-short-pnl-concept",
+              "kind": "concept",
+              "title": "概念检查：做多、做空与盈亏方向",
+              "question": "线性合约中，其他条件不变，做空仓位在价格下跌时怎样？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "产生价格盈利"
+                },
+                {
+                  "id": "b",
+                  "label": "产生价格亏损"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "做空的价格盈亏方向与价格变化相反。实际净结果还要另计交易费用与资金费用。",
+              "incorrectExplanation": "做空的价格盈亏方向与价格变化相反。实际净结果还要另计交易费用与资金费用。"
+            },
+            {
+              "id": "lesson-02-long-short-pnl-scenario",
+              "kind": "scenario",
+              "title": "情境应用：做多、做空与盈亏方向",
+              "question": "假设入场名义金额 1,000，价格从 100 跌到 98，未计费用。多仓、空仓的价格盈亏分别是多少？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "多仓 −20，空仓 +20"
+                },
+                {
+                  "id": "b",
+                  "label": "多仓 −2，空仓 +2"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "跌幅是 2%；1,000 × 2% = 20 USDT。多仓亏 20，等数量空仓赚 20；不是把价格差直接当成整笔盈亏。",
+              "incorrectExplanation": "跌幅是 2%；1,000 × 2% = 20 USDT。多仓亏 20，等数量空仓赚 20；不是把价格差直接当成整笔盈亏。"
+            },
+            {
+              "id": "lesson-02-long-short-pnl-boundary",
+              "kind": "boundary",
+              "title": "能力边界：做多、做空与盈亏方向",
+              "question": "看懂多空盈亏方向之后，能否据此决定下一笔应做多还是做空？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "可以，选择示例中盈利的方向即可"
+                },
+                {
+                  "id": "b",
+                  "label": "不能，方向计算不提供未来走势的证据"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "这里算的是给定价格变化后的结果。示例先假设下跌，不代表现实接下来也会下跌。",
+              "incorrectExplanation": "这里算的是给定价格变化后的结果。示例先假设下跌，不代表现实接下来也会下跌。"
+            }
+          ],
+          "riskNote": "方向判断错误时，多仓和空仓都可能亏损；做空并不意味着风险更小。",
+          "question": "价格从 100 跌到 98，多单和空单分别怎样？",
+          "tryThis": "在下跌 2% 的示例里切换多空方向。",
+          "whyItMatters": "先弄清盈亏方向，才能读懂持仓页上的正负号。"
+        },
+        {
+          "id": "lesson-03-notional-margin",
+          "order": 3,
+          "title": "名义价值与保证金",
+          "summary": "分清实际控制的仓位规模与为其提供的保证金。",
+          "takeaway": "名义价值描述仓位规模，保证金是支持仓位的资金，两者不能混为一谈。",
+          "keyPoints": [
+            "名义价值需按具体合约乘数和计价规则换算",
+            "保证金是支持仓位的资金而非风险上限",
+            "杠杆改变资金占用，不消除名义仓位损益"
+          ],
+          "isQuickPath": false,
+          "interaction": {
+            "kind": "notional-margin-breakdown",
+            "instruction": "调整名义仓位和杠杆，观察保证金占用与仓位规模的差异。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-03-notional-margin-concept",
+              "kind": "concept",
+              "title": "概念检查：名义价值与保证金",
+              "question": "入场名义金额 1,000、杠杆 5 倍，忽略费用时初始保证金为多少？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "200 USDT"
+                },
+                {
+                  "id": "b",
+                  "label": "5,000 USDT"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "初始保证金的简化计算为 1,000 ÷ 5 = 200。金额盈亏仍按实际仓位计算。",
+              "incorrectExplanation": "初始保证金的简化计算为 1,000 ÷ 5 = 200。金额盈亏仍按实际仓位计算。"
+            },
+            {
+              "id": "lesson-03-notional-margin-scenario",
+              "kind": "scenario",
+              "title": "情境应用：名义价值与保证金",
+              "question": "仓位金额保持 1,000，把杠杆从 5 倍调到 10 倍。下跌 2% 的价格亏损会怎样？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "从 20 变为 40"
+                },
+                {
+                  "id": "b",
+                  "label": "仍为 20，所需初始保证金从 200 变为 100"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "仓位没有扩大，1,000 × 2% 仍为 20。第二章会再比较“保证金保持不变”时的不同结果。",
+              "incorrectExplanation": "仓位没有扩大，1,000 × 2% 仍为 20。第二章会再比较“保证金保持不变”时的不同结果。"
+            },
+            {
+              "id": "lesson-03-notional-margin-boundary",
+              "kind": "boundary",
+              "title": "能力边界：名义价值与保证金",
+              "question": "初始保证金是 200，就能认定这笔交易任何情况下最多亏 200 吗？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "不能，还要核对保证金模式、追加规则与费用"
+                },
+                {
+                  "id": "b",
+                  "label": "能，初始保证金就是保证的损失上限"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "初始保证金用于建立仓位，不等于所有规则下的最大损失承诺。风险范围取决于实际账户与合约机制。",
+              "incorrectExplanation": "初始保证金用于建立仓位，不等于所有规则下的最大损失承诺。风险范围取决于实际账户与合约机制。"
+            }
+          ],
+          "riskNote": "保证金较少不代表风险较少，盈亏仍按名义仓位规模变化。",
+          "question": "用了 200 USDT，就只承担 200 USDT 的价格敞口吗？",
+          "tryThis": "保持 1,000 USDT 名义金额，把杠杆从 5 倍调到 10 倍。",
+          "whyItMatters": "名义仓位用于算价格盈亏，保证金用于支持仓位，两者不能混用。",
+          "source": {
+            "label": "保证金计算说明",
+            "url": "https://www.bybit.com/en/help-center/article/Initial-Margin-USDT-Contract"
+          }
+        },
+        {
+          "id": "lesson-04-order-types",
+          "order": 4,
+          "title": "市价单、限价单与条件单",
+          "summary": "理解立即成交、价格约束与条件触发的差异。",
+          "takeaway": "条件触发不等于成交；市价、限价与只减仓分别解决不同执行问题。",
+          "keyPoints": [
+            "市价单优先成交但可能产生滑点",
+            "限价单限制价格但可能不成交",
+            "条件触发和只减仓都不保证成交"
+          ],
+          "isQuickPath": false,
+          "interaction": {
+            "kind": "order-type-matcher",
+            "instruction": "根据“优先成交、限制价格或等待触发”的目标匹配市价单、限价单与条件单。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-04-order-types-concept",
+              "kind": "concept",
+              "title": "概念检查：市价单、限价单与条件单",
+              "question": "希望买入价格不超过自己指定的价格，应该先了解哪种订单？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "市价买单"
+                },
+                {
+                  "id": "b",
+                  "label": "限价买单"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "限价买单限制可接受的最高买入价，但可能排队、部分成交或完全不成交。",
+              "incorrectExplanation": "限价买单限制可接受的最高买入价，但可能排队、部分成交或完全不成交。"
+            },
+            {
+              "id": "lesson-04-order-types-scenario",
+              "kind": "scenario",
+              "title": "情境应用：市价单、限价单与条件单",
+              "question": "买入限价 100，当前可成交的最低卖价为 101。此刻这张订单怎样？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "可以按 101 立即买入"
+                },
+                {
+                  "id": "b",
+                  "label": "不能按 101 成交，可能继续等待"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "101 高于你允许的最高买价 100。即使随后价格触及 100，也还需要足够的对手数量和排队条件。",
+              "incorrectExplanation": "101 高于你允许的最高买价 100。即使随后价格触及 100，也还需要足够的对手数量和排队条件。"
+            },
+            {
+              "id": "lesson-04-order-types-boundary",
+              "kind": "boundary",
+              "title": "能力边界：市价单、限价单与条件单",
+              "question": "条件单已经触发，是否等于已经按预期价格成交？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "不等于，还需看提交的订单类型与实际成交记录"
+                },
+                {
+                  "id": "b",
+                  "label": "等于，触发时系统已锁定最终成交价"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "触发与成交是两个步骤。触发后若提交市价单可能有滑点，提交限价单则可能不成交。",
+              "incorrectExplanation": "触发与成交是两个步骤。触发后若提交市价单可能有滑点，提交限价单则可能不成交。"
+            }
+          ],
+          "riskNote": "条件单和只减仓都不是成交保证；流动性、跳空或系统状态仍可能导致滑点或未成交。",
+          "question": "想控制价格、优先成交、到条件再行动，怎么区分？",
+          "tryThis": "选择一种下单意图，比较相应订单以及不能保证的事。",
+          "whyItMatters": "订单名称对应的是执行条件，不是成交承诺。"
+        },
+        {
+          "id": "lesson-05-price-roles",
+          "order": 5,
+          "title": "最新价、指数价与标记价",
+          "summary": "了解交易界面中三类价格承担的不同角色。",
+          "takeaway": "最新价记录最近成交，指数价参考外部现货，标记价常用于未实现盈亏和强平判断。",
+          "keyPoints": [
+            "最新价记录最近成交",
+            "指数价提供外部现货参考",
+            "标记价常用于风险与强平判断且规则因平台而异"
+          ],
+          "isQuickPath": false,
+          "interaction": {
+            "kind": "price-role-matcher",
+            "instruction": "把成交记录、现货参考和风险计算分别匹配到对应价格。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-05-price-roles-concept",
+              "kind": "concept",
+              "title": "概念检查：最新价、指数价与标记价",
+              "question": "想知道最近一笔交易以什么价格成交，应看哪项？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "最新成交价"
+                },
+                {
+                  "id": "b",
+                  "label": "标记价"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "最新价记录最近一笔成交。指数价和标记价各有参考与风险评估用途，并不等于最近成交价格。",
+              "incorrectExplanation": "最新价记录最近一笔成交。指数价和标记价各有参考与风险评估用途，并不等于最近成交价格。"
+            },
+            {
+              "id": "lesson-05-price-roles-scenario",
+              "kind": "scenario",
+              "title": "情境应用：最新价、指数价与标记价",
+              "question": "最新价还没达到止损触发条件，但标记价已触及平台风险边界。应该如何理解？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "两种价格应当始终相同，可能不用理会"
+                },
+                {
+                  "id": "b",
+                  "label": "止损与风险评估口径可能不同，需要分别核对"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "不少平台以标记价评估强平，而止损可能按最新价触发。两种价格的变化可能不同，不能假定止损一定先成交。",
+              "incorrectExplanation": "不少平台以标记价评估强平，而止损可能按最新价触发。两种价格的变化可能不同，不能假定止损一定先成交。"
+            },
+            {
+              "id": "lesson-05-price-roles-boundary",
+              "kind": "boundary",
+              "title": "能力边界：最新价、指数价与标记价",
+              "question": "只知道平台使用标记价，就能算出这笔仓位的精确强平价吗？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "还不能，需要保证金、维持要求、档位与费用等信息"
+                },
+                {
+                  "id": "b",
+                  "label": "可以，把最新价换成标记价就足够"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "价格口径只是输入之一。下一章把剩余权益、保证金模式与维持要求放在一起，练习识别风险边界。",
+              "incorrectExplanation": "价格口径只是输入之一。下一章把剩余权益、保证金模式与维持要求放在一起，练习识别风险边界。"
+            }
+          ],
+          "riskNote": "不同交易所的指数成分、标记价算法和异常处理规则并不相同。",
+          "question": "最新成交价还没到止损，为什么风险状态已经变了？",
+          "tryThis": "分别查看最新价、指数价和标记价的用途。",
+          "whyItMatters": "下一章会把价格口径放进保证金与强平边界一起看。"
+        }
+      ],
+      "challenge": "同样看涨，买现货和开合约到底差在哪里？",
+      "outcomes": [
+        "分清持有什么",
+        "算清一笔盈亏",
+        "读懂订单与价格"
+      ]
+    },
+    {
+      "id": "chapter-2-leverage-risk",
+      "title": "杠杆与风控",
+      "summary": "先看损失怎样被放大，再建立保证金、仓位和退出条件的边界。",
+      "lessons": [
+        {
+          "id": "lesson-06-leverage",
+          "order": 6,
+          "title": "杠杆会放大什么",
+          "summary": "对照固定仓位与固定保证金，观察同一涨跌幅对应的金额盈亏。",
+          "takeaway": "固定仓位时，杠杆改变所需初始保证金；固定保证金时，提高杠杆会扩大仓位和金额盈亏。先说清什么不变，再讨论风险。",
+          "keyPoints": [
+            "杠杆连接名义仓位与保证金",
+            "收益和损失相对保证金都会被放大",
+            "比较杠杆时必须说明保持什么变量不变"
+          ],
+          "isQuickPath": true,
+          "interaction": {
+            "kind": "leverage-simulator",
+            "instruction": "保持名义仓位或保证金之一不变，分别比较不同杠杆下的结果。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-06-leverage-concept",
+              "kind": "concept",
+              "title": "概念检查：杠杆会放大什么",
+              "question": "固定名义金额 1,000 USDT，杠杆从 5 倍变 10 倍，哪项改变？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "初始保证金从 200 变成 100"
+                },
+                {
+                  "id": "b",
+                  "label": "下跌 2% 的价格亏损从 20 变成 40"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "同一名义金额下，初始保证金 = 1,000 ÷ 杠杆；价格亏损仍是 1,000 × 2% = 20。",
+              "incorrectExplanation": "同一名义金额下，初始保证金 = 1,000 ÷ 杠杆；价格亏损仍是 1,000 × 2% = 20。"
+            },
+            {
+              "id": "lesson-06-leverage-scenario",
+              "kind": "scenario",
+              "title": "情境应用：杠杆会放大什么",
+              "question": "固定初始保证金 200 USDT，用 10 倍杠杆做多，价格下跌 2%。未计费用时亏多少？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "20 USDT"
+                },
+                {
+                  "id": "b",
+                  "label": "40 USDT"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "名义金额变为 200 × 10 = 2,000；亏损为 2,000 × 2% = 40 USDT。",
+              "incorrectExplanation": "名义金额变为 200 × 10 = 2,000；亏损为 2,000 × 2% = 40 USDT。"
+            },
+            {
+              "id": "lesson-06-leverage-boundary",
+              "kind": "boundary",
+              "title": "能力边界：杠杆会放大什么",
+              "question": "只看到“10 倍杠杆”，足以确定哪一项？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "一笔交易的金额亏损"
+                },
+                {
+                  "id": "b",
+                  "label": "还不足以确定金额亏损，需要仓位与价格变化"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "倍数不能单独给出金额亏损。先确认数量或名义金额、方向与价格变化，再计费用和强平规则。",
+              "incorrectExplanation": "倍数不能单独给出金额亏损。先确认数量或名义金额、方向与价格变化，再计费用和强平规则。"
+            }
+          ],
+          "riskNote": "高杠杆会让小幅不利波动更快侵蚀保证金，并增加强平风险。",
+          "question": "杠杆从 5 倍变 10 倍，金额亏损一定翻倍吗？",
+          "tryThis": "先固定仓位，再固定保证金，两次都把杠杆调到 10 倍。",
+          "whyItMatters": "只有说清什么保持不变，才知道杠杆到底改变了多少风险。",
+          "source": {
+            "label": "盈亏与杠杆计算说明",
+            "url": "https://www.bybit.com/en/help-center/article/Profit-Loss-calculations-USDT-Contract"
+          }
+        },
+        {
+          "id": "lesson-07-margin-modes",
+          "order": 7,
+          "title": "逐仓与全仓",
+          "summary": "比较单个仓位与账户共享保证金的风险边界。",
+          "takeaway": "逐仓限制单仓可用保证金；全仓共享账户余额，也会扩大仓位之间的风险关联。",
+          "keyPoints": [
+            "逐仓强调单仓保证金边界",
+            "全仓共享余额并扩大仓位关联",
+            "模式选择不会替代仓位和止损管理"
+          ],
+          "isQuickPath": false,
+          "interaction": {
+            "kind": "margin-mode-comparison",
+            "instruction": "模拟一个仓位发生亏损，观察逐仓与全仓下哪些资金会被用于维持仓位。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-07-margin-modes-concept",
+              "kind": "concept",
+              "title": "概念检查：逐仓与全仓",
+              "question": "示例账户有 1,000，仓位分配 200，逐仓且不自动追加保证金时，先看哪一部分？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "分配给这笔仓位的 200"
+                },
+                {
+                  "id": "b",
+                  "label": "账户全部 1,000 都自动支持这笔逐仓仓位"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "逐仓先看分配给该仓位的保证金；自动追加、手动追加及平台规则需另行核对。",
+              "incorrectExplanation": "逐仓先看分配给该仓位的保证金；自动追加、手动追加及平台规则需另行核对。"
+            },
+            {
+              "id": "lesson-07-margin-modes-scenario",
+              "kind": "scenario",
+              "title": "情境应用：逐仓与全仓",
+              "question": "同一仓位浮亏 120，逐仓分配 200；全仓可共享权益起始 1,000。两者价格亏损怎样？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "全仓的价格亏损更少"
+                },
+                {
+                  "id": "b",
+                  "label": "两者仍各亏 120，支持仓位的资金范围不同"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "交易数量与价格变化没有改变，所以价格亏损一样。示例逐仓剩 80，共享池剩 880。",
+              "incorrectExplanation": "交易数量与价格变化没有改变，所以价格亏损一样。示例逐仓剩 80，共享池剩 880。"
+            },
+            {
+              "id": "lesson-07-margin-modes-boundary",
+              "kind": "boundary",
+              "title": "能力边界：逐仓与全仓",
+              "question": "全仓共享池还有余额，能否认定单笔仓位不会触及风险边界？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "不能，还要看其他仓位、抵押折扣和维持要求"
+                },
+                {
+                  "id": "b",
+                  "label": "能，只要总余额大于零即可"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "全仓按账户范围评估风险。其他仓位和维持保证金需求也会变化，余额为正不等于满足维持要求。",
+              "incorrectExplanation": "全仓按账户范围评估风险。其他仓位和维持保证金需求也会变化，余额为正不等于满足维持要求。"
+            }
+          ],
+          "riskNote": "全仓可能让单个仓位影响更多账户资金；逐仓也不保证避免损失。",
+          "question": "仓位分到 200，账户还剩 800，哪些钱在承担波动？",
+          "tryThis": "把浮亏调到 120，比较逐仓与全仓的保证金范围。",
+          "whyItMatters": "可共享的余额更多，不代表这笔仓位的亏损变少了。",
+          "source": {
+            "label": "保证金模式与风险评估",
+            "url": "https://www.bybit.com/en/help-center/article/UTA-Trading-Rules-Liquidation-Process"
+          }
+        },
+        {
+          "id": "lesson-08-liquidation-maintenance-margin",
+          "order": 8,
+          "title": "强平与维持保证金",
+          "summary": "理解为什么强平不是简单的“反向波动百分比”。",
+          "takeaway": "当仓位权益不足以满足维持保证金要求时可能触发强平，真实边界由多项规则共同决定。",
+          "keyPoints": [
+            "强平围绕仓位权益与维持保证金判断",
+            "标记价、档位、费用和模式都会影响边界",
+            "概念估算不能替代交易所实时风险参数"
+          ],
+          "isQuickPath": true,
+          "interaction": {
+            "kind": "liquidation-boundary",
+            "instruction": "逐项开启维持保证金、费用和保证金模式，观察概念性强平边界如何变化。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-08-liquidation-maintenance-margin-concept",
+              "kind": "concept",
+              "title": "概念检查：强平与维持保证金",
+              "question": "判断维持边界，应该比较哪两个量？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "剩余权益与维持要求"
+                },
+                {
+                  "id": "b",
+                  "label": "最初转入金额与开仓时的杠杆数字"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "用当前规则下的权益和维持要求比较；还需确认标记价、风险档位与费用等口径。",
+              "incorrectExplanation": "用当前规则下的权益和维持要求比较；还需确认标记价、风险档位与费用等口径。"
+            },
+            {
+              "id": "lesson-08-liquidation-maintenance-margin-scenario",
+              "kind": "scenario",
+              "title": "情境应用：强平与维持保证金",
+              "question": "示例权益 200、浮亏 140，剩余 60；维持要求从 50 升为 80，会怎样？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "缓冲从 +10 变成 −20，低于示例维持要求"
+                },
+                {
+                  "id": "b",
+                  "label": "仍有 60，所以风险状态不变"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "200 − 140 = 60；60 − 50 = 10，60 − 80 = −20。这个比较展示边界，不给出真实平台强平价。",
+              "incorrectExplanation": "200 − 140 = 60；60 − 50 = 10，60 − 80 = −20。这个比较展示边界，不给出真实平台强平价。"
+            },
+            {
+              "id": "lesson-08-liquidation-maintenance-margin-boundary",
+              "kind": "boundary",
+              "title": "能力边界：强平与维持保证金",
+              "question": "能用这张示例图计算真实平台的精确强平价吗？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "能，按固定比例外推即可"
+                },
+                {
+                  "id": "b",
+                  "label": "不能，示例没有涵盖完整账户与平台规则"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "真实计算涉及合约、仓位档位、标记价、保证金模式、费用及其他仓位。普通止损也不保证先于强平成交。",
+              "incorrectExplanation": "真实计算涉及合约、仓位档位、标记价、保证金模式、费用及其他仓位。普通止损也不保证先于强平成交。"
+            }
+          ],
+          "riskNote": "本课程不提供交易所级精确强平价；请以实际平台规则和风险提示为准。",
+          "question": "还剩 60 USDT，就一定不会触及保证金边界吗？",
+          "tryThis": "保持浮亏 140，把示例维持要求从 50 调到 80。",
+          "whyItMatters": "能否继续维持，取决于剩余权益和要求的比较，不是只看余额是否为正。",
+          "source": {
+            "label": "维持保证金与强平规则",
+            "url": "https://www.bybit.com/en/help-center/article/UTA-Trading-Rules-Liquidation-Process"
+          }
+        },
+        {
+          "id": "lesson-09-funding-fees",
+          "order": 9,
+          "title": "资金费率与交易费用",
+          "summary": "把方向盈亏之外的持仓成本加入账本。",
+          "takeaway": "资金费率在多空之间定期结算，手续费和滑点也会持续改变净结果。",
+          "keyPoints": [
+            "资金费率是多空之间的定期结算机制",
+            "费率方向与数值会随规则和市场变化",
+            "净结果还要扣除开平仓费用和滑点"
+          ],
+          "isQuickPath": false,
+          "interaction": {
+            "kind": "cost-ledger",
+            "instruction": "将开仓费、平仓费、滑点和资金费加入一笔持仓的成本清单。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-09-funding-fees-concept",
+              "kind": "concept",
+              "title": "概念检查：资金费率与交易费用",
+              "question": "正资金费率下，在结算时持有永续多仓，通常是哪一方支付？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "多方支付给空方"
+                },
+                {
+                  "id": "b",
+                  "label": "平台向所有持仓方发利息"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "常见永续机制中，正费率由多方付给空方；负费率反向。要核对该合约的结算时点与当期费率。",
+              "incorrectExplanation": "常见永续机制中，正费率由多方付给空方；负费率反向。要核对该合约的结算时点与当期费率。"
+            },
+            {
+              "id": "lesson-09-funding-fees-scenario",
+              "kind": "scenario",
+              "title": "情境应用：资金费率与交易费用",
+              "question": "结算名义价值每次均为 1,000，资金费率每次均为 +0.01%，多仓经过 3 次结算，资金费用是多少？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "0.1 USDT"
+                },
+                {
+                  "id": "b",
+                  "label": "0.3 USDT"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "每次 1,000 × 0.01% = 0.1；3 次共 0.3 USDT。真实费率和结算价值会变化，不能直接无限外推。",
+              "incorrectExplanation": "每次 1,000 × 0.01% = 0.1；3 次共 0.3 USDT。真实费率和结算价值会变化，不能直接无限外推。"
+            },
+            {
+              "id": "lesson-09-funding-fees-boundary",
+              "kind": "boundary",
+              "title": "能力边界：资金费率与交易费用",
+              "question": "页面显示价格盈亏 +6，能否直接当作最终净收益？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "不能，还要核对开平仓费、资金费与成交偏差"
+                },
+                {
+                  "id": "b",
+                  "label": "能，保证金页面的正数就是最终入账金额"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "价格盈亏和净结果口径不同。还要确认盈亏是否已包含费用，避免漏算或重复扣除。",
+              "incorrectExplanation": "价格盈亏和净结果口径不同。还要确认盈亏是否已包含费用，避免漏算或重复扣除。"
+            }
+          ],
+          "riskNote": "资金费率会变化，长时间持仓的累计成本可能与最初看到的费率不同。",
+          "question": "价格盈亏赚了 6 USDT，最后能留下多少？",
+          "tryThis": "改变资金费率方向和结算次数，逐项核对净结果。",
+          "whyItMatters": "同样的价格变化，持有时长、费率和成交成本会改变净结果。",
+          "source": {
+            "label": "资金费率与结算说明",
+            "url": "https://www.bybit.com/en/help-center/article/Funding-fee-calculation"
+          }
+        },
+        {
+          "id": "lesson-10-risk-budget",
+          "order": 10,
+          "title": "先确定风险预算",
+          "summary": "从可以承受的损失反推仓位，而不是先决定仓位再寻找止损。",
+          "takeaway": "单笔风险预算与入场到止损的距离共同决定可承受的仓位数量。",
+          "keyPoints": [
+            "先定义可承受风险，再计算仓位",
+            "止损距离越大，同预算下数量越小",
+            "预算是计划值，不是实际损失保证"
+          ],
+          "isQuickPath": true,
+          "interaction": {
+            "kind": "risk-budget",
+            "instruction": "调整风险预算和止损距离，观察允许的仓位数量如何变化。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-10-risk-budget-concept",
+              "kind": "concept",
+              "title": "概念检查：先确定风险预算",
+              "question": "线性合约、未计费用时，预算允许数量如何估算？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "风险预算 ÷ 每单位入场到止损的距离"
+                },
+                {
+                  "id": "b",
+                  "label": "风险预算 × 杠杆倍数"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "数量先由风险预算和止损距离决定。保证金需求随后另算，真实合约还要核对乘数与最小交易单位。",
+              "incorrectExplanation": "数量先由风险预算和止损距离决定。保证金需求随后另算，真实合约还要核对乘数与最小交易单位。"
+            },
+            {
+              "id": "lesson-10-risk-budget-scenario",
+              "kind": "scenario",
+              "title": "情境应用：先确定风险预算",
+              "question": "价格风险预算 20，入场 100、止损 95，数量为 4；止损改为 90，保持同预算应怎样？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "数量保持 4"
+                },
+                {
+                  "id": "b",
+                  "label": "数量降为 2"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "距离从 5 变成 10。20 ÷ 10 = 2；若仍持有 4，价格风险会变成 40。",
+              "incorrectExplanation": "距离从 5 变成 10。20 ÷ 10 = 2；若仍持有 4，价格风险会变成 40。"
+            },
+            {
+              "id": "lesson-10-risk-budget-boundary",
+              "kind": "boundary",
+              "title": "能力边界：先确定风险预算",
+              "question": "用预算反推数量后，实际损失一定不超过预算吗？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "不一定，滑点、跳空与费用仍可能使损失超出"
+                },
+                {
+                  "id": "b",
+                  "label": "一定，只要公式算对就有硬性损失上限"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "这是计划中的价格风险，不是成交保证。还需核对实际止损方式、费用、流动性和保证金边界。",
+              "incorrectExplanation": "这是计划中的价格风险，不是成交保证。还需核对实际止损方式、费用、流动性和保证金边界。"
+            }
+          ],
+          "riskNote": "跳空、滑点和流动性不足可能让实际损失超过预设风险预算。",
+          "question": "先想亏多少，如何反推能有多少数量？",
+          "tryThis": "固定 20 USDT 预算，把止损距离从 5 扩大到 10。",
+          "whyItMatters": "止损距离扩大时，要减少数量，才能维持相同的价格风险预算。"
+        },
+        {
+          "id": "lesson-11-take-profit-stop-loss-risk-reward",
+          "order": 11,
+          "title": "止盈、止损与风险回报",
+          "summary": "用入场、失效和目标之间的距离检查计划结构。",
+          "takeaway": "风险回报比只比较价格距离，不代表目标会到达，也不等同于策略胜率。",
+          "keyPoints": [
+            "风险回报比只比较两个价格距离",
+            "更大的比例不代表更高胜率",
+            "费用、滑点和目标可达性需另行检查"
+          ],
+          "isQuickPath": false,
+          "interaction": {
+            "kind": "risk-reward-plan",
+            "instruction": "移动止损与目标位置，观察风险距离、回报距离和比例如何变化。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-11-take-profit-stop-loss-risk-reward-concept",
+              "kind": "concept",
+              "title": "概念检查：止盈、止损与风险回报",
+              "question": "风险回报比 2:1 描述的是什么？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "目标距离与止损距离的比值"
+                },
+                {
+                  "id": "b",
+                  "label": "价格到达目标的概率是止损概率的两倍"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "在数量相同且忽略费用时，它比较潜在收益与预设价格风险，不给出发生概率。",
+              "incorrectExplanation": "在数量相同且忽略费用时，它比较潜在收益与预设价格风险，不给出发生概率。"
+            },
+            {
+              "id": "lesson-11-take-profit-stop-loss-risk-reward-scenario",
+              "kind": "scenario",
+              "title": "情境应用：止盈、止损与风险回报",
+              "question": "多头入场 100、止损 95、目标 110；目标不变，止损改为 90，比例变为多少？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "仍为 2:1"
+                },
+                {
+                  "id": "b",
+                  "label": "变为 1:1"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "潜在收益距离还是 10，预设风险距离从 5 变成 10，所以 10 ÷ 10 = 1。",
+              "incorrectExplanation": "潜在收益距离还是 10，预设风险距离从 5 变成 10，所以 10 ÷ 10 = 1。"
+            },
+            {
+              "id": "lesson-11-take-profit-stop-loss-risk-reward-boundary",
+              "kind": "boundary",
+              "title": "能力边界：止盈、止损与风险回报",
+              "question": "只把目标从 110 改为 120，就能说计划质量提高了吗？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "不能，还需要价格结构、失效依据和成本"
+                },
+                {
+                  "id": "b",
+                  "label": "能，显示的比例越大就越值得执行"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "目标更远会提高账面比例，却未必更有依据。下一章从已收盘 K 线与成交量开始，练习区分价格事实与推测。",
+              "incorrectExplanation": "目标更远会提高账面比例，却未必更有依据。下一章从已收盘 K 线与成交量开始，练习区分价格事实与推测。"
+            }
+          ],
+          "riskNote": "止损和止盈可能因滑点或跳空无法按指定价格成交。",
+          "question": "把目标价拉远，计划就变得更好吗？",
+          "tryThis": "调整目标价和止损价，分开看潜在收益与预设风险。",
+          "whyItMatters": "下一章要学习读价格事实，为目标和失效位置找依据。"
+        }
+      ],
+      "challenge": "同样下跌 2%，为什么一笔亏 20，另一笔亏 40？",
+      "outcomes": [
+        "区分两种杠杆用法",
+        "识别保证金边界",
+        "算清成本与风险预算"
+      ]
+    },
+    {
+      "id": "chapter-3-candlesticks",
+      "title": "读懂 K 线",
+      "summary": "从单根 K 线到多周期结构，先学会准确描述已经发生的价格变化。",
+      "lessons": [
+        {
+          "id": "lesson-12-ohlc-wicks",
+          "order": 12,
+          "title": "开高低收与影线",
+          "summary": "从实体、影线与振幅三个量，准确描述一根 K 线。",
+          "takeaway": "实体是开收之差；影线连接实体与最高、最低价。OHLC 记录结果，不记录高低点发生的先后。",
+          "keyPoints": [
+            "开高低收共同定义一根 K 线",
+            "影线表示周期内触及而非最终停留",
+            "单根形态需要结合前后结构"
+          ],
+          "isQuickPath": false,
+          "interaction": {
+            "kind": "candle-anatomy",
+            "instruction": "拖动收盘价，再分别查看实体、上影线和下影线。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-12-ohlc-wicks-concept",
+              "kind": "concept",
+              "title": "概念检查：开高低收与影线",
+              "question": "开 100、收 106、高 110、低 96，实体和上影线长度是多少？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "实体 6，上影线 4"
+                },
+                {
+                  "id": "b",
+                  "label": "实体 14，上影线 10"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "实体 = |106 − 100| = 6；上影线 = 110 − 106 = 4。高低之差 14 是整根振幅。",
+              "incorrectExplanation": "实体 = |106 − 100| = 6；上影线 = 110 − 106 = 4。高低之差 14 是整根振幅。"
+            },
+            {
+              "id": "lesson-12-ohlc-wicks-scenario",
+              "kind": "scenario",
+              "title": "情境应用：开高低收与影线",
+              "question": "同样开 100、高 110、低 96，收盘改为 98，下影线长度是多少？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "4"
+                },
+                {
+                  "id": "b",
+                  "label": "2"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "实体下缘变成 98；下影线 = 98 − 96 = 2。不能始终拿开盘价当实体下缘。",
+              "incorrectExplanation": "实体下缘变成 98；下影线 = 98 − 96 = 2。不能始终拿开盘价当实体下缘。"
+            },
+            {
+              "id": "lesson-12-ohlc-wicks-boundary",
+              "kind": "boundary",
+              "title": "能力边界：开高低收与影线",
+              "question": "只有一根 K 线的 OHLC，能否知道先到最高还是先到最低？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "不能，需要更细粒度数据"
+                },
+                {
+                  "id": "b",
+                  "label": "能，看实体颜色即可"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "OHLC 记录四个价格，没有记录高低点发生顺序。实体颜色只描述收盘相对开盘。",
+              "incorrectExplanation": "OHLC 记录四个价格，没有记录高低点发生顺序。实体颜色只描述收盘相对开盘。"
+            }
+          ],
+          "riskNote": "单根 K 线只描述一个周期，不能脱离上下文推导确定方向。",
+          "question": "同样开在 100，收在 106 和 98，形状为什么不同？",
+          "tryThis": "拖动收盘价，再分别查看实体、上影线和下影线。",
+          "whyItMatters": "先把图形翻译成价格事实，后面才能讨论结构；长影线本身不预测下一根。"
+        },
+        {
+          "id": "lesson-13-timeframe-closed-candle",
+          "order": 13,
+          "title": "周期与已闭合 K 线",
+          "summary": "跟着同一根 K 线的四次更新，区分盘中形态与收盘结果。",
+          "takeaway": "未收盘的价格和指标仍会变化；已收盘数据才是对应周期确定的 OHLC 记录。",
+          "keyPoints": [
+            "周期决定每根 K 线的时间范围",
+            "形成中数据会继续变化",
+            "确认规则必须预先说明是否采用闭合价"
+          ],
+          "isQuickPath": true,
+          "interaction": {
+            "kind": "closed-candle-timeline",
+            "instruction": "依次查看第 1、2、3 分钟和最终收盘，留意当前价与影线怎样变化。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-13-timeframe-closed-candle-concept",
+              "kind": "concept",
+              "title": "概念检查：周期与已闭合 K 线",
+              "question": "形成中的 K 线，此刻显示的“收盘位置”是什么？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "暂时的当前价格，尚未成为最终收盘"
+                },
+                {
+                  "id": "b",
+                  "label": "已确定的最终成交价格"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "只有对应周期结束后，最终收盘位置才确定；形成期间价格、实体与影线仍可能变化。",
+              "incorrectExplanation": "只有对应周期结束后，最终收盘位置才确定；形成期间价格、实体与影线仍可能变化。"
+            },
+            {
+              "id": "lesson-13-timeframe-closed-candle-scenario",
+              "kind": "scenario",
+              "title": "情境应用：周期与已闭合 K 线",
+              "question": "教学序列第 3 分钟为 97，第 4 分钟收盘为 106，分析已收盘 K 线时使用哪个收盘？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "97"
+                },
+                {
+                  "id": "b",
+                  "label": "106"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "97 是形成中的一个时刻，106 才是这根 4 分钟 K 线最终收盘。两者不能混作同一口径。",
+              "incorrectExplanation": "97 是形成中的一个时刻，106 才是这根 4 分钟 K 线最终收盘。两者不能混作同一口径。"
+            },
+            {
+              "id": "lesson-13-timeframe-closed-candle-boundary",
+              "kind": "boundary",
+              "title": "能力边界：周期与已闭合 K 线",
+              "question": "一根 K 线收盘后，它能证明什么？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "该周期的 OHLC 已确定，不能证明下一根方向"
+                },
+                {
+                  "id": "b",
+                  "label": "其指向的趋势将继续"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "收盘解决了数据是否确定的问题，没有解决未来价格怎样变化的问题。",
+              "incorrectExplanation": "收盘解决了数据是否确定的问题，没有解决未来价格怎样变化的问题。"
+            }
+          ],
+          "riskNote": "等待闭合能统一观察口径，但不能保证之后的价格延续。",
+          "question": "盘中看起来很强的一根 K 线，会不会在收盘前反向？",
+          "tryThis": "依次查看第 1、2、3 分钟和最终收盘，留意当前价与影线怎样变化。",
+          "whyItMatters": "许多误判来自把暂时的形态当成已经确定的信号；先核对周期与是否收盘。"
+        },
+        {
+          "id": "lesson-14-volume",
+          "order": 14,
+          "title": "成交量提供了什么",
+          "summary": "在同样的价格变化下，用同长度窗口比较成交活跃度。",
+          "takeaway": "本期量与历史均量的比值描述活跃度；它不能单独识别买卖意图，也不能保证价格延续。",
+          "keyPoints": [
+            "成交量必须带交易场所、单位和周期",
+            "形成中成交量不能直接与完整周期比较",
+            "量能是背景证据而非方向答案"
+          ],
+          "isQuickPath": false,
+          "interaction": {
+            "kind": "volume-comparison",
+            "instruction": "先固定上涨 2%，改变本期成交量，再切换下跌情景。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-14-volume-concept",
+              "kind": "concept",
+              "title": "概念检查：成交量提供了什么",
+              "question": "比较本期成交量强弱时，哪个基准更合适？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "同平台、同产品、同长度历史窗口"
+                },
+                {
+                  "id": "b",
+                  "label": "任意另一币种的 24 小时总量"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "比较需要对齐单位、产品和窗口。不同口径的绝对数值不能直接说明强弱。",
+              "incorrectExplanation": "比较需要对齐单位、产品和窗口。不同口径的绝对数值不能直接说明强弱。"
+            },
+            {
+              "id": "lesson-14-volume-scenario",
+              "kind": "scenario",
+              "title": "情境应用：成交量提供了什么",
+              "question": "前四期量为 80、100、120、100，本期量为 200；本期是前四期均量的几倍？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "1.25 倍"
+                },
+                {
+                  "id": "b",
+                  "label": "2 倍"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "前四期均量为 100；200 ÷ 100 = 2。本期不纳入这个历史基准。",
+              "incorrectExplanation": "前四期均量为 100；200 ÷ 100 = 2。本期不纳入这个历史基准。"
+            },
+            {
+              "id": "lesson-14-volume-boundary",
+              "kind": "boundary",
+              "title": "能力边界：成交量提供了什么",
+              "question": "价格上涨且成交放大，能直接确认是谁在吸筹吗？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "不能，成交量不直接暴露参与者身份和意图"
+                },
+                {
+                  "id": "b",
+                  "label": "能，放量上涨只可能来自同一类买方"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "每笔成交都有买卖双方。成交量描述活跃度，不能单独识别资金身份或交易意图。",
+              "incorrectExplanation": "每笔成交都有买卖双方。成交量描述活跃度，不能单独识别资金身份或交易意图。"
+            }
+          ],
+          "riskNote": "单一交易所成交量不代表全市场，也不能独立证明突破有效。",
+          "question": "都上涨 2%，成交量 50 和 200，分别说明什么？",
+          "tryThis": "先固定上涨 2%，改变本期成交量，再切换下跌情景。",
+          "whyItMatters": "成交量提供参与强弱的背景；需要和同市场、同周期的基准比较，不能只看绝对数字。"
+        },
+        {
+          "id": "lesson-15-market-structure-multi-timeframe",
+          "order": 15,
+          "title": "市场结构与多周期",
+          "summary": "把同一段成交合并成 1、2、4 小时 K 线，看清信息怎样被压缩。",
+          "takeaway": "合并取首开、最高、最低、末收，成交量求和；周期改变后，指标与结构的观察尺度也随之改变。",
+          "keyPoints": [
+            "结构由一系列高低点关系组成",
+            "短周期变化可以嵌套在长周期之内",
+            "周期冲突需要并列记录而非强行统一"
+          ],
+          "isQuickPath": false,
+          "interaction": {
+            "kind": "multi-timeframe-map",
+            "instruction": "切换合并周期，对照下方的开、高、低、收与量。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-15-market-structure-multi-timeframe-concept",
+              "kind": "concept",
+              "title": "概念检查：市场结构与多周期",
+              "question": "把多根小周期合成一根大周期，应如何取开盘和收盘？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "取开盘平均与收盘平均"
+                },
+                {
+                  "id": "b",
+                  "label": "取第一根开盘与最后一根收盘"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "合并保留首开、末收，并在整个区间取最高和最低，成交量求和。",
+              "incorrectExplanation": "合并保留首开、末收，并在整个区间取最高和最低，成交量求和。"
+            },
+            {
+              "id": "lesson-15-market-structure-multi-timeframe-scenario",
+              "kind": "scenario",
+              "title": "情境应用：市场结构与多周期",
+              "question": "四根教学小时线起点 100、终点 100，期间最高 105、最低 96，合成 4 小时线会怎样？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "开收同为 100，但仍保留高 105、低 96"
+                },
+                {
+                  "id": "b",
+                  "label": "因为开收相同，所以整段没有波动"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "大周期收平只是起点与终点相同，影线仍保留区间高低，不能抹去期间波动。",
+              "incorrectExplanation": "大周期收平只是起点与终点相同，影线仍保留区间高低，不能抹去期间波动。"
+            },
+            {
+              "id": "lesson-15-market-structure-multi-timeframe-boundary",
+              "kind": "boundary",
+              "title": "能力边界：市场结构与多周期",
+              "question": "把 1 小时 EMA 与 4 小时 EMA 的数值直接比较，口径相同吗？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "相同，都是 EMA"
+                },
+                {
+                  "id": "b",
+                  "label": "不同，一个周期包含的时间和输入价格不同"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "相同周期数在不同时间粒度上覆盖不同时间；应先明确输入窗口再比较。",
+              "incorrectExplanation": "相同周期数在不同时间粒度上覆盖不同时间；应先明确输入窗口再比较。"
+            }
+          ],
+          "riskNote": "切换周期会改变观察尺度，但不会消除信号冲突和市场不确定性。",
+          "question": "4 小时收平，为什么期间仍可能出现明显上涨和下跌？",
+          "tryThis": "切换合并周期，对照下方的开、高、低、收与量。",
+          "whyItMatters": "大周期提供更粗的背景，小周期保留过程细节；两种描述可以同时成立。"
+        }
+      ],
+      "challenge": "看见一根长影线，能说明什么、还缺什么？",
+      "outcomes": [
+        "拆解 K 线与形成过程",
+        "对齐成交量口径",
+        "亲手合并观察周期"
+      ]
+    },
+    {
+      "id": "chapter-4-indicators-levels",
+      "title": "指标与关键区域",
+      "summary": "把均线、波动区间与关键区域作为观察工具，而不是确定答案。",
+      "lessons": [
+        {
+          "id": "lesson-16-ema",
+          "order": 16,
+          "title": "EMA：给近期价格更高权重",
+          "summary": "改动一个收盘价，亲手比较短长 EMA 的反应速度。",
+          "takeaway": "EMA 给近期价格更高权重；周期越短响应越快，但更快并不等于更准确。",
+          "keyPoints": [
+            "EMA 对近期收盘价赋予更高权重",
+            "短周期更敏感，长周期更平滑",
+            "价格相对 EMA 是事实而非交易指令"
+          ],
+          "isQuickPath": true,
+          "interaction": {
+            "kind": "ema-layer-toggle",
+            "instruction": "保持新收盘价 110，切换 EMA 3、5、9，再拖动价格。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-16-ema-concept",
+              "kind": "concept",
+              "title": "概念检查：EMA：给近期价格更高权重",
+              "question": "EMA 3 的新价格权重 2 ÷ (3 + 1) 是多少？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "50%"
+                },
+                {
+                  "id": "b",
+                  "label": "33.3%"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "本例采用 α = 2 ÷ (N + 1)，N 为 3 时 α = 0.5。其余权重给予上一期 EMA。",
+              "incorrectExplanation": "本例采用 α = 2 ÷ (N + 1)，N 为 3 时 α = 0.5。其余权重给予上一期 EMA。"
+            },
+            {
+              "id": "lesson-16-ema-scenario",
+              "kind": "scenario",
+              "title": "情境应用：EMA：给近期价格更高权重",
+              "question": "上一期 EMA 为 100，新收盘 110，使用 EMA 3，新值是多少？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "105"
+                },
+                {
+                  "id": "b",
+                  "label": "110"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "0.5 × 110 + 0.5 × 100 = 105。它既包含新价格，也延续上一期平均。",
+              "incorrectExplanation": "0.5 × 110 + 0.5 × 100 = 105。它既包含新价格，也延续上一期平均。"
+            },
+            {
+              "id": "lesson-16-ema-boundary",
+              "kind": "boundary",
+              "title": "能力边界：EMA：给近期价格更高权重",
+              "question": "短 EMA 反应更快，是否代表预测更准确？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "是，反应越快误判越少"
+                },
+                {
+                  "id": "b",
+                  "label": "不是，反应更快也可能更容易受短期波动影响"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "响应速度是计算特性，不等于预测准确率。在来回震荡中，短均线也可能更频繁改变方向。",
+              "incorrectExplanation": "响应速度是计算特性，不等于预测准确率。在来回震荡中，短均线也可能更频繁改变方向。"
+            }
+          ],
+          "riskNote": "价格高于或低于 EMA 只是位置事实，不等于开仓建议。",
+          "question": "同样新增一个 110，为什么 EMA 3 比 EMA 9 动得更快？",
+          "tryThis": "保持新收盘价 110，切换 EMA 3、5、9，再拖动价格。",
+          "whyItMatters": "指标应能解释其计算输入。理解权重，才能区分反应速度与预测能力。",
+          "source": {
+            "label": "EMA 的定义与计算",
+            "url": "https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/ema",
+            "note": "定义参考 · 教学参数与样本口径见示例说明"
+          }
+        },
+        {
+          "id": "lesson-17-ema-ordering-crossovers",
+          "order": 17,
+          "title": "EMA 排列与交叉",
+          "summary": "把相同均线放到趋势与震荡样本，观察排列与反复交叉。",
+          "takeaway": "排列与交叉用于描述均线关系。多个均线仍来自同一组价格，不是多份独立证据。",
+          "keyPoints": [
+            "排列比较同一时点多条 EMA 的顺序",
+            "交叉是滞后且可能反复的事实",
+            "形成中与闭合交叉必须明确区分"
+          ],
+          "isQuickPath": false,
+          "interaction": {
+            "kind": "ema-ordering-sort",
+            "instruction": "在连续抬高和反复震荡之间切换，比较交叉次数。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-17-ema-ordering-crossovers-concept",
+              "kind": "concept",
+              "title": "概念检查：EMA 排列与交叉",
+              "question": "短 EMA 高于长 EMA，首先说明什么？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "两条平滑价格序列的当前相对位置"
+                },
+                {
+                  "id": "b",
+                  "label": "下一段价格必然上涨"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "排列是已知价格输入得到的事实，不是对未来价格的保证。",
+              "incorrectExplanation": "排列是已知价格输入得到的事实，不是对未来价格的保证。"
+            },
+            {
+              "id": "lesson-17-ema-ordering-crossovers-scenario",
+              "kind": "scenario",
+              "title": "情境应用：EMA 排列与交叉",
+              "question": "同一组均线在震荡样本中反复上下交叉，较合理的解释是什么？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "每次交叉都是独立的高胜率机会"
+                },
+                {
+                  "id": "b",
+                  "label": "价格往返使平滑序列反复换位，需要结合结构看"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "均线由价格计算。样本反复往返时，交叉可能频繁出现，不能把次数当作交易机会数量。",
+              "incorrectExplanation": "均线由价格计算。样本反复往返时，交叉可能频繁出现，不能把次数当作交易机会数量。"
+            },
+            {
+              "id": "lesson-17-ema-ordering-crossovers-boundary",
+              "kind": "boundary",
+              "title": "能力边界：EMA 排列与交叉",
+              "question": "“价格高于短 EMA”和“短 EMA 高于长 EMA”能当作完全独立的两份证据吗？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "能，指标名字不同"
+                },
+                {
+                  "id": "b",
+                  "label": "不能，它们主要来自同一组价格"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "相近指标可能重复表达同一价格变化。要区分同源信息和其他维度的支持或冲突。",
+              "incorrectExplanation": "相近指标可能重复表达同一价格变化。要区分同源信息和其他维度的支持或冲突。"
+            }
+          ],
+          "riskNote": "均线交叉不能单独保证趋势延续，也不代表固定胜率。",
+          "question": "短均线上穿长均线，每次都代表新趋势吗？",
+          "tryThis": "在连续抬高和反复震荡之间切换，比较交叉次数。",
+          "whyItMatters": "交叉是历史价格平滑后的结果，市场状态不同，同一个图形可能对应不同的后续风险。",
+          "source": {
+            "label": "EMA 的响应与滞后",
+            "url": "https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/ema",
+            "note": "定义参考 · 教学参数与样本口径见示例说明"
+          }
+        },
+        {
+          "id": "lesson-18-bollinger-bands",
+          "order": 18,
+          "title": "布林带与波动范围",
+          "summary": "保持均价不变，观察波动如何改变通道宽度与价格相对位置。",
+          "takeaway": "布林带宽度随历史波动变化；触及上下轨不提供反转保证，也不代表固定的涨跌概率。",
+          "keyPoints": [
+            "布林带用均线和离散程度描述动态范围",
+            "带宽反映近期波动变化而非方向",
+            "触及或越过轨道本身不是买卖信号"
+          ],
+          "isQuickPath": false,
+          "interaction": {
+            "kind": "bollinger-band-context",
+            "instruction": "把历史波动幅度从 1 调到 4，再移动新一根未收盘价格。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-18-bollinger-bands-concept",
+              "kind": "concept",
+              "title": "概念检查：布林带与波动范围",
+              "question": "布林带的上下轨与哪项变化直接相关？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "历史价格离散程度与所选倍数"
+                },
+                {
+                  "id": "b",
+                  "label": "未来上涨的确定概率"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "本例使用均值 ± 2 倍总体标准差。历史离散程度变大，通道随之变宽。",
+              "incorrectExplanation": "本例使用均值 ± 2 倍总体标准差。历史离散程度变大，通道随之变宽。"
+            },
+            {
+              "id": "lesson-18-bollinger-bands-scenario",
+              "kind": "scenario",
+              "title": "情境应用：布林带与波动范围",
+              "question": "历史均值 100、标准差 4，倍数 2，上下轨分别是多少？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "104 和 96"
+                },
+                {
+                  "id": "b",
+                  "label": "108 和 92"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "上轨 100 + 2 × 4 = 108，下轨 100 − 2 × 4 = 92。同样的 106 因此仍在轨道内。",
+              "incorrectExplanation": "上轨 100 + 2 × 4 = 108，下轨 100 − 2 × 4 = 92。同样的 106 因此仍在轨道内。"
+            },
+            {
+              "id": "lesson-18-bollinger-bands-boundary",
+              "kind": "boundary",
+              "title": "能力边界：布林带与波动范围",
+              "question": "新价格超过上轨，就能认定应该回落吗？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "不能，触轨描述相对位置，不保证反转"
+                },
+                {
+                  "id": "b",
+                  "label": "能，上轨就是不可越过的价格上限"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "历史统计通道不是价格屏障。趋势中价格也可能持续位于一侧，触轨不提供成交或反转指令。",
+              "incorrectExplanation": "历史统计通道不是价格屏障。趋势中价格也可能持续位于一侧，触轨不提供成交或反转指令。"
+            }
+          ],
+          "riskNote": "参数和样本周期会改变带宽，任何轨道都不是保证有效的边界。",
+          "question": "价格同样在 106，为什么一次在轨道外，一次在轨道内？",
+          "tryThis": "把历史波动幅度从 1 调到 4，再移动新一根未收盘价格。",
+          "whyItMatters": "先区分波动大小和价格位置，避免把触轨直接解释为反转指令。",
+          "source": {
+            "label": "布林带定义与计算",
+            "url": "https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/bollinger-bands",
+            "note": "定义参考 · 教学参数与样本口径见示例说明"
+          }
+        },
+        {
+          "id": "lesson-19-support-resistance-zones",
+          "order": 19,
+          "title": "支撑与压力是区域",
+          "summary": "从一条精确价格线扩展到观察区域，同时保留明确的失效边界。",
+          "takeaway": "支撑与压力是观察区域，不是价格屏障；判断被新事实改变时，应复核而不是事后移动边界。",
+          "keyPoints": [
+            "支撑与压力更适合表达为区域",
+            "区域内、盘中穿越和闭合突破是不同状态",
+            "关键区域必须允许失效"
+          ],
+          "isQuickPath": true,
+          "interaction": {
+            "kind": "key-zone-selector",
+            "instruction": "调整区域半宽，再让新的假设收盘价落到区域内外。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-19-support-resistance-zones-concept",
+              "kind": "concept",
+              "title": "概念检查：支撑与压力是区域",
+              "question": "把支撑当成区域，主要是在承认什么？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "观察到的反应价格可能存在一定分散"
+                },
+                {
+                  "id": "b",
+                  "label": "区域会保证价格不会跌破"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "多次低点通常不会完全相同；区域便于描述分散，但不具备保护价格的作用。",
+              "incorrectExplanation": "多次低点通常不会完全相同；区域便于描述分散，但不具备保护价格的作用。"
+            },
+            {
+              "id": "lesson-19-support-resistance-zones-scenario",
+              "kind": "scenario",
+              "title": "情境应用：支撑与压力是区域",
+              "question": "区域中心 100、半宽 1，新收盘 98，按预先设定的区域它在哪里？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "区域内"
+                },
+                {
+                  "id": "b",
+                  "label": "99–101 区域下方"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "下沿是 99，98 已在区域下方。应承认新的位置事实，而非临时扩大区域。",
+              "incorrectExplanation": "下沿是 99，98 已在区域下方。应承认新的位置事实，而非临时扩大区域。"
+            },
+            {
+              "id": "lesson-19-support-resistance-zones-boundary",
+              "kind": "boundary",
+              "title": "能力边界：支撑与压力是区域",
+              "question": "扩大区域后止损距离变大，原数量可以直接不变吗？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "可以，画图变化不影响金额风险"
+                },
+                {
+                  "id": "b",
+                  "label": "需要重新核对预算，距离扩大时相同数量的价格风险增加"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "线性示例中价格风险 = 数量 × 止损距离。区域与失效位置调整后，数量预算也要复核。",
+              "incorrectExplanation": "线性示例中价格风险 = 数量 × 止损距离。区域与失效位置调整后，数量预算也要复核。"
+            }
+          ],
+          "riskNote": "支撑和压力可能失效，区域越宽也不代表可靠性越高。",
+          "question": "低点在 99.2、100.4、99.8、100.9，应该只盯住 100 吗？",
+          "tryThis": "调整区域半宽，再让新的假设收盘价落到区域内外。",
+          "whyItMatters": "区域能容纳价格误差，但不能无限扩大；否则会把风险和失效条件一起模糊掉。",
+          "source": {
+            "label": "支撑与压力的定义",
+            "url": "https://www.fidelity.com/learning-center/trading-investing/technical-analysis/support-and-resistance",
+            "note": "定义参考 · 教学参数与样本口径见示例说明"
+          }
+        },
+        {
+          "id": "lesson-20-fibonacci-retracement",
+          "order": 20,
+          "title": "斐波那契回撤的锚点",
+          "summary": "从所选波段的两个端点，计算并比较回撤参考位。",
+          "takeaway": "回撤位是选定波段的比例位置，不是反弹概率。50% 是常用附加位，并非斐波那契比率。",
+          "keyPoints": [
+            "先确定波段与两个锚点，再计算比例",
+            "回撤位置是潜在区域而非确定边界",
+            "更换周期或锚点会改变全部结果"
+          ],
+          "isQuickPath": false,
+          "interaction": {
+            "kind": "fibonacci-anchor",
+            "instruction": "切换上涨段与下跌段，再移动高点锚定，观察 38.2%、50%、61.8% 的变化。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-20-fibonacci-retracement-concept",
+              "kind": "concept",
+              "title": "概念检查：斐波那契回撤的锚点",
+              "question": "上涨段 100 → 120 的 38.2% 回撤，从哪里向下量？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "从高点 120，扣除整段涨幅的 38.2%"
+                },
+                {
+                  "id": "b",
+                  "label": "从低点 100，直接减去 38.2"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "这里的上涨回撤位置 = 120 − (120 − 100) × 38.2%。百分比作用于波段差值。",
+              "incorrectExplanation": "这里的上涨回撤位置 = 120 − (120 − 100) × 38.2%。百分比作用于波段差值。"
+            },
+            {
+              "id": "lesson-20-fibonacci-retracement-scenario",
+              "kind": "scenario",
+              "title": "情境应用：斐波那契回撤的锚点",
+              "question": "上涨段 100 → 120 的 50% 位置是多少？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "110"
+                },
+                {
+                  "id": "b",
+                  "label": "60"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "120 − 20 × 50% = 110。50% 是常用附加参考位，并非斐波那契比率本身。",
+              "incorrectExplanation": "120 − 20 × 50% = 110。50% 是常用附加参考位，并非斐波那契比率本身。"
+            },
+            {
+              "id": "lesson-20-fibonacci-retracement-boundary",
+              "kind": "boundary",
+              "title": "能力边界：斐波那契回撤的锚点",
+              "question": "价格来到 61.8% 位置，可以推导出 61.8% 的反弹概率吗？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "可以，数字就是统计胜率"
+                },
+                {
+                  "id": "b",
+                  "label": "不可以，它只是所选波段的比例位置"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "比例位置不是概率。更换端点会改变参考位，也没有因此产生未来方向的统计保证。",
+              "incorrectExplanation": "比例位置不是概率。更换端点会改变参考位，也没有因此产生未来方向的统计保证。"
+            }
+          ],
+          "riskNote": "比例位置不是自然形成的订单保证，也不能单独用作入场或止损。",
+          "question": "同一张图，别人画出的回撤线为何与你不同？",
+          "tryThis": "切换上涨段与下跌段，再移动高点锚定，观察 38.2%、50%、61.8% 的变化。",
+          "whyItMatters": "端点和周期决定结果；明确选取依据，才能避免为了结果反向挑选锚点。",
+          "source": {
+            "label": "回撤比例与锚点",
+            "url": "https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/fibonacci-retracement",
+            "note": "定义参考 · 教学参数与样本口径见示例说明"
+          }
+        },
+        {
+          "id": "lesson-21-volume-profile-oi-liquidations",
+          "order": 21,
+          "title": "成交密集、OI 与爆仓语境",
+          "summary": "在相同涨幅下，比较 OI、成交活跃度、清算与成交分布的不同含义。",
+          "takeaway": "先对齐平台、时间窗与单位。OI 不代表净多头，清算不是未来仓位地图，成交分布不是挂单簿。",
+          "keyPoints": [
+            "成交密集、OI 和爆仓回答不同问题",
+            "K 线分桶成交密集属于估算",
+            "不同场所与口径不能静默合并"
+          ],
+          "isQuickPath": false,
+          "interaction": {
+            "kind": "market-context-layers",
+            "instruction": "切换三组情景，再分别查看 OI、清算记录与成交分布。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-21-volume-profile-oi-liquidations-concept",
+              "kind": "concept",
+              "title": "概念检查：成交密集、OI 与爆仓语境",
+              "question": "成交量与 OI 的核心区别是什么？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "前者统计窗口内成交，后者统计尚未平仓的合约"
+                },
+                {
+                  "id": "b",
+                  "label": "两者都只计算新增多头"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "同一份合约可以多次成交而不都增加 OI。OI 描述存续规模，不代表净多头数量。",
+              "incorrectExplanation": "同一份合约可以多次成交而不都增加 OI。OI 描述存续规模，不代表净多头数量。"
+            },
+            {
+              "id": "lesson-21-volume-profile-oi-liquidations-scenario",
+              "kind": "scenario",
+              "title": "情境应用：成交密集、OI 与爆仓语境",
+              "question": "价格涨 3%，但以合约张数计的 OI 减少 5%，能说未平仓规模扩大了吗？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "不能，张数口径下存续规模是在减少"
+                },
+                {
+                  "id": "b",
+                  "label": "能，只要价格上涨，OI 就一定增加"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "这里明确使用合约张数，排除了单纯价格上涨抬升名义金额的影响。具体开平仓动机仍不能仅靠这两个数字确定。",
+              "incorrectExplanation": "这里明确使用合约张数，排除了单纯价格上涨抬升名义金额的影响。具体开平仓动机仍不能仅靠这两个数字确定。"
+            },
+            {
+              "id": "lesson-21-volume-profile-oi-liquidations-boundary",
+              "kind": "boundary",
+              "title": "能力边界：成交密集、OI 与爆仓语境",
+              "question": "某价格区间过去成交较多，是否说明那里现在一定还有大笔买单？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "是，已成交量等于剩余挂单"
+                },
+                {
+                  "id": "b",
+                  "label": "不是，成交分布记录过去成交，挂单簿是另一种数据"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "已成交、尚未平仓、当前挂单和清算记录描述不同对象，不能相互替代。",
+              "incorrectExplanation": "已成交、尚未平仓、当前挂单和清算记录描述不同对象，不能相互替代。"
+            }
+          ],
+          "riskNote": "聚合爆仓与估算成交密集数据可能不完整，不能包装成精确全市场事实。",
+          "question": "价格都涨了 3%，OI 增加和减少能讲成同一个故事吗？",
+          "tryThis": "切换三组情景，再分别查看 OI、清算记录与成交分布。",
+          "whyItMatters": "区分已成交、未平仓和被强制平仓，才能避免把不同指标拼成未经证实的资金故事。",
+          "source": {
+            "label": "成交量与未平仓量",
+            "url": "https://www.cmegroup.com/education/courses/introduction-to-futures/open-interest",
+            "note": "定义参考 · 教学参数与样本口径见示例说明"
+          }
+        }
+      ],
+      "challenge": "指标给出不同信号时，应该先核对什么？",
+      "outcomes": [
+        "看懂指标怎样算",
+        "检验区域与锚点",
+        "区分价格、OI 与清算"
+      ]
+    },
+    {
+      "id": "chapter-5-planning-replay",
+      "title": "交易计划与回放",
+      "summary": "用同一段 BTC 历史行情，先判断、核对证据、锁定条件，再逐日揭晓与复盘。",
+      "lessons": [
+        {
+          "id": "lesson-22-trend-range-breakout",
+          "order": 22,
+          "title": "趋势、震荡与突破",
+          "summary": "停在 BTC 2024 年 8 月 23 日收盘，只用当时的信息写下第一判断。",
+          "takeaway": "趋势、震荡与突破是对样本结构的描述；尤其刚越界时，需要继续观察而非把延续当事实。",
+          "keyPoints": [
+            "趋势由连续结构关系描述",
+            "震荡需要明确上下范围",
+            "突破必须绑定周期、边界和确认规则"
+          ],
+          "isQuickPath": false,
+          "interaction": {
+            "kind": "regime-classifier",
+            "instruction": "依次观察三幅图，先作判断，再查看对应事实。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-22-trend-range-breakout-concept",
+              "kind": "concept",
+              "title": "概念检查：趋势、震荡与突破",
+              "question": "一段样本高点和低点都逐步抬高，哪种表述更准确？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "当前样本呈抬高结构"
+                },
+                {
+                  "id": "b",
+                  "label": "价格以后一定持续上涨"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "先用可验证的高低点描述已有结构，不把样本描述扩展为未来承诺。",
+              "incorrectExplanation": "先用可验证的高低点描述已有结构，不把样本描述扩展为未来承诺。"
+            },
+            {
+              "id": "lesson-22-trend-range-breakout-scenario",
+              "kind": "scenario",
+              "title": "情境应用：趋势、震荡与突破",
+              "question": "先前价格在 100–104 往返，最新收盘为 106，当前最直接的事实是什么？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "已知收盘越过先前上沿，后续维持情况待观察"
+                },
+                {
+                  "id": "b",
+                  "label": "已经确定形成长期单边趋势"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "收盘越界可以确认位置改变，但尚未获得足够后续数据去证明长期延续。",
+              "incorrectExplanation": "收盘越界可以确认位置改变，但尚未获得足够后续数据去证明长期延续。"
+            },
+            {
+              "id": "lesson-22-trend-range-breakout-boundary",
+              "kind": "boundary",
+              "title": "能力边界：趋势、震荡与突破",
+              "question": "可以用固定的六个价格点分类，替代真实市场的所有判断吗？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "可以，图形名称已经包含全部信息"
+                },
+                {
+                  "id": "b",
+                  "label": "不可以，还要核对周期、成交、背景和样本限制"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "本练习只训练准确描述结构。市场状态并不总能被少量点位和单一标签完整概括。",
+              "incorrectExplanation": "本练习只训练准确描述结构。市场状态并不总能被少量点位和单一标签完整概括。"
+            }
+          ],
+          "riskNote": "突破可能失败或迅速回到原区域，结构标签不会消除执行风险。",
+          "question": "这段上涨是趋势、区间反弹，还是刚越过上沿？",
+          "tryThis": "依次观察三幅图，先作判断，再查看对应事实。",
+          "whyItMatters": "把结构说准确，比给行情贴一个听起来确定的方向标签更有价值。"
+        },
+        {
+          "id": "lesson-23-confluence-conflict",
+          "order": 23,
+          "title": "证据共振与冲突",
+          "summary": "承接你的判断，把 EMA、布林带、量能与关键位置放进同一块证据板。",
+          "takeaway": "事实数量不是胜率；同源指标可能重复，冲突不能删除，缺失数据不能猜。",
+          "keyPoints": [
+            "共振与冲突都必须如实保留",
+            "缺失数据不能用猜测补齐",
+            "条件数量不能直接换算为概率或胜率"
+          ],
+          "isQuickPath": false,
+          "interaction": {
+            "kind": "evidence-board",
+            "instruction": "勾选不同观察，看看有效维度和冲突信息如何改变。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-23-confluence-conflict-concept",
+              "kind": "concept",
+              "title": "概念检查：证据共振与冲突",
+              "question": "两个条件都来自收盘价计算，应如何对待？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "视为可能相关的同源信息"
+                },
+                {
+                  "id": "b",
+                  "label": "直接当作两份完全独立的支持"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "均线关系和价格相对均线可能重复描述同一变化。增加同类指标不等于增加独立证据。",
+              "incorrectExplanation": "均线关系和价格相对均线可能重复描述同一变化。增加同类指标不等于增加独立证据。"
+            },
+            {
+              "id": "lesson-23-confluence-conflict-scenario",
+              "kind": "scenario",
+              "title": "情境应用：证据共振与冲突",
+              "question": "价格条件偏强，但成交量低于历史均量、OI 缺失，怎样记录更合适？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "删掉量能与缺失项，保持结论简洁"
+                },
+                {
+                  "id": "b",
+                  "label": "保留价格偏强、量能未配合与 OI 待核对"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "判断应同时容纳支持、冲突和未知项。缺失项不能被默认补成对自己有利的证据。",
+              "incorrectExplanation": "判断应同时容纳支持、冲突和未知项。缺失项不能被默认补成对自己有利的证据。"
+            },
+            {
+              "id": "lesson-23-confluence-conflict-boundary",
+              "kind": "boundary",
+              "title": "能力边界：证据共振与冲突",
+              "question": "三项观察都支持某个方向，能换算成 75% 胜率吗？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "不能，没有相应样本和统计方法"
+                },
+                {
+                  "id": "b",
+                  "label": "可以，条件越多按比例加分即可"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "条件数量没有自动对应概率。即使另有历史统计，也需要交代样本、成本与样本外限制。",
+              "incorrectExplanation": "条件数量没有自动对应概率。即使另有历史统计，也需要交代样本、成本与样本外限制。"
+            }
+          ],
+          "riskNote": "技术条件共振仍可能同时失效，不能被描述为确定信号。",
+          "question": "两个均线条件都偏强，真的等于两份独立支持吗？",
+          "tryThis": "勾选不同观察，看看有效维度和冲突信息如何改变。",
+          "whyItMatters": "保留不利信息与未知项，才能写出可以被新数据修正的判断。"
+        },
+        {
+          "id": "lesson-24-trigger-confirmation-invalidation",
+          "order": 24,
+          "title": "触发、确认与失效",
+          "summary": "在后续走势揭晓前，锁定可核对的收盘条件和失效边界。",
+          "takeaway": "触发是开始关注，确认是预设条件成立，失效是原假设不再适用；三者都不等于成交保证。",
+          "keyPoints": [
+            "触发表示开始观察而非立即执行",
+            "确认使用预先定义的可核验事实",
+            "失效出现后应停止沿用原假设"
+          ],
+          "isQuickPath": false,
+          "interaction": {
+            "kind": "plan-builder",
+            "instruction": "选择一种确认规则，依次查看触及、收回、收盘越界与失效。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-24-trigger-confirmation-invalidation-concept",
+              "kind": "concept",
+              "title": "概念检查：触发、确认与失效",
+              "question": "触发、确认、失效分别解决什么？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "开始关注、预设条件成立、原假设不再适用"
+                },
+                {
+                  "id": "b",
+                  "label": "开仓、加仓、保证盈利"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "它们是观察规则的三个阶段，不等同于成交动作，更不保证交易结果。",
+              "incorrectExplanation": "它们是观察规则的三个阶段，不等同于成交动作，更不保证交易结果。"
+            },
+            {
+              "id": "lesson-24-trigger-confirmation-invalidation-scenario",
+              "kind": "scenario",
+              "title": "情境应用：触发、确认与失效",
+              "question": "预先要求收盘高于 104，盘中到 105，最终收在 103，本根确认了吗？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "没有，收盘条件未满足"
+                },
+                {
+                  "id": "b",
+                  "label": "确认了，盘中到过就算"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "规则写的是收盘高于 104；不能事后把它改成盘中触及。两种规则的含义和敏感度不同。",
+              "incorrectExplanation": "规则写的是收盘高于 104；不能事后把它改成盘中触及。两种规则的含义和敏感度不同。"
+            },
+            {
+              "id": "lesson-24-trigger-confirmation-invalidation-boundary",
+              "kind": "boundary",
+              "title": "能力边界：触发、确认与失效",
+              "question": "失效条件已经出现，能临时移动边界来维持原判断吗？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "可以，只要之后价格有机会回来"
+                },
+                {
+                  "id": "b",
+                  "label": "应先承认原假设失效；新判断需要重新建立依据"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "规则可以在新的计划中调整，但不能用事后改口径来声称原计划始终有效。",
+              "incorrectExplanation": "规则可以在新的计划中调整，但不能用事后改口径来声称原计划始终有效。"
+            }
+          ],
+          "riskNote": "失效条件不是保证成交的止损价，跳空和流动性仍可能扩大损失。",
+          "question": "盘中越过 104，收盘却回到 103，你的条件真的成立了吗？",
+          "tryThis": "选择一种确认规则，依次查看触及、收回、收盘越界与失效。",
+          "whyItMatters": "提前写规则，才能在结果出现后核对自己是否改变了口径。"
+        },
+        {
+          "id": "lesson-25-simulated-plan",
+          "order": 25,
+          "title": "BTC 真实案例：计划与逐日回放",
+          "summary": "逐日揭开真实 K 线，中途留下新的判断，对照最初锁定的条件。",
+          "takeaway": "先有计划再看结果。OHLC 无法确定同根高低点先后；单次盈亏不能证明策略表现。",
+          "keyPoints": [
+            "计划要分开记录事实、假设和未知项",
+            "确认、失效与风险预算必须在行动前明确",
+            "模拟结果不能证明未来策略表现"
+          ],
+          "isQuickPath": false,
+          "interaction": {
+            "kind": "historical-replay",
+            "instruction": "设定预算与退出位置，锁定计划后逐根揭示，再换一组情景比较。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-25-simulated-plan-concept",
+              "kind": "concept",
+              "title": "概念检查：组装一份模拟计划",
+              "question": "固定入场 100、止损 95、价格风险预算 20，教学数量是多少？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "4 单位"
+                },
+                {
+                  "id": "b",
+                  "label": "20 单位"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "每单位止损距离 5，数量 = 20 ÷ 5 = 4。费用、乘数和实际成交需要另行核对。",
+              "incorrectExplanation": "每单位止损距离 5，数量 = 20 ÷ 5 = 4。费用、乘数和实际成交需要另行核对。"
+            },
+            {
+              "id": "lesson-25-simulated-plan-scenario",
+              "kind": "scenario",
+              "title": "情境应用：组装一份模拟计划",
+              "question": "多头止损 95、目标 110，同一根开 101、高 111、低 94、收 103，只有 OHLC 时能判断哪边先触发吗？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "能，阳线就代表先止盈"
+                },
+                {
+                  "id": "b",
+                  "label": "不能，需要更细的时间顺序数据"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "同根既碰止损也碰目标，OHLC 不包含先后顺序。回放应保留不确定，不能默认有利结果。",
+              "incorrectExplanation": "同根既碰止损也碰目标，OHLC 不包含先后顺序。回放应保留不确定，不能默认有利结果。"
+            },
+            {
+              "id": "lesson-25-simulated-plan-boundary",
+              "kind": "boundary",
+              "title": "能力边界：组装一份模拟计划",
+              "question": "一组教学情景盈利，能说明这个计划以后有效吗？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "不能，还受样本、成本、执行与未来状态限制"
+                },
+                {
+                  "id": "b",
+                  "label": "能，只要回放结果盈利即可"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "单次人工路径不构成历史回测或策略验证；未退出的浮动结果也不能当作已实现收益。",
+              "incorrectExplanation": "单次人工路径不构成历史回测或策略验证；未退出的浮动结果也不能当作已实现收益。"
+            }
+          ],
+          "riskNote": "历史回放不代表未来表现，也不能用精选片段证明策略有效。",
+          "question": "不知道后面的价格时，你的计划能否经得住复核？",
+          "tryThis": "设定预算与退出位置，锁定计划后逐根揭示，再换一组情景比较。",
+          "whyItMatters": "把计划和结果分开；尤其要识别跳空、同根触及先后不明，以及尚未退出的情况。"
+        },
+        {
+          "id": "lesson-26-graduation-review",
+          "order": 26,
+          "title": "毕业检查：先守住风险边界",
+          "summary": "把原始判断、两次修正与实际走势放在一起，解释条件为什么成立或失效。",
+          "takeaway": "完整检查帮助发现缺口，不授予交易资质，不保证盈利，也不能替代真实合约规则与成交核对。",
+          "keyPoints": [
+            "课程完成只代表基础知识复核",
+            "无法解释风险时应回到对应章节",
+            "任何教育工具都不能保证真实交易结果"
+          ],
+          "isQuickPath": false,
+          "interaction": {
+            "kind": "graduation-review",
+            "instruction": "分别复核计划 A、B，勾选你发现的问题后核对解释。"
+          },
+          "quizzes": [
+            {
+              "id": "lesson-26-graduation-review-concept",
+              "kind": "concept",
+              "title": "概念检查：毕业检查：先守住风险边界",
+              "question": "复核一份计划时，哪项应首先能对得上？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "风险预算、数量与失效距离的算术关系"
+                },
+                {
+                  "id": "b",
+                  "label": "标题是否用了足够多的专业词汇"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "描述完整不代表算术成立。先检查数量 × 每单位风险距离，再核对费用和执行边界。",
+              "incorrectExplanation": "描述完整不代表算术成立。先检查数量 × 每单位风险距离，再核对费用和执行边界。"
+            },
+            {
+              "id": "lesson-26-graduation-review-scenario",
+              "kind": "scenario",
+              "title": "情境应用：毕业检查：先守住风险边界",
+              "question": "入场 100、止损 90、数量 4，却声称价格风险预算为 20，问题在哪里？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "价格风险其实为 40，超过所写预算"
+                },
+                {
+                  "id": "b",
+                  "label": "没有问题，杠杆可以自动把亏损减半"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "a",
+              "correctExplanation": "4 × (100 − 90) = 40。杠杆不能把同数量、同价格变化下的金额亏损自动减半。",
+              "incorrectExplanation": "4 × (100 − 90) = 40。杠杆不能把同数量、同价格变化下的金额亏损自动减半。"
+            },
+            {
+              "id": "lesson-26-graduation-review-boundary",
+              "kind": "boundary",
+              "title": "能力边界：毕业检查：先守住风险边界",
+              "question": "完成课程后的合理收获是什么？",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "具备盈利保证，可以省略平台规则核对"
+                },
+                {
+                  "id": "b",
+                  "label": "能解释基础机制并识别计划缺口，仍需核对真实规则"
+                },
+                {
+                  "id": "unsure",
+                  "label": "我暂时不确定"
+                }
+              ],
+              "correctOptionId": "b",
+              "correctExplanation": "课程训练的是理解和复核能力，不代表获得交易资格、稳定盈利能力或执行授权。",
+              "incorrectExplanation": "课程训练的是理解和复核能力，不代表获得交易资格、稳定盈利能力或执行授权。"
+            }
+          ],
+          "riskNote": "如无法清楚说明仓位风险、强平和失效条件，不应使用合约进行真实交易。",
+          "question": "读完课程后，能不能指出一份“看起来完整”的计划哪里不成立？",
+          "tryThis": "分别复核计划 A、B，勾选你发现的问题后核对解释。",
+          "whyItMatters": "学习成果是一份可复核的检查顺序：事实、条件、数量、费用、失效与未知项。"
+        }
+      ],
+      "challenge": "行情没有按预期走，什么条件下要推翻计划？",
+      "outcomes": [
+        "保留冲突与未知项",
+        "先定条件再回放",
+        "复核数量与执行边界"
+      ]
+    }
+  ]
+}

@@ -15,7 +15,7 @@ function Portrait({ identity, name }) {
 export default function ChannelIdentity({ channel }) {
   const identities = IDENTITIES[channel];
   if (identities) return <span className={`cn-channel-mark cn-channel-portraits${identities.length > 1 ? ' cn-channel-pair' : ''}`}>{identities.map(([identity, name]) => <Portrait key={identity} identity={identity} name={name} />)}</span>;
-  if (channel === 'main') return <span className="cn-channel-mark cn-channel-brand"><img src="/wiseticks/brand/wiseticks-icon.svg" alt="" width="28" height="28" /></span>;
+  if (channel === 'main') return <span className="cn-channel-mark cn-channel-brand"><img src="/wiseticks/brand/wiseticks-icon.svg?v=orbit-c1" alt="" width="28" height="28" /></span>;
   const paths = {
     earn: 'M7 17 17 7M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6M16 13a3 3 0 1 0 0 6 3 3 0 0 0 0-6',
     pricechange: 'M2 13h5l3-8 4 14 3-6h5',

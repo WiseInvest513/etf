@@ -955,6 +955,41 @@ class EtfCacheContractTests(unittest.TestCase):
         self.assertEqual(rows[0]["premium_status"], "misaligned")
         self.assertNotEqual(rows[0]["data_status"], "fresh")
 
+    def test_daily_board_marks_expected_lag_as_fresh_premium(self):
+        rows, source = api._daily_board_etf_rows(
+            "2026-08-20",
+            cached=[{
+                "code": "513100",
+                "premium": 6.25,
+                "premium_status": "fresh",
+                "premium_alignment": "expected_lag",
+                "premium_quote_as_of": "2026-08-20T15:05:00+08:00",
+                "premium_nav_as_of": "2026-08-19",
+            }],
+            snapshot_source="cache",
+        )
+        self.assertEqual(source, "cache")
+        self.assertEqual(rows[0]["premium"], 6.25)
+        self.assertEqual(rows[0]["premium_status"], "fresh")
+        self.assertEqual(rows[0]["premium_alignment"], "expected_lag")
+        self.assertEqual(rows[0]["premium_snapshot_status"], "fresh")
+
+    def test_daily_board_infers_expected_lag_when_alignment_missing(self):
+        rows, source = api._daily_board_etf_rows(
+            "2026-08-20",
+            cached=[{
+                "code": "513100",
+                "premium": 6.25,
+                "premium_status": "fresh",
+                "premium_quote_as_of": "2026-08-20T15:05:00+08:00",
+                "premium_nav_as_of": "2026-08-19",
+            }],
+            snapshot_source="cache",
+        )
+        self.assertEqual(source, "cache")
+        self.assertEqual(rows[0]["premium_alignment"], "expected_lag")
+        self.assertEqual(rows[0]["premium_snapshot_status"], "fresh")
+
     def test_daily_board_keeps_misaligned_premium_status(self):
         rows, source = api._daily_board_etf_rows(
             "2026-08-20",
@@ -1233,6 +1268,62 @@ class LiveDataCacheContractTests(unittest.TestCase):
 
 
 class MarketSentimentContractTests(unittest.TestCase):
+    def test_vix_uses_last_trading_day_until_delayed_regular_quote_is_expected(self):
+        friday = {"value": 14.84, "as_of": "2026-09-04", "status": "fresh"}
+        monday_holiday = datetime(2026, 9, 7, 12, tzinfo=api.NEW_YORK)
+        tuesday_pre_open = datetime(2026, 9, 8, 9, 44, tzinfo=api.NEW_YORK)
+        tuesday_open = datetime(2026, 9, 8, 9, 45, tzinfo=api.NEW_YORK)
+        self.assertEqual(api._vix_quote_status(friday, now=monday_holiday), "fresh")
+        self.assertEqual(api._vix_quote_status(friday, now=tuesday_pre_open), "fresh")
+        self.assertEqual(api._vix_quote_status(friday, now=tuesday_open), "stale")
+        self.assertEqual(api._vix_quote_status(friday, now=tuesday_pre_open, retained=True), "stale")
+        self.assertEqual(api._vix_quote_status({"as_of": "2026-09-09"}, now=tuesday_open), "partial")
+
+    def test_cached_or_retained_vix_cannot_leak_a_fresh_flag(self):
+        old = {"value": 27.99, "as_of": "2026-11-19", "status": "fresh", "source": "CBOE delayed quotes"}
+        snapshot = {"vix": old, "data_status": "fresh", "fresh_fields": 6}
+        now = datetime(2026, 12, 8, 13, tzinfo=api.NEW_YORK)
+        status = api._vix_quote_status
+        with (
+            patch.object(api, "_mem_get", return_value=snapshot),
+            patch.object(api, "_vix_quote_status", side_effect=lambda value, **kwargs: status(value, now=now, **kwargs)),
+            patch.object(api, "_recovery_gate_active", return_value=True),
+            patch.object(api, "fetch_vix") as fetch,
+        ):
+            payload = api.get_market_sentiment(Response())
+        fetch.assert_not_called()
+        self.assertEqual(payload["status"], "partial")
+        self.assertEqual(payload["data"]["vix"], {**old, "status": "stale"})
+        self.assertEqual(payload["data"]["fresh_fields"], 5)
+        self.assertEqual(snapshot["vix"]["status"], "fresh")
+
+    def test_vix_secondary_source_keeps_provider_timestamp_without_using_range_previous_close(self):
+        tuesday = datetime(2026, 12, 8, 13, tzinfo=api.NEW_YORK)
+        monday = datetime(2026, 12, 7, 16, tzinfo=api.NEW_YORK)
+        verified_at = tuesday + timedelta(minutes=15)
+
+        class FrozenDatetime(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return verified_at.astimezone(tz)
+
+        chart = {
+            "meta": {"regularMarketPrice": 21.91, "regularMarketTime": tuesday.timestamp(), "chartPreviousClose": 18.38},
+            "timestamp": [monday.timestamp(), tuesday.timestamp()],
+            "indicators": {"quote": [{"close": [20.0, 21.91]}]},
+        }
+        with (
+            patch.object(api, "datetime", FrozenDatetime),
+            patch.object(api, "_fetch_cboe_vix", return_value={"value": 27.99, "as_of": "2026-11-19"}),
+            patch.object(api, "_yf_chart", return_value=chart),
+        ):
+            value = api.fetch_vix()
+        self.assertEqual(value["as_of"], "2026-12-08")
+        self.assertEqual(value["observed_at"], tuesday.isoformat())
+        self.assertEqual(value["change_pct"], 9.55)
+        self.assertEqual(value["source"], "Yahoo Finance ^VIX")
+        self.assertEqual(value["status"], "fresh")
+
     def test_dated_qqq_reference_is_displayable_but_never_promotes_lkg(self):
         dated = lambda value: {"value": value, "as_of": "2026-08-19"}
         qqq_reference = {
@@ -1246,6 +1337,7 @@ class MarketSentimentContractTests(unittest.TestCase):
             patch.object(api, "_mem_get", return_value=None),
             patch.object(api, "_lkg_get", return_value=None),
             patch.object(api, "fetch_vix", return_value=dated(18.0)),
+            patch.object(api, "_vix_quote_status", return_value="fresh"),
             patch.object(api, "fetch_fear_greed", return_value=dated(55.0)),
             patch.object(api, "fetch_sp500_pe", return_value={"pe": 29.0, "as_of": "2026-08-19"}),
             patch.object(api, "fetch_nasdaq100_pe", return_value=qqq_reference),

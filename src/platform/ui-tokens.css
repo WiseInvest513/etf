@@ -1,5 +1,5 @@
 /* Shared contract: docs/ui-constraints.md. Reuse these across every page. */
-.wt-platform, .wt-dialog.pm-preview, .wt-dialog.pm-columns-dialog, .wt-dialog.etf-compare-dialog, .wt-dialog.qdii-export-dialog, .wt-dialog.mi-dialog, .wt-dialog.mt-dialog {
+.wt-platform, .wt-dialog.pm-preview, .wt-dialog.pm-columns-dialog, .wt-dialog.etf-compare-dialog, .wt-dialog.qdii-export-dialog, .wt-dialog.uc-dialog, .wt-dialog.sp-earnings-export-dialog, .wt-dialog.sp-earnings-day-dialog, .wt-dialog.mi-dialog, .wt-dialog.ca-dialog, .wt-dialog.mt-dialog {
   --wt-content-max:1440px;
   --wt-content-width:calc(100% - 160px);
   --wt-nav-max:1848px;

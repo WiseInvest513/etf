@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
-import { Panel } from '../platform/PlatformUI.jsx';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Arrow, Panel } from '../platform/PlatformUI.jsx';
+import { currentCryptoView, CRYPTO_NAVIGATION_EVENT } from './crypto-navigation.js';
 import { useCryptoResource } from './useCryptoResource.js';
 import { newsPath } from './market-model.js';
 import MarketDashboard from './MarketDashboard.jsx';
@@ -8,21 +9,35 @@ import { ChannelNavigation, NewsStream, NewsStreamContent } from './NewsMonitor.
 import { NEWS_CHANNELS } from './news-channels.js';
 import './crypto.css';
 import './typography.css';
+import './research/research.css';
+const CryptoResearch=lazy(()=>import('./CryptoResearch.jsx'));
 
 export default function CryptoPage() {
+  const [view, setView] = useState(currentCryptoView);
   const market = useCryptoResource('market');
-  const [view, setView] = useState(() => new URLSearchParams(location.search).get('view') === 'market' ? 'market' : 'news');
+  const [analysisAsset,setAnalysisAsset]=useState(()=>new URLSearchParams(location.search).get('asset')==='ETH'?'ETH':'BTC');
   const [channel, setChannel] = useState(() => { const key = new URLSearchParams(location.search).get('channel'); return NEWS_CHANNELS.some(row => row.key === key) ? key : 'main'; });
   const [coin, setCoin] = useState(() => { const value = new URLSearchParams(location.search).get('coin'); return ['BTC', 'ETH'].includes(value) ? value : ''; });
   const [query, setQuery] = useState(() => (new URLSearchParams(location.search).get('query') || '').slice(0, 80));
   const [draft, setDraft] = useState(query);
-  useEffect(() => { const url = new URL(location.href); for (const [key, value] of Object.entries({ view: view === 'market' ? view : '', channel: channel === 'main' ? '' : channel, coin, query })) { if (value) url.searchParams.set(key, value); else url.searchParams.delete(key); } history.replaceState(history.state, '', url); }, [view, channel, coin, query]);
+  useEffect(()=>{
+    const syncNavigation=()=>{
+      const params=new URLSearchParams(location.search);
+      setView(currentCryptoView());setAnalysisAsset(params.get('asset')==='ETH'?'ETH':'BTC');
+      const channelKey=params.get('channel'),coinKey=params.get('coin'),search=(params.get('query')||'').slice(0,80);
+      setChannel(NEWS_CHANNELS.some(row=>row.key===channelKey)?channelKey:'main');
+      setCoin(['BTC','ETH'].includes(coinKey)?coinKey:'');setQuery(search);setDraft(search);
+    };
+    window.addEventListener('popstate',syncNavigation);window.addEventListener('wise:page-navigation',syncNavigation);
+    return()=>{window.removeEventListener('popstate',syncNavigation);window.removeEventListener('wise:page-navigation',syncNavigation);};
+  },[]);
+  useEffect(() => { const url = new URL(location.href); for (const [key, value] of Object.entries({ view: view !== 'news' ? view : '', asset:view==='analysis'?analysisAsset:'', channel: channel === 'main' ? '' : channel, coin, query })) { if (value) url.searchParams.set(key, value); else url.searchParams.delete(key); } history.replaceState(history.state, '', url); window.dispatchEvent(new Event(CRYPTO_NAVIGATION_EVENT)); }, [view, analysisAsset, channel, coin, query]);
   const chooseChannel = key => { setChannel(key); setCoin(''); setQuery(''); setDraft(''); };
-  const openNews = search => { chooseChannel('main'); setQuery(search); setDraft(search); setView('news'); window.scrollTo({ top: 0, behavior: 'instant' }); };
+  const openNews = (search, asset = '') => { chooseChannel('main'); setCoin(asset); setQuery(search); setDraft(search); setView('news'); window.scrollTo({ top: 0, behavior: 'instant' }); };
   return <main className="wt-main crypto-workspace">
-    <div className="cn-topbar"><div className="cn-view-tabs" role="group" aria-label="加密页面视图"><button aria-pressed={view === 'news'} onClick={() => setView('news')}><ViewIcon />快讯</button><button aria-pressed={view === 'market'} onClick={() => setView('market')}><ViewIcon market />行情</button></div></div>
     {(market.error || market.data?.status === 'stale') && <div className="wt-data-notice" role="status">{market.error || '行情暂未更新，保留原始时间的上次快照。'}<button className="wt-text-button" onClick={market.refresh}>重试行情</button></div>}
-    {view === 'market' ? <><div className="cn-market-heading"><h1>加密行情</h1><span>市场全貌与阶段观察</span><button className="wt-text-button" onClick={market.refresh}>刷新行情</button></div><MarketDashboard resource={market} moves={<MarketMoves onBrowse={key => { chooseChannel(key); setView('news'); window.scrollTo({ top: 0, behavior: 'instant' }); }} />} onNews={openNews} /></> : <NewsWorkspace key={`${channel}:${coin}:${query}`} channel={channel} coin={coin} query={query} draft={draft} setDraft={setDraft} setCoin={setCoin} setQuery={setQuery} chooseChannel={chooseChannel} market={market} onMarket={() => { setView('market'); window.scrollTo({ top: 0, behavior: 'instant' }); }} />}
+
+    {view==='analysis'?<Suspense fallback={<p className="cr-caption">正在打开分析工作区…</p>}><CryptoResearch key={analysisAsset} symbol={analysisAsset} onSymbol={setAnalysisAsset} onBack={()=>setView('market')} onNews={openNews} market={market}/></Suspense>:view === 'market' ? <><div className="cn-market-heading"><h1>加密行情</h1><span>市场全貌与阶段观察</span><button className="wt-text-button" onClick={market.refresh}>刷新行情</button></div><MarketDashboard resource={market} moves={<MarketMoves onBrowse={key => { chooseChannel(key); setView('news'); window.scrollTo({ top: 0, behavior: 'instant' }); }} />} onNews={openNews} /></> : <NewsWorkspace key={`${channel}:${coin}:${query}`} channel={channel} coin={coin} query={query} draft={draft} setDraft={setDraft} setCoin={setCoin} setQuery={setQuery} chooseChannel={chooseChannel} market={market} onMarket={() => { setView('market'); window.scrollTo({ top: 0, behavior: 'instant' }); }} />}
   </main>;
 }
 function MarketMoves({ onBrowse }) {
@@ -41,6 +56,3 @@ function NewsWorkspace({ channel, coin, query, draft, setDraft, setCoin, setQuer
   </section><ObservationSidebar resource={market} feed={feed} channel={channel} onChannel={chooseChannel} onMarket={onMarket} /></div>;
 }
 
-function ViewIcon({ market = false }) {
-  return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={market ? 'M4 4v16h16M8 14l4-4 3 2 5-7' : 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-}

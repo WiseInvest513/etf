@@ -4,6 +4,5 @@ Disallow: /admin
 Disallow: /api/
 Disallow: /login
 Disallow: /qdii
-Disallow: /lazy
 
 Sitemap: https://www.wise-etf.com/sitemap.xml

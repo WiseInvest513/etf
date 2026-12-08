@@ -1,5 +1,6 @@
 // Full learning articles live only in the main site's articles collection.
 export const LEARNING_PATH = "/learn/etf";
+export const ETF_CATALOG_ID = "etf-topics";
 export const LEARNING_UPDATED_AT = "2026-11-06";
 export const MAIN_LEARNING_URL = "https://www.wise-invest.org/articles/series/nasdaq-investing";
 export const BOOK_URL = "https://www.wise-invest.org/book/nasdaq";
@@ -168,10 +169,27 @@ export function filterArticles(category = "全部", query = "") {
  return LEARNING_ARTICLES.filter(a => (category === "全部" || a.category === category) && [a.title,a.subtitle,a.summary].join(" ").toLocaleLowerCase().includes(keyword));
 }
 
-// A local preview can connect to the main site's local server; canonical URLs stay production URLs.
+const WISE_INVEST_ORIGIN = "https://www.wise-invest.org";
+// These public aliases already resolve on the live site and redirect to the
+// matching canonical articles when the new main-site routes are released.
+const PUBLISHED_ARTICLE_ALIASES = {
+  "/articles/etf/qdii-premiums": "/articles/qdii-etf-premiums-and-net-asset-value",
+  "/articles/etf/dca-compounding": "/articles/dollar-cost-averaging-and-compound-growth",
+  "/articles/etf/buy-nasdaq-funds": "/articles/how-to-buy-nasdaq-funds-step-by-step",
+  "/articles/etf/nasdaq-100-vs-sp500": "/articles/nasdaq-100-vs-sp500",
+  "/articles/etf/nasdaq-sp500-fund-selection": "/articles/how-to-choose-nasdaq-sp500-funds",
+  "/articles/etf/index-portfolio-review": "/articles/nasdaq-sp500-portfolio-management-questions",
+  "/articles/us-stocks/nvidia-earnings-analysis": "/articles/nvidia-earnings-analysis",
+  "/articles/us-stocks/micron-memory-business": "/articles/micron-dram-nand-hbm-and-earnings",
+  "/articles/us-stocks/broadcom-business-model": "/articles/broadcom-business-and-earnings",
+  "/articles/us-stocks/microsoft-ai-capex": "/articles/microsoft-ai-capex-and-azure-growth",
+};
+
 export function learningHref(href) {
+  if (!href?.startsWith(WISE_INVEST_ORIGIN + "/")) return href;
   const origin = import.meta.env?.DEV && import.meta.env?.VITE_MAIN_SITE_ORIGIN;
-  return origin && href.startsWith("https://www.wise-invest.org/")
-    ? href.replace("https://www.wise-invest.org", origin.replace(/\/$/, ""))
-    : href;
+  if (origin) return href.replace(WISE_INVEST_ORIGIN, origin.replace(/\/$/, ""));
+  const url = new URL(href);
+  const alias = PUBLISHED_ARTICLE_ALIASES[url.pathname];
+  return alias ? WISE_INVEST_ORIGIN + alias + url.search + url.hash : href;
 }

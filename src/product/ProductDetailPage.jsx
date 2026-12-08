@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import WiseWordmark from "../platform/WiseWordmark.jsx";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import catalog from "../../catalog/products.v1.json";
 import {
@@ -12,16 +13,19 @@ import {
   productRoute,
   subscriptionState,
 } from "./product-detail-model.js";
+import { productResearchFor } from "./product-research.js";
 import { productSeoTitle, SITE_ORIGIN } from "../seo/seo-content.js";
+import { productBreadcrumb, productCategoryPath } from "../seo/product-breadcrumb.js";
 import { etfPremiumView, premiumHistoryView } from "../data/model.js";
 import { emptyHistoryCopy, historyEventsFromPayload, splitHistoryChannels } from "../data/subscription-history.js";
-import SubscriptionHistoryChart from "./SubscriptionHistoryChart.jsx";
 import {useMonitoringSnapshots} from './useMonitoringSnapshots.js';
 import {useRiskSnapshots,drawdownTitle} from './useRiskSnapshots.js';
 import {benchmarkFor,estimateForProduct,holdingsForProduct} from './monitoring-model.js';
 import {AssetPanel,HoldingsPanel,ProductSummary} from './ProductMonitoringPanels.jsx';
 import "./product-detail.css";
 import './product-monitoring.css';
+
+const SubscriptionHistoryChart = lazy(() => import("./SubscriptionHistoryChart.jsx"));
 
 const SHARE_IMAGE = `${SITE_ORIGIN}/@Wise%20%E6%8A%95%E8%B5%84%E6%9C%89%E6%9C%AF%20(2).png`;
 
@@ -55,11 +59,10 @@ function upsertMeta(selector, attributes) {
   Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
 }
 
-function useProductMetadata(product, row, enabled=true) {
+function useProductMetadata(product, description) {
   useEffect(() => {
-    if (!product||!enabled) return undefined;
+    if (!product || !description) return undefined;
     const title = productSeoTitle(product);
-    const description = buildProductDescription(product, row);
     const url = `${SITE_ORIGIN}${productRoute(product)}`;
     document.title = title;
     upsertMeta('meta[name="description"]', { name: "description", content: description });
@@ -94,17 +97,10 @@ function useProductMetadata(product, row, enabled=true) {
       description,
       url,
       isPartOf: { "@type": "WebSite", name: "WiseTicks", url: SITE_ORIGIN },
-      breadcrumb: {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "WiseTicks", item: SITE_ORIGIN },
-          { "@type": "ListItem", position: 2, name: categoryLabel(product) },
-          { "@type": "ListItem", position: 3, name: product.name, item: url },
-        ],
-      },
+      breadcrumb: productBreadcrumb(product),
     });
     return () => { if (created) structured.remove(); };
-  }, [product, row, enabled]);
+  }, [product, description]);
 }
 
 function Metric({ label, value, note, tone = "neutral" }) {
@@ -156,6 +152,14 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
     [product],
   );
   const isEtf = product?.product_type === "etf";
+  const research = useMemo(() => embedded ? null : productResearchFor(product, catalog.products), [embedded, product]);
+  useEffect(() => {
+    if (!research || window.location.hash !== "#product-research") return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById("product-research")?.scrollIntoView({ behavior: "instant" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [research]);
   const alternatives = useMemo(() => {
     if (!product) return [];
     const liveMap = new Map(liveRows.map((item) => [item.code, item]));
@@ -176,7 +180,7 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
       return order[subscriptionState(a)] - order[subscriptionState(b)] || Number(a.fee_rate || Infinity) - Number(b.fee_rate || Infinity);
     }).slice(0, 4);
   }, [isEtf, liveRows, product]);
-  useProductMetadata(product, row, !embedded);
+  useProductMetadata(product, research?.description);
 
   useEffect(() => {
     if (!product) return undefined;
@@ -301,7 +305,7 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
     window.dispatchEvent(new Event('wiseticks:favorites-changed'));
   };
   const share = async () => {
-    const shareData = { title: `${product.name} · WiseTicks`, text: buildProductDescription(product, row), url: canonicalUrl };
+    const shareData = { title: `${product.name} · WiseTicks`, text: research?.description || buildProductDescription(product, row), url: canonicalUrl };
     try {
       if (navigator.share) await navigator.share(shareData);
       else await navigator.clipboard.writeText(canonicalUrl);
@@ -311,21 +315,22 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
       if (error?.name !== "AbortError") setShareState("error");
     }
   };
-  const categoryPath = isEtf ? "/etf" : product.categories.includes("nasdaq_passive") ? "/nasdaq" : product.categories.includes("sp500_passive") ? "/sp500" : "/active";
+  const categoryPath = productCategoryPath(product);
 
   return (
     <div className={`pd-page pm-product-page ${embedded?"pm-embedded":""}`}>
       <header className="pd-nav">
-        <a className="pd-brand" href="/" aria-label="返回 WiseTicks 首页"><img src="/wiseticks/brand/wiseticks-icon.svg" width="34" height="34" alt=""/><span>WISE<em>TICKS</em></span></a>
+        <a className="pd-brand" href="/" aria-label="返回 WiseTicks 首页"><img src="/wiseticks/brand/wiseticks-icon.svg?v=orbit-c1" width="34" height="34" alt=""/><WiseWordmark/></a>
         <nav><a href={isEtf ? "/etf?sort=premium&direction=desc" : "/tools?view=query&kind=funds"}>{isEtf ? "今日溢价" : "今日额度"}</a><a href={categoryPath}>返回{categoryLabel(product)}</a><a href="/">全部数据</a></nav>
       </header>
       <main className="pd-main">
         {!embedded&&<div className="pm-page-tools"><a className="pm-back-link" href={categoryPath}>← 返回{isEtf?'ETF':'基金'}列表</a><div><button className="pm-button" onClick={toggleFavorite}>{favorite?'★ 已收藏':'☆ 加入自选'}</button><button className="pm-button" onClick={share}>{shareState==='done'?'✓ 链接已复制':shareState==='error'?'复制失败':'↗ 分享产品'}</button></div></div>}
         <ProductSummary product={product} row={row} estimate={estimate} subscription={subscription} embedded={embedded} holdingsDate={holdings.asOf} onHistory={()=>setView('performance')}/>
-        <section className="pd-status" data-status={dataset.status}>
+        <section className={`pd-status${research ? " pd-status-with-research" : ""}`} data-status={dataset.status}>
           <span className="pd-status-dot" />
           <div><b>{dataset.status === "loading" ? "正在读取每日快照" : dataset.status === "fresh" || dataset.status === "available" ? "每日数据已载入" : dataset.status === "partial" ? "部分数据暂缺" : "正在使用参考资料"}</b>
           <small>{dataset.asOf ? `数据截至 ${dataset.asOf}` : "等待有效数据日期"}{dataset.source ? ` · ${dataset.source==='cache'?'每日数据快照':dataset.source==='reference'?'参考资料':'公开数据'}` : ""}{dataset.error ? ` · ${dataset.error}` : ""}</small></div>
+          {research && <a className="pd-research-shortcut" href="#product-research">查看产品解读 ↓</a>}
         </section>
 
         <div className="pm-tabs" role="tablist" aria-label="产品详情栏目">{[['monitor','📈','持仓与行情'],['assets','🥧','资产与资料'],['performance','📊','表现与历史'],['trading','💳','申购与交易']].map(([key,icon,label])=><button key={key} id={`pm-tab-${embedded?'preview':'page'}-${code}-${key}`} role="tab" tabIndex={view===key?0:-1} aria-controls={`pm-panel-${embedded?'preview':'page'}-${code}`} aria-selected={view===key} onClick={event=>{setView(key);const dialog=event.currentTarget.closest('dialog');if(dialog)dialog.scrollTop=0;}} onKeyDown={event=>{const keys=['monitor','assets','performance','trading'];const index=keys.indexOf(view);const next=event.key==='ArrowRight'?(index+1)%4:event.key==='ArrowLeft'?(index+3)%4:event.key==='Home'?0:event.key==='End'?3:null;if(next!==null){event.preventDefault();setView(keys[next]);event.currentTarget.parentElement.children[next].focus({preventScroll:true});const dialog=event.currentTarget.closest('dialog');if(dialog)dialog.scrollTop=0;}}}><span aria-hidden="true">{icon}</span>{label}</button>)}</div>
@@ -348,14 +353,16 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
             ) : limitHistory.status === "error" ? (
               <p className="pd-history-copy">限额历史暂时读不到，本次先不画变化图。</p>
             ) : (
-              <SubscriptionHistoryChart
-                title="代销 / 平台展示"
-                caption="来自东方财富基金接口的观察记录"
-                points={limitSplit.agency}
-                events={agencyEvents}
-                channel="agency"
-                emptyText={emptyHistoryCopy()}
-              />
+              <Suspense fallback={<p className="pd-history-copy" role="status">正在加载限额图表…</p>}>
+                <SubscriptionHistoryChart
+                  title="代销 / 平台展示"
+                  caption="来自东方财富基金接口的观察记录"
+                  points={limitSplit.agency}
+                  events={agencyEvents}
+                  channel="agency"
+                  emptyText={emptyHistoryCopy()}
+                />
+              </Suspense>
             )}
           </section>
         )}
@@ -409,6 +416,24 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
 
         </div>
 
+        {research && (
+          <section className="pd-panel pd-research" id="product-research" aria-labelledby="product-research-heading">
+            <h2 id="product-research-heading">{research.title}</h2>
+            <div className="pd-research-topics">
+              {research.topics.map((topic) => (
+                <article key={topic.title}>
+                  <h3>{topic.title}</h3>
+                  <p>{topic.text}</p>
+                  {topic.links.length > 0 && <div className="pd-research-links">
+                    {topic.links.map(({ label, href }) => (
+                      <a href={href} key={href}>{label} <span aria-hidden="true">{href.startsWith("/") ? "→" : "↗"}</span></a>
+                    ))}
+                  </div>}
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
         <section className="pm-learn-product"><span>📚 继续了解这只产品</span><a href={benchmarkFor(product)?.key?`/etf/encyclopedia?index=${benchmarkFor(product).key}`:'/learn/etf'}>认识指数与ETF →</a><a href="/guide">比较购买方式 →</a><a href="/learn/etf">费用、份额与风险 →</a></section>
         {alternatives.length > 0 && <section className="pd-panel pd-alternatives">
           <div className="pd-section-title"><span>{isEtf ? "同指数 ETF 对比" : "同类产品选择"}</span><small>优先展示状态更明确、溢价更低或费率更低的产品</small></div>

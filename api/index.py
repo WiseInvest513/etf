@@ -52,14 +52,19 @@ from api.auth_sso import (
 )
 from api.crypto_feed import CryptoFeed, create_crypto_router
 from api.crypto_history import CryptoHistory, create_crypto_history_router
+from api.crypto_derivatives import CryptoDerivatives, create_crypto_derivatives_router
+from api.crypto_analysis import CryptoAnalysis, create_crypto_analysis_router
+from api.crypto_learning import create_crypto_learning_router
 from api.fund_risk import FundRisk, create_risk_router
 from api.product_metadata import ProductMetadata
 from api.local_qdii import read_local_qdii
 from api.stock_quotes import local_quote_payload, public_quotes, requested_symbols
+from api.earnings_calendar import create_earnings_router
+from api.earnings_refresh import read_cloud_snapshot, run_cloud_tick as run_earnings_tick
 from api.index_reference import IndexReferences, create_reference_router
 from api.index_history import IndexHistory, create_history_router
 from api.market_charts import MarketCharts, create_chart_router
-from api.us_market_session import create_session_router
+from api.us_market_session import CALENDAR_END, CALENDAR_START, NEW_YORK, create_session_router, trading_day
 from api.macro_data import MacroData, create_macro_router
 from api.macro_refresh import run_cloud_tick
 from api.job_monitor import JobRuns
@@ -72,6 +77,7 @@ from api.wise_etf import (
     calculate_etf_premium,
     china_calendar_date,
     classify_etf_premium,
+    official_nav_alignment,
     classify_qdii_market_session,
     compute_fund_valuation,
     currency_for_symbol,
@@ -1713,11 +1719,36 @@ def fetch_index_price(symbol: str) -> dict:
     return {}
 
 
-def fetch_vix() -> dict:
-    """从 CBOE 官方延迟行情 API 获取 VIX 恐慌指数。"""
+def _vix_quote_status(quote: dict, *, now: Optional[datetime] = None, retained: bool = False) -> str:
+    """Judge VIX by the New York market date, never by the cache write time."""
+    as_of = quote.get("as_of") or quote.get("date")
+    current = (now or datetime.now(timezone.utc)).astimezone(NEW_YORK)
+    if not _valid_iso_date(as_of):
+        return "partial"
+    observed = date.fromisoformat(as_of.strip())
+    if observed > current.date():
+        return "partial"
+    if retained or quote.get("status") == "stale":
+        return "stale"
+    expected = current.date()
+    if not CALENDAR_START <= expected <= CALENDAR_END:
+        return "partial"
+    if CALENDAR_START <= observed <= CALENDAR_END and not trading_day(observed):
+        return "partial"
+    # Delayed quotes can legitimately show the previous trading day before the regular open.
+    if (current.hour, current.minute) < (9, 45):
+        expected -= timedelta(days=1)
+    while expected >= CALENDAR_START and not trading_day(expected):
+        expected -= timedelta(days=1)
+    if expected < CALENDAR_START:
+        return "partial"
+    return "fresh" if observed >= expected else "stale"
+
+
+def _fetch_cboe_vix() -> dict:
     try:
         url = "https://cdn.cboe.com/api/global/delayed_quotes/quotes/_VIX.json"
-        resp = _get(url, timeout=(4, 10), headers={
+        resp = _get(url, timeout=(2, 4), retries=0, headers={
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                           "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
         })
@@ -1737,11 +1768,57 @@ def fetch_vix() -> dict:
             "date": ts,
             "as_of": ts or None,
             "source": "CBOE delayed quotes",
-            "status": "fresh" if ts else "partial",
         }
     except Exception as e:
         logger.warning(f"[vix] {e}")
     return {}
+
+
+def _fetch_yahoo_vix() -> dict:
+    try:
+        chart = _yf_chart("^VIX", interval="1d", range_="5d") or {}
+        meta = chart.get("meta") or {}
+        value = parse_number(meta.get("regularMarketPrice"))
+        timestamp = parse_number(meta.get("regularMarketTime"))
+        if value is None or value <= 0 or timestamp is None or timestamp <= 0:
+            return {}
+        observed_at = datetime.fromtimestamp(timestamp, NEW_YORK)
+        if observed_at > datetime.now(NEW_YORK):
+            return {}
+
+        previous_close = parse_number(meta.get("regularMarketPreviousClose") or meta.get("previousClose"))
+        if previous_close is None:
+            indicators = chart.get("indicators", {}).get("quote") or [{}]
+            for candle_timestamp, close in reversed(list(zip(chart.get("timestamp") or [], indicators[0].get("close") or []))):
+                candle_date = datetime.fromtimestamp(candle_timestamp, NEW_YORK).date()
+                if candle_date < observed_at.date() and (close := parse_number(close)) is not None and close > 0:
+                    previous_close = close
+                    break
+        change = value - previous_close if previous_close and previous_close > 0 else None
+        day = observed_at.date().isoformat()
+        return {
+            "value": round(value, 2),
+            "change": round(change, 2) if change is not None else None,
+            "change_pct": round(change / previous_close * 100, 2) if change is not None else None,
+            "date": day,
+            "as_of": day,
+            "observed_at": observed_at.isoformat(),
+            "source": "Yahoo Finance ^VIX",
+        }
+    except (ValueError, TypeError, OSError, OverflowError) as exc:
+        logger.warning(f"[vix:yahoo] {exc}")
+    return {}
+
+
+def fetch_vix() -> dict:
+    """Prefer a dated Cboe quote and fall back to the same index from Yahoo."""
+    cboe = _fetch_cboe_vix()
+    if cboe and _vix_quote_status(cboe) == "fresh":
+        return {**cboe, "status": "fresh"}
+    yahoo = _fetch_yahoo_vix()
+    candidates = [quote for quote in (cboe, yahoo) if quote and _vix_quote_status(quote) != "partial"]
+    newest = max(candidates, key=lambda quote: quote["as_of"], default=None)
+    return {**newest, "status": _vix_quote_status(newest)} if newest else {}
 
 def fetch_fear_greed() -> dict:
     """从 CNN 获取恐慌贪婪指数"""
@@ -2557,6 +2634,7 @@ app.add_middleware(
 
 wise_auth = WiseAuthService(_get_redis)
 app.include_router(wise_auth.router)
+app.include_router(create_crypto_learning_router(wise_auth.require_user))
 
 
 def _reserve_crypto_request():
@@ -2604,6 +2682,10 @@ crypto_feed = CryptoFeed(read=_cache_get, write=_cache_set, reserve=_reserve_cry
 app.include_router(create_crypto_router(crypto_feed))
 crypto_history = CryptoHistory(read=_cache_get, write=_cache_set, acquire=_acquire_crypto_refresh, release=_release_crypto_refresh)
 app.include_router(create_crypto_history_router(crypto_history))
+crypto_derivatives = CryptoDerivatives(read=_cache_get, write=_cache_set, acquire=_acquire_crypto_refresh, release=_release_crypto_refresh)
+app.include_router(create_crypto_derivatives_router(crypto_derivatives))
+crypto_analysis = CryptoAnalysis(read=_cache_get, write=_cache_set, acquire=_acquire_crypto_refresh, release=_release_crypto_refresh)
+app.include_router(create_crypto_analysis_router(crypto_analysis))
 fund_risk = FundRisk(
     codes={item["code"] for items in STATIC_FUNDS.values() for item in items} | {item["code"] for item in STATIC_ETFS},
     read=_cache_get, write=_cache_set,
@@ -2615,6 +2697,9 @@ market_charts = MarketCharts(fetch_chart=_yf_chart, read=_cache_get, write=_cach
 app.include_router(create_reference_router(index_references))
 app.include_router(create_chart_router(market_charts))
 app.include_router(create_session_router())
+app.include_router(create_earnings_router(
+    read_cloud=lambda section: read_cloud_snapshot(_cache_get, section) if is_production() else None,
+))
 macro_data = MacroData(read=_cache_get, local_path=None if is_production() else
     os.environ.get("WISEETF_MACRO_LOCAL_FILE", os.path.join(os.path.dirname(__file__), "..", "_work", "local-macro-snapshot.json")))
 app.include_router(create_macro_router(macro_data))
@@ -2799,20 +2884,22 @@ def _daily_board_etf_rows(
         )
         alignment = row.get("premium_alignment")
         if not alignment and quote_date and nav_date:
-            alignment = "aligned" if quote_date == nav_date else "misaligned"
+            alignment = official_nav_alignment(quote_date, nav_date)
             row["premium_alignment"] = alignment
-        is_misaligned = row.get("premium_status") == "misaligned" or alignment == "misaligned"
+        usable_alignment = alignment in {"aligned", "expected_lag"}
+        is_misaligned = alignment == "misaligned" or row.get("premium_status") == "misaligned"
+        # Official NAV may lag the quote by one weekday; that is still a dated fresh premium.
         is_fresh = (
             source != "catalog"
-            and row.get("premium_status") == "fresh"
             and row.get("premium") is not None
             and quote_date == expected_close_date
-            and nav_date == quote_date
-            and not is_misaligned
+            and usable_alignment
         )
         has_historical = row.get("premium") is not None and bool(quote_date)
         if is_fresh:
             row["premium_snapshot_status"] = "fresh"
+            row["premium_status"] = "fresh"
+            row["premium_alignment"] = alignment or "aligned"
         elif is_misaligned and has_historical:
             row["premium_snapshot_status"] = "misaligned"
             row["premium_status"] = "misaligned"
@@ -3452,6 +3539,24 @@ def cron_macro(authorization: Optional[str] = Header(default=None)):
         raise HTTPException(status_code=503, detail="Macro refresh did not publish") from error
     if result.get("provider_requests"):
         logger.info("[macro:cron] %s", result)
+    return result
+
+
+@app.get("/api/cron/earnings")
+def cron_earnings(authorization: Optional[str] = Header(default=None)):
+    _require_job_secret(authorization)
+    if not is_production() or os.environ.get("VERCEL_ENV", "production") != "production":
+        raise HTTPException(status_code=403, detail="Cloud earnings collection runs only in production")
+    redis = _get_redis()
+    if redis is None:
+        raise HTTPException(status_code=503, detail="Earnings snapshot storage unavailable")
+    try:
+        result = run_earnings_tick(redis)
+    except Exception as error:
+        logger.error("[earnings:cron] tick failed: %s", type(error).__name__)
+        raise HTTPException(status_code=503, detail="Earnings refresh did not publish") from error
+    if result.get("provider_requests"):
+        logger.info("[earnings:cron] %s", result)
     return result
 
 
@@ -4349,6 +4454,23 @@ def get_live_data(response: Response):
     }
 
 
+def _recheck_cached_vix(snapshot: dict, *, retained: bool = False) -> dict:
+    vix = snapshot.get("vix")
+    if not vix:
+        return snapshot
+    was_retained = retained or "vix" in (snapshot.get("retained_fields") or ())
+    status = _vix_quote_status(vix, retained=was_retained)
+    if status == "fresh":
+        return {**snapshot, "vix": {**vix, "status": status}}
+
+    result = {**snapshot, "vix": {**vix, "status": status}}
+    if result.get("data_status") == "fresh":
+        result["data_status"] = "partial"
+    if isinstance(result.get("fresh_fields"), int) and vix.get("status") not in {"stale", "partial"} and not was_retained:
+        result["fresh_fields"] = max(0, result["fresh_fields"] - 1)
+    return result
+
+
 @app.get("/api/market-sentiment")
 def get_market_sentiment(response: Response):
     """每日市场快照：每项均携带自身来源与截止日期。"""
@@ -4356,8 +4478,10 @@ def get_market_sentiment(response: Response):
     # that incompatible basis into the official, dated Invesco series.
     cache_key = "market_sentiment_v2"
     cached = _mem_get(cache_key, "market_sentiment")
+    if cached is not None:
+        cached = _recheck_cached_vix(cached)
     if cached is not None and cached.get("data_status") == "fresh":
-        _cache_header(response, 3600)
+        _cache_header(response, 300)
         return {
             "data": cached,
             "source": "cache",
@@ -4365,7 +4489,7 @@ def get_market_sentiment(response: Response):
             "as_of": cached.get("as_of"),
         }
     if cached is not None and _recovery_gate_active(cache_key):
-        _cache_header(response, 3600)
+        _cache_header(response, RECOVERY_CACHE_TTL)
         return {
             "data": cached,
             "source": "cache",
@@ -4376,15 +4500,15 @@ def get_market_sentiment(response: Response):
     refresh_lock = _try_recovery_refresh(cache_key)
     if refresh_lock is None:
         if cached is not None:
-            _cache_header(response, 3600)
+            _cache_header(response, RECOVERY_CACHE_TTL)
             return {
                 "data": cached,
                 "source": "cache",
                 "status": cached.get("data_status", "partial"),
                 "as_of": cached.get("as_of"),
             }
-        lkg = _lkg_get(cache_key) or {}
-        _cache_header(response, 3600)
+        lkg = _recheck_cached_vix(_lkg_get(cache_key) or {}, retained=True)
+        _cache_header(response, RECOVERY_CACHE_TTL)
         return {
             "data": lkg,
             "source": "lkg" if lkg else "refresh_in_progress",
@@ -4409,8 +4533,6 @@ def get_market_sentiment(response: Response):
                 except Exception:
                     fields[name] = {}
 
-        available = sum(1 for value in fields.values() if value)
-
         def _field_is_fresh(value: dict) -> bool:
             """A dated reference is displayable, but is not a fresh result."""
             if not isinstance(value, dict) or not value:
@@ -4418,13 +4540,34 @@ def get_market_sentiment(response: Response):
             status = value.get("data_status") or value.get("status")
             return status not in {"reference", "stale", "partial", "unavailable", "empty"}
 
-        fresh_fields = sum(1 for value in fields.values() if _field_is_fresh(value))
         lkg = _lkg_get(cache_key) or {}
         cached_previous = cached if isinstance(cached, dict) else {}
         previous = {
             name: cached_previous.get(name) or lkg.get(name) or {}
             for name in fields
         }
+        # A fallback source may still be lagging. Never replace more recent dated data.
+        for name in ("vix", "nasdaq_pe"):
+            last_good = lkg.get(name) or {}
+            if _candidate_not_older(
+                last_good.get("as_of") or last_good.get("date"),
+                previous[name].get("as_of") or previous[name].get("date"),
+            ):
+                previous[name] = last_good
+            value = fields[name]
+            if value and not _candidate_not_older(
+                value.get("as_of") or value.get("date"),
+                previous[name].get("as_of") or previous[name].get("date"),
+            ):
+                fields[name] = {}
+        if fields["vix"]:
+            fields["vix"] = {**fields["vix"], "status": _vix_quote_status(fields["vix"])}
+        if previous["vix"]:
+            previous["vix"] = {**previous["vix"], "status": _vix_quote_status(previous["vix"], retained=True)}
+        if previous["nasdaq_pe"] and previous["nasdaq_pe"].get("data_status") != "reference":
+            previous["nasdaq_pe"] = {**previous["nasdaq_pe"], "data_status": "stale"}
+        available = sum(1 for value in fields.values() if value)
+        fresh_fields = sum(1 for value in fields.values() if _field_is_fresh(value))
         if available:
             retained_fields = [name for name, value in fields.items() if not value and previous.get(name)]
             fields = {
@@ -4471,7 +4614,7 @@ def get_market_sentiment(response: Response):
             else:
                 data = {}
                 source = "empty"
-        _cache_header(response, 3600)
+        _cache_header(response, 300 if data.get("data_status") == "fresh" else RECOVERY_CACHE_TTL)
         return {
             "data": data,
             "source": source,

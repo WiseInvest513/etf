@@ -28,7 +28,7 @@ export default function MacroDetails({metricKey,release,snapshot,zone='Asia/Shan
  const forecastTiming={pre_release:'已在发布前留存',post_release:'发布后收录的日历预期'};
  const forecastNote=!target?'当前修订口径':!target.consensus?'日历未提供同口径预期':forecastTiming[target.consensus_timing]||'预期留存时点待核对';
  return <Dialog title={title} onClose={onClose} className="mi-dialog">
-  <p className="mi-dialog-meta">{target?<>{target.actual?'发布于':'计划发布'} <time dateTime={target.at||target.date}>{macroReleaseTime(target,zone)}</time> · {target.source}</>:primary?periodLabel(primary)+' · 最新已收录数据':'数值待核验'}</p>
+  <p className="mi-dialog-meta">{target?<>{target.actual?'发布于':'计划发布'} <time dateTime={target.at||target.date}>{macroReleaseTime(target,zone)}</time> · {target.actual?target.source:target.schedule_source||target.source}</>:primary?periodLabel(primary)+' · 最新已收录数据':'数值待核验'}</p>
   <div className="mi-view-tabs" role="group" aria-label="宏观详情内容">{['数据与解读','历史变化'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div>
   {tab==='历史变化'?<MacroHistory metricKey={metricKey} readings={readings}/>:<>
    <section className="mi-detail-lead">

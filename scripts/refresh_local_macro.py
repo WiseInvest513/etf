@@ -11,6 +11,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from api.macro_calendar import with_fed_release_seed
 from api.macro_data import load_snapshot
 from api.macro_refresh import collect_snapshot
 
@@ -36,9 +37,11 @@ def refresh(output, state_path, bootstrap=False, start=None, end=None):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             return {"status": "busy", "provider_requests": 0}
-        record = load_snapshot(output) or load_snapshot(ROOT / "api/macro_snapshot.json")
-        if record is None:
+        seed = load_snapshot(ROOT / "api/macro_snapshot.json") or {}
+        record = load_snapshot(output) or seed
+        if not record:
             raise ValueError("No valid macro seed snapshot")
+        record = with_fed_release_seed(record, seed)
         state = read_json(state_path)
         result = collect_snapshot(record, state, time.time(), bootstrap=(start, end) if bootstrap else None)
         if result["status"] != "idle":

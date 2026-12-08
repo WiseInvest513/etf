@@ -1,11 +1,21 @@
+import { wiseLoginUrl } from "../auth/auth-client.js";
+import { FUTURES_LEARNING_META } from "../learn/learning-route-meta.js";
+
 export const SITE_ORIGIN = "https://www.wise-etf.com";
+
+export const EARNINGS_SEO = {
+  path: "/stocks/earnings",
+  title: "美股财报日历 - 本周公布时间与公司财报 - WiseTicks",
+  heading: "美股财报日历",
+  description: "查看本周美股财报公布日期、盘前盘后安排与重点公司，区分公司官方确认与日历估计，查询已有财报结果和 ETF 持仓关联。",
+};
 
 export const HOME_SEO = {
   path: "/",
-  title: "美股、指数、加密，一站式资讯获取平台",
-  description: "查询纳指100、标普500与美股QDII基金的申购额度、费率、近一年收益，以及场内ETF溢价率和数据日期。",
-  heading: "纳指与标普500基金限购、ETF溢价查询",
-  lead: "先看今日还能申购的场外QDII、场内ETF溢价，以及产品费率与数据日期。公开额度和溢价不用登录。",
+  title: "美股、指数与加密行情｜QDII 申购额度和 ETF 溢价查询 - WiseTicks",
+  description: "查看美股、指数与加密行情，查询纳指、标普和主动 QDII 基金申购额度及场内 ETF 溢价。查看美国宏观与财报日历，计算买入成本和定投目标。公开额度和溢价带数据日期，无需登录。",
+  heading: "美股、指数与加密行情，QDII 申购额度和 ETF 溢价查询",
+  lead: "核对 QDII 基金申购状态、场内 ETF 溢价和市场事件时间，再按需要比较产品、测算费用或定投目标。",
 };
 
 export const GUIDE_SEO = {
@@ -18,10 +28,10 @@ export const GUIDE_SEO = {
 
 export const ONCHAIN_SEO = {
   path: "/onchain",
-  title: "链上美股ETF - QQQ与SPY代币化现货购买路径 - WiseTicks",
-  description: "核对 rToken、bStocks 的底层ETF、发行托管、证券权利与费用，使用可编辑定投模型比较路径成本，并阅读完整操作教程。",
+  title: "链上美股现货：和场外QDII、场内ETF怎么比 - WiseTicks",
+  description: "比较链上美股现货与场外 QDII、场内 ETF：核对 Bitget rToken、Binance bStocks 的底层 ETF、发行托管、证券权利与费用，并用可编辑定投模型理解路径成本。",
   heading: "链上美股现货：和场外 QDII、场内 ETF 怎么比",
-  lead: "先区分代币和底层ETF，再核对产品资格、发行托管、交易与退出成本；模拟结果不代表实际收益。",
+  lead: "先区分代币和底层 ETF，再核对产品资格、发行托管、交易与退出成本；模拟结果不代表实际收益。",
 };
 
 export const MAIN_SITE_TUTORIALS = [
@@ -31,6 +41,15 @@ export const MAIN_SITE_TUTORIALS = [
 ];
 
 export const PRIVATE_SEO_PAGES = [
+  {
+    ...FUTURES_LEARNING_META,
+    heading: "登录后开始合约学习",
+    lead: "使用 Wise ID 登录后，即可查看五章课程、BTC 历史案例与互动练习。",
+    links: [
+      { href: wiseLoginUrl(FUTURES_LEARNING_META.path), label: "使用 Wise ID 登录", nofollow: true },
+      { href: "/learn", label: "返回学习中心" },
+    ],
+  },
   {
     path: "/login",
     title: "登录 - WiseTicks",
@@ -61,11 +80,15 @@ export const PRIVATE_SEO_PAGES = [
   },
 ];
 
-// Retired landing pages use navigation/legacy-routes.js instead of SEO duplicates.
-export const TODAY_PAGE_META = {};
-
-// Retired landing pages use navigation/legacy-routes.js instead of SEO duplicates.
-export const DECISION_PAGE_META = {};
+export const TODAY_PAGE_META = {
+  limits: {
+    path: "/today/qdii-limits",
+    eyebrow: "QDII PURCHASE STATUS",
+    title: "今日纳指与标普500 QDII申购额度查询 - WiseTicks",
+    heading: "今日纳指与标普500 QDII申购额度查询",
+    description: "查询纳指100、标普500和美股QDII基金今日是否开放申购、单日限购额度及数据日期，可按额度和状态排序。",
+  },
+};
 
 export const TODAY_FAQS = {
   limits: [

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { homeNews, upcomingHomeEvents, stockResearchHref } from './home-model.js';
+import { homeNews, upcomingHomeEvents } from './home-model.js';
 
 test('home agenda removes elapsed timestamps but retains a date-only NY event', () => {
   const now = Date.parse('2026-11-26T02:00:00Z'); // still Nov 25 in New York
@@ -25,7 +25,3 @@ test('news validates URLs, deduplicates and keeps independent feeds visible', ()
   assert.equal(homeNews(stocks, crypto, 'crypto').length, 1);
 });
 
-test('production homepage never links to an unpublished prototype entry', () => {
-  assert.equal(stockResearchHref('companies', {symbol: 'MU'}), '/stocks');
-  assert.equal(stockResearchHref('companies', {symbol: 'MU'}, true), '/stocks-preview/?view=companies&symbol=MU');
-});

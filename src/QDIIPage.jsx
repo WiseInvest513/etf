@@ -1,3 +1,4 @@
+import WiseWordmark from "./platform/WiseWordmark.jsx";
 import { useState, useMemo, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { useAuth } from "./auth/AuthProvider.jsx";
@@ -665,8 +666,8 @@ export default function QDIIPage() {
           {/* 品牌介绍 */}
           <div style={{ maxWidth:320 }}>
             <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:14 }}>
-              <img src="/wiseticks/brand/wiseticks-icon.svg" width="30" height="30" alt=""/>
-              <span style={{ fontSize:18, fontWeight:800, letterSpacing:-0.5, color:CC.text }}>WISE<span style={{ color:"#1a56db" }}>TICKS</span></span>
+              <img src="/wiseticks/brand/wiseticks-icon.svg?v=orbit-c1" width="30" height="30" alt=""/>
+              <WiseWordmark/>
             </div>
             <p style={{ fontSize:13, color:CC.textMuted, lineHeight:1.85, marginBottom:8 }}>
               中国投资者的美股ETF与QDII基金追踪平台，提供实时估值、费率对比、溢价监控与申购状态追踪。

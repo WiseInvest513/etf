@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   buildProductDescription,
   findProductRow,
@@ -8,6 +9,7 @@ import {
   productRoute,
   subscriptionState,
 } from "./product-detail-model.js";
+import { productResearchFor } from "./product-research.js";
 
 const fund = {
   code: "017436",
@@ -54,4 +56,30 @@ test("subscription state never treats an explicit limit as fully open", () => {
 test("does not treat 待确认 as a live limit", () => {
   assert.equal(subscriptionState({ subscription_status: "unknown", daily_limit: "待确认" }), "unknown");
   assert.equal(subscriptionState({ daily_limit: "待确认" }), "unknown");
+});
+
+const { products } = JSON.parse(readFileSync(new URL("../../catalog/products.v1.json", import.meta.url), "utf8"));
+
+function researchLinks(code) {
+  const product = products.find((item) => item.code === code);
+  return productResearchFor(product, products).topics.flatMap(({ links }) => links.map(({ href }) => href));
+}
+
+test("product research reciprocally links verified ETF and feeder pairs", () => {
+  assert.ok(researchLinks("270042").includes("/etf/159941"));
+  assert.ok(researchLinks("159941").includes("/fund/270042"));
+  assert.ok(researchLinks("159941").includes("/etf/513100"));
+  assert.ok(researchLinks("513100").includes("/etf/159941"));
+  assert.ok(!researchLinks("270042").includes("/fund/006479"));
+});
+
+test("technology-weighted ETF stays separate from Nasdaq 100 peers", () => {
+  assert.ok(researchLinks("159509").includes("/fund/017091"));
+  assert.ok(!researchLinks("159509").includes("/etf/513100"));
+  assert.ok(!researchLinks("159941").includes("/etf/159509"));
+});
+
+test("two catalog shares can link each other using their own product codes", () => {
+  assert.ok(researchLinks("006308").includes("/fund/006309"));
+  assert.ok(researchLinks("006309").includes("/fund/006308"));
 });

@@ -1,618 +1,82 @@
 {
-  "fetchedAt": "2026-11-25T02:43:27.649747+00:00",
+  "fetchedAt": "2026-12-08T18:50:25.888207+00:00",
   "timezone": "America/New_York",
   "coverage": [
     {
-      "date": "2026-11-02",
-      "status": "available",
-      "events": [
-        {
-          "symbol": "AAPL",
-          "name": "Apple Inc.",
-          "date": "2026-11-02",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$1.98",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-02"
-        },
-        {
-          "symbol": "PLTR",
-          "name": "Palantir Technologies Inc.",
-          "date": "2026-11-02",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$0.32",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-02"
-        },
-        {
-          "symbol": "LITE",
-          "name": "Lumentum Holdings Inc.",
-          "date": "2026-11-02",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$3.82",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-02"
-        },
-        {
-          "symbol": "BWXT",
-          "name": "BWX Technologies, Inc.",
-          "date": "2026-11-02",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$1.19",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-02"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-03",
-      "status": "available",
-      "events": [
-        {
-          "symbol": "AMD",
-          "name": "Advanced Micro Devices, Inc.",
-          "date": "2026-11-03",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$1.68",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-03"
-        },
-        {
-          "symbol": "ANET",
-          "name": "Arista Networks, Inc.",
-          "date": "2026-11-03",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$0.99",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-03"
-        },
-        {
-          "symbol": "SHOP",
-          "name": "Shopify Inc.",
-          "date": "2026-11-03",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$0.33",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-03"
-        },
-        {
-          "symbol": "ETN",
-          "name": "Eaton Corporation, PLC",
-          "date": "2026-11-03",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$3.54",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-03"
-        },
-        {
-          "symbol": "SMCI",
-          "name": "Super Micro Computer, Inc.",
-          "date": "2026-11-03",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$1.04",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-03"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-04",
-      "status": "available",
-      "events": [
-        {
-          "symbol": "APP",
-          "name": "Applovin Corporation",
-          "date": "2026-11-04",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$3.94",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-04"
-        },
-        {
-          "symbol": "DDOG",
-          "name": "Datadog, Inc.",
-          "date": "2026-11-04",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$0.18",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-04"
-        },
-        {
-          "symbol": "COHR",
-          "name": "Coherent Corp.",
-          "date": "2026-11-04",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$1.80",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-04"
-        },
-        {
-          "symbol": "LEU",
-          "name": "Centrus Energy Corp.",
-          "date": "2026-11-04",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "($0.36)",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-04"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-05",
-      "status": "available",
-      "events": [
-        {
-          "symbol": "NET",
-          "name": "Cloudflare, Inc.",
-          "date": "2026-11-05",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$0.02",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-05"
-        },
-        {
-          "symbol": "IREN",
-          "name": "IREN Limited",
-          "date": "2026-11-05",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "($0.49)",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-05"
-        },
-        {
-          "symbol": "AAOI",
-          "name": "Applied Optoelectronics, Inc.",
-          "date": "2026-11-05",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$0.08",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-05"
-        },
-        {
-          "symbol": "SMR",
-          "name": "NuScale Power Corporation",
-          "date": "2026-11-05",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "($0.11)",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-05"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-06",
-      "status": "available",
-      "events": [
-        {
-          "symbol": "VST",
-          "name": "Vistra Corp.",
-          "date": "2026-11-06",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$2.94",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-06"
-        },
-        {
-          "symbol": "OKLO",
-          "name": "Oklo Inc.",
-          "date": "2026-11-06",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "($0.29)",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-06"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-09",
-      "status": "available",
-      "events": [
-        {
-          "symbol": "CEG",
-          "name": "Constellation Energy Corporation",
-          "date": "2026-11-09",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$3.90",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-09"
-        },
-        {
-          "symbol": "RKLB",
-          "name": "Rocket Lab Corporation",
-          "date": "2026-11-09",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "($0.06)",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-09"
-        },
-        {
-          "symbol": "NRG",
-          "name": "NRG Energy, Inc.",
-          "date": "2026-11-09",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$3.44",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-09"
-        },
-        {
-          "symbol": "ASTS",
-          "name": "AST SpaceMobile, Inc.",
-          "date": "2026-11-09",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "($0.41)",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-09"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-10",
-      "status": "available",
-      "events": [
-        {
-          "symbol": "HSAI",
-          "name": "Hesai Group",
-          "date": "2026-11-10",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-10"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-11",
+      "date": "2026-12-08",
       "status": "available",
       "events": []
     },
     {
-      "date": "2026-11-12",
+      "date": "2026-12-09",
       "status": "available",
       "events": [
         {
-          "symbol": "AMAT",
-          "name": "Applied Materials, Inc.",
-          "date": "2026-11-12",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$4.06",
-          "epsActual": null,
-          "fiscalPeriod": "Oct/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-12"
-        },
-        {
-          "symbol": "LUNR",
-          "name": "Intuitive Machines, Inc.",
-          "date": "2026-11-12",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "($0.12)",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-12"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-13",
-      "status": "available",
-      "events": []
-    },
-    {
-      "date": "2026-11-16",
-      "status": "available",
-      "events": [
-        {
-          "symbol": "BIDU",
-          "name": "Baidu, Inc.",
-          "date": "2026-11-16",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$0.57",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-16"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-17",
-      "status": "available",
-      "events": [
-        {
-          "symbol": "NVDA",
-          "name": "NVIDIA Corporation",
-          "date": "2026-11-17",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$2.47",
-          "epsActual": null,
-          "fiscalPeriod": "Oct/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-17"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-18",
-      "status": "available",
-      "events": [
-        {
-          "symbol": "PANW",
-          "name": "Palo Alto Networks, Inc.",
-          "date": "2026-11-18",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$0.52",
-          "epsActual": null,
-          "fiscalPeriod": "Oct/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-18"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-19",
-      "status": "available",
-      "events": [
-        {
-          "symbol": "WMT",
-          "name": "Walmart Inc.",
-          "date": "2026-11-19",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$0.64",
-          "epsActual": null,
-          "fiscalPeriod": "Oct/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-19"
-        },
-        {
-          "symbol": "PDD",
-          "name": "PDD Holdings Inc.",
-          "date": "2026-11-19",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$2.61",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-19"
-        },
-        {
-          "symbol": "INTU",
-          "name": "Intuit Inc.",
-          "date": "2026-11-19",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$2.47",
-          "epsActual": null,
-          "fiscalPeriod": "Oct/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-19"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-20",
-      "status": "available",
-      "events": []
-    },
-    {
-      "date": "2026-11-23",
-      "status": "available",
-      "events": [
-        {
-          "symbol": "CRWD",
-          "name": "CrowdStrike Holdings, Inc.",
-          "date": "2026-11-23",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$0",
-          "epsActual": null,
-          "fiscalPeriod": "Oct/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-23"
-        },
-        {
-          "symbol": "ZM",
-          "name": "Zoom Communications, Inc.",
-          "date": "2026-11-23",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "$1",
-          "epsActual": null,
-          "fiscalPeriod": "Oct/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-23"
-        },
-        {
-          "symbol": "FLNC",
-          "name": "Fluence Energy, Inc.",
-          "date": "2026-11-23",
-          "session": "unknown",
-          "confirmation": "estimated",
-          "epsEstimate": "($0.54)",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-23"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-24",
-      "status": "available",
-      "events": [
-        {
-          "symbol": "DELL",
-          "name": "Dell Technologies Inc.",
-          "date": "2026-11-24",
+          "symbol": "AVGO",
+          "name": "Broadcom Inc.",
+          "date": "2026-12-09",
           "session": "after",
           "confirmation": "estimated",
-          "epsEstimate": "$6.55",
+          "epsEstimate": "$3.45",
           "epsActual": null,
           "fiscalPeriod": "Oct/2026",
           "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-24"
-        },
-        {
-          "symbol": "WDAY",
-          "name": "Workday, Inc.",
-          "date": "2026-11-24",
-          "session": "after",
-          "confirmation": "estimated",
-          "epsEstimate": "$1.28",
-          "epsActual": null,
-          "fiscalPeriod": "Oct/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-24"
-        },
-        {
-          "symbol": "HPQ",
-          "name": "HP Inc.",
-          "date": "2026-11-24",
-          "session": "after",
-          "confirmation": "estimated",
-          "epsEstimate": "$0.74",
-          "epsActual": null,
-          "fiscalPeriod": "Oct/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-24"
-        },
-        {
-          "symbol": "BILI",
-          "name": "Bilibili Inc.",
-          "date": "2026-11-24",
-          "session": "before",
-          "confirmation": "estimated",
-          "epsEstimate": "$0.17",
-          "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
-          "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-24"
+          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-09"
         }
       ]
     },
     {
-      "date": "2026-11-25",
+      "date": "2026-12-10",
       "status": "available",
       "events": [
         {
-          "symbol": "DE",
-          "name": "Deere & Company",
-          "date": "2026-11-25",
-          "session": "before",
+          "symbol": "COST",
+          "name": "Costco Wholesale Corporation",
+          "date": "2026-12-10",
+          "session": "after",
           "confirmation": "estimated",
-          "epsEstimate": "$4.07",
+          "epsEstimate": "$4.90",
           "epsActual": null,
-          "fiscalPeriod": "Oct/2026",
+          "fiscalPeriod": "Nov/2026",
           "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-25"
+          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-10"
         },
         {
-          "symbol": "LI",
-          "name": "Li Auto Inc.",
-          "date": "2026-11-25",
-          "session": "before",
+          "symbol": "PL",
+          "name": "Planet Labs PBC",
+          "date": "2026-12-10",
+          "session": "after",
           "confirmation": "estimated",
           "epsEstimate": "($0.08)",
           "epsActual": null,
-          "fiscalPeriod": "Sep/2026",
+          "fiscalPeriod": "Oct/2026",
           "source": "Nasdaq 财报日历",
-          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-25"
+          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-10"
         }
       ]
     },
     {
-      "date": "2026-11-26",
+      "date": "2026-12-11",
       "status": "available",
       "events": []
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-12-14",
       "status": "available",
-      "events": []
-    },
-    {
-      "date": "2026-11-30",
-      "status": "available",
-      "events": []
+      "events": [
+        {
+          "symbol": "ORCL",
+          "name": "Oracle Corporation",
+          "date": "2026-12-14",
+          "session": "after",
+          "confirmation": "estimated",
+          "epsEstimate": "$1.56",
+          "epsActual": null,
+          "fiscalPeriod": "Nov/2026",
+          "source": "Nasdaq 财报日历",
+          "url": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-14"
+        }
+      ]
     }
   ]
 }
