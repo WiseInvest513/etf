@@ -1,5 +1,6 @@
 import { useAuth } from "./AuthProvider.jsx";
 import { currentReturnTo } from "./auth-client.js";
+import WiseWordmark from "../platform/WiseWordmark.jsx";
 import "./auth.css";
 
 export function WiseMark() {
@@ -13,7 +14,7 @@ export default function WiseLoginGate({ children, title = "使用 Wise ID 继续
   return <main className="wise-login-page">
     <section className="wise-login-card" aria-labelledby="wise-login-title">
       <a className="wise-login-close" href="/" aria-label="返回 WiseTicks 首页" title="返回首页">×</a>
-      <div className="wise-login-brand"><WiseMark/><span>WISE<strong>TICKS</strong></span></div>
+      <div className="wise-login-brand"><WiseMark/><WiseWordmark/></div>
       <div className="wise-login-badge">WISE ID · UNIFIED ACCOUNT</div>
       <h1 id="wise-login-title">{loading ? "正在确认登录状态" : title}</h1>
       <p>{loading

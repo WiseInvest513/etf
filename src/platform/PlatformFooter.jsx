@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FOOTER_NAV_GROUPS } from './platform-model.js';
 import { Dialog } from './PlatformUI.jsx';
+import WiseWordmark from './WiseWordmark.jsx';
 import './platform-footer.css';
 
 export default function PlatformFooter() {
@@ -9,7 +10,7 @@ export default function PlatformFooter() {
     <div className="wt-footer-inner">
       <div className="wt-footer-main">
         <div className="wt-footer-about">
-          <a className="wt-wordmark wt-footer-brand" href="/" aria-label="WiseTicks 首页"><img src="/wiseticks/brand/wiseticks-icon.svg" width="34" height="34" alt=""/><span>WISE<b>TICKS</b></span></a>
+          <a className="wt-wordmark wt-footer-brand" href="/" aria-label="WiseTicks 首页"><img src="/wiseticks/brand/wiseticks-icon.svg" width="34" height="34" alt=""/><WiseWordmark/></a>
           <p className="wt-footer-description">面向中国投资者的一站式市场信息平台。汇集 ETF、美股与加密资产，整合基金查询、产品比较、加密动态与美股核心资讯，连接市场观察、投资研究与系统学习。</p>
         </div>
         <div className="wt-footer-navigation">

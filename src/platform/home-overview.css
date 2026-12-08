@@ -63,7 +63,7 @@
 .wh-learning-count{font-size:14px;font-variant-numeric:tabular-nums;color:#68788f;margin:0 6px}.wh-carousel-pause{font-size:14px}
 /* Remove the stacked 100px main padding + home padding; retain the shared footer margin. */
 .wt-platform .wt-legacy-main:has(.wt-home){padding-bottom:0!important}
-.wt-platform .wt-home{padding-bottom:0}
+.wt-platform .wt-route .wt-home{padding-top:0;padding-bottom:0}
 @media(max-width:1100px){
  .wt-platform .wh-home-focus>.wt-stack{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
  .wt-platform .wh-home-focus .wh-etf-table th:first-child{width:44%}

@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
-import { BrandIcon, Panel } from '../platform/PlatformUI.jsx';
+import { Panel } from '../platform/PlatformUI.jsx';
 import { useCryptoResource } from './useCryptoResource.js';
-import { marketAssets, priceText } from './crypto-model.js';
-import { changeClass, newsPath } from './market-model.js';
-import { formatPercent } from '../data/model.js';
+import { newsPath } from './market-model.js';
 import MarketDashboard from './MarketDashboard.jsx';
 import { ObservationSidebar } from './MarketObservations.jsx';
 import { ChannelNavigation, NewsStream, NewsStreamContent } from './NewsMonitor.jsx';
@@ -20,10 +18,9 @@ export default function CryptoPage() {
   const [draft, setDraft] = useState(query);
   useEffect(() => { const url = new URL(location.href); for (const [key, value] of Object.entries({ view: view === 'market' ? view : '', channel: channel === 'main' ? '' : channel, coin, query })) { if (value) url.searchParams.set(key, value); else url.searchParams.delete(key); } history.replaceState(history.state, '', url); }, [view, channel, coin, query]);
   const chooseChannel = key => { setChannel(key); setCoin(''); setQuery(''); setDraft(''); };
-  const assets = marketAssets(market.data);
   const openNews = search => { chooseChannel('main'); setQuery(search); setDraft(search); setView('news'); window.scrollTo({ top: 0, behavior: 'instant' }); };
   return <main className="wt-main crypto-workspace">
-    <div className="cn-topbar"><div className="cn-view-tabs" role="group" aria-label="加密页面视图"><button aria-pressed={view === 'news'} onClick={() => setView('news')}><ViewIcon />快讯</button><button aria-pressed={view === 'market'} onClick={() => setView('market')}><ViewIcon market />行情</button></div><div className="cn-tickers">{assets.map(row => <button key={row.symbol} onClick={() => { setView('market'); }}><BrandIcon symbol={row.symbol} /><b>{row.symbol}</b><span>{priceText(row.price_usd)}</span><span className={changeClass(row.change_24h_pct)}>{formatPercent(row.change_24h_pct)}</span></button>)}</div></div>
+    <div className="cn-topbar"><div className="cn-view-tabs" role="group" aria-label="加密页面视图"><button aria-pressed={view === 'news'} onClick={() => setView('news')}><ViewIcon />快讯</button><button aria-pressed={view === 'market'} onClick={() => setView('market')}><ViewIcon market />行情</button></div></div>
     {(market.error || market.data?.status === 'stale') && <div className="wt-data-notice" role="status">{market.error || '行情暂未更新，保留原始时间的上次快照。'}<button className="wt-text-button" onClick={market.refresh}>重试行情</button></div>}
     {view === 'market' ? <><div className="cn-market-heading"><h1>加密行情</h1><span>市场全貌与阶段观察</span><button className="wt-text-button" onClick={market.refresh}>刷新行情</button></div><MarketDashboard resource={market} moves={<MarketMoves onBrowse={key => { chooseChannel(key); setView('news'); window.scrollTo({ top: 0, behavior: 'instant' }); }} />} onNews={openNews} /></> : <NewsWorkspace key={`${channel}:${coin}:${query}`} channel={channel} coin={coin} query={query} draft={draft} setDraft={setDraft} setCoin={setCoin} setQuery={setQuery} chooseChannel={chooseChannel} market={market} onMarket={() => { setView('market'); window.scrollTo({ top: 0, behavior: 'instant' }); }} />}
   </main>;

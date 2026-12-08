@@ -6,6 +6,9 @@ import { PRIMARY_NAV,ETF_NAV,TOOL_LINKS,PLATFORM_PAGE_META,activeSection } from 
 import { SITE_ORIGIN } from '../seo/seo-content.js';
 import { Arrow,Dialog,Emoji } from './PlatformUI.jsx';
 import PlatformFooter from './PlatformFooter.jsx';
+import MarketTicker from './MarketTicker.jsx';
+import WiseWordmark from './WiseWordmark.jsx';
+import {tickerScope} from './market-ticker-model.js';
 import './platform.css';
 import productCatalog from '../../catalog/products.v1.json';
 
@@ -17,6 +20,7 @@ export default function PlatformLayout({children}) {
   const {user,loading,login}=useAuth();
   const [menu,setMenu]=useState(false),[dialog,setDialog]=useState(null),[query,setQuery]=useState(''),[channel,setChannel]=useState('wechat');
   const section=activeSection(pathname);
+  const marketScope=tickerScope(pathname,section);
   const detailCode=pathname.match(/^\/(?:fund|etf)\/(\d{6})$/)?.[1];
   const detailProduct=detailCode?productCatalog.products.find(product=>product.code===detailCode):null;
   const secondaryPath=detailProduct?.product_type==='etf'?'/etf':detailProduct?.categories.includes('us_active')?'/active':detailProduct?.categories.includes('nasdaq_passive')?'/nasdaq':detailProduct?.categories.includes('sp500_passive')?'/sp500':pathname;
@@ -43,7 +47,7 @@ export default function PlatformLayout({children}) {
   };
   return <div className={`wt-platform${section==='ETF'?' wt-section-etf':''}`} onClick={onNavigation}>
     <a className="wt-skip" href="#wt-content">跳到内容</a>
-    <header className="wt-header"><div className="wt-header-inner"><a className="wt-wordmark" href="/" aria-label="WiseTicks 首页"><img src="/wiseticks/brand/wiseticks-icon.svg" width="30" height="30" alt=""/><span>WISE<b>TICKS</b></span></a>
+    <header className="wt-header"><div className="wt-header-inner"><a className="wt-wordmark" href="/" aria-label="WiseTicks 首页"><img src="/wiseticks/brand/wiseticks-icon.svg" width="30" height="30" alt=""/><WiseWordmark/></a>
       <nav className="wt-primary-nav" aria-label="主导航">{PRIMARY_NAV.map(([label,href])=><a key={label} href={href} aria-current={section===label?'page':undefined}>{label}</a>)}</nav>
       <div className="wt-mobile-actions"><button className="wt-button wt-primary" onClick={()=>user?setDialog('account'):login(currentReturnTo())}>{user?'我的账号':'登录'}</button><button className="wt-icon-button" aria-label="更多入口" aria-expanded={menu} aria-controls="wt-header-utilities" onClick={()=>setMenu(v=>!v)}>☰</button></div>
       <div className={`wt-utilities ${menu?'is-open':''}`} id="wt-header-utilities">
@@ -54,7 +58,7 @@ export default function PlatformLayout({children}) {
       </div>
     </div></header>
     {section==='ETF'&&<nav className="wt-secondary-nav" aria-label="ETF 栏目"><div className="wt-secondary-inner" ref={secondaryRef}>{ETF_NAV.map(([label,href])=><a key={href} href={href} aria-current={secondaryPath===href?'page':undefined}>{label}</a>)}</div></nav>}
-    <div id="wt-content" className={`wt-route wt-section-${section==='ETF'?'etf':section==='工具'?'tools':section==='学习'?'learn':'other'}`}>{children}</div>
+    <div id="wt-content" className={`wt-route wt-section-${section==='ETF'?'etf':section==='工具'?'tools':section==='学习'?'learn':'other'}`}>{marketScope&&<MarketTicker key={`${marketScope}:${pathname}`} scope={marketScope} path={pathname}/>} {children}</div>
     <PlatformFooter/>
     {dialog==='search'&&<Dialog title="查找内容与工具" onClose={()=>setDialog(null)}><input className="wt-input" aria-label="搜索栏目与工具" placeholder="搜索 ETF、汇率、学习…" value={query} onChange={e=>setQuery(e.target.value)}/><div className="wt-dialog-links">{searchEntries.filter(([label])=>label.includes(query)).filter(([,href],index,all)=>all.findIndex(([,target])=>target===href)===index).map(([label,href])=><a key={href} href={href}>{label}<Arrow/></a>)}</div></Dialog>}
     {dialog==='account'&&<Suspense fallback={null}><PlatformAccount onClose={()=>setDialog(null)}/></Suspense>}

@@ -1,5 +1,6 @@
 """Bounded public OHLC snapshots. Never synthesize candles from a price line."""
 from datetime import datetime, timezone
+from concurrent.futures import ThreadPoolExecutor
 import math
 import threading
 import time
@@ -9,7 +10,9 @@ from fastapi import APIRouter, HTTPException, Query, Response
 from api.refresh_control import RefreshControl
 
 PREFIX = 'wiseticks:market-charts:v2:'
-SYMBOLS = {'NDX':'^NDX', 'SPX':'^GSPC', 'QQQ':'QQQ', 'DJI':'^DJI', 'BTC':'BTC-USD', 'ETH':'ETH-USD'}
+SYMBOLS = {'NDX':'^NDX', 'SPX':'^GSPC', 'QQQ':'QQQ', 'DJI':'^DJI', 'BTC':'BTC-USD', 'ETH':'ETH-USD',
+           'AAPL':'AAPL', 'MSFT':'MSFT', 'NVDA':'NVDA', 'GOLD':'GC=F', 'SILVER':'SI=F'}
+TICKER_STOCKS = ('NDX', 'SPX', 'QQQ', 'DJI', 'NVDA', 'AAPL', 'MSFT')
 PERIODS = {'1h':('1h','5d'), '4h':('1h','1mo'), '1d':('1d','3mo'), '1w':('1wk','1y')}
 
 
@@ -145,6 +148,25 @@ class MarketCharts:
 
 def create_chart_router(service):
     router = APIRouter()
+
+    @router.get('/api/market/ticker')
+    def ticker(response:Response, scope:str=Query('home')):
+        if scope not in {'home', 'stocks'}:
+            raise HTTPException(400, 'Unsupported ticker scope')
+        symbols = TICKER_STOCKS + (('GOLD', 'SILVER') if scope == 'home' else ())
+        # Reuse the OHLC cache/refresh locks; no cron or second quote pipeline.
+        # Bounded workers share the provider's two existing request slots.
+        def quote(symbol):
+            try:
+                snapshot = service.get(symbol, '1d')
+                data = {key: value for key, value in snapshot['data'].items() if key != 'candles'}
+                return symbol, {**data, 'status':snapshot['status'], 'fetched_at':snapshot['fetched_at']}
+            except (KeyError, ValueError):
+                return symbol, {'symbol':symbol, 'status':'unavailable'}
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            quotes = dict(pool.map(quote, symbols))
+        response.headers['Cache-Control'] = 'public, max-age=60'
+        return {'data':{'quotes':quotes}}
 
     @router.get('/api/market/charts/{symbol}')
     def chart(symbol:str, response:Response, period:str=Query('1d')):

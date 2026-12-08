@@ -1,33 +1,15 @@
-import { Arrow,BrandIcon,Emoji,Panel } from './PlatformUI.jsx';
+import { Arrow,Emoji,Panel } from './PlatformUI.jsx';
 import { sortedWatchRows } from './overview-model.js';
-import { formatPercent } from '../data/model.js';
-import {usePublicSnapshot} from '../data/usePublicSnapshot.js';
 import CryptoCandles from './CryptoCandles.jsx';
 import MarketSessionBar from './MarketSessionBar.jsx';
-import {encyclopediaHref} from '../etf/index-content.js';
-import { beijingTime,priceText } from '../crypto/crypto-model.js';
 import HomeAdditions from './HomeAdditions.jsx';
 import HomeEtfHighlights from './HomeEtfHighlights.jsx';
 import HomeLearningCarousel from './HomeLearningCarousel.jsx';
 import './home-overview.css';
 
-function Trend({history}) {
-  const values=(history||[]).map(row=>row.close).filter(Number.isFinite);
-  if(values.length<2)return null;
-  const lo=Math.min(...values),span=Math.max(...values)-lo||1;
-  const points=values.map((value,i)=>`${i/(values.length-1)*110},${36-(value-lo)/span*30}`).join(' ');
-  return <svg className="wt-sparkline" viewBox="0 0 110 40" aria-hidden="true"><polyline points={points} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"/></svg>;
-}
 export default function PlatformOverview({sentiment,datasets,funds,etfs,favorites,usdcny,analysis,holdings}) {
-  const qqq=usePublicSnapshot('/api/market/charts/QQQ',{interval:120000});
-  const dow=usePublicSnapshot('/api/market/charts/DJI',{interval:120000});
   const watch=sortedWatchRows(favorites,[...funds,...etfs]);
-  const quotes=[{symbol:'NDX',title:'纳斯达克100',tone:'blue',data:sentiment?.ndx_price,indexKey:'NDX'},
-    {symbol:'SPX',title:'标普500',tone:'teal',data:sentiment?.spx_price,indexKey:'SPX'},
-    {symbol:'QQQ',title:'QQQ · 纳指100 ETF',tone:'purple',data:qqq.data?{...qqq.data,history:qqq.data.candles}:null,indexKey:'NDX',resource:qqq},
-    {symbol:'DJI',title:'道琼斯工业指数',tone:'blue',data:dow.data?{...dow.data,history:dow.data.candles}:null,indexKey:'DJI',resource:dow}];
   return <div className="wt-home">
-    <div className="wt-quote-grid">{quotes.map(item=>{const value=item.data?.price,change=item.data?.change_pct;return <a className={`wt-card wt-quote wt-tone-${item.tone} ${item.symbol==='NDX'?'wt-quote-featured':''}`} href={encyclopediaHref(item.indexKey)} key={item.symbol}><div className="wt-asset-heading"><BrandIcon symbol={item.symbol}/><div><b>{item.title}</b><small>{item.symbol==='QQQ'?'美股 · 指数ETF':'美股 · 指数行情'}</small></div><Arrow/></div><strong className="wt-quote-price">{priceText(value,{currency:item.symbol==='QQQ'})}</strong><div className="wt-quote-foot"><span className={`wt-change ${change<0?'is-down':'is-up'}`}>{formatPercent(change)}</span><span>{item.symbol}</span><Trend history={item.data?.history}/></div><small className="wt-quote-date">{item.data?.as_of?beijingTime(item.data.as_of,{full:true}):item.resource?.loading?'正在加载…':'暂无有效数据'}{item.resource?.meta?.status==='stale'||item.resource?.error?' · 上次快照':''}</small></a>;})}</div>
     <div className="wt-crypto-chart-grid"><CryptoCandles symbol="BTC"/><CryptoCandles symbol="ETH"/></div>
     <MarketSessionBar/>
     <div className="wt-pulse-grid">{[['🌡️','VIX 恐慌指数',sentiment?.vix?.value,'/indices','amber'],['📊','QQQ 组合 TTM PE',sentiment?.nasdaq_pe?.pe,'/indices','purple'],['💱','美元 / 人民币',usdcny,'/indices','teal'],['🧺','已载入基金 / ETF',funds.length+etfs.length||null,'/nasdaq','blue']].map(([emoji,label,value,href,tone])=><a className={`wt-tone-${tone}`} href={href} key={label}><Emoji>{emoji}</Emoji><div><small>{label}</small><b>{value??'—'}</b></div><Arrow/></a>)}</div>

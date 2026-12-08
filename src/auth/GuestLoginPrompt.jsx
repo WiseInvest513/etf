@@ -5,6 +5,7 @@ import { useAuth } from "./AuthProvider.jsx";
 import { currentReturnTo } from "./auth-client.js";
 import { shouldShowLoginPrompt } from "./login-prompt-policy.js";
 import { WiseMark } from "./WiseLoginGate.jsx";
+import WiseWordmark from "../platform/WiseWordmark.jsx";
 import "./auth.css";
 
 function hasOtherDialog() {
@@ -43,7 +44,7 @@ function LoginDialog({ onDismiss }) {
       }}>
       <div className="wise-guest-content">
         <button className="wise-login-close" type="button" onClick={onDismiss} aria-label="关闭登录提示">×</button>
-        <div className="wise-login-brand"><WiseMark/><span>WISE<strong>TICKS</strong></span></div>
+        <div className="wise-login-brand"><WiseMark/><WiseWordmark/></div>
         <div className="wise-login-badge">WISE ID · 统一账号</div>
         <h2 id="wise-guest-title" tabIndex={-1}>登录 WiseTicks</h2>
         <p id="wise-guest-description">使用主站 Wise ID 登录，继续探索基金与估值工具。没有账号？可在主站注册，授权后自动返回当前页面。</p>

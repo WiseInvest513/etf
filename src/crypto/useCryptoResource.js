@@ -2,10 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { marketDataIssue } from './crypto-model.js';
 import { cryptoClient, CRYPTO_REFRESH_MS } from './crypto-client.js';
 
-export function useCryptoResource(path, { delay = 0, interval = CRYPTO_REFRESH_MS } = {}) {
+export function useCryptoResource(path, { delay = 0, interval = CRYPTO_REFRESH_MS, enabled = true } = {}) {
   const [resource, setResource] = useState({ path: null, data: null, loading: true, error: null });
   const refreshRef = useRef(() => {});
   useEffect(() => {
+    if (!enabled) return;
     let active = true, timer, running = false, failures = 0, due = Date.now() + delay;
     const available = () => !document.hidden && navigator.onLine !== false;
     const schedule = () => {
@@ -47,7 +48,7 @@ export function useCryptoResource(path, { delay = 0, interval = CRYPTO_REFRESH_M
       window.removeEventListener('online', resume);
       window.removeEventListener('offline', resume);
     };
-  }, [path, delay, interval]);
+  }, [path, delay, interval, enabled]);
   const refresh = useCallback(() => refreshRef.current(), []);
   const cached = cryptoClient.peek(path)?.data;
   return { ...(resource.path === path ? resource : { data: cached || null, loading: !cached, error: null }), refresh };
