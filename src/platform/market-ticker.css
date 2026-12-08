@@ -12,11 +12,18 @@
 .mt-item:focus-visible{outline:2px solid var(--wt-ui-accent);outline-offset:-3px;background:#eef3ff}
 .mt-icon{display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;border-radius:var(--wt-control-radius);background:#edf1ff;color:var(--wt-ui-accent)}
 .mt-icon-crypto{background:#f3edff;color:#7951d0}.mt-icon-metals{background:#fff4d9;color:#b27a0a}.mt-icon-sentiment{background:#e9f7f4;color:#148c80}
-.mt-metal{font-weight:750;font-size:16px}
-.wt-platform .mt-icon .wt-brand-icon{width:28px;height:28px;padding:2px;border-radius:7px;margin:0}
-.wt-platform .mt-icon .wt-brand-icon img{width:100%;height:100%;object-fit:contain}.wt-platform .mt-icon .wt-brand-QQQ{font-size:10px}
+.mt-icon-brand{background:transparent}
+.wt-platform .mt-icon .mt-logo{display:block;width:28px;height:28px;object-fit:contain}
+.mt-symbol{display:block;font-size:10px;font-weight:800;line-height:1;letter-spacing:-.6px}
+.mt-asset-qqq{background:#162c61;color:#fff}
+.mt-asset-spx{background:#e5243b;color:#fff}
+.mt-asset-dji{background:#087cba;color:#fff}
+.mt-asset-silver{background:#edf1f7;color:#7c8da8}
+.mt-fund-mark{font-size:24px;line-height:1}
 .mt-item .mt-icon{width:24px;height:24px;border-radius:6px}.mt-item .mt-icon>svg{width:16px;height:16px}
-.wt-platform .mt-item .wt-brand-icon{width:24px;height:24px;padding:1px;border-radius:5px}.mt-item .mt-metal{font-size:14px}
+.wt-platform .mt-item .mt-icon .mt-logo{width:24px;height:24px}
+.mt-item .mt-fund-mark{font-size:22px}
+.mt-icon .mt-bullion{width:22px;height:22px}
 .mt-copy{min-width:0;display:grid;gap:4px}.mt-line{display:flex;align-items:baseline;gap:10px;line-height:1.4}
 .mt-name{font-size:var(--wt-font-label);font-weight:500;max-width:200px;text-overflow:ellipsis;overflow:hidden}
 .mt-line strong{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.25px}

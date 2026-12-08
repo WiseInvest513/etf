@@ -2,23 +2,19 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { usePublicSnapshot } from '../data/usePublicSnapshot.js';
 import { useCryptoResource } from '../crypto/useCryptoResource.js';
 import { formatPercent } from '../data/model.js';
-import { Arrow, BrandIcon, Dialog } from './PlatformUI.jsx';
+import { Arrow, Dialog } from './PlatformUI.jsx';
 import PlatformIcon from './PlatformIcon.jsx';
+import MarketTickerIcon from './MarketTickerIcon.jsx';
 import { buildTickerItems } from './market-ticker-model.js';
 import './market-ticker.css';
 
 const LABELS={home:'市场速览',etf:'ETF 速览',stocks:'美股速览',crypto:'加密速览'};
 const subscribeMotion=callback=>{const query=window.matchMedia('(prefers-reduced-motion: reduce)');query.addEventListener('change',callback);return()=>query.removeEventListener('change',callback);};
 const reducedMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function ItemIcon({item}) {
-  if(['BTC','ETH','NDX','QQQ'].includes(item.symbol))return <BrandIcon symbol={item.symbol}/>;
-  if(item.group==='metals')return <span className="mt-metal">{item.symbol==='GOLD'?'Au':'Ag'}</span>;
-  return <PlatformIcon type={item.group==='etf'?'funds':item.group==='crypto'?'network':item.group==='sentiment'?'active':'market'}/>;
-}
 function ItemContent({item,compact=false}) {
   const change=typeof item.change==='number'&&Number.isFinite(item.change);
   const historical=item.note?.match(/历史快照|历史参考/)?.[0];
-  return <><span className={`mt-icon mt-icon-${item.group}`}><ItemIcon item={item}/></span><span className="mt-copy"><span className="mt-line"><span className="mt-name">{item.name}</span><strong className={item.kind?`mt-${item.kind}`:undefined}>{item.value}</strong>{change&&<span className={`mt-change ${item.change>0?'is-up':item.change<0?'is-down':''}`}>{formatPercent(item.change)}{compact&&item.group==='crypto'&&<small className="mt-period">24h</small>}</span>}{compact&&historical&&<span className="mt-history">{historical}</span>}</span>{!compact&&<span className="mt-note">{item.note}</span>}</span></>;
+  return <><MarketTickerIcon key={item.symbol} item={item}/><span className="mt-copy"><span className="mt-line"><span className="mt-name">{item.name}</span><strong className={item.kind?`mt-${item.kind}`:undefined}>{item.value}</strong>{change&&<span className={`mt-change ${item.change>0?'is-up':item.change<0?'is-down':''}`}>{formatPercent(item.change)}{compact&&item.group==='crypto'&&<small className="mt-period">24h</small>}</span>}{compact&&historical&&<span className="mt-history">{historical}</span>}</span>{!compact&&<span className="mt-note">{item.note}</span>}</span></>;
 }
 export default function MarketTicker({scope,path}) {
   const stocks=scope==='home'||scope==='stocks',funds=scope==='home'||scope==='etf';

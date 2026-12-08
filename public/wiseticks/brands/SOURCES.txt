@@ -22,3 +22,14 @@ https://www.wise-hold.com/favicon.svg
 wise-vip.webp (official 96px optimized icon)
 https://vip.wise-invest.org/_next/image?url=%2Ficon.png%3F5dfcee494195a499&w=96&q=75
 Original: https://vip.wise-invest.org/icon.png?5dfcee494195a499
+
+Market ticker icon update (2026-12-09):
+NVIDIA, Apple and Microsoft reuse stocks-preview/assets/nvidia.ico, aapl.ico and microsoft.ico.
+Existing company asset provenance: stocks-preview/assets/sources.json.
+QQQ / S&P / DJI are compact text identifiers, not official logo artwork.
+
+solana.svg and bnb.svg: Cryptocurrency Icons by Spot / Christopher Downer, CC0-1.0.
+https://github.com/spothq/cryptocurrency-icons
+https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/svg/color/sol.svg
+https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/svg/color/bnb.svg
+License included as cryptocurrency-icons-LICENSE.md.
