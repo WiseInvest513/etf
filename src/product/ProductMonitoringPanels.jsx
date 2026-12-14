@@ -14,10 +14,11 @@ export function EstimateCell({estimate,onOpen}){
     {finite(estimate.value)?<><span className={estimate.value>0?'pm-rise':estimate.value<0?'pm-fall':''}>{signed(estimate.value)}</span><small>{estimate.kind==='index'?'指数':estimate.status==='stale'?'历史':''}</small></>:estimate.label}<span aria-hidden="true">↗</span>
   </button>;
 }
-export function ProductSummary({product,row,estimate,subscription,embedded,holdingsDate,onHistory}){
+export function ProductSummary({product,row,estimate,subscription,embedded,holdingsDate,onHistory,mobileMarket}){
   const bench=benchmarkFor(product);
-  return <section className={`pm-summary ${embedded?'is-embedded':''}`}>
+  return <section className={`pm-summary${embedded?' is-embedded':''}${mobileMarket?' pm-summary--mobile-market':''}`}>
     {!embedded&&<div className="pm-identity"><div className="pm-product-meta"><code>{product.code}</code><span>{product.product_type==='etf'?'场内 ETF':product.share_class==='unspecified'?'人民币份额':`${product.share_class||''}类`}</span>{bench&&<span>{bench.key==='NDX'?<BrandIcon symbol="NDX"/>:<Emoji>🏛️</Emoji>}{bench.name}</span>}</div><h1>{product.name}</h1><p>{product.product_type==='etf'?'场内交易 · 场内价格与官方净值分开展示':'场外基金 · 人民币份额'} · 费用、持仓与净值按各自日期展示</p></div>}
+    {mobileMarket}
     <div className="pm-summary-values">
       <div><small>最新公布净值</small><strong>{decimal(row.nav)}</strong><span>净值日 {row.nav_as_of||row.nav_date||'待更新'}</span></div>
       <div><small>{product.product_type==='etf'?'场内价格涨跌':'已公布净值涨跌'}</small><strong className={(product.product_type==='etf'?row.market_change_pct??row.change_pct:row.day_change)>0?'pm-rise':'pm-fall'}>{signed(product.product_type==='etf'?row.market_change_pct??row.change_pct:row.day_change)}</strong><span>{product.product_type==='etf'?row.quote_as_of||'等待行情':row.day_change_as_of||row.nav_date||'等待披露'}</span></div>

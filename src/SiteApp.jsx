@@ -7,7 +7,7 @@ import { legacyDestination } from "./navigation/legacy-routes.js";
 import { pageVisits, PAGE_NAVIGATION_EVENT } from "./navigation/page-navigation.js";
 import DeferredPage from "./platform/DeferredPage.jsx";
 import PlatformLayout from "./platform/PlatformLayout.jsx";
-import { EARNINGS_SEO } from "./seo/seo-content.js";
+import { EARNINGS_SEO, MACRO_SEO } from "./seo/seo-content.js";
 import "./platform/wiseticks-v2.css";
 import "./platform/ui-tokens.css";
 import "./product/product-monitoring.css";
@@ -70,8 +70,12 @@ function NotFoundPage() {
   );
 }
 
-export default function SiteApp() {
-  return <AuthProvider localBypass={LOCAL_AUTH_BYPASS}><PlatformLayout><AppRoutes/></PlatformLayout></AuthProvider>;
+export default function SiteApp({initialStocksPage}) {
+  return <AuthProvider localBypass={LOCAL_AUTH_BYPASS}>
+    <PlatformLayout>
+      <AppRoutes initialStocksPage={initialStocksPage}/>
+    </PlatformLayout>
+  </AuthProvider>;
 }
 
 function LegacyPageRedirect({destination}){
@@ -82,7 +86,8 @@ function LegacyPageRedirect({destination}){
   return <main className="wt-main"><p role="status">正在打开合并后的页面… <a href={destination}>继续查看</a></p></main>;
 }
 
-function AppRoutes() {
+function AppRoutes({initialStocksPage}) {
+  const StockPage = initialStocksPage || StocksPage;
   const {pathname:path,visit}=useSyncExternalStore(pageVisits.subscribe,pageVisits.getSnapshot);
   const destination=legacyDestination(path,window.location.search);
   if(destination)return <LegacyPageRedirect destination={destination}/>;
@@ -90,7 +95,7 @@ function AppRoutes() {
   if(path==="/crypto")return <DeferredPage><CryptoPage/></DeferredPage>;
   if(path==="/tools")return <DeferredPage><ToolsPage key={visit}/></DeferredPage>;
   if(path==="/today/qdii-limits")return <DeferredPage><ToolsPage key={visit} landing="limits"/></DeferredPage>;
-  if(path==="/stocks" || path===EARNINGS_SEO.path)return <DeferredPage><StocksPage/></DeferredPage>;
+  if(path==="/stocks" || path===EARNINGS_SEO.path || path===MACRO_SEO.path)return <DeferredPage><StockPage/></DeferredPage>;
   if(path==="/learn/futures")return <DeferredPage><FuturesLearningPage key={visit}/></DeferredPage>;
   if(path==="/learn" || LEARNING_ROUTE_META.some(page=>page.path===path))return <DeferredPage><LearningTopicPage path={path}/></DeferredPage>;
   if(path.startsWith("/learn/etf/articles/")) return <DeferredPage><EtfLearningPage path={path}/></DeferredPage>;

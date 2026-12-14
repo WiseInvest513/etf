@@ -62,6 +62,10 @@
       "destination": "/stocks/earnings/index.html"
     },
     {
+      "source": "/stocks/macro",
+      "destination": "/stocks/macro/index.html"
+    },
+    {
       "source": "/learn/crypto",
       "destination": "/learn/crypto/index.html"
     },
@@ -257,6 +261,23 @@
         }
       ],
       "destination": "/stocks/earnings",
+      "permanent": true
+    },
+    {
+      "source": "/stocks",
+      "has": [{"type": "query", "key": "view", "value": "macro"}],
+      "destination": "/stocks/macro",
+      "permanent": true
+    },
+    {
+      "source": "/today/etf-premium",
+      "missing": [
+        {"type": "query", "key": "q"},
+        {"type": "query", "key": "category"},
+        {"type": "query", "key": "direction"},
+        {"type": "query", "key": "sort"}
+      ],
+      "destination": "/etf?sort=premium&direction=desc",
       "permanent": true
     },
     {

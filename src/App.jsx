@@ -17,6 +17,8 @@ import DeferredPage from "./platform/DeferredPage.jsx";
 import { PLATFORM_PAGE_META } from "./platform/platform-model.js";
 import {EstimateCell} from './product/ProductMonitoringPanels.jsx';
 import {FundListHeader,FundListToolbar,FundListNotes} from './product/FundListControls.jsx';
+import MobileMarketTable, {MarketTableReading,MarketTableViewButton} from './product/MobileMarketTable.jsx';
+import { useMobileMarketTable } from './product/useMobileMarketTable.js';
 import {Dialog} from './platform/PlatformUI.jsx';
 import {estimateForProduct} from './product/monitoring-model.js';
 import {useMonitoringSnapshots} from './product/useMonitoringSnapshots.js';
@@ -1187,6 +1189,14 @@ function ColTip({tip,label}) {
       </div>}
     </span>
   );
+}
+
+function EtfPremiumReading({ row }) {
+  const view = etfPremiumView(row, { warningAt: 1, dangerAt: 3 });
+  const value = view.available && view.kind !== 'unavailable' ? formatPercent(view.value, { digits: 2, showPlus: true }) : '—';
+  const tone = view.kind === 'premium' ? 'caution' : view.kind === 'discount' ? 'positive' : undefined;
+  const referenceLabel = view.source === 'iopv' ? 'IOPV' : '净值';
+  return <MarketTableReading value={value} label={view.label} tone={tone} dates={[[ '价格', view.quoteAsOf ], [ referenceLabel, view.referenceAsOf ]]}/>;
 }
 
 // ─── Data Table ───────────────────────────────────────────────────────────────
@@ -2498,6 +2508,9 @@ export default function MainApp({ localAuthBypass }) {
 
   const windowWidth = useWindowWidth();
   const isMobile = windowWidth <= 768;
+  const isMobileEtfList = useMobileMarketTable();
+  const [showFullEtfTable, setShowFullEtfTable] = useState(false);
+  const compactEtfTable = isMobileEtfList && !showFullEtfTable;
 
   const [nasdaq,setNasdaq]=useState([]);
   const [sp500, setSp500 ]=useState([]);
@@ -2552,12 +2565,14 @@ export default function MainApp({ localAuthBypass }) {
 
   useEffect(()=>{
     let cancelled=false;
-    const configs=[
+    const etfConfig = ["etfs","/etfs",setEtfs];
+    const fundConfigs = [
       ["nasdaq","/funds/nasdaq_passive",setNasdaq],
       ["sp500","/funds/sp500_passive",setSp500],
       ["active","/funds/us_active",setActive],
-      ["etfs","/etfs",setEtfs],
     ];
+    const directEtfEntry = window.location.pathname.replace(/\/$/, "") === "/etf";
+    const configs = directEtfEntry ? fundConfigs : [...fundConfigs, etfConfig];
     const loadList=async([key,path,setter])=>{
       try{
         const payload=await apiFetch(path);
@@ -2601,7 +2616,9 @@ export default function MainApp({ localAuthBypass }) {
     const runStartupQueue=async()=>{
       setStartupReady(false);
 
-      // 市场概览优先独占 provider；基金与 ETF 大接口随后严格串行。
+      // 直接进入 ETF 列表时先读取当前页面的数据，保留 provider 串行。
+      if(directEtfEntry) await loadList(etfConfig);
+      if(cancelled) return;
       const initialSentimentStatus=await loadSentiment();
       if(cancelled) return;
       for(const config of configs){
@@ -3306,8 +3323,13 @@ export default function MainApp({ localAuthBypass }) {
           <Reveal>
             <FundListHeader title="场内 ETF 对比" kind="etf" count={filterData(etfsM,false).length} timestamp={datasets.etfs.asOf} market={{...sentiment,fx:{rate:usdcny}}} onFavorites={()=>openUserCenter('favorites')} onCompare={()=>setShowCompare(true)} compareCount={compareList.length}/>
             <DataStatusBanner dataset={datasets.etfs} label="场内ETF"/>
-            <FundListToolbar search={<SearchBar value={search} onChange={setSearch} color={C.accent}/>} onSettings={()=>setColumnSettings(true)}/>
-            {datasets.etfs.status===DATASET_STATE.LOADING?<SkeletonTable rows={8} cols={8}/>:<><DataTable columns={etfColsF} data={sortData(filterData(etfsM,false),"etf")} sortKey={sortKey} sortDir={sortDir} onSort={handleSort}/>{filterData(etfsM,false).length===0&&<EmptyResult query={search}/>}</>}
+            <FundListToolbar search={<SearchBar value={search} onChange={setSearch} color={C.accent}/>} onSettings={compactEtfTable?undefined:()=>setColumnSettings(true)} viewAction={isMobileEtfList&&<MarketTableViewButton compact={compactEtfTable} onClick={()=>setShowFullEtfTable(full=>!full)}/>}/>
+            {datasets.etfs.status===DATASET_STATE.LOADING?<SkeletonTable rows={8} cols={compactEtfTable?2:8}/>:<>
+              {compactEtfTable
+                ? <MobileMarketTable rows={sortData(filterData(etfsM,false),"etf")} hrefFor={productHref} nameLabel="ETF" metricLabel="参考折溢价" metricKey="premium" sortKey={sortKey} sortDirection={sortDir} onSort={handleSort} renderReading={row=><EtfPremiumReading row={row}/>}/>
+                : <DataTable columns={etfColsF} data={sortData(filterData(etfsM,false),"etf")} sortKey={sortKey} sortDir={sortDir} onSort={handleSort}/>}
+              {filterData(etfsM,false).length===0&&<EmptyResult query={search}/>}
+            </>}
             <Card style={{marginTop:24,padding:"24px 26px"}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:4}}>
                 <div>

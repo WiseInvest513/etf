@@ -14,6 +14,6 @@ export function FundListNotes(){
   return <details className="pm-list-notes"><summary>数据口径与排序说明</summary><p>申购上限来自东方财富基金接口，属于代销/平台展示口径，不是全部渠道，不能当成直销额度。默认排序将暂停或额度明显不足的产品放在可买候选后面。净值、行情、规模与费用分别保留各自日期，完整字段说明可在表头查看。</p></details>;
 }
 
-export function FundListToolbar({search,status,quality,onSettings}){
-  return <div className="pm-list-toolbar"><div className="pm-list-search">{search}</div>{status&&<div className="pm-list-status">{status}</div>}{quality&&<div className="pm-list-quality">{quality}</div>}<button className="pm-button pm-columns-button" onClick={onSettings}>⚙️ 列设置</button></div>;
+export function FundListToolbar({search,status,quality,onSettings,viewAction}){
+  return <div className="pm-list-toolbar"><div className="pm-list-search">{search}</div>{status&&<div className="pm-list-status">{status}</div>}{quality&&<div className="pm-list-quality">{quality}</div>}{onSettings&&<button className="pm-button pm-columns-button" onClick={onSettings}>⚙️ 列设置</button>}{viewAction}</div>;
 }

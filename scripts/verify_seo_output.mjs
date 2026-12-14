@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { productRoute } from "../src/product/product-detail-model.js";
 import { productResearchFor } from "../src/product/product-research.js";
-import { CATEGORY_PAGE_META, EARNINGS_SEO, GUIDE_SEO, HOME_SEO, MAIN_SITE_TUTORIALS, ONCHAIN_SEO, PRIVATE_SEO_PAGES, SITE_ORIGIN, TODAY_FAQS, TODAY_PAGE_META } from "../src/seo/seo-content.js";
+import { CATEGORY_PAGE_META, EARNINGS_SEO, GUIDE_SEO, HOME_SEO, MACRO_SEO, MAIN_SITE_TUTORIALS, ONCHAIN_SEO, PRIVATE_SEO_PAGES, SITE_ORIGIN, TODAY_FAQS, TODAY_PAGE_META } from "../src/seo/seo-content.js";
 import { LEARNING_PAGES } from "../src/learn/learning-seo.js";
 import { LEARNING_ARTICLES, articlePath } from "../src/learn/learning-content.js";
 import { FUTURES_LEARNING_META, OPTIONS_LEARNING_META, STOCKS_LEARNING_META } from "../src/learn/learning-route-meta.js";
@@ -13,6 +13,7 @@ import { LEGACY_ROUTES } from "../src/navigation/legacy-routes.js";
 import { productCategoryPath } from "../src/seo/product-breadcrumb.js";
 import { formatLastmod } from "../src/seo/daily-snapshot.js";
 import { wiseLoginUrl } from "../src/auth/auth-client.js";
+import { EARNINGS_CALENDAR_API_PATH } from "../stocks-preview/earnings-calendar-model.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -45,6 +46,10 @@ for (const route of routes) {
     throw new Error(`Missing structured data: ${route}`);
   }
   if (!html.includes('<div id="root">') || !html.includes("seo-fallback")) throw new Error(`Missing static fallback: ${route}`);
+  const earningsPreload = `<link rel="preload" href="${EARNINGS_CALENDAR_API_PATH}" as="fetch" crossorigin="anonymous" />`;
+  if (html.includes(earningsPreload) !== (route === EARNINGS_SEO.path)) {
+    throw new Error(`Unexpected earnings calendar preload: ${route}`);
+  }
 }
 
 const pageTitles = [];
@@ -380,6 +385,14 @@ for (const route of ["/stocks", EARNINGS_SEO.path]) {
   if (!week) throw new Error(`Missing week and earnings summary: ${route}`);
   const dates = [...html.matchAll(/data-earnings-date="(\d{4}-\d{2}-\d{2})"/g)].map((match) => match[1]);
   if (dates.some((date) => date < week[1] || date > week[2])) throw new Error(`Earnings outside the displayed week: ${route}`);
+}
+
+const macroHtml = await readFile(htmlFile(MACRO_SEO.path), "utf8");
+if (!macroHtml.includes('data-us-macro-summary="true"') || !macroHtml.includes("怎样读美国经济数据")) {
+  throw new Error("The US macro URL needs its own readable static calendar and explanation");
+}
+if (!sitemap.includes(`<loc>${origin}${MACRO_SEO.path}</loc>`)) {
+  throw new Error("The US macro URL is missing from the sitemap");
 }
 
 console.log(`Verified ${routes.length} statically discoverable SEO routes.`);

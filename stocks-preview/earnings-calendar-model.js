@@ -1,5 +1,6 @@
 import {addDays,dateKey,weekDates} from './stock-data-helpers.js';
 
+export const EARNINGS_CALENDAR_API_PATH='/api/market/earnings-calendar';
 export const EARNINGS_SOURCE_URL='https://www.nasdaq.com/market-activity/earnings';
 export const SESSION_LABELS={before:'盘前',after:'盘后',unknown:'时段待定'};
 export function earningsUniverse(catalog){

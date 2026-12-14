@@ -1,7 +1,7 @@
 import {useEffect,useSyncExternalStore} from 'react';
 import {PAGE_NAVIGATION_EVENT} from '../src/navigation/page-navigation.js';
 import {SITE_ORIGIN} from '../src/seo/seo-content.js';
-import {canonicalEarningsHref,stockRoute,stockViewHref} from './stock-routing.js';
+import {canonicalStockHref,stockRoute,stockViewHref} from './stock-routing.js';
 
 const events = ['popstate',PAGE_NAVIGATION_EVENT];
 const subscribe = notify => {
@@ -16,7 +16,7 @@ export function useStockRoute() {
   const {pathname,search} = new URL(location,SITE_ORIGIN);
 
   useEffect(() => {
-    const href = canonicalEarningsHref(pathname,search,window.location.hash);
+    const href = canonicalStockHref(pathname,search,window.location.hash);
     if (!href) return;
     window.history.replaceState(window.history.state,'',href);
     window.dispatchEvent(new Event(PAGE_NAVIGATION_EVENT));

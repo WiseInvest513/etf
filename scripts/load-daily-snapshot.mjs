@@ -29,3 +29,33 @@ export async function loadDailySnapshot({ timeoutMs = 8000 } = {}) {
     return emptyDailySnapshot("unavailable");
   }
 }
+
+export async function loadEarningsCalendarSnapshot({ timeoutMs = 2500, fetchSnapshot = fetch } = {}) {
+  try {
+    const response = await fetchSnapshot(`${snapshotOrigin()}/api/market/earnings-calendar`, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!response.ok) return null;
+    const { data } = await response.json();
+    const coverage = data?.coverage;
+    if (!Array.isArray(coverage) || coverage.length > 70) return null;
+    return { schemaVersion: 1, coverage };
+  } catch {
+    return null;
+  }
+}
+
+export async function loadMacroCalendarSnapshot({ timeoutMs = 2500 } = {}) {
+  try {
+    const response = await fetch(`${snapshotOrigin()}/api/market/macro`, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!response.ok) return null;
+    const snapshot = await response.json();
+    return snapshot?.schema_version === 2 && Array.isArray(snapshot.data?.releases) ? snapshot : null;
+  } catch {
+    return null;
+  }
+}

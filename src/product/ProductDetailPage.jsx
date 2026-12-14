@@ -16,6 +16,7 @@ import {
 import { productResearchFor } from "./product-research.js";
 import { productSeoTitle, SITE_ORIGIN } from "../seo/seo-content.js";
 import { productBreadcrumb, productCategoryPath } from "../seo/product-breadcrumb.js";
+import { beijingTime } from "../crypto/crypto-model.js";
 import { etfPremiumView, premiumHistoryView } from "../data/model.js";
 import { emptyHistoryCopy, historyEventsFromPayload, splitHistoryChannels } from "../data/subscription-history.js";
 import {useMonitoringSnapshots} from './useMonitoringSnapshots.js';
@@ -109,6 +110,53 @@ function Metric({ label, value, note, tone = "neutral" }) {
       <span>{label}</span>
       <strong className={`pd-tone-${tone}`}>{value}</strong>
       {note && <small>{note}</small>}
+    </div>
+  );
+}
+
+function MobileEtfMarketSummary({ row, premium, loading }) {
+  const iopv = premium.source === "iopv";
+  const hasPremium = premium.available && premium.kind !== "unavailable";
+  const metricLabel = !hasPremium || premium.value === 0 ? "折溢价" : premium.value < 0 ? "折价率" : "溢价率";
+  const historical = premium.kind === "stale" || premium.kind === "misaligned";
+  const badge = historical ? "历史参考" : premium.alignment === "expected_lag" ? "价格与净值跨日" : premium.label;
+  const quoteDate = hasNumber(row.market_price) ? row.quote_as_of : null;
+  const navDate = hasNumber(row.nav) ? (row.nav_as_of || row.nav_date) : null;
+  const differentDates = premium.quoteAsOf !== quoteDate || premium.referenceAsOf !== navDate;
+  const showPremiumDates = hasPremium && (iopv || differentDates);
+  const change = row.market_change_pct ?? row.change_pct;
+  const asOf = (value) => value ? <time dateTime={value}>{beijingTime(value, { full: true })}</time> : "日期待确认";
+
+  return (
+    <div className="pd-mobile-market">
+      <div className="pd-mobile-market-premium" data-state={historical ? "historical" : hasPremium ? "available" : "unavailable"}>
+        <div className="pd-mobile-market-label">
+          <span>{iopv ? "IOPV " : "收盘参考"}{metricLabel}</span>
+          {!loading && hasPremium && <span className="pd-mobile-market-badge">{badge}</span>}
+        </div>
+        <strong>{loading ? "读取中…" : hasPremium ? signedPercent(premium.value) : "暂不可用"}</strong>
+        {showPremiumDates && (
+          <p className="pd-mobile-market-note">
+            价格 {asOf(premium.quoteAsOf)} · {iopv ? "IOPV" : "净值"} {asOf(premium.referenceAsOf)}
+          </p>
+        )}
+        <p className="pd-mobile-market-note">
+          {iopv ? "以已收录价格与份额参考净值对照" : "以价格与公布净值快照计算，非实时折溢价"}
+        </p>
+      </div>
+      <dl className="pd-mobile-market-quotes">
+        <div>
+          <dt>场内价格</dt>
+          <dd className="pd-mobile-market-value">{number(row.market_price, 4)}{hasNumber(row.market_price) && <small> 元</small>}</dd>
+          <dd className="pd-mobile-market-note">{asOf(quoteDate)}</dd>
+          {hasNumber(change) && <dd className={`pd-mobile-market-note pd-tone-${metricTone(change)}`}>涨跌 {signedPercent(change)}</dd>}
+        </div>
+        <div>
+          <dt>公布净值</dt>
+          <dd className="pd-mobile-market-value">{number(row.nav, 4)}{hasNumber(row.nav) && <small> 元</small>}</dd>
+          <dd className="pd-mobile-market-note">{asOf(navDate)}</dd>
+        </div>
+      </dl>
     </div>
   );
 }
@@ -325,7 +373,9 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
       </header>
       <main className="pd-main">
         {!embedded&&<div className="pm-page-tools"><a className="pm-back-link" href={categoryPath}>← 返回{isEtf?'ETF':'基金'}列表</a><div><button className="pm-button" onClick={toggleFavorite}>{favorite?'★ 已收藏':'☆ 加入自选'}</button><button className="pm-button" onClick={share}>{shareState==='done'?'✓ 链接已复制':shareState==='error'?'复制失败':'↗ 分享产品'}</button></div></div>}
-        <ProductSummary product={product} row={row} estimate={estimate} subscription={subscription} embedded={embedded} holdingsDate={holdings.asOf} onHistory={()=>setView('performance')}/>
+        <ProductSummary product={product} row={row} estimate={estimate} subscription={subscription} embedded={embedded}
+          holdingsDate={holdings.asOf} onHistory={() => setView("performance")}
+          mobileMarket={isEtf && !embedded ? <MobileEtfMarketSummary row={row} premium={premiumView} loading={dataset.status === "loading"} /> : null} />
         <section className={`pd-status${research ? " pd-status-with-research" : ""}`} data-status={dataset.status}>
           <span className="pd-status-dot" />
           <div><b>{dataset.status === "loading" ? "正在读取每日快照" : dataset.status === "fresh" || dataset.status === "available" ? "每日数据已载入" : dataset.status === "partial" ? "部分数据暂缺" : "正在使用参考资料"}</b>

@@ -22,7 +22,7 @@ export const LEARNING_ARTICLES = [
       "alt": "多种资产汇入透明ETF篮子，再对应为可交易的基金份额的概念示意图"
     },
     "summary": "理解基金份额、二级市场交易和申购赎回，分清 ETF 的产品形式、收益来源与结构风险。",
-    "mainUrl": "https://www.wise-invest.org/articles/index/OOy6MP9A",
+    "mainUrl": "https://www.wise-invest.org/articles/etf/fund-mechanics",
     "mainArticleId": "etf-how-it-works"
   },
   {
@@ -39,7 +39,7 @@ export const LEARNING_ARTICLES = [
       "height": 480,
       "alt": "纳指与标普有什么区别？的学习封面示意图"
     },
-    "mainUrl": "https://www.wise-invest.org/articles/index/OYI4svII",
+    "mainUrl": "https://www.wise-invest.org/articles/etf/nasdaq-100-vs-sp500",
     "mainArticleId": "etf-nasdaq-vs-sp500"
   },
   {
@@ -56,7 +56,7 @@ export const LEARNING_ARTICLES = [
       "height": 480,
       "alt": "美股主要 ETF 一览的学习封面示意图"
     },
-    "mainUrl": "https://www.wise-invest.org/articles/index/ekPFyBVH",
+    "mainUrl": "https://www.wise-invest.org/articles/etf/us-etf-comparison",
     "mainArticleId": "etf-major-products"
   },
   {
@@ -73,7 +73,7 @@ export const LEARNING_ARTICLES = [
       "height": 480,
       "alt": "限购、溢价与净值，怎么看？的学习封面示意图"
     },
-    "mainUrl": "https://www.wise-invest.org/articles/index/ammF22zK",
+    "mainUrl": "https://www.wise-invest.org/articles/etf/qdii-premiums",
     "mainArticleId": "etf-premium-nav"
   },
   {
@@ -90,7 +90,7 @@ export const LEARNING_ARTICLES = [
       "height": 480,
       "alt": "为什么你的收益和指数不一样？的学习封面示意图"
     },
-    "mainUrl": "https://www.wise-invest.org/articles/index/E4W4l3nh",
+    "mainUrl": "https://www.wise-invest.org/articles/etf/index-vs-investor-returns",
     "mainArticleId": "etf-understand-returns"
   },
   {
@@ -107,7 +107,7 @@ export const LEARNING_ARTICLES = [
       "height": 480,
       "alt": "纳指与标普过去跌过多少？的学习封面示意图"
     },
-    "mainUrl": "https://www.wise-invest.org/articles/index/Cor9u5oW",
+    "mainUrl": "https://www.wise-invest.org/articles/etf/nasdaq-sp500-historical-drawdowns",
     "mainArticleId": "etf-historical-drawdowns"
   },
   {
@@ -124,7 +124,7 @@ export const LEARNING_ARTICLES = [
       "height": 480,
       "alt": "购买纳指和标普，有哪些方式？的学习封面示意图"
     },
-    "mainUrl": "https://www.wise-invest.org/articles/index/gCSTzdEB",
+    "mainUrl": "https://www.wise-invest.org/articles/etf/nasdaq-100-investment-options",
     "mainArticleId": "nasdaq-investment-guide"
   },
   {
@@ -141,7 +141,7 @@ export const LEARNING_ARTICLES = [
       "height": 480,
       "alt": "跟踪同一个指数，基金有什么区别？的学习封面示意图"
     },
-    "mainUrl": "https://www.wise-invest.org/articles/index/KGs3Ns3k",
+    "mainUrl": "https://www.wise-invest.org/articles/etf/nasdaq-sp500-fund-selection",
     "mainArticleId": "index-guide"
   },
   {
@@ -158,7 +158,7 @@ export const LEARNING_ARTICLES = [
       "height": 480,
       "alt": "如何开始自己的长期投资计划？的学习封面示意图"
     },
-    "mainUrl": "https://www.wise-invest.org/articles/index/eq4k5aIU",
+    "mainUrl": "https://www.wise-invest.org/articles/etf/index-portfolio-review",
     "mainArticleId": "index-qa-2"
   }
 ];
@@ -170,26 +170,9 @@ export function filterArticles(category = "全部", query = "") {
 }
 
 const WISE_INVEST_ORIGIN = "https://www.wise-invest.org";
-// These public aliases already resolve on the live site and redirect to the
-// matching canonical articles when the new main-site routes are released.
-const PUBLISHED_ARTICLE_ALIASES = {
-  "/articles/etf/qdii-premiums": "/articles/qdii-etf-premiums-and-net-asset-value",
-  "/articles/etf/dca-compounding": "/articles/dollar-cost-averaging-and-compound-growth",
-  "/articles/etf/buy-nasdaq-funds": "/articles/how-to-buy-nasdaq-funds-step-by-step",
-  "/articles/etf/nasdaq-100-vs-sp500": "/articles/nasdaq-100-vs-sp500",
-  "/articles/etf/nasdaq-sp500-fund-selection": "/articles/how-to-choose-nasdaq-sp500-funds",
-  "/articles/etf/index-portfolio-review": "/articles/nasdaq-sp500-portfolio-management-questions",
-  "/articles/us-stocks/nvidia-earnings-analysis": "/articles/nvidia-earnings-analysis",
-  "/articles/us-stocks/micron-memory-business": "/articles/micron-dram-nand-hbm-and-earnings",
-  "/articles/us-stocks/broadcom-business-model": "/articles/broadcom-business-and-earnings",
-  "/articles/us-stocks/microsoft-ai-capex": "/articles/microsoft-ai-capex-and-azure-growth",
-};
 
 export function learningHref(href) {
   if (!href?.startsWith(WISE_INVEST_ORIGIN + "/")) return href;
   const origin = import.meta.env?.DEV && import.meta.env?.VITE_MAIN_SITE_ORIGIN;
-  if (origin) return href.replace(WISE_INVEST_ORIGIN, origin.replace(/\/$/, ""));
-  const url = new URL(href);
-  const alias = PUBLISHED_ARTICLE_ALIASES[url.pathname];
-  return alias ? WISE_INVEST_ORIGIN + alias + url.search + url.hash : href;
+  return origin ? href.replace(WISE_INVEST_ORIGIN, origin.replace(/\/$/, "")) : href;
 }

@@ -1,4 +1,5 @@
-import {useState} from 'react';
+import {lazy,Suspense,useMemo,useState} from 'react';
+import DeferredPage from '../src/platform/DeferredPage.jsx';
 import {Arrow,Dialog,Panel} from '../src/platform/PlatformUI.jsx';
 import {EARNINGS_SEO} from '../src/seo/seo-content.js';
 import {CompanyMark,Icon,Note,Segments,WorkspaceHeading} from './StockPrimitives.jsx';
@@ -10,14 +11,15 @@ import EarningsCountdown from './EarningsCountdown.jsx';
 import {useMarketDate} from './useCountdownClock.js';
 import {useEarningsCalendar} from './useEarningsCalendar.js';
 import {EARNINGS_SOURCE_URL,earningsUniverse,filterCalendarEvents,initialCalendarDate,periodHealth,rankCalendarEvents,SESSION_LABELS} from './earnings-calendar-model.js';
-import EarningsPoster from './EarningsPoster.jsx';
-import EarningsResearch from './EarningsResearch.jsx';
-import EarningsResults from './EarningsResults.jsx';
 import {etfHoldingsBySymbol} from './earnings-research-model.js';
 import {EarningsCompanyMark} from './EarningsCompanyMark.jsx';
 import {EARNINGS_LOGO_ATTRIBUTION,getEarningsLogo} from './earnings-logo-sources.js';
 import './earnings-calendar.css';
 import './earnings-research.css';
+
+const EarningsPoster=lazy(()=>import('./EarningsPoster.jsx'));
+const EarningsResearch=lazy(()=>import('./EarningsResearch.jsx'));
+const EarningsResults=lazy(()=>import('./EarningsResults.jsx'));
 const companyName=s=>NAMES[s]||EXTRA_NAMES[s]||s;
 const TRACKED=earningsUniverse(catalog);
 function CalendarEtfs({holdings}){
@@ -81,16 +83,32 @@ export default function EarningsWorkspace({openCompany}){
  const [mode,setMode]=useState('周历'),[chosenDate,setAnchor]=useState(null),[query,setQuery]=useState(''),[session,setSession]=useState('all'),[timezone,setTimezone]=useState('Asia/Shanghai');
  const [sector,setSector]=useState('all'),[showPoster,setShowPoster]=useState(false),[openDate,setOpenDate]=useState(null);
  const anchor=chosenDate||initialCalendarDate(today),calendar=useEarningsCalendar();
- const portfolios=useReferencePortfolios({enabled:view==='发布安排'});
+ // Holdings only add context to the calendar. Let its first snapshot request finish first.
+ const portfolios=useReferencePortfolios({enabled:view==='发布安排'&&!calendar.loading});
  const etfHoldings=etfHoldingsBySymbol(portfolios);
  const openEvent=(symbol,tab,event)=>openCompany(symbol,tab,event?{...event,displayTimezone:timezone}:event);
- const days=view==='发布安排'&&mode==='月历'?monthDates(anchor):weekDates(anchor);
+ const monthView=view==='发布安排'&&mode==='月历';
+ const days=useMemo(()=>monthView?monthDates(anchor):weekDates(anchor),[anchor,monthView]);
  const health=periodHealth(calendar.coverage,days.filter(d=>![0,6].includes(new Date(`${d}T12:00:00Z`).getUTCDay())));
- const period=calendar.events.filter(e=>days.includes(e.date));
+ const period=useMemo(()=>{
+   const dates=new Set(days);
+   return calendar.events.filter(event=>dates.has(event.date));
+ },[days,calendar.events]);
  const search=query.trim();
- const dayList=rankCalendarEvents(filterCalendarEvents(period,{companies:catalog.companies,sector,session,query:search,nameFor:companyName}),TRACKED);
+ const dayList=useMemo(()=>rankCalendarEvents(
+   filterCalendarEvents(period,{companies:catalog.companies,sector,session,query:search,nameFor:companyName}),TRACKED
+ ),[period,sector,session,search]);
+ const eventsByDay=useMemo(()=>{
+   const grouped=new Map();
+   for(const event of dayList){
+     const events=grouped.get(event.date);
+     if(events)events.push(event);
+     else grouped.set(event.date,[event]);
+   }
+   return grouped;
+ },[dayList]);
  const limit=mode==='月历'?4:8;
- const visibleMarks=days.flatMap(day=>dayList.filter(event=>event.date===day).slice(0,limit));
+ const visibleMarks=days.flatMap(day=>eventsByDay.get(day)?.slice(0,limit)||[]);
  const focusCount=dayList.filter(event=>TRACKED.has(event.symbol)).length;
  const move=amount=>setAnchor(view==='发布安排'&&mode==='月历'?new Date(Date.UTC(Number(anchor.slice(0,4)),Number(anchor.slice(5,7))-1+amount,15)).toISOString().slice(0,10):addDays(anchor,7*amount));
  const labels=['周一','周二','周三','周四','周五','周六','周日'];
@@ -110,11 +128,12 @@ export default function EarningsWorkspace({openCompany}){
     <div className="sp-earnings-status" role="status"><span>{search&&`搜索匹配 ${dayList.length} 家 · `}日历预览 <b>{visibleMarks.length}</b> 家 · 赛道重点 {focusCount} 家 · 本期已收录 {period.length} 家<span className="sp-earnings-updated">{calendar.loading?'读取日程…':health.oldest?`快照 ${dateTime(health.oldest)} 北京`:'批量日程尚未更新'}</span>{!calendar.loading&&(health.missing>0||health.stale>0||calendar.error)&&<em>{health.missing>0?`${health.missing} 个工作日未取得数据`:''}{health.stale>0?` · ${health.stale} 个工作日待更新`:''}{calendar.error?' · 暂用已有快照':''}</em>}</span><div><button className="wt-text-button" onClick={calendar.refresh} disabled={calendar.loading}>刷新快照</button>{mode==='周历'&&<button className="wt-button" disabled={!dayList.length} onClick={()=>setShowPoster(true)}>导出周历图片<Arrow/></button>}</div></div>
    </>}
   </div>}
-  {view==='财报复盘'?<EarningsResults openCompany={openCompany}/>:view==='指数关联'?<EarningsResearch events={calendar.events} days={days} health={health} calendarLoading={calendar.loading} calendarError={calendar.error} openCompany={openEvent}/>:
+  {view==='财报复盘'?<DeferredPage compact><EarningsResults openCompany={openCompany}/></DeferredPage>:view==='指数关联'?
+   <DeferredPage compact><EarningsResearch events={calendar.events} days={days} health={health} calendarLoading={calendar.loading} calendarError={calendar.error} openCompany={openEvent}/></DeferredPage>:
    <div className={`sp-calendar-board ${mode==='月历'?'is-month':'is-week'}`}>
     {mode==='月历'&&labels.map(label=><div className="sp-weekday-label" key={label}>{label}</div>)}
     {days.map((day,i)=>{
-      const events=dayList.filter(e=>e.date===day);
+      const events=eventsByDay.get(day)||[];
       const shown=events.slice(0,limit);
       const isToday=day===today;
       return <section className={`sp-calendar-day ${isToday?'is-today':''} ${mode==='月历'&&day.slice(0,7)!==anchor.slice(0,7)?'is-other-month':''}`} key={day}>
@@ -134,10 +153,14 @@ export default function EarningsWorkspace({openCompany}){
   {view==='发布安排'&&<EarningsLogoCredit events={visibleMarks}/>}
   {view==='发布安排'&&OFFICIAL_EVENTS.some(e=>e.date>=today&&TRACKED.has(e.symbol))&&<Panel title="已确认的公司电话会议" tone="purple"><div className="sp-upcoming-events">{OFFICIAL_EVENTS.filter(e=>e.date>=today&&TRACKED.has(e.symbol)).map(e=><button key={e.symbol} onClick={()=>openEvent(e.symbol,'earnings',{...e,eventType:'call'})}><CompanyMark symbol={e.symbol}/><span><b>{e.symbol} {companyName(e.symbol)}</b><small>{dateTime(e.callAt,timezone)} {timezone==='Asia/Shanghai'?'北京':'美东'} · 电话会议 · 官方确认</small><CalendarEtfs holdings={etfHoldings.get(e.symbol)}/><EarningsCountdown event={{...e,eventType:'call'}} showTarget/></span><Arrow/></button>)}</div></Panel>}
   <details className="sp-list-notes"><summary>日程与 ETF 持仓来源</summary><p>日历优先展示美股赛道页的代表公司，每天预览部分已收录日程。可点击日期下方的名单入口或搜索查询其余公司。日期按美东排列，盘前与盘后是时段，电话会议使用单独披露的时间。</p><p>ETF 标签匹配发行商披露的前十大持仓样本。持仓日期和来源可在「指数关联」查看。</p><a href={EARNINGS_SOURCE_URL} target="_blank" rel="noreferrer">日程来源：Nasdaq<Arrow external/></a></details>
-  {openDate&&<EarningsDayDialog date={openDate} events={dayList.filter(e=>e.date===openDate)} onClose={()=>setOpenDate(null)} onOpen={(symbol,tab,event)=>{
+  {openDate&&<EarningsDayDialog date={openDate} events={eventsByDay.get(openDate)||[]} onClose={()=>setOpenDate(null)} onOpen={(symbol,tab,event)=>{
     setOpenDate(null);
     openEvent(symbol,tab,event);
   }}/>}
-  {showPoster&&<EarningsPoster events={dayList} anchor={anchor} coverage={calendar.coverage} tracked={TRACKED} etfHoldings={etfHoldings} filtered={Boolean(search)||sector!=='all'||session!=='all'} selectionLabel={[search?`搜索 ${search}`:'赛道重点优先',sector!=='all'&&catalog.sectors.find(s=>s.id===sector)?.label,session!=='all'&&SESSION_LABELS[session]].filter(Boolean).join(' · ')} onClose={()=>setShowPoster(false)}/>}
+  {showPoster&&<Suspense fallback={<Dialog title="财报周历图片" onClose={()=>setShowPoster(false)} className="sp-earnings-export-dialog">
+    <p role="status">正在准备周历预览…</p>
+  </Dialog>}>
+    <EarningsPoster events={dayList} anchor={anchor} coverage={calendar.coverage} tracked={TRACKED} etfHoldings={etfHoldings} filtered={Boolean(search)||sector!=='all'||session!=='all'} selectionLabel={[search?`搜索 ${search}`:'赛道重点优先',sector!=='all'&&catalog.sectors.find(s=>s.id===sector)?.label,session!=='all'&&SESSION_LABELS[session]].filter(Boolean).join(' · ')} onClose={()=>setShowPoster(false)}/>
+  </Suspense>}
  </>;
 }

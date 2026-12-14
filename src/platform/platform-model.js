@@ -1,6 +1,6 @@
 // Shared UI contract: docs/ui-constraints.md. All pages reuse these two nav levels.
 import {legacyDestination} from '../navigation/legacy-routes.js';
-import {EARNINGS_SEO,TODAY_PAGE_META} from '../seo/seo-content.js';
+import {EARNINGS_SEO,MACRO_SEO,TODAY_PAGE_META} from '../seo/seo-content.js';
 import {LEARNING_ROUTE_META} from '../learn/learning-route-meta.js';
 export const PRIMARY_NAV=[['ETF','/indices'],['美股','/stocks'],['Web3','/crypto'],['工具','/tools'],['学习','/learn']];
 export const CRYPTO_VIEWS=[['news','快讯'],['market','行情'],['analysis','深入分析']];
@@ -15,6 +15,7 @@ export const PLATFORM_PAGE_META=[
   {path:'/tools',title:'基金查询、产品对比与买入成本计算 - WiseTicks',heading:'投资工具',description:'查询跨分类基金申购额度，并排比较基金与ETF的公开资料，按示例参数计算申购费、佣金与溢价成本。数据保留原始日期，不预测收益。',robots:'noindex,follow'},
   {path:'/stocks',title:'美股快讯、财报与公司研究 - WiseTicks',heading:'美股研究',description:'查看美股快讯、宏观日程、财报、赛道、公司档案与持续观察。行情和新闻保留来源与快照日期，区分官方确认、日历估计和研究底稿。'},
   EARNINGS_SEO,
+  MACRO_SEO,
 ];
 export const PLATFORM_ROUTE_META=[...PLATFORM_PAGE_META,...Object.values(TODAY_PAGE_META),...LEARNING_ROUTE_META];
 export const ETF_NAV=[['纳指基金','/nasdaq'],['标普基金','/sp500'],['主动基金','/active'],['场内 ETF','/etf'],['QDII 估值','/qdii'],['ETF 百科','/etf/encyclopedia'],['购买路径','/guide'],['链上美股','/onchain']];

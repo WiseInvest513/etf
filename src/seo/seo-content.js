@@ -10,6 +10,13 @@ export const EARNINGS_SEO = {
   description: "查看本周美股财报公布日期、盘前盘后安排与重点公司，区分公司官方确认与日历估计，查询已有财报结果和 ETF 持仓关联。",
 };
 
+export const MACRO_SEO = {
+  path: "/stocks/macro",
+  title: "美国经济数据日历｜CPI、非农、美联储公布时间（北京时间） - WiseTicks",
+  heading: "美国经济数据日历",
+  description: "按北京时间查询美国 CPI、PCE、非农和美联储利率决议，核对公布时间、实际值、预期和前值，区分官方日程与日历估计。",
+};
+
 export const HOME_SEO = {
   path: "/",
   title: "美股、指数与加密行情｜QDII 申购额度和 ETF 溢价查询 - WiseTicks",
@@ -35,9 +42,9 @@ export const ONCHAIN_SEO = {
 };
 
 export const MAIN_SITE_TUTORIALS = [
-  { label: "纳指和标普怎么买", href: "https://www.wise-invest.org/articles/index/gCSTzdEB" },
-  { label: "限购和溢价怎么看", href: "https://www.wise-invest.org/articles/index/ammF22zK" },
-  { label: "开户与开始投资计划", href: "https://www.wise-invest.org/articles/index/eq4k5aIU" },
+  { label: "纳指和标普怎么买", href: "https://www.wise-invest.org/articles/etf/nasdaq-100-investment-options" },
+  { label: "限购和溢价怎么看", href: "https://www.wise-invest.org/articles/etf/qdii-premiums" },
+  { label: "资金安排与持有检查", href: "https://www.wise-invest.org/articles/etf/index-portfolio-review" },
 ];
 
 export const PRIVATE_SEO_PAGES = [
@@ -84,9 +91,9 @@ export const TODAY_PAGE_META = {
   limits: {
     path: "/today/qdii-limits",
     eyebrow: "QDII PURCHASE STATUS",
-    title: "今日纳指与标普500 QDII申购额度查询 - WiseTicks",
+    title: "纳指100、标普500基金限购｜今日申购额度 - WiseTicks",
     heading: "今日纳指与标普500 QDII申购额度查询",
-    description: "查询纳指100、标普500和美股QDII基金今日是否开放申购、单日限购额度及数据日期，可按额度和状态排序。",
+    description: "查询纳指100、标普500和美股主动 QDII 基金的单日申购限额、开放或暂停状态。查看代销平台额度和数据日期，可按额度和状态排序。",
   },
 };
 
@@ -103,6 +110,10 @@ export const TODAY_FAQS = {
     {
       question: "暂停大额申购和暂停申购有什么区别？",
       answer: "暂停大额申购通常仍允许在限额以内小额申购；暂停申购则表示当前不接受新的申购。WiseTicks会结合状态文字与明确额度区分两者。",
+    },
+    {
+      question: "怎样核对基金恢复申购或调整限额的生效日？",
+      answer: "先按基金代码核对份额类别、申购状态和数据日期，再看基金公司最新公告里的生效日和适用渠道。恢复申购后仍可能有限额，实际可买额度以销售渠道显示为准。",
     },
     {
       question: "为什么支付宝、天天基金和基金公司直销额度可能不同？",
@@ -148,8 +159,8 @@ export const CATEGORY_PAGE_META = {
   },
   etf: {
     path: "/etf",
-    title: "纳指与标普500 ETF溢价率查询 - 场内ETF对比 - WiseTicks",
-    description: "查询纳指ETF与标普500 ETF的最新收盘溢价率、场内涨跌、成交额、基金净值、运作费率和数据日期。",
+    title: "纳指100、标普500场内 ETF 溢价率与收盘行情 - WiseTicks",
+    description: "查询纳指100与标普500场内 ETF 的收盘价、涨跌和成交额，按参考溢价率排序，并核对基金净值与价格各自的数据日期。",
     heading: "纳指与标普500场内ETF溢价对比",
     lead: "比较同指数ETF的收盘溢价、成交额、费率和净值日期，识别高溢价与时点错配风险。",
     productType: "etf",

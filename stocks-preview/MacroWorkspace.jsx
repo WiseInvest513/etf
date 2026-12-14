@@ -1,4 +1,5 @@
 import {Fragment,useState} from 'react';
+import {EARNINGS_SEO,MACRO_SEO} from '../src/seo/seo-content.js';
 import {Arrow,Panel} from '../src/platform/PlatformUI.jsx';
 import {METRICS} from './stock-content.js';
 import {TextButton,WorkspaceHeading} from './StockPrimitives.jsx';
@@ -20,11 +21,11 @@ export default function MacroWorkspace({openMacro,snapshot}){
  const next=importantUpcoming(releases,now),recent=latestMeaningful(releases,now);
  const selected=releases.find(release=>release.id===selectedId);
  const show=release=>setSelectedId(release.id);
- let description='先读重点，再看预期差与变化趋势。';
+ let description=MACRO_SEO.description;
  if(snapshot.error)description=snapshot.data?'读取失败，正在显示已收录数据。':'暂时无法读取宏观数据。';
  else if(snapshot.meta?.collection_status==='stale')description='数据更新延迟，正在显示已收录数据。';
  return <section className="sp-macro-workspace mi-workspace">
-  <WorkspaceHeading title="美国宏观" description={description} action={<TextButton onClick={snapshot.refresh} disabled={snapshot.loading}>{snapshot.loading?'读取快照…':'检查更新'}</TextButton>}/>
+  <WorkspaceHeading title={MACRO_SEO.heading} description={description} action={<TextButton onClick={snapshot.refresh} disabled={snapshot.loading}>{snapshot.loading?'读取快照…':'检查更新'}</TextButton>}/>
   <div className="mi-focus-grid">
    {next?<FocusCard item={next} zone={zone} onOpen={()=>show(next)}/>:<Panel className="mi-focus-card mi-focus-next"><h2>接下来的重点</h2><p>{snapshot.loading?'正在读取发布安排…':'当前快照尚未收录下一项重点，保留已有数值与日期。'}</p></Panel>}
    {recent&&<FocusCard item={recent} zone={zone} recent onOpen={()=>show(recent)}/>}
@@ -41,6 +42,10 @@ export default function MacroWorkspace({openMacro,snapshot}){
    {mode===VIEWS[0]?<ReleaseCalendar items={items} zone={zone} now={now} onOpen={show} loading={snapshot.loading}/>:<MetricOverview metrics={metrics} group={group} openMacro={key=>openMacro(key,zone)}/>}
    <Sources snapshot={snapshot} zone={zone}/>
   </Panel>
+  <div className="mi-page-sources sp-prototype-foot">
+   <a className="wt-text-button" href={EARNINGS_SEO.path}>查看美股公司财报日历 <Arrow/></a>
+   <a className="wt-text-button" href="/learn/stocks">学习读懂美股数据 <Arrow/></a>
+  </div>
   {selected&&<MacroDetails metricKey={selected.metric} release={selected} snapshot={snapshot} zone={zone} onClose={()=>setSelectedId(null)}/>}
  </section>;
 }

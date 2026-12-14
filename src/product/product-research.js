@@ -97,9 +97,12 @@ export function productResearchFor(product, products) {
   const headline = `${product.name}（${product.code}）`;
   if (product.product_type === "etf") {
     const comparison = relatedEtfTopic(product, products);
+    const description = product.code === "159659"
+      ? "查询招商纳斯达克100 ETF（159659）的收盘溢价率、场内价格和单位净值，核对各自数据日期，并查看同口径历史溢价与同指数 ETF 对比。"
+      : `${headline}跟踪${product.tracking_index}。查看带日期的场内价格和基金净值、折溢价口径，以及${comparison.title}。`;
     return {
       title: "产品资料与场内对照",
-      description: `${headline}跟踪${product.tracking_index}。查看带日期的场内价格和基金净值、折溢价口径，以及${comparison.title}。`,
+      description,
       topics: [
         {
           title: "跟踪标的与产品资料",

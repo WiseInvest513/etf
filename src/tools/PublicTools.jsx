@@ -280,7 +280,7 @@ function PublicToolsWorkspace({entry, limitsPage}) {
     return()=>{window.removeEventListener('pageshow',restore);window.removeEventListener('pagehide',leaving);};
   },[entry.selected,entry.seed]);
   const tool = toolsById.get(selected);
-  return <main className="wt-main tl-page pt-page pt-task-page">
+  return <main className={`wt-main tl-page pt-page pt-task-page${limitsPage && selected === 'availability' ? ' pt-limits-landing' : ''}`}>
     {limitsPage && <div className="wt-page-heading"><div><h1>{limitsPage.heading}</h1><p>{limitsPage.description}</p></div></div>}
     <DirectoryWorkspace className="pt-workbench">
       <ToolDirectory selected={selected} onSelect={selectTool} limitsPage={limitsPage}/>

@@ -1,10 +1,12 @@
-import {useState} from 'react';
+import {lazy,useState} from 'react';
+import DeferredPage from '../src/platform/DeferredPage.jsx';
 import {Arrow,Dialog} from '../src/platform/PlatformUI.jsx';
 import {macroReleaseTime,macroTimestamp,releaseStatus} from './macro-model.js';
 import {explainRelease,guideFor,humanPoint,importantUpcoming,latestMeaningful,policyExpectation,primaryReading,readingSummary,periodLabel} from './macro-insights.js';
 import {useCountdownClock} from './useCountdownClock.js';
-import MacroHistory from './MacroHistory.jsx';
 import {Icon} from './StockPrimitives.jsx';
+
+const MacroHistory = lazy(() => import('./MacroHistory.jsx'));
 
 function MeaningIcon(){return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 16c0-3-3-3.5-3-7a7 7 0 0 1 14 0c0 3.5-3 4-3 7M8 17h8m-7 3h6m-5 2h4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>;}
 
@@ -30,7 +32,7 @@ export default function MacroDetails({metricKey,release,snapshot,zone='Asia/Shan
  return <Dialog title={title} onClose={onClose} className="mi-dialog">
   <p className="mi-dialog-meta">{target?<>{target.actual?'发布于':'计划发布'} <time dateTime={target.at||target.date}>{macroReleaseTime(target,zone)}</time> · {target.actual?target.source:target.schedule_source||target.source}</>:primary?periodLabel(primary)+' · 最新已收录数据':'数值待核验'}</p>
   <div className="mi-view-tabs" role="group" aria-label="宏观详情内容">{['数据与解读','历史变化'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div>
-  {tab==='历史变化'?<MacroHistory metricKey={metricKey} readings={readings}/>:<>
+  {tab==='历史变化'?<DeferredPage compact><MacroHistory metricKey={metricKey} readings={readings}/></DeferredPage>:<>
    <section className="mi-detail-lead">
     <span className="mi-lead-icon" aria-hidden="true"><Icon type={metricKey==='fomc'?'macro':'earnings'}/></span>
     <div className="mi-result-body"><h3>{insight.headline}</h3>
@@ -45,7 +47,7 @@ export default function MacroDetails({metricKey,release,snapshot,zone='Asia/Shan
    {target?.basis_status==='ambiguous'&&<details className="mi-source-details"><summary>查看待核对的来源条目</summary><p>以下条目尚未区分同比、环比或统计口径，不指定名称，也不计算预期差。</p><div className="wt-table-scroll"><table className="mi-history-table"><thead><tr><th>条目</th><th>实际</th><th>预期</th><th>前值</th></tr></thead><tbody>{target.variants.map((r,i)=><tr key={i}><td>{i+1}</td><td>{r.actual||'—'}</td><td>{r.consensus||'—'}</td><td>{r.previous||'—'}</td></tr>)}</tbody></table></div></details>}
    <section className="mi-reading"><h3><span className="mi-meaning-icon"><MeaningIcon/></span>这意味着什么</h3><p>{guide.meaning}</p></section>
    {guide.scenarios&&target?<section className="mi-scenarios"><h3><span aria-hidden="true">🎯</span> 公布后验证什么</h3><div className="mi-scenario-grid">{guide.scenarios.map(([label,text],i)=><div key={label} className={'wt-tone-'+['teal','blue','amber'][i]}><b><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={i===0?'M12 4v16m-6-6 6 6 6-6':i===1?'M5 8h14M5 16h14':'M12 20V4m-6 6 6-6 6 6'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>{label}</b><p>{text}</p></div>)}</div><p className="mi-caption">情景分析，并非结果预测；仍需核对政策措辞与市场已有定价。</p></section>:<section className="mi-watch"><h3><span aria-hidden="true">🎯</span> 接下来验证什么</h3><ol>{guide.watch.map((text,i)=><li key={text}><span aria-hidden="true">0{i+1}</span><p>{text}</p></li>)}</ol></section>}
-   {readings.length>0&&<MacroHistory metricKey={metricKey} readings={readings} compact/>}
+   {readings.length>0&&<DeferredPage compact><MacroHistory metricKey={metricKey} readings={readings} compact/></DeferredPage>}
    {readings.length>1&&<details className="mi-source-details"><summary>查看同组其他指标</summary><div className="mi-other-readings">{readings.map(r=><div key={r.id}><span>{r.label}</span><b>{humanPoint(r,metricKey)}</b><small>{periodLabel(r)} · {r.seasonal}</small></div>)}</div></details>}
   </>}
   <details className="mi-source-details"><summary>数据来源、口径与留存版本</summary><p>{target?.basis||primary?.seasonal||'以发布机构定义为准'}。数值、预期差和本页的分析说明分开展示。</p>{target?.fetched_at&&<p>采集于 {macroTimestamp(target.fetched_at,zone)}。{forecastNote}。</p>}{target?.revisions?.map((v,i)=><p key={i}>{macroTimestamp(v.observed_at,zone)} · 此前记录实际 {humanPoint(v.actual,metricKey)}，预期 {humanPoint(v.consensus,metricKey)}，前值 {humanPoint(v.previous,metricKey)}。</p>)}<nav>{sources.map(s=><a href={s.url} key={s.url} target="_blank" rel="noreferrer">{s.label}<Arrow external/></a>)}</nav></details>

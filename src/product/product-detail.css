@@ -116,3 +116,101 @@ body{margin:0}
     border-top: 1px solid var(--wt-ui-border, #e1e7f1);
   }
 }
+
+.pd-mobile-market {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .pm-summary--mobile-market > .pm-summary-values,
+  .pm-summary--mobile-market .pm-identity p {
+    display: none;
+  }
+
+  .pd-mobile-market {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .pd-mobile-market-premium {
+    padding: 12px 14px;
+    border: 1px solid var(--wt-ui-border);
+    border-radius: var(--wt-control-radius);
+    background: color-mix(in srgb, var(--wt-ui-accent) 7%, var(--wt-ui-surface));
+  }
+
+  .pd-mobile-market-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: var(--wt-font-label);
+    font-weight: 650;
+  }
+
+  .pd-mobile-market-badge {
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--wt-ui-accent) 10%, var(--wt-ui-surface));
+    color: #244bbe;
+    font-size: var(--wt-font-caption);
+  }
+
+  .pd-mobile-market-premium[data-state="historical"] .pd-mobile-market-badge {
+    background: #ffeed5;
+    color: #8a5309;
+  }
+
+  .pd-mobile-market-premium > strong,
+  .pd-mobile-market-value {
+    display: block;
+    margin: 2px 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pd-mobile-market-premium > strong {
+    font-size: 28px;
+    line-height: 1.25;
+  }
+
+  .pd-mobile-market-premium[data-state="unavailable"] > strong {
+    color: var(--wt-ui-muted);
+    font-size: 20px;
+  }
+
+  .pd-mobile-market-quotes {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+    margin: 0;
+  }
+
+  .pd-mobile-market-quotes > div + div {
+    padding-inline-start: 12px;
+    border-inline-start: 1px solid var(--wt-ui-border);
+  }
+
+  .pd-mobile-market-quotes dt {
+    font-size: var(--wt-font-label);
+    font-weight: 650;
+  }
+
+  .pd-mobile-market-value {
+    font-size: 21px;
+    line-height: 1.35;
+  }
+
+  .pd-mobile-market-value > small,
+  .pd-mobile-market-note {
+    font-size: var(--wt-font-caption);
+    line-height: 1.5;
+  }
+
+  .pd-mobile-market-note {
+    margin: 0;
+    color: #5d6e88;
+    overflow-wrap: break-word;
+  }
+}

@@ -1,23 +1,28 @@
 import {useMarketDate} from './useCountdownClock.js';
-import { useState,useEffect,useLayoutEffect,useRef } from 'react';
-import { Arrow, Panel } from '../src/platform/PlatformUI.jsx';
+import { lazy,Suspense,useState,useEffect,useLayoutEffect,useRef } from 'react';
+import { Arrow, Dialog, Panel } from '../src/platform/PlatformUI.jsx';
+import DeferredPage from '../src/platform/DeferredPage.jsx';
 import { VIEWS, CHANNELS, NEWS } from './stock-content.js';
 import { CompanyButton, CompanyMark, Icon, Note, TextButton } from './StockPrimitives.jsx';
-import { MacroWorkspace, EarningsWorkspace, SectorWorkspace } from './StockWorkspaces.jsx';
+import EarningsWorkspace from './EarningsWorkspace.jsx';
 import {useMacroSnapshot} from './useMacroSnapshot.js';
-import CompaniesWorkspace from './CompaniesWorkspace.jsx';
-import EventsWorkspace from './EventsWorkspace.jsx';
-import ObservationsWorkspace from './ObservationsWorkspace.jsx';
 import {useStockRoute,navigateStock} from './useStockRoute.js';
+import {stockViewHref} from './stock-routing.js';
 import {STOCK_CALENDAR_VIEW} from '../src/platform/platform-model.js';
-import {EARNINGS_SEO} from '../src/seo/seo-content.js';
+import {EARNINGS_SEO,MACRO_SEO} from '../src/seo/seo-content.js';
 import {NEXT_EVENTS} from './research-events.js';
 import {eventTime} from './event-helpers.js';
-import PreviewDialog from './StockDialogs.jsx';
 import catalog from './taxonomy.json';
 import {PUBLIC_NEWS,NEWS_FETCHED_AT,dateTime,OFFICIAL_EVENTS,SECTOR_STYLE,sectorChange} from './stock-model.js';
 import {Change} from './StockQuotes.jsx';
 import {useStockQuotes} from '../src/data/useStockQuotes.js';
+
+const MacroWorkspace = lazy(() => import('./MacroWorkspace.jsx'));
+const SectorWorkspace = lazy(() => import('./SectorWorkspace.jsx'));
+const CompaniesWorkspace = lazy(() => import('./CompaniesWorkspace.jsx'));
+const EventsWorkspace = lazy(() => import('./EventsWorkspace.jsx'));
+const ObservationsWorkspace = lazy(() => import('./ObservationsWorkspace.jsx'));
+const PreviewDialog = lazy(() => import('./StockDialogs.jsx'));
 
 const CHANNEL_TONE={all:'blue',macro:'amber',company:'purple',earnings:'teal',wise:'amber'};
 const SECTOR_PREVIEW=[
@@ -33,7 +38,7 @@ export default function StocksPreview() {
   const today=useMarketDate();
   const viewTabs=useRef(null);
   useLayoutEffect(()=>{const nav=viewTabs.current,selected=nav?.querySelector('[aria-pressed=true],[aria-current=page]');if(!selected)return;const n=nav.getBoundingClientRect(),s=selected.getBoundingClientRect();if(s.left<n.left||s.right>n.right)nav.scrollLeft+=s.left-n.left-(nav.clientWidth-s.width)/2;},[view]);
-  useEffect(()=>{document.title=view==='earnings'?EARNINGS_SEO.title:`${route.symbol?route.symbol+' · ':''}${VIEWS.find(([key])=>key===view)?.[1]||'事件日历'} · 美股 - WiseTicks`;},[view,route.symbol]);
+  useEffect(()=>{document.title=view==='earnings'?EARNINGS_SEO.title:view==='macro'?MACRO_SEO.title:`${route.symbol?route.symbol+' · ':''}${VIEWS.find(([key])=>key===view)?.[1]||'事件日历'} · 美股 - WiseTicks`;},[view,route.symbol]);
   const [channel,setChannel]=useState('all');
   const [query,setQuery]=useState('');
   const [filterOpen,setFilterOpen]=useState(false);
@@ -43,10 +48,10 @@ export default function StocksPreview() {
   const sectorId=route.sector;
   const [feedMode,setFeedMode]=useState('新闻');
   const go=(key,params={},options={})=>{setDialog(null);navigateStock(key,params,options);};
-  const openEarningsView=event=>{
+  const openDedicatedView=(event,key)=>{
     if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     event.preventDefault();
-    go('earnings');
+    go(key);
   };
   const openCompany=(symbol,tab='overview',event=null)=>setDialog({type:'company',symbol,tab,event});
   const goSector=(id,product)=>go('sectors',{sector:id,product});
@@ -54,14 +59,14 @@ export default function StocksPreview() {
   const openEvent=(event,zone='Asia/Shanghai')=>setDialog({type:'event',event,zone});
   const openMacro=(key,zone)=>setDialog({type:'macro',key,zone});
   const chooseChannel=key=>{setChannel(key);setQuery('');};
-  const filtered=NEWS.filter(x=>(channel==='all'||x.channel===channel)&&`${x.title} ${x.tags.join(' ')}`.toLowerCase().includes(query.toLowerCase()));
-  const headlines=PUBLIC_NEWS.filter(n=>(channel==='all'||n.channel===channel)&&`${n.title} ${n.titleZh||''} ${n.symbols.join(' ')}`.toLowerCase().includes(query.toLowerCase()));
+  const filtered=view==='news'&&NEWS.filter(x=>(channel==='all'||x.channel===channel)&&`${x.title} ${x.tags.join(' ')}`.toLowerCase().includes(query.toLowerCase()));
+  const headlines=view==='news'&&PUBLIC_NEWS.filter(n=>(channel==='all'||n.channel===channel)&&`${n.title} ${n.titleZh||''} ${n.symbols.join(' ')}`.toLowerCase().includes(query.toLowerCase()));
 
   return <main className="wt-main crypto-workspace stocks-preview">
     <div className="cn-topbar">
       <div ref={viewTabs} className="wt-section-tabs sp-view-tabs" role="group" aria-label="美股内容视图">
-        {VIEWS.map(([key,label])=>key==='earnings'?
-          <a key={key} href={EARNINGS_SEO.path} aria-current={view===key?'page':undefined} onClick={openEarningsView}><Icon type={key}/>{label}</a>:
+        {VIEWS.map(([key,label])=>key==='earnings'||key==='macro'?
+          <a key={key} href={stockViewHref(key)} aria-current={view===key?'page':undefined} onClick={event=>openDedicatedView(event,key)}><Icon type={key}/>{label}</a>:
           <button key={key} aria-pressed={view===key} onClick={()=>go(key)}><Icon type={key}/>{label}</button>)}
       </div>
       <button className="wt-button sp-event-entry" aria-pressed={view==='events'} onClick={()=>go(STOCK_CALENDAR_VIEW[0])}><Icon type="calendar"/>{STOCK_CALENDAR_VIEW[1]}</button>
@@ -116,15 +121,19 @@ export default function StocksPreview() {
         </Panel>
         <Panel title="Wise 观察" tone="teal"><button className="sp-observation-side-link" onClick={()=>go('observations',{mode:'专题跟踪',topic:'memory'})}><span><b>存储增长，如何继续验证？</b><small>美光财报基线与下一次观察条件</small></span><Arrow/></button></Panel>
       </aside>
-    </div> : view==='macro' ? <MacroWorkspace openMacro={openMacro} go={go} snapshot={macroSnapshot}/>
-      : view==='earnings' ? <EarningsWorkspace openCompany={openCompany} openEarnings={(company,status)=>setDialog({type:'earnings',company,status})} goSector={goSector}/>
+    </div> : view==='earnings' ? <EarningsWorkspace openCompany={openCompany} openEarnings={(company,status)=>setDialog({type:'earnings',company,status})} goSector={goSector}/>
+    : <DeferredPage compact>
+      {view==='macro' ? <MacroWorkspace openMacro={openMacro} go={go} snapshot={macroSnapshot}/>
       : view==='sectors' ? <SectorWorkspace sectorId={sectorId} productId={route.product} setSectorId={id=>go('sectors',{sector:id},{scroll:false,replace:true})} openCompany={openCompany} go={go} onNews={()=>{chooseChannel('company');go('news');}}/>
       : view==='companies' ? <CompaniesWorkspace route={route} go={go} goSector={goSector} openCompany={openCompany} openEvent={openEvent}/>
       : view==='events' ? <EventsWorkspace route={route} go={go} openEvent={openEvent} macroSnapshot={macroSnapshot}/>
       : <ObservationsWorkspace route={route} go={go} goSector={goSector} openEvent={openEvent}/>}
+    </DeferredPage>}
 
     <div className="sp-prototype-foot"><Note>{view==='earnings'?'财报日程读取 Nasdaq 批量快照，公司公告用于确认；保留来源、更新时间与缺失提示。':view==='macro'?'宏观读取已核验快照，保留来源、统计参考期与采集状态。':'行情保留共享缓存与历史归档标识，事件日历与新闻保留各自核验日期。'}基金持仓读取现有接口，保留披露日期与权限。</Note><TextButton onClick={()=>setDialog({type:'model'})}>内容模型 <Arrow/></TextButton></div>
-    {dialog&&<PreviewDialog dialog={dialog} close={()=>setDialog(null)} go={go} goSector={goSector} openCompany={openCompany} openProfile={openProfile} openMacro={openMacro} macroSnapshot={macroSnapshot}/>}
+    {dialog&&<Suspense fallback={<Dialog title="正在加载详情…" className="sp-dialog" onClose={()=>setDialog(null)}/>}>
+      <PreviewDialog dialog={dialog} close={()=>setDialog(null)} go={go} goSector={goSector} openCompany={openCompany} openProfile={openProfile} openMacro={openMacro} macroSnapshot={macroSnapshot}/>
+    </Suspense>}
   </main>;
 }
 

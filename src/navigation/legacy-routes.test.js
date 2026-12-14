@@ -42,12 +42,26 @@ test('old earnings links redirect while other stock views retain their route',()
   assert.ok(config.rewrites.some(value=>value.source==='/stocks/earnings'&&value.destination==='/stocks/earnings/index.html'));
   assert.ok(config.rewrites.some(value=>value.source==='/stocks'&&value.destination==='/stocks/index.html'));
 });
-test('public premium index context survives old bookmarks',()=>{
+test('bare premium links permanently redirect and bookmarks with filters keep their state',()=>{
   const config=JSON.parse(readFileSync(new URL('../../vercel.json',import.meta.url)));
-  assert.ok(config.rewrites.some(value=>value.source==='/today/etf-premium'&&value.destination==='/today/etf-premium/index.html'));
-  assert.ok(!config.redirects.some(value=>value.source==='/today/etf-premium'));
-  const premium=new URL(legacyDestination('/today/etf-premium','?category=sp500&direction=asc'),'https://www.wise-etf.com');
-  assert.equal(premium.pathname,'/etf');assert.equal(premium.searchParams.get('q'),'标普');assert.equal(premium.searchParams.get('direction'),'asc');
+  const source='/today/etf-premium';
+  const redirects=config.redirects.filter(item=>item.source===source);
+  assert.deepEqual(redirects,[{
+    source,
+    missing:['q','category','direction','sort'].map(key=>({type:'query',key})),
+    destination:legacyDestination(source),
+    permanent:true,
+  }]);
+  assert.ok(config.rewrites.some(item=>item.source===source&&item.destination==='/today/etf-premium/index.html'));
+  const premium=new URL(legacyDestination(source,'?category=sp500&direction=asc'),'https://www.wise-etf.com');
+  assert.equal(premium.pathname,'/etf');
+  assert.equal(premium.searchParams.get('sort'),'premium');
+  assert.equal(premium.searchParams.get('q'),'标普');
+  assert.equal(premium.searchParams.get('direction'),'asc');
+  const custom=new URL(legacyDestination(source,'?q=159659&category=sp500&direction=desc&sort=name'),'https://www.wise-etf.com');
+  assert.equal(custom.searchParams.get('q'),'159659');
+  assert.equal(custom.searchParams.get('direction'),'desc');
+  assert.equal(custom.searchParams.get('sort'),'premium');
   assert.equal(legacyDestination('/fund/019172'),null);
 });
 test('stock preview bookmarks open the integrated workspace with company and view state',()=>{

@@ -26,12 +26,13 @@ import {
 } from "../src/seo/seo-content.js";
 import { datedDailyText, formatAsOf, formatEtfDaily, formatFundDaily, formatLastmod, snapshotByCode } from "../src/seo/daily-snapshot.js";
 import { productBreadcrumb } from "../src/seo/product-breadcrumb.js";
-import { loadDailySnapshot } from "./load-daily-snapshot.mjs";
+import { loadDailySnapshot, loadEarningsCalendarSnapshot, loadMacroCalendarSnapshot } from "./load-daily-snapshot.mjs";
 import { buildSitemapXml, writeSitemap } from "./generate_sitemap.mjs";
 import { PLATFORM_PAGE_META } from "../src/platform/platform-model.js";
 import { HOME_LEARNING_SERIES, homeLearningHref } from "../src/platform/home-learning-links.js";
 import { LEGACY_ROUTES } from "../src/navigation/legacy-routes.js";
 import { loadHubAssets, platformFallback } from "../src/seo/platform-prerender.js";
+import { EARNINGS_CALENDAR_API_PATH } from "../stocks-preview/earnings-calendar-model.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -49,7 +50,11 @@ const template = builtHtml.includes("data-wise-home")
 if (template.includes("data-wise-home") || !template.includes('<div id="root"></div>')) {
   throw new Error("SEO generation needs the clean Vite index.html. Run the Vite build first.");
 }
-const snapshot = await loadDailySnapshot();
+const [snapshot, earningsCalendar, macroCalendar] = await Promise.all([
+  loadDailySnapshot(),
+  loadEarningsCalendarSnapshot(),
+  loadMacroCalendarSnapshot(),
+]);
 const dailyByCode = snapshotByCode(snapshot);
 const fundAsOf = formatAsOf(snapshot.funds.as_of);
 const etfAsOf = formatAsOf(snapshot.etfs.as_of);
@@ -394,11 +399,17 @@ const guideMethods = [
   await writeRoute("/", withFallback(html, fallback));
 }
 
-const hubAssets = await loadHubAssets(root);
+const hubAssets = { ...(await loadHubAssets(root, earningsCalendar)), macroCalendar };
 for (const page of PLATFORM_PAGE_META) {
   const url=`${origin}${page.path}`;
   const fallback=`${fallbackStyle}<main class="seo-fallback">${platformFallback({ page, navHtml: siteNav(), assets: hubAssets, escape: escapeHtml })}</main>`;
-  const html=replaceHead(template,{title:page.title,description:page.description,url,structured:websiteStructured(page.heading,page.description,url),marker:'data-wiseticks-platform="true"',robots:page.robots});
+  const pageTemplate = page.path === EARNINGS_SEO.path
+    ? template.replace("</head>", `  <link rel="preload" href="${EARNINGS_CALENDAR_API_PATH}" as="fetch" crossorigin="anonymous" />\n</head>`)
+    : template;
+  const html = replaceHead(pageTemplate, {
+    title: page.title, description: page.description, url, structured: websiteStructured(page.heading, page.description, url),
+    marker: 'data-wiseticks-platform="true"', robots: page.robots,
+  });
   await writeRoute(page.path,withFallback(html,fallback));
 }
 

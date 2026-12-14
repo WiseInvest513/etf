@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Arrow, Dialog } from '../platform/PlatformUI.jsx';
 import { FundListToolbar } from '../product/FundListControls.jsx';
+import MobileMarketTable, { MarketTableReading, MarketTableViewButton } from '../product/MobileMarketTable.jsx';
+import { useMobileMarketTable } from '../product/useMobileMarketTable.js';
 import { productRoute } from '../product/product-detail-model.js';
 import catalog from '../../catalog/products.v1.json';
 import { quotaView, premiumView, isCoreIndexProduct } from './tool-public-data.js';
@@ -60,7 +62,30 @@ function QueryCell({column,row,mode,onCompare}) {
   return <span title={row[key]}>{row[key]||'—'}</span>;
 }
 
+function QueryReading({ row, mode }) {
+  if (mode === 'quota') {
+    const quota = quotaView(row);
+    const state = querySnapshotState(row, 'quota');
+    const tone = quota.fresh ? { open: 'positive', limited: 'caution', suspended: 'paused' }[state] : undefined;
+    const snapshotLabel = { open: '开放', limited: '限额', suspended: '暂停' }[state];
+    const label = quota.fresh
+      ? (quota.label === quota.value ? null : quota.label)
+      : (snapshotLabel ? `${snapshotLabel} · 历史` : quota.label);
+    return <MarketTableReading value={quota.value} label={label} tone={tone} dates={[[ '快照', row.subscription_as_of ]]}/>;
+  }
+
+  const premium = premiumView(row);
+  const state = querySnapshotState(row, 'premium');
+  const label = premium.crossDate && premium.label === '历史参考' ? '跨日历史' : premium.label;
+  const tone = label === '价格 / 净值对照' ? { premium: 'caution', discount: 'positive' }[state] : undefined;
+  return <MarketTableReading value={pct(premium.value)} label={label} tone={tone} dates={[[ '价格', premium.quoteDate ], [ '净值', premium.navDate ]]}/>;
+}
+
 export default function PublicQueries({snapshot,onCompare,onCost,initialSelection,limitsLanding}) {
+  const isNarrow = useMobileMarketTable();
+  const [showFullTable, setShowFullTable] = useState(false);
+  const mobileLanding = Boolean(limitsLanding && isNarrow);
+  const compact = mobileLanding && !showFullTable;
   const initialMode=initialSelection?.mode==='premium'?'premium':'quota';
   const [mode,setMode]=useState(initialMode);
   const [index,setIndex]=useState(initialSelection?.index||'nasdaq');
@@ -102,28 +127,36 @@ export default function PublicQueries({snapshot,onCompare,onCost,initialSelectio
     const anchor=document.createElement('a');anchor.href=url;anchor.download=`${mode==='quota'?'基金额度':'ETF折溢价'}-${date(section?.as_of)}.csv`;anchor.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
+  const queryActions = <>
+    <button className="wt-text-button" type="button" onClick={download} disabled={!rows.length}>导出 CSV</button>
+    <button className="wt-text-button" type="button" onClick={snapshot.refresh} disabled={snapshot.loading}>{snapshot.loading?'读取数据…':'刷新数据'}</button>
+    <a href={mode==='premium'?'/etf':index==='sp500'?'/sp500':index==='us_active'?'/active':index==='all'?'/indices':'/nasdaq'}>{mode==='premium'?'完整 ETF 列表':index==='all'?'ETF 总览':'完整基金列表'}<Arrow/></a>
+  </>;
   return <>
     <div className="pt-query-top">
     <header className="pt-query-heading">
       <div className="pt-query-title"><h2>{mode==='quota'?'基金申购额度':'场内 ETF 折溢价'}</h2><span>{rows.length} 只</span><small>{section?.status==='stale'?'历史快照':'数据截至'} · {date(section?.as_of)}</small></div>
-      <div className="pt-query-heading-actions"><button className="wt-text-button" type="button" onClick={download} disabled={!rows.length}>导出 CSV</button><button className="wt-text-button" type="button" onClick={snapshot.refresh} disabled={snapshot.loading}>{snapshot.loading?'读取数据…':'刷新数据'}</button><a href={mode==='premium'?'/etf':index==='sp500'?'/sp500':index==='us_active'?'/active':index==='all'?'/indices':'/nasdaq'}>{mode==='premium'?'完整 ETF 列表':index==='all'?'ETF 总览':'完整基金列表'}<Arrow/></a></div>
+      {mobileLanding
+        ? <details className="pt-query-more"><summary>操作</summary><div className="pt-query-heading-actions">{queryActions}</div></details>
+        : <div className="pt-query-heading-actions">{queryActions}</div>}
     </header>
     <div className="pt-query-scope">
-      <div className="wt-tabs" role="group" aria-label="查询内容"><button type="button" aria-pressed={mode==='quota'} onClick={()=>changeMode('quota')}>场外申购额度</button><button type="button" aria-pressed={mode==='premium'} onClick={()=>changeMode('premium')}>场内折溢价</button></div>
-      <label><span>查看范围</span><select className="wt-input" value={index} onChange={event=>setIndex(event.target.value)}><option value="nasdaq">纳指 100</option><option value="sp500">标普 500</option>{limitsLanding&&mode==='quota'&&<option value="us_active">主动管理</option>}<option value="all">全部产品</option></select></label>
+      <div className="wt-tabs" role="group" aria-label="查询内容"><button type="button" aria-pressed={mode==='quota'} onClick={()=>changeMode('quota')}>{mobileLanding?'查额度':'场外申购额度'}</button><button type="button" aria-pressed={mode==='premium'} onClick={()=>changeMode('premium')}>{mobileLanding?'查溢价':'场内折溢价'}</button></div>
+      <label>{!mobileLanding&&<span>查看范围</span>}<select className="wt-input" aria-label="查看范围" value={index} onChange={event=>setIndex(event.target.value)}><option value="nasdaq">纳指 100</option><option value="sp500">标普 500</option>{limitsLanding&&mode==='quota'&&<option value="us_active">主动管理</option>}<option value="all">全部产品</option></select></label>
     </div>
     </div>
-    <div className="pt-query-controls"><FundListToolbar onSettings={()=>setSettings(true)} search={<div className="pt-query-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input className="wt-input" aria-label="搜索名称或代码" placeholder="搜索基金名称或代码…" autoComplete="off" value={search} onChange={event=>setSearch(event.target.value)}/></div>} status={<div className="pt-query-filters" role="group" aria-label={mode==='quota'?'快照申购状态':'快照折溢价'}>{statuses.map(([key,label])=><button key={key} type="button" aria-pressed={status===key} onClick={()=>setStatus(key)}>{label}<span>{key==='all'?scoped.length:scoped.filter(row=>matchesStatus(row,key)).length}</span></button>)}</div>}/></div>
+    <div className="pt-query-controls"><FundListToolbar onSettings={compact?undefined:()=>setSettings(true)} viewAction={mobileLanding&&<MarketTableViewButton compact={compact} onClick={()=>setShowFullTable(full=>!full)}/>} search={<div className="pt-query-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input className="wt-input" aria-label="搜索名称或代码" placeholder="搜索基金名称或代码…" autoComplete="off" value={search} onChange={event=>setSearch(event.target.value)}/></div>} status={<div className="pt-query-filters" role="group" aria-label={mode==='quota'?'快照申购状态':'快照折溢价'}>{statuses.map(([key,label])=><button key={key} type="button" aria-pressed={status===key} onClick={()=>setStatus(key)}>{label}<span>{key==='all'?scoped.length:scoped.filter(row=>matchesStatus(row,key)).length}</span></button>)}</div>}/></div>
     <p className="pt-query-notice" role="status">{snapshot.error?'公开数据暂时无法刷新，已有数据保留原日期。':snapshot.loading?'正在读取公开快照…':section?.status==='stale'?`历史快照（${date(section.as_of)}）仅供对照，不代表当前申购状态或实时交易溢价。`:mode==='quota'?'代销平台展示口径，实际额度以购买渠道为准。':'价格与净值可能不同日，请结合各自日期查看。'}</p>
+    {compact ? <MobileMarketTable rows={rows} hrefFor={productRoute} nameLabel={mode==='quota'?'基金':'ETF'} metricLabel={mode==='quota'?'代销额度':'参考折溢价'} metricKey={mode==='quota'?'daily_limit':'premium'} sortKey={sort.key} sortDirection={sort.direction} onSort={sortColumn} renderReading={row=><QueryReading row={row} mode={mode}/>}/> :
     <div className="wt-data-table pt-query-scroll" role="region" tabIndex="0" aria-label={mode==='quota'?'公开申购额度表，可横向滚动':'公开折溢价表，可横向滚动'}>
       <table className={`pt-query-table is-${mode}`} style={{minWidth:tableWidth}}>
         <colgroup>{columns.map(col=><col key={col.key} style={{width:col.key==='name'?undefined:col.width}}/>)}</colgroup>
         <thead><tr>{columns.map(col=><th key={col.key} data-column={col.key} style={{textAlign:col.align||'right'}} aria-sort={sort.key===col.key?(sort.direction==='asc'?'ascending':'descending'):undefined}>{col.key==='_act'?col.label:<button type="button" className="pt-query-sort" title={col.tip||col.label} aria-label={`按${col.label}排序${col.tip?`。${col.tip}`:''}`} onClick={()=>sortColumn(col.key)}><span>{col.label}</span>{col.tip&&<span className="pt-query-help" aria-hidden="true">?</span>}<span className={sort.key===col.key?'is-active':''} aria-hidden="true">{sort.key===col.key?(sort.direction==='asc'?'↑':'↓'):'↕'}</span></button>}</th>)}</tr></thead>
         <tbody>{rows.map(row=><tr key={row.code}>{columns.map(col=><td key={col.key} data-column={col.key} style={{textAlign:col.align||'right'}}><QueryCell column={col} row={row} mode={mode} onCompare={onCompare}/></td>)}</tr>)}</tbody>
       </table>
-      {!rows.length&&<div className="pt-empty">{snapshot.loading?'正在载入产品…':section?.data?.length?<><p>没有符合条件的产品。</p><button className="wt-text-button" type="button" onClick={clearFilters}>清除筛选</button></>:'暂无可用数据，请稍后刷新。'}</div>}
-    </div>
-    <div className="pt-query-footer"><span>显示 {rows.length} / {scoped.length} 只 · 当前筛选仅在本页使用</span><span>点击表头排序 · 数值保留各自日期</span><span className="pt-query-scroll-hint">左右滑动查看全部字段 →</span></div>
+    </div>}
+    {!rows.length&&<div className="pt-empty">{snapshot.loading?'正在载入产品…':section?.data?.length?<><p>没有符合条件的产品。</p><button className="wt-text-button" type="button" onClick={clearFilters}>清除筛选</button></>:'暂无可用数据，请稍后刷新。'}</div>}
+    <div className="pt-query-footer"><span>显示 {rows.length} / {scoped.length} 只 · 当前筛选仅在本页使用</span><span>点击表头排序 · 数值保留各自日期</span>{!compact&&<span className="pt-query-scroll-hint">左右滑动查看全部字段 →</span>}</div>
     {mode==='quota'&&<details className="pt-method" onToggle={loadHistory}><summary>已存档的额度变化</summary><p>全站基金的存档统计，与当前表格筛选无关；历史状态不代表现在可买。</p>{history?.status==='loading'?<p role="status">正在读取历史记录…</p>:history?.status==='error'?<p role="status">历史记录暂时无法读取，收起后可重新展开。</p>:history?.series?.length?<div className="pt-query-scroll"><table className="pt-query-table"><thead><tr><th>存档日期</th><th>开放</th><th>限额</th><th>暂停</th></tr></thead><tbody>{history.series.slice(-15).map(item=><tr key={item.date}><td>{item.date}</td><td>{item.open??'—'}</td><td>{item.limited??'—'}</td><td>{item.suspended??'—'}</td></tr>)}</tbody></table></div>:<p>暂无已存档记录，不补造历史数据。</p>}</details>}
     <details className="pt-method"><summary>数据口径与日期说明</summary><p>{mode==='quota'?'额度来自东方财富基金接口的代销平台快照，不代表基金公司直销或所有渠道。状态筛选依据快照当时记录，历史“开放 / 限额”不表示现在可买。':'场内价格与东方财富基金净值可能不在同一天。正值为价格高于净值，负值为折价；历史与跨日对照会在数值下方标明，不能作为实时交易状态。'}规模、费率、收益和跟踪误差沿用已披露数据；报告期或计算日期可查看数值提示，缺失显示“—”。</p></details>
     <div className="pt-next-step"><b>比较过产品，再算一笔买入成本</b><button className="wt-button wt-primary" type="button" onClick={onCost}>打开成本计算<Arrow/></button></div>

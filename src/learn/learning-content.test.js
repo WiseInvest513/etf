@@ -11,7 +11,8 @@ test("nine old learning URLs retain summaries pointing to one main canonical eac
     const page = LEARNING_PAGES.find(page => page.path === legacyArticlePath(article));
     assert.ok(page, article.slug);
     assert.equal(page.canonical, article.mainUrl);
-    assert.match(page.canonical, /^https:\/\/www\.wise-invest\.org\/articles\/index\/[A-Za-z0-9]{8}$/);
+    assert.match(page.canonical, /^https:\/\/www\.wise-invest\.org\/articles\/etf\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.equal(learningHref(articlePath(article)), page.canonical);
     assert.equal(article.sections, undefined);
     const html = learningFallback(page);
     assert.ok(html.includes(`href="${article.mainUrl}"`));
@@ -29,18 +30,17 @@ test("the ETF directory exposes three learning stages and main-site destinations
   assert.ok(html.includes(MAIN_LEARNING_URL));
   for (const article of LEARNING_ARTICLES) assert.ok(html.includes(`href="${article.mainUrl}"`));
 });
-test("new main-site article references use published aliases with their original context", () => {
+test("published main-site references preserve canonical routes and their context", () => {
   const origin = "https://www.wise-invest.org";
-  assert.equal(
-    learningHref(origin + "/articles/etf/qdii-premiums?series=nasdaq-investing#nav"),
-    origin + "/articles/qdii-etf-premiums-and-net-asset-value?series=nasdaq-investing#nav",
-  );
-  assert.equal(
-    learningHref(origin + "/articles/us-stocks/nvidia-earnings-analysis"),
-    origin + "/articles/nvidia-earnings-analysis",
-  );
-  assert.equal(learningHref(origin + "/api/articles-fs?view=recent"), origin + "/api/articles-fs?view=recent");
-  assert.equal(learningHref(origin + "/articles/series/ai-reading"), origin + "/articles/series/ai-reading");
+  for (const path of [
+    "/articles/etf/qdii-premiums?series=nasdaq-investing#nav",
+    "/articles/etf/dca-compounding",
+    "/articles/us-stocks/nvidia-earnings-analysis",
+    "/api/articles-fs?view=recent",
+    "/articles/series/ai-reading",
+  ]) {
+    assert.equal(learningHref(origin + path), origin + path);
+  }
 });
 test("satellite production source no longer stores or imports complete manuscripts", () => {
   const source = fs.readFileSync(new URL("./learning-content.js", import.meta.url), "utf8");

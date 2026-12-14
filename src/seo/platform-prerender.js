@@ -5,11 +5,13 @@ import { NEWS_CHANNELS } from "../crypto/news-channels.js";
 import { LEARN_INDEX_PAGES } from "../learn/learning-index-model.js";
 import { LEARNING_DIRECTIONS } from "../learn/learning-route-meta.js";
 import { learningCatalogFallback } from "../learn/learning-seo.js";
-import { EARNINGS_SEO } from "./seo-content.js";
+import { EARNINGS_SEO, MACRO_SEO } from "./seo-content.js";
 import { formatAsOf } from "./daily-snapshot.js";
 import { EARNINGS_SOURCE_URL, earningsUniverse, earningsWeekSummary, SESSION_LABELS } from "../../stocks-preview/earnings-calendar-model.js";
 import { OFFICIAL_EVENTS } from "../../stocks-preview/earnings-official-events.js";
 import { NAMES } from "../../stocks-preview/stock-content.js";
+import { defaultMacroWeek, filterMacroReleases, macroWeek, macroReleaseTime, macroTimestamp, releaseStatus, WEEK_OFFSETS } from "../../stocks-preview/macro-model.js";
+import { humanPoint } from "../../stocks-preview/macro-insights.js";
 import { dateKey } from "../../stocks-preview/stock-data-helpers.js";
 
 const escapeHtml = (value) => String(value ?? "")
@@ -43,7 +45,22 @@ function cumulativeReturn(rows) {
   };
 }
 
-export async function loadHubAssets(root) {
+function mergeEarningsSummaries(archive, published) {
+  if (!published?.coverage?.length) return archive;
+  const coverage = new Map((archive?.coverage || []).map((day) => [day.date, day]));
+  for (const day of published.coverage) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day?.date) || !Array.isArray(day.events)) continue;
+    const observed = Date.parse(day.lastSuccessAt);
+    const prior = coverage.get(day.date);
+    const archivedAt = Date.parse(prior?.lastSuccessAt);
+    // Failed data must not conceal a retained, known-good day's schedule.
+    if (Number.isFinite(archivedAt) && (!Number.isFinite(observed) || observed < archivedAt)) continue;
+    coverage.set(day.date, day);
+  }
+  return { schemaVersion: 1, coverage: [...coverage.values()] };
+}
+
+export async function loadHubAssets(root, publishedCalendar = null) {
   const [holdings, history, calendar, news, taxonomy] = await Promise.all([
     readJson(root, "api/index_reference_snapshot.json"),
     readJson(root, "api/index_history_snapshot.json"),
@@ -52,13 +69,14 @@ export async function loadHubAssets(root) {
     readJson(root, "stocks-preview/taxonomy.json"),
   ]);
   const tracked = Array.isArray(taxonomy?.sectors) ? earningsUniverse(taxonomy) : new Set();
-  return { holdings, history, calendar, news, tracked };
+  return { holdings, history, calendar: mergeEarningsSummaries(calendar, publishedCalendar), news, tracked };
 }
 
 export function platformFallback({ page, navHtml, assets, escape = escapeHtml, now = new Date() }) {
   const pathName = page.path;
   if (pathName === "/stocks") return stocksFallback(page, navHtml, assets, escape, now);
   if (pathName === EARNINGS_SEO.path) return earningsFallback(page, navHtml, assets, escape, now);
+  if (pathName === MACRO_SEO.path) return macroFallback(page, navHtml, assets?.macroCalendar, escape, now);
   if (pathName === "/crypto") return cryptoFallback(page, navHtml, escape);
   if (pathName === "/indices") return indicesFallback(page, navHtml, assets, escape);
   if (pathName === "/etf/encyclopedia") return encyclopediaFallback(page, navHtml, assets, escape);
@@ -77,11 +95,43 @@ function stocksFallback(page, navHtml, assets, escape, now) {
     const external = item.url ? ` rel="noopener noreferrer"` : "";
     return `<a href="${href}"${external}>${escape(item.title || "美股快讯")}${when ? ` · ${escape(when)}` : ""}</a>`;
   }).join("");
-  return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section>${earningsSummary(assets, escape, now)}<div class="links"><a href="${EARNINGS_SEO.path}">查看完整美股财报日历</a><a href="/stocks?view=events">事件日历</a></div><h2>美股快讯摘要${fetched ? ` · 快照 ${escape(fetched)}` : ""}</h2><div class="links">${newsLinks || "<span>快讯快照待更新</span>"}<a href="/stocks?view=news">打开快讯</a></div><div class="links"><a href="/stocks?view=macro">宏观</a><a href="/stocks?view=companies">公司档案</a><a href="/learn/stocks">美股学习入口</a></div>`;
+  return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section>${earningsSummary(assets, escape, now)}<div class="links"><a href="${EARNINGS_SEO.path}">查看完整美股财报日历</a><a href="/stocks?view=events">事件日历</a></div><h2>美股快讯摘要${fetched ? ` · 快照 ${escape(fetched)}` : ""}</h2><div class="links">${newsLinks || "<span>快讯快照待更新</span>"}<a href="/stocks?view=news">打开快讯</a></div><div class="links"><a href="${MACRO_SEO.path}">美国经济数据日历</a><a href="/stocks?view=companies">公司档案</a><a href="/learn/stocks">美股学习入口</a></div>`;
 }
 
 function earningsFallback(page, navHtml, assets, escape, now) {
-  return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section>${earningsSummary(assets, escape, now)}<div class="links"><a href="/stocks?view=companies">查看公司档案</a><a href="/stocks?view=sectors">查看赛道重点公司</a><a href="/learn/stocks">美股学习入口</a></div>`;
+  return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section>${earningsSummary(assets, escape, now)}<div class="links"><a href="/stocks?view=companies">查看公司档案</a><a href="${MACRO_SEO.path}">美国经济数据日历</a><a href="/stocks?view=sectors">查看赛道重点公司</a><a href="/learn/stocks">美股学习入口</a></div>`;
+}
+
+function macroFallback(page, navHtml, snapshot, escape, now) {
+  const zone = "Asia/Shanghai";
+  const week = defaultMacroWeek(now, zone);
+  const offset = WEEK_OFFSETS[week];
+  const { from, to } = macroWeek(now, offset, zone);
+  const releases = (snapshot?.data?.releases || []).filter((item) =>
+    typeof item?.title === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.date) &&
+    (!item.at || Number.isFinite(Date.parse(item.at))));
+  const rows = filterMacroReleases(releases, { now, offset, zone, priority: "2" }).slice(0, 12);
+  const schedule = rows.map((item) => {
+    const official = item.confirmation === "confirmed" ? "已核验日程" : "日历估计";
+    const actual = item.actual ? humanPoint(item.actual, item.metric) : releaseStatus(item, Number(now));
+    const comparison = item.basis_status === "ambiguous"
+      ? "预期和前值口径待核对"
+      : `预期 ${humanPoint(item.consensus, item.metric)} · 前值 ${humanPoint(item.previous, item.metric)}`;
+    const href = [item.source_url, item.url].find((link) => typeof link === "string" && link.startsWith("https://"));
+    const source = item.schedule_source || item.source || "来源待核验";
+    const sourceLabel = href ? `<a href="${escape(href)}">${escape(source)}</a>` : escape(source);
+    const period = item.referencePeriod ? ` · ${escape(item.referencePeriod)}` : "";
+    return `<li><b>${escape(item.title)}</b> · <time datetime="${escape(item.at || item.date)}">${escape(macroReleaseTime(item, zone))}</time>${period} · ${official} · 公布 ${escape(actual)} · ${escape(comparison)} · ${sourceLabel}</li>`;
+  }).join("");
+  const checkedAt = snapshot?.last_checked_at;
+  const checked = Number.isFinite(Date.parse(checkedAt)) ? macroTimestamp(checkedAt, zone) : null;
+  return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section>
+    <section data-us-macro-summary="true"><h2>${week}重点公布安排</h2><p>北京时间 ${from} 至 ${to}。${checked ? `最近采集检查 ${escape(checked)}。` : ""}</p>
+    ${snapshot?.collection_status === "stale" ? "<p>数据更新延迟，保留已收录日程和原日期。</p>" : ""}
+    ${schedule ? `<ul>${schedule}</ul>` : "<p>本期暂未取得可核对的重点日程。未收录的事件请查看发布机构原始日程。</p>"}</section>
+    <section><h2>怎样读美国经济数据</h2><p>CPI 和 PCE 分别跟踪不同口径的物价变化，非农就业与失业率反映不同的劳动力指标。比较公布值、预期和前值时，先核对统计参考期以及同比或环比口径。日历估计可能调整，时间以发布机构为准。</p>
+    <div class="links"><a href="https://www.bls.gov/schedule/">美国劳工统计局日程</a><a href="https://www.bea.gov/news/schedule">美国经济分析局日程</a><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">美联储官方会议日历</a></div></section>
+    <div class="links"><a href="${EARNINGS_SEO.path}">查看美股公司财报日历</a><a href="/learn/stocks">学习读懂美股数据</a></div>`;
 }
 
 function earningsSummary(assets, escape, now) {
