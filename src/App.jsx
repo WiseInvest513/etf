@@ -2486,7 +2486,6 @@ export default function MainApp({ localAuthBypass }) {
   const [aiLoading,setAiLoading]=useState(false);
   const [compareList,setCompareList]=useState([]);
   const [showCompare,setShowCompare]=useState(false);
-  const [showWechat,setShowWechat]=useState(false);
 
   useEffect(()=>{
     const meta=(pathname==="/indices"?INDEX_OVERVIEW_SEO:null)||MAIN_TAB_SEO[activeTab]||HOME_SEO;
@@ -2888,26 +2887,6 @@ export default function MainApp({ localAuthBypass }) {
     <>
     <div style={{minHeight:"100vh",background:C.bg,color:C.text,fontFamily:"'SF Pro Display',-apple-system,BlinkMacSystemFont,sans-serif",overflowX:"hidden"}}>
       {showDisclaimer&&<DisclaimerModal onClose={dismissDisclaimer}/>}
-      {/* 微信公众号二维码弹窗 */}
-      {showWechat&&(
-        <div onClick={()=>setShowWechat(false)}
-          style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.5)",zIndex:1000,display:"flex",alignItems:"center",justifyContent:"center",backdropFilter:"blur(4px)"}}>
-          <div onClick={e=>e.stopPropagation()}
-            style={{background:C.card,borderRadius:16,padding:"28px 32px",boxShadow:"0 20px 60px rgba(0,0,0,0.2)",display:"flex",flexDirection:"column",alignItems:"center",gap:16,minWidth:240}}>
-            <div style={{fontSize:15,fontWeight:700,color:C.text}}>微信公众号</div>
-            <div style={{borderRadius:16,overflow:"hidden",border:`1px solid ${C.border}`,flexShrink:0}}>
-              <img src="/公众号.png" alt="微信公众号二维码"
-                style={{width:420,height:"auto",display:"block"}}
-                onError={e=>{e.currentTarget.parentElement.style.display="none";}}/>
-            </div>
-            <div style={{fontSize:12,color:C.textDim}}>扫码关注，获取最新资讯</div>
-            <button onClick={()=>setShowWechat(false)}
-              style={{padding:"6px 20px",borderRadius:8,border:`1px solid ${C.border}`,background:"none",color:C.textMuted,fontSize:13,cursor:"pointer"}}>
-              关闭
-            </button>
-          </div>
-        </div>
-      )}
       {showBriefing&&!showDisclaimer&&!mobileMenuOpen&&(
         COMMUNITY_MODE==="telegram"
           ? <TelegramGroupChatModal automatic={showBriefing === "automatic"} onClose={()=>setShowBriefing(false)}/>

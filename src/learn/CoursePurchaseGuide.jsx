@@ -1,3 +1,4 @@
+import { channelLogo } from '../platform/channel-logo.js';
 import { Arrow } from '../platform/PlatformUI.jsx';
 import CourseIcon from './CourseIcon.jsx';
 
@@ -7,7 +8,7 @@ export default function CoursePurchaseGuide({ purchase, checklist }) {
       {purchase.routes.map(route => <article className={`sl-purchase-route sl-purchase-${route.tone}`} key={route.id}>
         <header>
           <span className="sl-purchase-icon">{route.brand
-            ? <img src={`/prototypes/tools-learning/brands/${route.brand}.jpg`} alt="" width="32" height="32" loading="lazy" />
+            ? <img src={channelLogo(route.brand)} alt="" width="32" height="32" loading="lazy" />
             : <CourseIcon name={route.icon} />}</span>
           <div><p>{route.tag}</p><h3>{route.title}</h3></div>
         </header>

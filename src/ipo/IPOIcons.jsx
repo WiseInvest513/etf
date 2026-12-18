@@ -1,3 +1,4 @@
+import { channelLogo } from '../platform/channel-logo.js';
 import { useState } from 'react';
 import PlatformIcon from '../platform/PlatformIcon.jsx';
 import artwork from './ipo-art.svg?no-inline';
@@ -71,6 +72,6 @@ const guideMarks = {
 };
 export function GuideMark({ id }) {
   return guideMarks[id] ? <img className="ipo-guide-logo" width="26" height="26" alt=""
-    src={'/prototypes/tools-learning/brands/'+guideMarks[id]+'.jpg'}/>
+    src={channelLogo(guideMarks[id])}/>
     : <IPOIcon type={id==='stablestock'?'shield':'learn'} tone={id==='stablestock'?'amber':'blue'}/>;
 }

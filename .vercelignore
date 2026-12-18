@@ -15,3 +15,8 @@ biyapay-first4/
 **/*.pyc
 **/*.log
 api/data/*.json.lock
+
+# Design sources and visual-review examples are never runtime assets.
+assets/source-images/
+assets/fed-july-2026-illustrations/
+skills/wiseticks-ui/references/

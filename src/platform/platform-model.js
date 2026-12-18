@@ -65,7 +65,7 @@ export const FOOTER_NAV_GROUPS=[
     {label:'Wise HOLD',href:'/hold',description:'名人持仓、机构 13F 与公开披露',icon:'/wiseticks/brands/wise-hold.svg'},
     {label:'Wise VIP',href:'https://vip.wise-invest.org/join',description:'会员内容与研究服务',icon:'/wiseticks/brands/wise-vip.webp'},
   ]},
-  {id:'social',title:'社媒平台',wechat:{name:'庆辩',image:'/wiseticks/community/qingbian-wechat.png'},links:[
+  {id:'social',title:'社媒平台',wechat:{name:'庆辩',image:'/wiseticks/community/qingbian-wechat.png',preview:'/wiseticks/community/qingbian-wechat-preview.webp'},links:[
     {label:'X',href:'https://x.com/WiseInvest513',description:'WiseInvest513 的 X 主页',icon:'/wiseticks/social/x.svg'},
     {label:'YouTube',href:'https://www.youtube.com/@WiseInvest513',description:'WiseInvest513 的视频频道',icon:'/wiseticks/social/youtube.svg'},
     {label:'小红书',href:'https://www.xiaohongshu.com/user/profile/6373a8ba0000000024014988',description:'Wise Invest 的小红书主页',icon:'/wiseticks/social/xiaohongshu.svg'},

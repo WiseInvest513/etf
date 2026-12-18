@@ -20,7 +20,7 @@
 .tl-section-heading h2 {font-size:18px;line-height:1.5}
 .tl-section-heading>span {font-size:14px;color:var(--wt-ui-muted)}
 /* Existing transparent brand illustrations stay visible without dominating the directory. */
-.tl-illustration {display:block;width:96px;aspect-ratio:1;background-image:url('/prototypes/tools-learning/learning-objects.png');background-size:300% 200%;background-repeat:no-repeat;pointer-events:none;flex-shrink:0}
+.tl-illustration {display:block;width:96px;aspect-ratio:1;background-image:url('/wiseticks/learning/learning-objects.webp');background-size:300% 200%;background-repeat:no-repeat;pointer-events:none;flex-shrink:0}
 .tl-art-etf {background-position:0 0}.tl-art-stocks {background-position:50% 0}.tl-art-crypto {background-position:100% 0}.tl-art-book {background-position:0 100%}.tl-art-hold {background-position:50% 100%}
 .tl-tracks-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .tl-page .tl-track {padding:0;overflow:hidden;background:#fff}

@@ -11,7 +11,7 @@ const LOGOS = {
   AAPL: appleLogo,
   MSFT: microsoftLogo,
   BTC: '/wiseticks/brands/bitcoin.png',
-  ETH: '/wiseticks/brands/ethereum.svg',
+  ETH: '/wiseticks/brands/ethereum.png',
   SOL: '/wiseticks/brands/solana.svg',
   BNB: '/wiseticks/brands/bnb.svg',
 };

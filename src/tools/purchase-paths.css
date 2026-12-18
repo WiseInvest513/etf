@@ -42,7 +42,7 @@
 .pp-route[data-active=true],.pp-exchange[data-active=true] {transform:translateY(-3px);border-color:#7e9efa;box-shadow:0 7px 18px #4164ed15}
 .pp-route header {display:flex;position:relative;justify-content:space-between;min-height:46px;align-items:flex-start;margin-bottom:4px}
 .pp-route h4 {font-size:16px}.pp-caption {display:inline-block;font-size:14px;color:var(--pp-color);background:var(--pp-soft);border-radius:6px;padding:2px 8px;margin-top:4px}
-.pp-art {display:block;width:100px;aspect-ratio:1;flex-shrink:0;pointer-events:none;background-image:url('/prototypes/tools-learning/purchase-objects.png');background-size:300% 200%;background-repeat:no-repeat}
+.pp-art {display:block;width:100px;aspect-ratio:1;flex-shrink:0;pointer-events:none;background-image:url('/wiseticks/learning/purchase-objects.webp');background-size:300% 200%;background-repeat:no-repeat}
 .pp-art-phone {background-position:0 0}.pp-art-exchange {background-position:50% 0}.pp-art-passport {background-position:100% 0}.pp-art-office {background-position:0 100%}.pp-art-bitcoin {background-position:50% 100%}.pp-art-wallet {background-position:100% 100%}
 .pp-route header .pp-art {width:64px;position:absolute;right:-4px;top:-10px}
 .pp-brand {display:inline-block;object-fit:contain;flex:none;border-radius:8px;border:1px solid #dbe4f055;background:#fff;vertical-align:middle}

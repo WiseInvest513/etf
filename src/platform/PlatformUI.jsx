@@ -7,7 +7,7 @@ export function Arrow({external=false}) {
 export function Emoji({children}) {return <span className="wt-emoji" aria-hidden="true">{children}</span>;}
 export function BrandIcon({symbol}) {
   if(symbol==='QQQ')return <span className="wt-brand-icon wt-brand-QQQ" aria-hidden="true">QQQ</span>;
-  const files={NDX:'nasdaq.ico',BTC:'bitcoin.png',ETH:'ethereum.svg'};
+  const files={NDX:'nasdaq.ico',BTC:'bitcoin.png',ETH:'ethereum.png'};
   return files[symbol]?<span className={`wt-brand-icon wt-brand-${symbol}`}><img src={`/wiseticks/brands/${files[symbol]}`} width="32" height="32" alt=""/></span>:<Emoji>🏛️</Emoji>;
 }
 export function Panel({title,icon,tone='blue',action,children,className=''}) {

@@ -1,3 +1,4 @@
+import { channelLogo } from '../platform/channel-logo.js';
 import { useId, useState } from 'react';
 import { Arrow } from '../platform/PlatformUI.jsx';
 import { article, brands, cryptoAssets, exchanges, indices, series } from './purchase-path-data.js';
@@ -7,7 +8,7 @@ function Jump({ href, children, primary=false, className='', ...props }) {
   return <a href={href} className={`pp-link ${primary?'wt-button wt-primary':''} ${className}`} {...(external?{target:'_blank',rel:'noopener noreferrer'}:{})} {...props}>{children}<Arrow external={external}/></a>;
 }
 function Brand({ id, size=32 }) {
-  return <img className="pp-brand" src={`/prototypes/tools-learning/brands/${id}.jpg`} width={size} height={size} alt=""/>;
+  return <img className="pp-brand" src={channelLogo(id)} width={size} height={size} alt=""/>;
 }
 function Art({ kind, className='' }) {
   return <span aria-hidden="true" className={`pp-art pp-art-${kind} ${className}`}/>;

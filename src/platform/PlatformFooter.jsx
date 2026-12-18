@@ -21,7 +21,7 @@ export default function PlatformFooter() {
             return <li key={item.href} className={item.separate?'wt-footer-separator':undefined}><a className="wt-footer-link" href={item.href} title={item.description} {...(external?{target:'_blank',rel:'noopener noreferrer'}:{})}>{item.icon&&<img className="wt-footer-site-icon" src={item.icon} width="28" height="28" alt="" loading="lazy"/>}<span className="wt-footer-link-copy"><span>{item.label}</span>{group.id==='wise'&&<small>{item.description}</small>}</span></a></li>;
           })}</ul>
           {group.wechat&&<figure className="wt-footer-wechat">
-            <button type="button" className="wt-footer-wechat-image" aria-label={`查看${group.wechat.name}公众号二维码大图`} onClick={()=>setWechat(group.wechat)}><img src={group.wechat.image} width="1710" height="623" alt={`微信搜一搜「${group.wechat.name}」，或扫描左侧二维码关注公众号`} loading="lazy"/></button>
+            <button type="button" className="wt-footer-wechat-image" aria-label={`查看${group.wechat.name}公众号二维码大图`} onClick={()=>setWechat(group.wechat)}><img src={group.wechat.preview} width="364" height="133" alt={`微信搜一搜「${group.wechat.name}」，或扫描左侧二维码关注公众号`} loading="lazy"/></button>
             <figcaption><span>个人公众号 · {group.wechat.name}</span><button type="button" onClick={()=>setWechat(group.wechat)}>查看大图</button></figcaption>
           </figure>}
         </nav>)}
@@ -29,6 +29,6 @@ export default function PlatformFooter() {
       </div>
       <div className="wt-footer-bottom"><p className="wt-footer-copyright"><span>© {new Date().getFullYear()} WiseTicks</span><span className="wt-footer-slogan">美股、指数、加密，一站式获取</span></p><p className="wt-footer-disclaimer">仅供参考，不构成任何投资建议。</p></div>
     </div>
-    {wechat&&<Dialog title={`微信公众号 · ${wechat.name}`} className="wt-footer-wechat-dialog" onClose={()=>setWechat(null)}><img src={wechat.image} width="1710" height="623" alt={`${wechat.name}微信公众号二维码，微信搜索「${wechat.name}」也可关注`}/><p>微信扫码，或在微信搜一搜「{wechat.name}」。</p></Dialog>}
+    {wechat&&<Dialog title={`微信公众号 · ${wechat.name}`} className="wt-footer-wechat-dialog" onClose={()=>setWechat(null)}><img src={wechat.image} width="1710" height="624" alt={`${wechat.name}微信公众号二维码，微信搜索「${wechat.name}」也可关注`}/><p>微信扫码，或在微信搜一搜「{wechat.name}」。</p></Dialog>}
   </footer>;
 }

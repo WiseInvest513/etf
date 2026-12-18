@@ -31,7 +31,7 @@ export const indices = [
 ];
 export const cryptoAssets = [
   { id:'BTC', name:'比特币', icon:'/wiseticks/brands/bitcoin.png' },
-  { id:'ETH', name:'以太坊', icon:'/wiseticks/brands/ethereum.svg' },
+  { id:'ETH', name:'以太坊', icon:'/wiseticks/brands/ethereum.png' },
 ];
 export const exchanges = [
   { id:'binance', tone:'amber', steps:['注册与安全设置','入金与资金核对','现货买入与记录'], action:'阅读币安教程' },

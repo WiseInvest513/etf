@@ -6,7 +6,7 @@ https://www.nasdaq.com/sites/acquia.prod/files/favicon.ico
 bitcoin.png
 https://bitcoin.org/favicon.png
 
-ethereum.svg
+ethereum.png
 https://ethereum.org/images/assets/svgs/eth-diamond-glyph.svg
 
 Brand marks identify the respective assets; ownership remains with their owners.
