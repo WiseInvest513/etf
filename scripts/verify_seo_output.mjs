@@ -1,3 +1,4 @@
+import { holdPages } from './hold/seo.mjs';
 import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,19 +14,27 @@ import { LEGACY_ROUTES } from "../src/navigation/legacy-routes.js";
 import { productCategoryPath } from "../src/seo/product-breadcrumb.js";
 import { formatLastmod } from "../src/seo/daily-snapshot.js";
 import { wiseLoginUrl } from "../src/auth/auth-client.js";
+import { IPO_PAGE_META, getIpoDetailPages, ipoSourceUrl } from "../src/ipo/ipo-seo.js";
+import { IPO_GUIDES, IPO_SERVICE_URL } from "../src/ipo/ipo-guides.js";
+import { ipoPageLastmod, loadIpoSnapshots } from "./ipo-seo-data.mjs";
 import { EARNINGS_CALENDAR_API_PATH } from "../stocks-preview/earnings-calendar-model.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const origin = SITE_ORIGIN;
 const catalog = JSON.parse(await readFile(path.join(root, "catalog/products.v1.json"), "utf8"));
+const ipoSnapshots = await loadIpoSnapshots(dist);
+const ipoDetails = getIpoDetailPages(ipoSnapshots);
+const holdingPages = await holdPages();
 const corePages = [HOME_SEO, GUIDE_SEO, ONCHAIN_SEO];
 const routes = [
+  ...holdingPages.map(page=>page.path),
   ...corePages.map((page) => page.path),
   ...catalog.products.map(productRoute),
   ...Object.values(CATEGORY_PAGE_META).map((page) => page.path),
   ...LEARNING_PAGES.map((page) => page.path),
   ...PLATFORM_ROUTE_META.map((page) => page.path),
+  ...ipoDetails.map(page => page.path),
 ];
 const htmlFile = (route) => route === "/" ? path.join(dist, "index.html") : path.join(dist, route.slice(1), "index.html");
 const productRoutes = new Set(catalog.products.map(productRoute));
@@ -387,6 +396,59 @@ for (const route of ["/stocks", EARNINGS_SEO.path]) {
   if (dates.some((date) => date < week[1] || date > week[2])) throw new Error(`Earnings outside the displayed week: ${route}`);
 }
 
+
+const learnHubHtml = await readFile(htmlFile("/learn"), "utf8");
+const learnHub = PLATFORM_PAGE_META.find((page) => page.path === "/learn");
+if (!learnHubHtml.includes(`<h1>${learnHub.heading}</h1>`) || learnHub.heading === "从零读懂 ETF") throw new Error("/learn must use the learning hub heading");
+for (const href of ["/learn/etf", "/learn/stocks", "/learn/crypto", "/learn/options"]) {
+  if (!learnHubHtml.includes(`href="${href}"`)) throw new Error(`/learn hub missing direction link: ${href}`);
+}
+for (const stageTitle of ["买一份 ETF，买到的是什么？", "ETF 主题目录"]) {
+  if (learnHubHtml.includes(stageTitle)) throw new Error(`/learn hub repeats the ETF course body: ${stageTitle}`);
+}
+const learnEtfHtml = await readFile(htmlFile("/learn/etf"), "utf8");
+if (!learnEtfHtml.includes("<h1>从零读懂 ETF</h1>")) throw new Error("/learn/etf must keep the ETF course heading");
+
+const ipoPages = [...IPO_PAGE_META, ...ipoDetails];
+const ipoTitles = new Set();
+const ipoDescriptions = new Set();
+const ipoPathSet = new Set(ipoPages.map(page => `${origin}${page.path}`));
+const ipoSitemapEntries = new Map([...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)].filter(match => ipoPathSet.has(match[1])).map(match => [match[1], match[2]]));
+const ipoMarketHtml = Object.fromEntries(await Promise.all(["us", "hk", "cn"].map(async market => [market, await readFile(htmlFile(`/ipo/${market}`), "utf8")])));
+if (sitemapUrls.some(url => url.startsWith(`${origin}/ipo/`) && !ipoPathSet.has(url))) throw new Error("Unknown or ineligible IPO page in sitemap");
+if (!homeHtml.includes('href="/ipo"')) throw new Error("Homepage missing IPO channel link");
+for (const page of ipoPages) {
+  const html = await readFile(htmlFile(page.path), "utf8");
+  const decoded = decodeHtml(html);
+  if (!html.includes('data-wise-ipo="true"') || !decoded.includes(`<h1>${page.heading}</h1>`)) throw new Error(`Missing static IPO content: ${page.path}`);
+  if (ipoTitles.has(page.title) || ipoDescriptions.has(page.description)) throw new Error('Duplicate IPO metadata: '+page.path);
+  ipoTitles.add(page.title);
+  ipoDescriptions.add(page.description);
+  const imagePath = '/ipo-social/' + (page.path.slice(5) || 'index') + '.jpg';
+  await access(path.join(dist,imagePath));
+  for (const tag of ['property="og:image"','name="twitter:image"']) {
+    if (!html.includes(tag+' content="'+origin+imagePath+'"')) throw new Error('IPO card is missing: '+page.path);
+  }
+  if (page.record) {
+    if (!decoded.includes(page.summary) || (ipoDetails.some(p=>p.market===page.market && p.path!==page.path) && !html.includes('同市场新股对照'))) throw new Error('IPO facts or peer links missing: '+page.path);
+    const data = JSON.parse(html.match(/<script type="application\/ld\+json" data-wise-ipo="true">([\s\S]*?)<\/script>/)?.[1] || 'null');
+    if (data?.url!==origin+page.path || data?.about?.name!==(page.record.fullNameZh || page.record.name) || !data?.citation?.length) throw new Error('Invalid issuer structured data: '+page.path);
+  }
+  if (page.path==='/ipo/history' && !html.includes('月度胜率')) throw new Error('IPO monthly summary missing');
+  if (!sitemapUrls.includes(`${origin}${page.path}`)) throw new Error(`Missing IPO sitemap URL: ${page.path}`);
+  const expectedLastmod = formatLastmod(ipoPageLastmod(page, ipoSnapshots));
+  const sitemapItem = ipoSitemapEntries.get(`${origin}${page.path}`) || "";
+  if (expectedLastmod ? !sitemapItem.includes(`<lastmod>${expectedLastmod}</lastmod>`) : sitemapItem.includes("<lastmod>")) throw new Error(`IPO sitemap date must reflect material data changes: ${page.path}`);
+  if (page.record) {
+    if (!ipoMarketHtml[page.market].includes(`href="${page.path}"`)) throw new Error(`IPO detail has no market page link: ${page.path}`);
+    if (!decoded.includes(ipoSourceUrl(page.record.sourceUrl)) || !html.includes('data-ipo-detail=')) throw new Error(`IPO detail source unavailable: ${page.path}`);
+  } else {
+    for (const destination of IPO_PAGE_META) if (!html.includes(`href="${destination.path}"`)) throw new Error(`IPO navigation missing ${destination.path}: ${page.path}`);
+  }
+}
+const ipoHome = decodeHtml(await readFile(htmlFile("/ipo"), "utf8"));
+for (const guide of IPO_GUIDES) if (!ipoHome.includes(`href="${guide.href}"`)) throw new Error(`Missing official IPO tutorial link: ${guide.id}`);
+if (!ipoHome.includes(`href="${IPO_SERVICE_URL}"`)) throw new Error("Missing main-site IPO service link");
 const macroHtml = await readFile(htmlFile(MACRO_SEO.path), "utf8");
 if (!macroHtml.includes('data-us-macro-summary="true"') || !macroHtml.includes("怎样读美国经济数据")) {
   throw new Error("The US macro URL needs its own readable static calendar and explanation");

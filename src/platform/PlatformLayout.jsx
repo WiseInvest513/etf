@@ -2,7 +2,7 @@ import { lazy,Suspense,useEffect,useRef,useState,useSyncExternalStore } from 're
 import { useAuth } from '../auth/AuthProvider.jsx';
 import { currentReturnTo } from '../auth/auth-client.js';
 import { pageVisits, navigateWithinSite } from '../navigation/page-navigation.js';
-import { PRIMARY_NAV,ETF_NAV,CRYPTO_VIEWS,SECTION_NAV_ICONS,TOOL_LINKS,PLATFORM_ROUTE_META,activeSection } from './platform-model.js';
+import { PRIMARY_NAV,ETF_NAV,IPO_NAV,HOLD_NAV,CRYPTO_VIEWS,SECTION_NAV_ICONS,TOOL_LINKS,PLATFORM_ROUTE_META,activeSection } from './platform-model.js';
 import {currentCryptoView,subscribeCryptoView} from '../crypto/crypto-navigation.js';
 import { SITE_ORIGIN } from '../seo/seo-content.js';
 import { Arrow,Dialog,Emoji } from './PlatformUI.jsx';
@@ -12,11 +12,13 @@ import WiseWordmark from './WiseWordmark.jsx';
 import {tickerScope} from './market-ticker-model.js';
 import './platform.css';
 import './section-tabs.css';
+import {Appearance, useAppearance} from './appearance.js';
+import './appearance.css';
 import PlatformIcon from './PlatformIcon.jsx';
 import productCatalog from '../../catalog/products.v1.json';
 
-const INTERNAL_PATHS=new Set(['/',...PRIMARY_NAV.map(([,href])=>href),...ETF_NAV.map(([,href])=>href),...PLATFORM_ROUTE_META.map(page=>page.path)]);
-const searchEntries=[...PRIMARY_NAV,...ETF_NAV,...CRYPTO_VIEWS.map(([key,label])=>[`Web3 · ${label}`,`/crypto?view=${key}`]),...TOOL_LINKS.map(i=>[i.title,i.href])];
+const INTERNAL_PATHS=new Set(['/',...PRIMARY_NAV.map(([,href])=>href),...ETF_NAV.map(([,href])=>href),...IPO_NAV.map(([,href])=>href),...HOLD_NAV.map(([,href])=>href),...PLATFORM_ROUTE_META.map(page=>page.path)]);
+const searchEntries=[...PRIMARY_NAV,...ETF_NAV,...IPO_NAV,...HOLD_NAV,...CRYPTO_VIEWS.map(([key,label])=>[`Web3 · ${label}`,`/crypto?view=${key}`]),...TOOL_LINKS.map(i=>[i.title,i.href])];
 const PlatformAccount=lazy(()=>import('./PlatformAccount.jsx'));
 export default function PlatformLayout({children}) {
   const {pathname}=useSyncExternalStore(pageVisits.subscribe,pageVisits.getSnapshot);
@@ -28,6 +30,14 @@ export default function PlatformLayout({children}) {
   const detailCode=pathname.match(/^\/(?:fund|etf)\/(\d{6})$/)?.[1];
   const detailProduct=detailCode?productCatalog.products.find(product=>product.code===detailCode):null;
   const secondaryPath=detailProduct?.product_type==='etf'?'/etf':detailProduct?.categories.includes('us_active')?'/active':detailProduct?.categories.includes('nasdaq_passive')?'/nasdaq':detailProduct?.categories.includes('sp500_passive')?'/sp500':pathname;
+  const ipoSection=pathname.match(/^\/ipo\/(us|hk|cn)(?:\/|$)/)?.[1];
+  const ipoPath=ipoSection?`/ipo/${ipoSection}`:pathname;
+  const holdPath=pathname.startsWith('/hold/institutions')?'/hold/institutions'
+    :/^\/hold\/(?:people|celebrities)(?:\/|$)/.test(pathname)?'/hold'
+    :pathname.startsWith('/hold/companies')||pathname==='/hold'&&new URLSearchParams(location.search).has('symbol')?'/hold/companies':pathname;
+  const themed=section==='持仓'||section==='IPO';
+  const {dark,toggle}=useAppearance(themed);
+  const themeButton=themed&&<button type="button" className="wt-icon-button wt-theme" onClick={toggle} aria-label={dark?'切换浅色':'切换深色'} title={dark?'切换浅色':'切换深色'}><PlatformIcon type={dark?'sun':'moon'}/></button>;
   const secondaryRef=useRef(null);
   useEffect(()=>{
     const rail=secondaryRef.current,target=rail?.querySelector('[aria-current=page]');
@@ -41,7 +51,7 @@ export default function PlatformLayout({children}) {
     const resize=new ResizeObserver(reveal);
     resize.observe(rail);
     return()=>resize.disconnect();
-  },[secondaryPath,cryptoView]);
+  },[secondaryPath,cryptoView,holdPath,ipoPath]);
   useEffect(()=>{
     const meta=PLATFORM_ROUTE_META.find(item=>item.path===pathname);if(!meta)return;
     document.title=meta.title;
@@ -52,15 +62,16 @@ export default function PlatformLayout({children}) {
     const anchor=e.target.closest('a[href]');
     if(!anchor||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||anchor.target||anchor.download)return;
     const url=new URL(anchor.href);
-    if(url.origin!==location.origin||!INTERNAL_PATHS.has(url.pathname)||url.hash||url.search)return;
+    if((section==='持仓'&&url.pathname===pathname&&location.search)||url.origin!==location.origin||!INTERNAL_PATHS.has(url.pathname)||url.hash||url.search)return;
     e.preventDefault();setMenu(false);setDialog(null);navigateWithinSite(url.pathname);window.scrollTo({top:0,behavior:'instant'});
   };
-  return <div className={`wt-platform${section==='ETF'?' wt-section-etf':''}`} onClick={onNavigation}>
+  return <div className={`wt-platform${section==='ETF'?' wt-section-etf':''}${dark?' wt-night':''}`} onClick={onNavigation}>
     <a className="wt-skip" href="#wt-content">跳到内容</a>
     <header className="wt-header"><div className="wt-header-inner"><a className="wt-wordmark" href="/" aria-label="WiseTicks 首页"><img src="/wiseticks/brand/wiseticks-icon.svg?v=orbit-c1" width="30" height="30" alt=""/><WiseWordmark/></a>
       <nav className="wt-primary-nav" aria-label="主导航">{PRIMARY_NAV.map(([label,href])=><a key={label} href={href} aria-current={section===label?'page':undefined}>{label}</a>)}</nav>
-      <div className="wt-mobile-actions"><button className="wt-button wt-primary" onClick={()=>user?setDialog('account'):login(currentReturnTo())}>{user?'我的账号':'登录'}</button><button className="wt-icon-button" aria-label="更多入口" aria-expanded={menu} aria-controls="wt-header-utilities" onClick={()=>setMenu(v=>!v)}>☰</button></div>
+      <div className="wt-mobile-actions">{themeButton}<button className="wt-button wt-primary" onClick={()=>user?setDialog('account'):login(currentReturnTo())}>{user?'我的账号':'登录'}</button><button className="wt-icon-button" aria-label="更多入口" aria-expanded={menu} aria-controls="wt-header-utilities" onClick={()=>setMenu(v=>!v)}>☰</button></div>
       <div className={`wt-utilities ${menu?'is-open':''}`} id="wt-header-utilities">
+        {themeButton}
         <button className="wt-icon-button" aria-label="搜索网站内容" onClick={()=>setDialog('search')}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="1.7"/><path d="m15 15 6 6" stroke="currentColor" strokeWidth="1.7"/></svg></button>
         <a className="wt-button wt-vip" href="https://vip.wise-invest.org/join" target="_blank" rel="noopener noreferrer"><Emoji>👑</Emoji>加入 VIP</a>
         <button className="wt-button" onClick={()=>{if(window.WiseCommunityPopup){window.WiseCommunityPopup.open();}else{window.dispatchEvent(new Event('wise-community:opening'));setDialog('community');}}}><Emoji>💬</Emoji>加入群聊</button>
@@ -69,7 +80,9 @@ export default function PlatformLayout({children}) {
     </div></header>
     {section==='ETF'&&<nav className="wt-secondary-nav" aria-label="ETF 栏目"><div className="wt-secondary-inner wt-section-tabs" ref={secondaryRef}>{ETF_NAV.map(([label,href])=><a key={href} href={href} aria-current={secondaryPath===href?'page':undefined}><PlatformIcon type={SECTION_NAV_ICONS[href]}/>{label}</a>)}</div></nav>}
     {section==='Web3'&&<nav className="wt-secondary-nav" aria-label="Web3 栏目"><div className="wt-secondary-inner wt-section-tabs" ref={secondaryRef}>{CRYPTO_VIEWS.map(([key,label])=><a key={key} href={`/crypto?view=${key}`} aria-current={cryptoView===key?'page':undefined}><PlatformIcon type={SECTION_NAV_ICONS[key]}/>{label}</a>)}</div></nav>}
-    <div id="wt-content" className={`wt-route wt-section-${section==='ETF'?'etf':section==='工具'?'tools':section==='学习'?'learn':'other'}`}>{marketScope&&<MarketTicker key={`${marketScope}:${pathname}`} scope={marketScope} path={pathname}/>} {children}</div>
+    {section==='IPO'&&<nav className="wt-secondary-nav" aria-label="IPO 栏目"><div className="wt-secondary-inner wt-section-tabs" ref={secondaryRef}>{IPO_NAV.map(([label,href])=><a key={href} href={href} aria-current={ipoPath===href?'page':undefined}><PlatformIcon type={SECTION_NAV_ICONS[href]}/>{label}</a>)}</div></nav>}
+    {section==='持仓'&&<nav className="wt-secondary-nav" aria-label="持仓栏目"><div className="wt-secondary-inner wt-section-tabs" ref={secondaryRef}>{HOLD_NAV.map(([label,href])=><a key={href} href={href} aria-current={holdPath===href?'page':undefined}><PlatformIcon type={SECTION_NAV_ICONS[href]}/>{label}</a>)}</div></nav>}
+    <div id="wt-content" className={`wt-route wt-section-${section==='ETF'?'etf':section==='工具'?'tools':section==='学习'?'learn':'other'}`}>{marketScope&&<MarketTicker key={`${marketScope}:${pathname}`} scope={marketScope} path={pathname}/>} <Appearance.Provider value={dark}>{children}</Appearance.Provider></div>
     <PlatformFooter/>
     {dialog==='search'&&<Dialog title="查找内容与工具" onClose={()=>setDialog(null)}><input className="wt-input" aria-label="搜索栏目与工具" placeholder="搜索 ETF、汇率、学习…" value={query} onChange={e=>setQuery(e.target.value)}/><div className="wt-dialog-links">{searchEntries.filter(([label])=>label.includes(query)).filter(([,href],index,all)=>all.findIndex(([,target])=>target===href)===index).map(([label,href])=><a key={href} href={href}>{label}<Arrow/></a>)}</div></Dialog>}
     {dialog==='account'&&<Suspense fallback={null}><PlatformAccount onClose={()=>setDialog(null)}/></Suspense>}

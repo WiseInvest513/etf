@@ -1,0 +1,105 @@
+{
+  "citadel": {
+    "file": "/avatars/citadel.jpg",
+    "person": "Ken Griffin",
+    "sourcePage": "https://www.citadel.com/who-we-are/leadership/kenneth-c-griffin/",
+    "imageUrl": "https://cdn.sanity.io/images/fweftdib/citadel-production/e3d2794dc703a58cd04370dfa7693f502c96c0e3-800x800.jpg",
+    "retrievedAt": "2026-11-17",
+    "processing": "Resized and JPEG encoded; circular framing is applied only by the UI.",
+    "credit": "www.citadel.com"
+  },
+  "baupost": {
+    "file": "/avatars/baupost.jpg",
+    "person": "Seth Klarman",
+    "sourcePage": "https://www.baupost.com/Team/Seth-A-Klarman",
+    "imageUrl": "https://www.baupost.com/Media2/40dc00e4-a.jpg",
+    "retrievedAt": "2026-11-17",
+    "processing": "Resized and JPEG encoded; circular framing is applied only by the UI.",
+    "credit": "www.baupost.com"
+  },
+  "millennium": {
+    "file": "/avatars/millennium.jpg",
+    "person": "Israel Englander",
+    "sourcePage": "https://www.mlp.com/people/leadership/israel-englander/",
+    "imageUrl": "https://www.mlp.com/wp-content/uploads/2024/05/IEnglander_0637_v3_12x8-2-1152x1440.jpg",
+    "retrievedAt": "2026-11-17",
+    "processing": "Resized and JPEG encoded; circular framing is applied only by the UI.",
+    "credit": "www.mlp.com"
+  },
+  "viking": {
+    "file": "/avatars/viking.jpg",
+    "person": "Ole Andreas Halvorsen",
+    "sourcePage": "https://vikingglobal.com/ourteams/andreas-halvorsen/",
+    "imageUrl": "https://vikingglobal.com/wp-content/uploads/2023/12/Andreas_Halvorsen.png",
+    "retrievedAt": "2026-11-17",
+    "processing": "Resized and JPEG encoded; circular framing is applied only by the UI.",
+    "credit": "vikingglobal.com"
+  },
+  "situational": {
+    "file": "/avatars/situational.jpg",
+    "person": "Leopold Aschenbrenner",
+    "sourcePage": "https://www.forourposterity.com/",
+    "imageUrl": "https://storage.ghost.io/c/06/72/0672802e-16ea-4b14-9738-7e6d926836a3/content/images/size/w1080/2026/05/leopoldaschenbrenner2026-1.jpeg",
+    "retrievedAt": "2026-11-17",
+    "processing": "Resized and JPEG encoded; circular framing is applied only by the UI.",
+    "credit": "www.forourposterity.com"
+  },
+  "coatue": {
+    "file": "/avatars/coatue.jpg",
+    "person": "Philippe Laffont",
+    "sourcePage": "https://www.coatue.com/ctek/why-ctek",
+    "imageUrl": "https://images.ctfassets.net/rw6jo3jtgjpa/sCoVp8XCmkP6z2Kz7YA53/c251bdc74da2754e44ba262e37586e89/pl_large.png",
+    "retrievedAt": "2026-11-17",
+    "processing": "Resized and JPEG encoded; circular framing is applied only by the UI.",
+    "credit": "www.coatue.com"
+  },
+  "gates": {
+    "file": "/avatars/gates.jpg",
+    "person": "Bill Gates",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Bill_Gates_at_the_European_Commission_-_P067383-987995_(cropped)_5.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Bill_Gates_at_the_European_Commission_-_P067383-987995_%28cropped%29_5.jpg",
+    "retrievedAt": "2026-11-17",
+    "processing": "Resized and JPEG encoded; circular framing is applied only by the UI.",
+    "credit": "Bogdan Hoyaux / European Union",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "hhlr": {
+    "file": "/avatars/hhlr.jpg",
+    "person": "张磊",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Zhang_Lei,_2012_(cropped).jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/Zhang_Lei%2C_2012_%28cropped%29.jpg",
+    "retrievedAt": "2026-11-17",
+    "processing": "Resized and JPEG encoded; circular framing is applied only by the UI.",
+    "credit": "Hillhouse Capital Group",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "lonepine": {
+    "file": "/avatars/lonepine.jpg",
+    "person": "Stephen Mandel",
+    "sourcePage": "https://som.yale.edu/story/2026/food-finance-stephen-mandel-founder-lone-pine-capital-evolving-markets-and-building",
+    "imageUrl": "https://som.yale.edu/sites/default/files/2026-04/IMG_8851.JPG",
+    "retrievedAt": "2026-11-17",
+    "processing": "Resized and JPEG encoded; circular framing is applied only by the UI.",
+    "credit": "som.yale.edu"
+  },
+  "greenwoods": {
+    "file": "/avatars/greenwoods.jpg",
+    "person": "蒋锦志 · 创始人",
+    "sourcePage": "http://www.shtzsr.com/Home/Mien/view/id/14.html",
+    "imageUrl": "http://www.shtzsr.com/upload/image/20190403/20190403153438_46785.jpg",
+    "retrievedAt": "2026-11-17",
+    "processing": "Resized and JPEG encoded; circular framing is applied only by the UI.",
+    "credit": "www.shtzsr.com"
+  },
+  "renaissance": {
+    "file": "/avatars/renaissance.jpg",
+    "person": "Jim Simons · 创始人",
+    "sourcePage": "https://www.simonsfoundation.org/news/simons-foundation-co-founder-mathematician-and-investor-jim-simons-dies-at-86/",
+    "imageUrl": "https://www.simonsfoundation.org/wp-content/uploads/2026/03/JimSimons_05_Bea-de-Ghea_Rectangle-scaled-1-1024x678.jpg",
+    "retrievedAt": "2026-11-17",
+    "processing": "Resized and JPEG encoded; circular framing is applied only by the UI.",
+    "credit": "Béatrice de Géa / Simons Foundation"
+  }
+}

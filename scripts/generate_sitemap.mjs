@@ -1,3 +1,4 @@
+import { holdSitemapEntries } from './hold/seo.mjs';
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
@@ -6,20 +7,24 @@ import { LEARN_INDEX_PAGES } from "../src/learn/learning-index-model.js";
 import { formatLastmod } from "../src/seo/daily-snapshot.js";
 import { SITE_ORIGIN, TODAY_PAGE_META } from "../src/seo/seo-content.js";
 import { PLATFORM_PAGE_META } from "../src/platform/platform-model.js";
+import { IPO_PAGE_META, getIpoDetailPages } from "../src/ipo/ipo-seo.js";
+import { ipoPageLastmod, loadIpoSnapshots } from "./ipo-seo-data.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const origin = SITE_ORIGIN;
 const corePaths = ["/", "/guide", "/nasdaq", "/sp500", "/etf", "/active", "/onchain", TODAY_PAGE_META.limits.path];
 const escapeXml = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
 
-export function buildSitemapXml({ catalog }) {
+export function buildSitemapXml({ catalog, ipoSnapshots = {}, holdEntries = [] }) {
   // Report a page's editorial revision date only when the page explicitly records it.
   const pageEntry = (page) => ({ route: page.path, lastmod: formatLastmod(page.updatedAt) });
   const entries = [
+    ...holdEntries,
     ...corePaths.map((route) => ({ route, lastmod: null })),
     ...PLATFORM_PAGE_META.filter(page=>!page.robots?.includes('noindex')).map(pageEntry),
     ...LEARN_INDEX_PAGES.map(pageEntry),
     ...LEARNING_PAGES.filter((page) => !page.canonical).map(pageEntry),
+    ...[...IPO_PAGE_META, ...getIpoDetailPages(ipoSnapshots)].map(page => ({ route: page.path, lastmod: formatLastmod(ipoPageLastmod(page, ipoSnapshots)) })),
     ...catalog.products.map((product) => ({
       route: `/${product.product_type === "etf" ? "etf" : "fund"}/${product.code}`,
       lastmod: null,
@@ -44,7 +49,8 @@ export async function writeSitemap(xml, destinations) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const catalog = JSON.parse(await readFile(path.join(root, "catalog/products.v1.json"), "utf8"));
-  const { xml, entries } = buildSitemapXml({ catalog });
+  const ipoSnapshots = await loadIpoSnapshots(path.join(root, "public"));
+  const { xml, entries } = buildSitemapXml({ catalog, ipoSnapshots, holdEntries: await holdSitemapEntries() });
   const destinations = [path.join(root, "public/sitemap.xml")];
   if ((await readFile(path.join(root, "dist/sitemap.xml"), "utf8").catch(() => null))) {
     destinations.push(path.join(root, "dist/sitemap.xml"));

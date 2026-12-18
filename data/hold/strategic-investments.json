@@ -1,0 +1,275 @@
+{
+  "checkedAt": "2026-11-17",
+  "companies": [
+    {
+      "id": "MSFT",
+      "name": "微软",
+      "nameEn": "Microsoft",
+      "initial": "M",
+      "focus": "模型、云与企业入口",
+      "intro": "从股权关系到 Azure 分发，关注合作条款如何影响模型供给和客户选择。",
+      "headline": "OpenAI 合作进入新阶段",
+      "metric": "2032",
+      "metricLabel": "模型与产品 IP 授权期限",
+      "date": "2026-04-27",
+      "note": "微软仍是主要云合作伙伴；IP 授权改为非独家，OpenAI 可以通过其他云服务商向客户提供产品。",
+      "relationships": [
+        {
+          "target": "OpenAI",
+          "type": "股权 + 商业合作",
+          "status": "协议已更新",
+          "value": "主要股东",
+          "detail": "官方公告继续确认微软的大股东地位，未在该公告中披露最新持股比例。旧版 49% 不再作为当前比例展示。",
+          "url": "https://blogs.microsoft.com/blog/2026/04/27/the-next-phase-of-the-microsoft-openai-partnership/",
+          "source": "微软官方 · 2026-04-27"
+        }
+      ],
+      "dateLabel": "协议更新"
+    },
+    {
+      "id": "GOOGL",
+      "name": "谷歌",
+      "nameEn": "Alphabet",
+      "initial": "G",
+      "focus": "模型、云与自动驾驶",
+      "intro": "区分集团拥有的业务、外部股权投资，以及子公司自身融资，理解资金进入业务的路径。",
+      "headline": "Waymo 获得首笔债务融资",
+      "metric": "$50 亿",
+      "metricLabel": "Waymo 定期贷款 · 非新增股权投入",
+      "date": "2026-10-08",
+      "note": "贷款在 2026 年 10 月完成。债务融资的额度，不能当作 Alphabet 对 Waymo 的持股价值。",
+      "relationships": [
+        {
+          "target": "Waymo",
+          "type": "子公司融资",
+          "status": "已完成",
+          "value": "$50 亿贷款",
+          "detail": "Waymo 宣布完成 50 亿美元定期贷款，由机构贷款人提供融资。这是子公司的债务融资，不是 Alphabet 新增股权投资。",
+          "url": "https://waymo.com/blog/2026/10/waymo-closes-5-billion-debt-financing/",
+          "source": "Waymo 官方 · 2026-10-08"
+        }
+      ],
+      "dateLabel": "融资完成"
+    },
+    {
+      "id": "AMZN",
+      "name": "亚马逊",
+      "nameEn": "Amazon",
+      "initial": "a",
+      "focus": "模型投资与 AWS 算力",
+      "intro": "将投资承诺、已经支付的资金和云服务协议分开看，才能识别资本投入的真实进度。",
+      "headline": "对 OpenAI 的本轮投入已完成",
+      "metric": "$500 亿",
+      "metricLabel": "截至 2026-09-30 已投入 Series C 优先股",
+      "date": "2026-09-30",
+      "note": "其中 213 亿美元在第三季度投入。这里展示投入金额，不能当作期末公允价值或收入。",
+      "relationships": [
+        {
+          "target": "OpenAI",
+          "type": "股权投资",
+          "status": "已投入",
+          "value": "$500 亿",
+          "detail": "2026 年前三季度累计投入 Series C 优先股，第三季度完成剩余 213 亿美元。另有 AWS 云服务与联合合作协议。",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+          "source": "Amazon · 2026 Q3 10-Q"
+        },
+        {
+          "target": "Anthropic",
+          "type": "股权投资",
+          "status": "已投入",
+          "value": "$100 亿",
+          "detail": "2026 年前三季度投入无投票权优先股的金额；这是当期新增投入，不是历年累计投资或持股比例。",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+          "source": "Amazon · 2026 Q3 10-Q"
+        }
+      ],
+      "dateLabel": "报告期末"
+    },
+    {
+      "id": "AAPL",
+      "name": "苹果",
+      "nameEn": "Apple",
+      "initial": "A",
+      "focus": "端侧能力与产品整合",
+      "intro": "以产品能力和收购整合观察 AI 布局。未披露的交易价格不以市场传闻补齐。",
+      "headline": "收购音频 AI 公司 Q.ai",
+      "metric": "Q.ai",
+      "metricLabel": "收购已获公司确认 · 交易条款未公开",
+      "date": "2026-01-29",
+      "note": "Reuters 援引苹果声明，确认收购从事音频 AI 技术的 Q.ai；具体用途与交易条款未披露。",
+      "relationships": [
+        {
+          "target": "Q.ai",
+          "type": "公司收购",
+          "status": "公司确认",
+          "value": "金额未披露",
+          "detail": "创始团队加入苹果。报道提及处理低声语音与复杂环境音频的机器学习技术；不据此推断具体产品发布时间。",
+          "url": "https://www.investing.com/news/stock-market-news/apple-acquires-audio-ai-startup-qai-4474096",
+          "source": "Reuters · 引述苹果声明 · 2026-01-29"
+        },
+        {
+          "target": "Intel 智能手机基带业务",
+          "type": "历史业务收购",
+          "status": "2019 年完成",
+          "value": "$10 亿交易对价",
+          "detail": "Intel 于 2019 年 12 月 2 日确认完成向 Apple 出售其大部分智能手机基带业务。历史收购对价不代表当前业务价值。",
+          "url": "https://download.intel.com/newsroom/2021/archive/2019-12-02-news-releases-intel-completes-sale-smartphone-modem-business-apple.pdf",
+          "source": "Intel 官方 · 2019-12-02"
+        }
+      ],
+      "dateLabel": "公司确认报道"
+    },
+    {
+      "id": "META",
+      "name": "Meta",
+      "nameEn": "Meta Platforms",
+      "initial": "∞",
+      "focus": "数据、模型与基础设施",
+      "intro": "外部股权投资和自身数据中心建设属于不同资本用途，分别记录其金额与时间口径。",
+      "headline": "AI 基础设施投入继续扩大",
+      "metric": "$1,350–1,450 亿",
+      "metricLabel": "2026 全年资本开支指引 · 含融资租赁本金",
+      "date": "2026-10-21",
+      "note": "第三季度业绩公告将全年资本开支指引收窄至 1,350–1,450 亿美元，包含融资租赁本金；这是全年预期，不是已经完成的对外股权投资。",
+      "relationships": [
+        {
+          "target": "AI 基础设施",
+          "type": "资本开支指引",
+          "status": "公司预期",
+          "value": "$1,350–1,450 亿",
+          "detail": "2026 年全年资本开支指引为 1,350–1,450 亿美元，含融资租赁本金。该指引覆盖 AI 与核心业务基础设施，与外部股权投资分别记录。",
+          "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx",
+          "source": "Meta 官方季度业绩 · 2026-10-21"
+        },
+        {
+          "target": "Scale AI",
+          "type": "少数股权投资",
+          "status": "2025 年完成",
+          "value": "$138 亿",
+          "detail": "2025 年 10-K 披露的少数股权投资金额；沿用公司财务披露口径，区别于早期新闻报道的交易总额。",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+          "source": "Meta · 2025 10-K · Note 5"
+        }
+      ],
+      "dateLabel": "季度业绩公告"
+    },
+    {
+      "id": "NVDA",
+      "name": "英伟达",
+      "nameEn": "NVIDIA",
+      "initial": "N",
+      "focus": "算力供给与模型生态",
+      "intro": "模型公司的股权融资与算力采购互相关联，但公告承诺和实际交割仍需分别核对。",
+      "headline": "参与 OpenAI 新一轮融资",
+      "metric": "$300 亿",
+      "metricLabel": "2026-02-27 宣布的本轮投资额",
+      "date": "2026-02-27",
+      "note": "OpenAI 公告列示 NVIDIA 本轮投资 300 亿美元。该金额按融资公告记录，不推定全部已经交割。",
+      "relationships": [
+        {
+          "target": "OpenAI",
+          "type": "股权融资公告",
+          "status": "已宣布",
+          "value": "$300 亿",
+          "detail": "同轮公告也列示 Amazon 与 SoftBank。融资金额不等同于 OpenAI 向 NVIDIA 采购设备的金额。",
+          "url": "https://openai.com/index/scaling-ai-for-everyone/",
+          "source": "OpenAI 官方 · 2026-02-27"
+        },
+        {
+          "target": "CoreWeave",
+          "type": "普通股投资 + 商业合作",
+          "status": "已投入",
+          "value": "$20 亿",
+          "detail": "2026 年 1 月 26 日公告确认，以每股 87.20 美元投资 CoreWeave A 类普通股。另有 AI 基础设施合作；股权投资金额与算力销售额分开记录。",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-and-coreweave-strengthen-collaboration-to-accelerate-buildout-of-ai-factories",
+          "source": "NVIDIA 官方 · 2026-01-26"
+        }
+      ],
+      "dateLabel": "融资公告"
+    },
+    {
+      "id": "TSLA",
+      "name": "特斯拉",
+      "nameEn": "Tesla",
+      "initial": "T",
+      "focus": "AI、能源与关联投资",
+      "intro": "公司出资与创始人个人持股分别记录，关联方之间的股权和业务往来也分别阅读。",
+      "headline": "SpaceX 股权投资进入财报",
+      "metric": "$20 亿",
+      "metricLabel": "2026 年 3 月投入 · 持股不足 1%",
+      "date": "2026-09-30",
+      "note": "第三季度 10-Q 披露 Tesla 投资 SpaceX 普通股，原为 xAI 优先股投资。",
+      "relationships": [
+        {
+          "target": "SpaceX",
+          "type": "关联方股权投资",
+          "status": "已完成",
+          "value": "$20 亿 / <1%",
+          "detail": "取得监管批准后于 2026 年 3 月投资。这是 Tesla 公司的投资，不是 Elon Musk 个人持仓。",
+          "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+          "source": "Tesla · 2026 Q3 10-Q"
+        },
+        {
+          "target": "Bitcoin",
+          "type": "数字资产储备",
+          "status": "2026 Q3 披露",
+          "value": "11,509 BTC",
+          "detail": "截至 2026 年 9 月 30 日，披露持有 11,509 枚比特币，取得成本 3.86 亿美元。数量与历史成本不是期末公允价值，也不是对公司的股权投资。",
+          "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+          "source": "Tesla · 2026 Q3 10-Q · Note 2"
+        }
+      ],
+      "dateLabel": "报告期末"
+    },
+    {
+      "id": "BRK.B",
+      "name": "伯克希尔",
+      "nameEn": "Berkshire Hathaway",
+      "initial": "B",
+      "focus": "上市证券与经营性企业",
+      "intro": "美国 13F 只覆盖部分公开证券，不能代表集团的现金、全资企业或所有海外投资。",
+      "headline": "回到完整的季度持仓",
+      "metric": "2026 Q3",
+      "metricLabel": "与上季度完整申报逐项核对",
+      "date": "2026-09-30",
+      "note": "下方列出披露资料的入口。季度持仓来自已保存的 SEC 申报，按股票 / ETF 口径对比，不含期权。",
+      "relationships": [
+        {
+          "target": "公开证券组合",
+          "type": "13F 持仓",
+          "status": "两季可比",
+          "value": "查看完整数据",
+          "detail": "进入持仓研究页查看全部证券、数量变化、来源及导出。",
+          "url": "/hold/institutions/buffett",
+          "source": "SEC 13F · 本站标准化对比"
+        }
+      ],
+      "dateLabel": "报告期末"
+    },
+    {
+      "id": "9984.T",
+      "name": "软银",
+      "nameEn": "SoftBank Group",
+      "initial": "S",
+      "focus": "AI 资本配置",
+      "intro": "以公开融资公告追踪投入承诺，金额与股权比例分别记录。",
+      "headline": "OpenAI 融资的另一位参与者",
+      "metric": "$300 亿",
+      "metricLabel": "2026-02-27 本轮融资公告列示",
+      "date": "2026-02-27",
+      "note": "OpenAI 公告列示 SoftBank 投资 300 亿美元，此处为该轮公告金额，不是历年累计投入。",
+      "relationships": [
+        {
+          "target": "OpenAI",
+          "type": "股权融资公告",
+          "status": "已宣布",
+          "value": "$300 亿",
+          "detail": "与 NVIDIA、Amazon 同轮参与；公告金额不能直接换算为最终持股比例。",
+          "url": "https://openai.com/index/scaling-ai-for-everyone/",
+          "source": "OpenAI 官方 · 2026-02-27"
+        }
+      ],
+      "dateLabel": "融资公告"
+    }
+  ]
+}

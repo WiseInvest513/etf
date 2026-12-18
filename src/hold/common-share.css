@@ -1,0 +1,10 @@
+.hold-common-layout .hold-common-ranking .wt-panel-header{align-items:center;gap:8px;flex-wrap:wrap}
+.hold-common-layout .hold-common-share-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hold-common-layout .hold-common-share-actions .hold-share-trigger{padding-inline:10px}
+.hold-common-layout .hold-common-detail .hold-common-share-actions{margin:12px 0 2px}
+.hold-common-layout .hold-common-share-actions .hold-chart-export{margin:0}
+.hold-common-layout .hold-common-share-actions .hold-chart-export button{min-height:44px}
+@media(max-width:480px){
+  .hold-common-layout .hold-common-share-actions{gap:6px}
+  .hold-common-layout .hold-common-share-actions .wt-button{font-size:14px;padding-inline:8px}
+}

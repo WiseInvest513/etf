@@ -228,6 +228,32 @@ class ReleasePreflightTests(unittest.TestCase):
         self.assertIn('untracked_runtime',{row['code'] for row in result['blockers']})
         self.assertEqual(git.call_args.args[0],['git','ls-files','-z'])
 
+    def test_git_preflight_checks_merged_inputs_but_not_generated_hold_data(self):
+        expected=['data/hold/13f/index.json','public/hold/avatars/example.jpg','public/ipo-data/hk.json',
+                  'public/ipo-logos/example.png','.github/workflows/ipo-refresh.yml','.github/workflows/hold-public-actions.yml']
+        for name in expected+['public/hold/data/index.json']:
+            path=self.root/name
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_text('{"status":"ok"}')
+        tracked=['package.json','package-lock.json','requirements.txt','requirements.constraints.txt','vercel.json',
+                 '.python-version','.vercelignore']+[f'stocks-preview/data/{name}.json' for name in ('news','calendar','quotes')]
+        with patch('scripts.check_release_readiness.subprocess.run',return_value=SimpleNamespace(stdout='\0'.join(tracked).encode())):
+            result=audit(root=self.root,env=self.env,now=self.now)
+        [blocker]=result['blockers']
+        self.assertEqual(blocker['code'],'untracked_runtime')
+        self.assertTrue(blocker['message'].startswith('6 runtime files'))
+        for name in expected:self.assertIn(name,blocker['message'])
+
+    def test_partial_ipo_update_is_distinct_from_last_success(self):
+        directory=self.root/'public/ipo-data'
+        directory.mkdir(parents=True)
+        (directory/'us.json').write_text(json.dumps({'status':'stale','updatedAt':'2026-07-29','partialUpdatedAt':'2026-12-02'}))
+        result=self.report()
+        snapshot=next(s for s in result['sources'] if s['id']=='ipo_us')
+        self.assertEqual(snapshot['last_success'],'2026-07-29')
+        self.assertEqual(snapshot['partial_update'],'2026-12-02')
+        self.assertTrue(any('IPO us snapshot is stale' in message for message in result['warnings']))
+
     def test_serverless_package_includes_catalog_and_all_seed_snapshots(self):
         config=json.loads(Path('vercel.json').read_text())
         patterns = config['functions']['api/index.py']['includeFiles'].strip('{}').split(',')
@@ -244,6 +270,23 @@ class ReleasePreflightTests(unittest.TestCase):
 
 
 class ReleaseExportTests(unittest.TestCase):
+    def test_hold_build_inputs_are_included_without_other_private_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)/'repo';root.mkdir()
+            required=['data/hold/funds.json','data/hold/13f/index.json',
+                      'data/hold/13f/buffett.json','data/hold/13f/raw/filing.xml.gz',
+                      'data/hold/public-actions/companies.json','data/hold/public-actions/latest.json',
+                      'data/hold/public-actions/raw/form4.xml.gz']
+            excluded=['data/private/portfolio.json','data/other/secrets.json',
+                      'data/hold/.env.local','data/hold/local.db']
+            for name in required+excluded:
+                file=root/name;file.parent.mkdir(parents=True,exist_ok=True);file.write_text('{}')
+            destination=Path(tmp)/'candidate';prepare(destination,root=root)
+            manifest=json.loads((destination/'source-manifest.json').read_text())
+            self.assertEqual({item['path'] for item in manifest['files']},set(required))
+            with zipfile.ZipFile(destination/'wiseticks-source.zip') as archive:
+                self.assertEqual(set(archive.namelist()),{'wiseticks/'+name for name in required})
+
     def test_export_excludes_private_files_and_refuses_overwrite(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)/'repo';root.mkdir();(root/'src').mkdir()

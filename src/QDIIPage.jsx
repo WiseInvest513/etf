@@ -700,8 +700,8 @@ export default function QDIIPage() {
             <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
               {[
                 { label:"投资主站",     href:withMainSiteAttribution("https://www.wise-invest.org", typeof window === "undefined" ? "/" : currentReturnTo()),  icon:"🌐" },
-                { label:"Wise-Witness", href:"https://www.wise-witness.com",  icon:"🏦" },
-                { label:"Wise-Hold",    href:"https://www.wise-hold.com",     icon:"📈" },
+                { label:"Wise-Witness", href:"https://www.wise-invest.org/witness",  icon:"🏦" },
+                { label:"Wise-Hold",    href:"/hold",     icon:"📈" },
                 { label:"Wise-SIM",     href:"https://www.wise-sim.org",      icon:"📱" },
               ].map(l => (
                 <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer"

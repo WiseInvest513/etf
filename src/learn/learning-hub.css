@@ -1,0 +1,16 @@
+.wt-platform .learn-hub{padding:8px 0 24px}
+.wt-platform .learn-hub-hero{padding:18px 0 8px}
+.wt-platform .learn-hub-hero h1{font-size:clamp(26px,3.4vw,38px);line-height:1.2;letter-spacing:-.6px;font-weight:800}
+.wt-platform .learn-hub-hero p{margin-top:12px;max-width:760px;color:var(--wt-muted,#667389);font-size:16px;line-height:1.8}
+.wt-platform .learn-hub section{margin-top:32px}
+.wt-platform .learn-hub h2{font-size:22px;letter-spacing:-.3px;margin-bottom:10px}
+.wt-platform .learn-hub section>p{color:#5b6880;font-size:14px;line-height:1.75}
+.wt-platform .learn-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.wt-platform .learn-hub-card{display:flex;flex-direction:column;gap:8px;padding:20px 22px;border:1px solid #e1e6ef;border-radius:16px;background:#fff}
+.wt-platform .learn-hub-card small{color:#8a96aa;font-size:12px;font-weight:700}
+.wt-platform .learn-hub-card h3{font-size:18px}
+.wt-platform .learn-hub-card h3 a{color:#182238}
+.wt-platform .learn-hub-card p{color:#5b6880;font-size:14px;line-height:1.75;flex:1}
+.wt-platform .learn-hub-action{font-size:14px;font-weight:700}
+.wt-platform .learn-hub-links{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+@media(max-width:760px){.wt-platform .learn-hub-grid{grid-template-columns:minmax(0,1fr)}}

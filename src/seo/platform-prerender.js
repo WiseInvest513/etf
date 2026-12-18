@@ -2,9 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { INDEX_CONTENT } from "../etf/index-content.js";
 import { NEWS_CHANNELS } from "../crypto/news-channels.js";
-import { LEARN_INDEX_PAGES } from "../learn/learning-index-model.js";
-import { LEARNING_DIRECTIONS } from "../learn/learning-route-meta.js";
-import { learningCatalogFallback } from "../learn/learning-seo.js";
+import { LEARN_HUB_ENTRIES, LEARN_HUB_MAIN_SITE } from "../learn/learning-hub.js";
 import { EARNINGS_SEO, MACRO_SEO } from "./seo-content.js";
 import { formatAsOf } from "./daily-snapshot.js";
 import { EARNINGS_SOURCE_URL, earningsUniverse, earningsWeekSummary, SESSION_LABELS } from "../../stocks-preview/earnings-calendar-model.js";
@@ -188,8 +186,7 @@ function encyclopediaFallback(page, navHtml, assets, escape) {
 }
 
 function learnFallback(page, navHtml, escape) {
-  const course = LEARN_INDEX_PAGES.find(item => item.path === "/learn/etf");
-  const directions = LEARNING_DIRECTIONS.map(item => `<a href="${escape(item.path)}">${escape(item.heading)}</a>`).join("");
-  const lessons = course.stages.map(stage => `<section id="${escape(stage.id)}"><h2>${escape(stage.title)}</h2><p>${escape(stage.description)}</p><p>${escape(stage.explanation)}</p><ul>${stage.checklist.map(item => `<li>${escape(item)}</li>`).join("")}</ul><div class="links">${stage.links.map(link => `<a href="${escape(link.href)}">${escape(link.label)}</a>`).join("")}</div></section>`).join("");
-  return `${navHtml}<nav class="links" aria-label="学习目录">${directions}</nav><section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(course.description)}</p></section>${lessons}${learningCatalogFallback()}`;
+  const cards = LEARN_HUB_ENTRIES.map((entry) => `<article class="card"><small>${escape(entry.directoryLabel)}${entry.note ? ` · ${escape(entry.note)}` : ""}</small><b><a href="${escape(entry.path)}">${escape(entry.heading)}</a></b><p class="lead" style="margin:12px 0 0;font-size:14px">${escape(entry.description)}</p><p><a href="${escape(entry.path)}">${escape(entry.action)} →</a></p></article>`).join("");
+  const mainSite = LEARN_HUB_MAIN_SITE.map((link) => `<a href="${escape(link.href)}" rel="noopener noreferrer">${escape(link.label)}</a>`).join("");
+  return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section><section data-wise-learn-hub="true"><h2>选择学习方向</h2><section class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${cards}</section></section><h2>主站系统教程</h2><p class="lead" style="font-size:15px">完整文章和进阶教程在 Wise Invest 主站继续阅读。</p><div class="links">${mainSite}</div><h2>研究与实操</h2><div class="links"><a href="/ipo">IPO 日历与上市历史</a></div>`;
 }

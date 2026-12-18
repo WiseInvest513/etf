@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {fundOverview,premiumOverview,sortedWatchRows,expectedSubscriptionDate,subscribableHomeFunds} from './overview-model.js';
-import {activeSection,ETF_NAV} from './platform-model.js';
+import {activeSection,ETF_NAV,IPO_NAV} from './platform-model.js';
 
 test('stale and unknown subscription records never become current quotas',()=>{
   const row={code:'123456',name:'测试基金',subscription_status:'limited',daily_limit:'100元',subscription_as_of:'2026-11-23',subscription_status_status:'stale'};
@@ -58,4 +58,9 @@ test('homepage samples each category without changing the source order or claimi
 test('ETF routes and retired screens select the primary group of their current destination',()=>{
   for(const [,path]of ETF_NAV)assert.equal(activeSection(path),'ETF');
   assert.equal(activeSection('/lazy'),'学习');assert.equal(activeSection('/chooser'),'工具');assert.equal(activeSection('/today/etf-premium'),'ETF');assert.equal(activeSection('/learn/etf'),'学习');assert.equal(activeSection('/crypto'),'Web3');
+});
+
+test('IPO routes and market-specific details select the IPO channel',()=>{
+  for(const [,path] of IPO_NAV) assert.equal(activeSection(path),'IPO');
+  for(const market of ['us','hk','cn']) assert.equal(activeSection(`/ipo/${market}/record-1`),'IPO');
 });

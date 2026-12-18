@@ -6,6 +6,10 @@
 .sp-quote.is-compact{display:grid;gap:2px;text-align:right;font-size:14px}.sp-quote.is-compact b{font-size:15px;font-weight:500;color:var(--cn-text,#1b263f)}
 .sp-quote-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:8px 0;border-bottom:1px solid var(--cn-line,#e1e7f1)}
 .sp-quote-row:last-child{border:0}.stocks-preview .sp-quote-row .sp-company-name{display:grid;gap:0}.stocks-preview .sp-quote-row .sp-company-mark{width:24px;height:26px}.stocks-preview .sp-quote-row img{width:23px;height:23px}.stocks-preview .sp-quote-row .sp-company-link{gap:8px;min-width:0}
+@media (prefers-color-scheme: dark) {
+  .stocks-preview {--text-h:var(--wt-ui-text,#1b263f)}
+  .sp-company-dialog .wt-dialog-header h2 {color:var(--wt-ui-text,#1b263f)}
+}
 .stocks-preview .sp-sector-toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:16px 0}
 .stocks-preview .sp-direction-tabs{display:flex;gap:6px;overflow:auto;scrollbar-width:thin;min-width:0}.stocks-preview .sp-direction-tabs button{flex-shrink:0;min-height:40px;border:1px solid transparent;border-radius:var(--wt-control-radius);padding:7px 12px;font-size:15px;color:var(--cn-muted);background:transparent}.stocks-preview .sp-direction-tabs button[aria-pressed=true]{background:#eaf0ff;color:var(--wt-ui-accent);border-color:#d6e1ff;font-weight:600}
 .stocks-preview .sp-sort-label{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:14px;color:var(--cn-muted)}

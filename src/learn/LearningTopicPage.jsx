@@ -11,7 +11,7 @@ import "./learning-directory.css";
 const catalogLink = { href: `#${ETF_CATALOG_ID}`, label: "浏览 ETF 主题目录" };
 
 export default function LearningTopicPage({ path }) {
-  const topicPath = path === "/learn" ? LEARNING_PATH : path;
+  const topicPath = path;
   const page = LEARN_INDEX_PAGES.find(item => item.path === topicPath);
   if (!page) return null;
 

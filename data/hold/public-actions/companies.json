@@ -1,0 +1,9 @@
+[
+  {"ticker":"AAPL","name":"苹果","nameEn":"Apple","cik":"0000320193","aliases":[]},
+  {"ticker":"MSFT","name":"微软","nameEn":"Microsoft","cik":"0000789019","aliases":[]},
+  {"ticker":"GOOGL","name":"谷歌","nameEn":"Alphabet","cik":"0001652044","aliases":["GOOG"]},
+  {"ticker":"AMZN","name":"亚马逊","nameEn":"Amazon","cik":"0001018724","aliases":[]},
+  {"ticker":"META","name":"Meta","nameEn":"Meta Platforms","cik":"0001326801","aliases":[]},
+  {"ticker":"NVDA","name":"英伟达","nameEn":"NVIDIA","cik":"0001045810","aliases":[]},
+  {"ticker":"TSLA","name":"特斯拉","nameEn":"Tesla","cik":"0001318605","aliases":[]}
+]

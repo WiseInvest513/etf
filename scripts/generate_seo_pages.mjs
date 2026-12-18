@@ -1,4 +1,5 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { holdPages, holdSitemapEntries } from './hold/seo.mjs';
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { LEARNING_PAGES, learningCatalogFallback, learningFallback, learningStructuredData } from "../src/learn/learning-seo.js";
@@ -32,6 +33,10 @@ import { PLATFORM_PAGE_META } from "../src/platform/platform-model.js";
 import { HOME_LEARNING_SERIES, homeLearningHref } from "../src/platform/home-learning-links.js";
 import { LEGACY_ROUTES } from "../src/navigation/legacy-routes.js";
 import { loadHubAssets, platformFallback } from "../src/seo/platform-prerender.js";
+import { IPO_PAGE_META, getIpoDetailPages } from "../src/ipo/ipo-seo.js";
+import { ipoFallback, ipoStructuredData } from "../src/ipo/ipo-prerender.js";
+import { createIpoSocial } from "./ipo-social.mjs";
+import { loadIpoSnapshots } from "./ipo-seo-data.mjs";
 import { EARNINGS_CALENDAR_API_PATH } from "../stocks-preview/earnings-calendar-model.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -101,7 +106,7 @@ const fallbackStyle = `<style>
 </style>`;
 
 function siteNav() {
-  return `<nav><a href="/">WiseTicks</a><a href="/stocks">美股</a><a href="${EARNINGS_SEO.path}">美股财报日历</a><a href="/crypto">加密</a><a href="/indices">指数</a><a href="/learn">学习</a><a href="/today/qdii-limits">今日额度</a><a href="/etf?sort=premium&amp;direction=desc">今日溢价</a></nav>`;
+  return `<nav><a href="/">WiseTicks</a><a href="/stocks">美股</a><a href="/hold">名人持仓与机构 13F</a><a href="${EARNINGS_SEO.path}">美股财报日历</a><a href="/ipo">IPO 日历与新股研究</a><a href="/crypto">加密</a><a href="/indices">指数</a><a href="/learn">学习</a><a href="/today/qdii-limits">今日额度</a><a href="/etf?sort=premium&amp;direction=desc">今日溢价</a></nav>`;
 }
 
 function tutorialLinks() {
@@ -413,6 +418,25 @@ for (const page of PLATFORM_PAGE_META) {
   await writeRoute(page.path,withFallback(html,fallback));
 }
 
+// Generate from the same IPO snapshot files copied into dist by Vite.
+const ipoSnapshots = await loadIpoSnapshots(dist);
+const ipoPages = [...IPO_PAGE_META, ...getIpoDetailPages(ipoSnapshots)];
+await rm(path.join(dist, "ipo"), { recursive: true, force: true });
+const renderIpoSocial = await createIpoSocial(dist);
+for (const page of ipoPages) {
+  const image = origin + await renderIpoSocial(page);
+  const html = replaceHead(template, { title: page.title, description: page.description,
+    url: `${origin}${page.path}`, image, structured: ipoStructuredData(page, origin, image), marker: 'data-wise-ipo="true"' });
+  await writeRoute(page.path, withFallback(html, `${fallbackStyle}${ipoFallback(page, ipoSnapshots, siteNav())}`));
+}
+
+const holdingPages = await holdPages();
+for (const page of holdingPages) {
+  const html = replaceHead(template, { title: page.title, description: page.description,
+    url: `${origin}${page.path}`, structured: page.structured, marker: 'data-wise-hold="true"' });
+  await writeRoute(page.path, withFallback(html, `${fallbackStyle}<main class="seo-fallback">${siteNav()}${page.body}</main>`));
+}
+
 function courseOverview({ intro, approach }) {
   const terms = intro.terms.map(({ label, detail }) => `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(detail)}</dd>`).join("");
   const approaches = [approach.earlier, approach.current].map(({ title, steps, summary }) => {
@@ -527,7 +551,7 @@ for (const page of PRIVATE_SEO_PAGES) {
   await writeRoute("/404", html);
 }
 
-const { xml, entries } = buildSitemapXml({ catalog });
+const { xml, entries } = buildSitemapXml({ catalog, ipoSnapshots, holdEntries: await holdSitemapEntries() });
 await writeSitemap(xml, [path.join(root, "public/sitemap.xml"), path.join(dist, "sitemap.xml")]);
 
-console.log(`Generated ${catalog.products.length} product pages, ${categoryPages.length} category pages, ${todayPages.length} daily collection pages, ${LEARNING_PAGES.length + LEARN_INDEX_PAGES.length} learning pages, plus home/guide/onchain and ${PRIVATE_SEO_PAGES.length} noindex shells. Sitemap ${entries.length} URLs. Daily snapshot: ${snapshot.ok ? "ok" : snapshot.reason}.`);
+console.log(`Generated ${catalog.products.length} product pages, ${categoryPages.length} category pages, ${todayPages.length} daily collection pages, ${LEARNING_PAGES.length + LEARN_INDEX_PAGES.length} learning pages, ${ipoPages.length} IPO pages, plus home/guide/onchain and ${PRIVATE_SEO_PAGES.length} noindex shells. Sitemap ${entries.length} URLs. Daily snapshot: ${snapshot.ok ? "ok" : snapshot.reason}.`);

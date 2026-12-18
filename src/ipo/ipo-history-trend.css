@@ -1,0 +1,95 @@
+.ipo-trend {
+  font-variant-numeric: tabular-nums;
+  scroll-margin-top: calc(var(--wt-header-height) + var(--wt-header-gap));
+  --ipo-trend-soft: color-mix(in srgb, var(--wt-ui-accent) 5%, var(--wt-ui-surface));
+}
+.ipo-trend .ipo-panel-heading { flex-wrap:wrap; }
+.ipo-trend button,.ipo-trend select {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  background:transparent; color:var(--wt-ui-accent); font-size:var(--wt-font-caption);
+  border:0; border-radius:var(--wt-control-radius); padding:0 6px; min-height:36px;
+}
+.ipo-trend button:hover:not(:disabled) { background:var(--ipo-trend-soft); }
+.ipo-trend-modes {
+  display:flex; padding:3px; border-radius:calc(var(--wt-control-radius) + 3px);
+  background:var(--ipo-trend-soft); border:1px solid var(--wt-ui-border);
+}
+.ipo-trend-modes button { padding:0 14px; font-weight:600; color:var(--wt-ui-muted); }
+.ipo-trend-modes button[aria-pressed=true], .ipo-trend-modes button[aria-pressed=true]:hover:not(:disabled) {
+  color:var(--wt-ui-accent); background:var(--wt-ui-surface); box-shadow:0 1px 4px #1c396220;
+}
+.ipo-trend-kpis {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:14px 0;
+  border-block:1px solid var(--wt-ui-border); color:var(--wt-ui-muted); font-size:var(--wt-font-caption);
+}
+.ipo-trend-kpis > div { min-width:0; padding:0 20px; line-height:1.35; }
+.ipo-trend-kpis > div:first-child { padding-left:0; }
+.ipo-trend-kpis > div:last-child { padding-right:0; }
+.ipo-trend-kpis > div + div { border-left:1px solid var(--wt-ui-border); }
+.ipo-trend-kpis strong { display:block; font-size:24px; margin-top:5px; color:var(--wt-ui-accent); letter-spacing:-.6px; }
+.ipo-trend-kpis .ipo-company-link { gap:0; }
+.ipo-trend-kpis .ipo-company-link span,.ipo-trend-ranking .ipo-company-link span {
+  display:block; max-width:100%; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; color:var(--wt-ui-muted);
+}
+.ipo-trend-kpis .ipo-company-link b { font-size:inherit; white-space:nowrap; font-weight:500; color:var(--wt-ui-accent); }
+.ipo-trend-ratio { display:flex; max-width:200px; height:4px; border-radius:2px; overflow:hidden; margin-top:5px; }
+.ipo-trend-explorer { display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,27%); gap:24px; margin-top:16px; }
+.ipo-trend-main { min-width:0; }
+.ipo-trend-plot { touch-action:pan-y; cursor:crosshair; user-select:none; color:var(--wt-ui-accent); }
+.ipo-trend-plot:focus-visible { outline:2px solid var(--wt-ui-accent); outline-offset:3px; border-radius:var(--wt-control-radius); }
+.ipo-trend-plot svg { display:block; overflow:visible; }
+.ipo-trend-plot text { font-size:var(--wt-font-caption); fill:var(--wt-ui-muted); }
+.ipo-trend-plot .is-zero line { stroke:var(--wt-ui-muted); stroke-width:1.25; }
+.ipo-trend-plot .is-zero text { fill:var(--wt-ui-text); font-weight:600; }
+.ipo-trend-plot .ipo-trend-value { fill:var(--wt-ui-surface); font-weight:650; }
+.ipo-trend-stepper {
+  display:flex; justify-content:center; align-items:center; gap:10px; margin-top:6px;
+  color:var(--wt-ui-muted); font-size:var(--wt-font-caption); text-align:center;
+}
+.ipo-trend-stepper button { min-width:36px; border:1px solid var(--wt-ui-border); }
+.ipo-trend-stepper button:disabled { color:var(--wt-ui-muted); background:var(--wt-ui-bg); }
+.ipo-trend-stepper button:first-child svg { transform:rotate(180deg); }
+.ipo-trend .ipo-trend-stepper select { width:auto; padding-inline:5px; font-size:var(--wt-font-caption); min-width:0; color:var(--wt-ui-text); border:1px solid var(--wt-ui-border); background:var(--wt-ui-surface); }
+.ipo-trend-inspector,.ipo-trend-single {
+  min-width:0; font-size:var(--wt-font-caption); display:flex; flex-direction:column; gap:4px;
+  border-left:1px solid var(--wt-ui-border); padding-left:22px;
+}
+.ipo-trend-single { flex-direction:row; align-items:center; flex-wrap:wrap; gap:12px 24px; border:0; padding:12px 0 0; }
+.ipo-trend-single .ipo-company-link { flex:none; max-width:100%; }
+.ipo-trend-inspector .ipo-company-link,.ipo-trend-single .ipo-company-link,.ipo-trend-pair {
+  display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; min-height:28px;
+}
+.ipo-trend-inspector .ipo-company-link,.ipo-trend-single .ipo-company-link {
+  flex:0 0 auto; min-height:44px; flex-wrap:nowrap; color:var(--wt-ui-accent); padding:4px 0;
+}
+.ipo-trend-pair > span { color:var(--wt-ui-muted); }
+.ipo-trend-pair b { font-weight:600; }
+.ipo-trend-pair:first-child { margin-bottom:4px; }
+.ipo-trend-ranking { border-top:1px solid var(--wt-ui-border); margin-top:6px; }
+.ipo-trend-ranking .ipo-company-link span { color:var(--wt-ui-text); }
+.ipo-trend-ranking .ipo-company-link b { flex-shrink:0; font-weight:600; }
+.ipo-trend-ranking .ipo-company-link:hover span { color:var(--wt-ui-accent); }
+.ipo-trend .ipo-caption b { display:inline-block; color:var(--wt-ui-text); font-weight:500; margin-right:10px; }
+@media (max-width:960px) {
+  .ipo-trend-explorer { grid-template-columns:minmax(0,1fr) 240px; gap:14px; }
+  .ipo-trend-inspector { padding-left:14px; }
+  .ipo-trend-kpis > div { padding:0 12px; }
+  .ipo-trend-kpis strong { font-size:21px; }
+}
+@media (max-width:760px) {
+  .ipo-trend button,.ipo-trend select { min-height:44px; }
+  .ipo-trend-modes { flex:1 0 100%; }
+  .ipo-trend-modes button { flex:1; padding:0 3px; }
+  .ipo-trend-explorer { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .ipo-trend-inspector,.ipo-trend-single { flex-direction:column; align-items:stretch; gap:2px; padding:6px 0 0; border:0; }
+  .ipo-trend-inspector { border-top:1px solid var(--wt-ui-border); }
+  .ipo-trend-stepper { gap:6px; }
+  .ipo-trend-stepper button { min-width:44px; }
+}
+@media (max-width:620px) {
+  .ipo-trend .ipo-panel-heading p span { display:inline-block; }
+  .ipo-trend-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:12px; }
+  .ipo-trend-kpis > div:nth-child(odd) { border:0; padding-left:0; }
+  .ipo-trend-kpis > div:nth-child(even) { padding-right:0; }
+  .ipo-trend-kpis strong { font-size:clamp(18px,5.5vw,22px); }
+}

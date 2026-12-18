@@ -1,3 +1,4 @@
+import { mainSiteOrigin, PUBLIC_MAIN_SITE as WISE_INVEST_ORIGIN } from '../navigation/main-site.js';
 // Full learning articles live only in the main site's articles collection.
 export const LEARNING_PATH = "/learn/etf";
 export const ETF_CATALOG_ID = "etf-topics";
@@ -169,10 +170,13 @@ export function filterArticles(category = "全部", query = "") {
  return LEARNING_ARTICLES.filter(a => (category === "全部" || a.category === category) && [a.title,a.subtitle,a.summary].join(" ").toLocaleLowerCase().includes(keyword));
 }
 
-const WISE_INVEST_ORIGIN = "https://www.wise-invest.org";
 
 export function learningHref(href) {
   if (!href?.startsWith(WISE_INVEST_ORIGIN + "/")) return href;
+  const preview = mainSiteOrigin();
+  if (preview !== WISE_INVEST_ORIGIN && href.startsWith(WISE_INVEST_ORIGIN + '/articles')) {
+    return preview + href.slice(WISE_INVEST_ORIGIN.length);
+  }
   const origin = import.meta.env?.DEV && import.meta.env?.VITE_MAIN_SITE_ORIGIN;
   return origin ? href.replace(WISE_INVEST_ORIGIN, origin.replace(/\/$/, "")) : href;
 }

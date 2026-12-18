@@ -1,0 +1,155 @@
+.ipo-page .ipo-research {
+  display:grid; grid-template-columns:minmax(340px,1fr) minmax(410px,1.1fr); align-items:center;
+  gap:12px 24px; padding:12px 16px; --soft:color-mix(in srgb,var(--wt-ui-accent) 6%,var(--wt-ui-surface));
+}
+.ipo-fast-search,.ipo-fast-dates,.ipo-detail-actions,.ipo-trend-actions,.ipo-compare header,.ipo-chart-dialog header { display:flex; align-items:center; gap:8px; min-width:0; }
+.ipo-research .wt-input { flex:1; width:100%; min-width:0; height:44px; }
+.ipo-page .ipo-fast-search .wt-button { color:var(--wt-ui-accent); min-height:44px; background:var(--soft); }
+.ipo-fast-dates { gap:6px; }
+.ipo-fast-dates button,.ipo-fast-panel button,.ipo-matrix button {
+  border:0; min-height:44px; background:transparent; color:var(--wt-ui-accent); cursor:pointer;
+  font-size:var(--wt-font-caption); padding:0;
+}
+.ipo-fast-dates button { flex:1; display:flex; align-items:center; justify-content:center; gap:10px; color:var(--wt-ui-text); background:var(--soft); border-radius:var(--wt-control-radius); }
+.ipo-fast-dates b { font-size:20px; color:var(--wt-ui-accent); }
+.ipo-fast-dates button:is(:hover,[aria-expanded=true]) { box-shadow:inset 0 0 0 1px var(--wt-ui-accent); }
+.ipo-fast-panel,.ipo-matches,.ipo-compare { grid-column:1/-1; font-size:var(--wt-font-label); min-width:0; }
+.ipo-fast-panel,.ipo-matches { max-height:350px; overflow:auto; }
+.ipo-fast-panel>div,.ipo-matches>div,.ipo-matches p { display:flex; align-items:center; gap:12px; padding:6px 4px; border-top:1px solid var(--wt-ui-border); }
+.ipo-fast-panel>div>:first-child,.ipo-matches>div>:nth-child(2) { flex:1; min-width:0; overflow-wrap:anywhere; }
+.ipo-research p,.ipo-research small,.ipo-related small,.ipo-track small,.ipo-track span,.ipo-fast-panel span,.ipo-matches>div>span:nth-child(3) { color:var(--wt-ui-muted); font-size:var(--wt-font-caption); }
+.ipo-research small,.ipo-related small { display:block; }
+.ipo-matches p a,.ipo-compare header .ipo-share-action { margin-left:auto; }
+.ipo-matches button:disabled { opacity:.65; }
+.ipo-compare { scroll-margin-top:calc(var(--wt-header-height) + 96px); }
+.ipo-compare h2 small { display:inline; }
+.ipo-matrix { margin:10px 0; overflow:auto; border-radius:var(--wt-control-radius); border:1px solid var(--wt-ui-border); }
+.ipo-matrix table { width:100%; border-collapse:separate; border-spacing:0; font-variant-numeric:tabular-nums; }
+.ipo-matrix :is(th,td) { padding:10px 12px; font-size:var(--wt-font-label); text-align:left; min-width:174px; max-width:280px; overflow-wrap:anywhere; border-bottom:1px solid var(--wt-ui-border); }
+.ipo-matrix thead,.ipo-matrix th:first-child,.ipo-matrix tr:hover { background:var(--soft); }
+.ipo-matrix th:first-child { width:140px; min-width:104px; position:sticky; left:0; z-index:1; }
+.ipo-matrix tr:last-child td { border-bottom:0; }
+.ipo-field-label { display:flex; align-items:center; text-wrap:balance; }
+.ipo-matrix-issuer { display:flex; align-items:flex-start; justify-content:space-between; gap:4px; }
+.ipo-matrix-issuer > :first-child { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:8px; align-items:center; }
+.ipo-matrix-issuer .ipo-mark { grid-row:1/3; }
+.ipo-matrix-issuer b { color:inherit; line-height:1.35; }
+.ipo-matrix-issuer small { grid-column:2; margin-top:2px; }
+.ipo-matrix .ipo-matrix-issuer button { flex:none; width:34px; margin:-4px -6px -4px 0; min-height:36px; color:var(--wt-ui-muted); border-radius:var(--wt-control-radius); }
+.ipo-matrix .ipo-matrix-issuer button:is(:hover,:focus-visible) { color:var(--wt-ui-accent); background:var(--wt-ui-surface); }
+.ipo-matrix thead th { vertical-align:middle; }
+.ipo-matrix th:first-child { white-space:nowrap; }
+@media(max-width:1360px) {
+  .ipo-matrix-issuer { position:relative; }
+  .ipo-matrix-issuer > :first-child { display:grid; grid-template-columns:auto 1fr; gap:3px; align-items:center; width:100%; }
+  .ipo-matrix-issuer .ipo-mark { grid-row:1; margin:3px 0; }
+  .ipo-matrix-issuer small { grid-row:1; padding-right:34px; }
+  .ipo-matrix-issuer b { grid-column:1/-1; }
+  .ipo-matrix-issuer .ipo-mark.is-compact { width:23px; height:23px; }
+  .ipo-matrix .ipo-matrix-issuer button { position:absolute; top:-4px; right:0; width:44px; min-height:44px; }
+  .ipo-matrix thead th:not(:first-child) { vertical-align:top; }
+}
+.ipo-detail-hero .ipo-title-row h1 { flex:1 1 240px; }
+.ipo-detail-actions .ipo-back { margin-right:auto; }
+.ipo-detail-actions { flex-wrap:wrap; }
+.ipo-profile { flex:1 1 100%; border-top:1px solid var(--wt-ui-border); padding-top:6px; }
+.ipo-profile p { color:var(--wt-ui-text); font-size:var(--wt-font-label); line-height:1.65; }
+.ipo-profile a { font-size:var(--wt-font-caption); }
+.ipo-related>div,.ipo-track { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.ipo-track { grid-template-columns:repeat(4,minmax(0,1fr)); margin-bottom:8px; }
+.ipo-related>div>a,.ipo-track>div { display:flex; flex-direction:column; gap:4px; padding:12px; background:color-mix(in srgb,var(--wt-ui-accent) 5%,var(--wt-ui-surface)); border-radius:var(--wt-control-radius); font-size:var(--wt-font-caption); overflow-wrap:anywhere; }
+.ipo-related strong,.ipo-track b { font-size:var(--wt-font-body); }
+.ipo-related span { color:var(--wt-ui-text); }
+.ipo-page .ipo-gain { color:var(--wt-ui-positive); }
+.ipo-page .ipo-loss { color:var(--wt-ui-negative); }
+.ipo-detail-terms .ipo-timeline time { white-space:nowrap; }
+.ipo-page .ipo-detail-terms .ipo-timeline li { min-width:115px; }
+
+.ipo-trend-actions { margin-left:auto; }
+.ipo-page .ipo-trend-actions button { min-height:44px; }
+.ipo-trend-kpis small { font-size:var(--wt-font-caption); color:var(--wt-ui-muted); }
+.ipo-chart-dialog { width:100vw; height:100dvh; max-width:100vw; max-height:100dvh; margin:auto; padding:clamp(12px,3vw,52px); border:0; color:var(--wt-ui-text); background:var(--wt-ui-surface); }
+.ipo-chart-dialog header { justify-content:space-between; }
+.ipo-chart-dialog .ipo-trend-modes { width:fit-content; margin-top:12px; }
+.ipo-chart-dialog .ipo-trend-explorer { grid-template-columns:minmax(0,1fr); }
+.ipo-chart-dialog .ipo-trend-inspector { border:0; padding:0; }
+body:has(.ipo-chart-dialog[open]) { overflow:hidden; }
+.wt-night .ipo-market-hk { --ipo-market-accent:#bd9fff; }
+.wt-night .ipo-market-cn { --ipo-market-accent:#41c8ce; }
+.wt-night .ipo-lens .ipo-lens-modes button[aria-pressed=true] { color:var(--wt-ui-surface); }
+@media(max-width:960px) {
+  .ipo-page .ipo-research { grid-template-columns:minmax(0,1fr); gap:8px; padding:10px; }
+  .ipo-track { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:740px) {
+  .ipo-page .ipo-heading p { display:none; }
+  .wt-platform .ipo-history-page { gap:9px; }
+  .ipo-history-page .ipo-heading-actions { margin:0; }
+  .ipo-page .ipo-history-controls { margin:0; gap:6px; }
+  .ipo-page .ipo-trend { padding:10px; }
+  .ipo-page .ipo-trend .ipo-panel-heading { gap:6px; margin-bottom:6px; align-items:center; }
+  .ipo-trend .ipo-panel-heading>div:first-child { flex:1; }
+  .ipo-page .ipo-trend .ipo-panel-heading p span { display:none; }
+  .ipo-page .ipo-trend .ipo-panel-heading p { margin-top:2px; }
+  .ipo-page .ipo-trend-kpis { margin-top:6px; padding:8px 0; gap:6px; }
+  .ipo-page .ipo-trend-kpis>div:nth-child(n+3) { display:none; }
+  .ipo-page .ipo-trend-explorer { margin-top:6px; }
+  .ipo-page .ipo-trend button { min-height:44px; }
+  .ipo-page .ipo-fast-search .wt-button { padding-inline:9px; }
+  .ipo-fast-dates button { gap:4px; }
+  .ipo-research .ipo-fast-dates b { font-size:18px; }
+  .ipo-fast-panel>div,.ipo-matches>div { gap:6px; }
+  .ipo-matches>div>span:nth-child(3),.ipo-fast-panel>div>span:nth-child(2) { display:none; }
+  .ipo-detail-page .ipo-detail-hero { padding:12px; gap:10px; }
+  .ipo-detail-page .ipo-title-row { align-items:center; }
+  .ipo-detail-page .ipo-title-row h1 { flex:1; font-size:19px; }
+  .ipo-detail-page .ipo-title-row h1 span:last-child { display:block; font-size:14px; color:var(--wt-ui-muted); }
+  .ipo-detail-page .ipo-detail-key-values strong { font-size:19px; }
+  .ipo-detail-actions .ipo-cost-shortcut { display:none; }
+  .ipo-detail-actions .wt-button { padding-inline:8px; min-height:44px; }
+  .ipo-related>div { grid-template-columns:minmax(0,1fr); }
+  .ipo-matrix :is(th,td) { min-width:clamp(116px, calc((100vw - 150px)/2), 160px); padding:8px; }
+  .ipo-matrix thead th[data-market=us] { min-width:174px; }
+  .ipo-matrix th:first-child { width:102px; min-width:102px; white-space:normal; }
+  .ipo-matrix-issuer small { padding-right:26px; font-size:13px; }
+  .ipo-matrix .ipo-matrix-issuer button { right:0; justify-content:flex-end; display:flex; align-items:center; padding-right:7px; }
+  .ipo-matrix-issuer > :first-child { column-gap:5px; }
+  .ipo-page .ipo-matrix th .ipo-icon[data-tone] { width:15px; height:15px; margin-right:4px; }
+}
+@media(max-width:360px) {
+  .ipo-detail-page .ipo-title-row { flex-wrap:wrap; }
+  .ipo-detail-page .ipo-title-row h1 { flex-basis:160px; }
+  .ipo-page .ipo-fast-search .wt-input { padding-inline:6px; }
+  .ipo-trend-actions { gap:0; }
+  .ipo-trend .ipo-share-action .wt-button { padding-inline:6px; }
+  .ipo-trend .ipo-panel-heading h2 { font-size:16px; }
+}
+
+.ipo-page .ipo-calc-link { display:inline-flex; align-items:center; min-height:36px; font-size:var(--wt-font-caption); font-weight:650; }
+#ipo-us-cost { scroll-margin-top:calc(var(--wt-header-height) + 20px); }
+.ipo-cohort-note { display:none; }
+.wt-night .ipo-page :is(.wt-button,.wt-input,select,input) { background-color:var(--wt-ui-surface); color:var(--wt-ui-text); border-color:var(--wt-ui-border); }
+.wt-night .ipo-page a:not(.wt-button,.ipo-cost-action,.ipo-tree-tile) { color:var(--wt-ui-accent); }
+.wt-night .ipo-page .ipo-heading-actions .ipo-cost-action { color:var(--wt-ui-surface); }
+.wt-night .ipo-page .ipo-period button[aria-pressed=true] { color:var(--wt-ui-surface); }
+.wt-night .ipo-page .ipo-focus-status.is-live { color:#fed681; background:#493b20; }
+@media(max-width:740px) {
+  .ipo-cohort-note { display:block; margin-bottom:5px; }
+  .ipo-cohort-note .ipo-company-link { display:inline; }
+  .ipo-history-page .ipo-heading { display:contents; }
+  .ipo-history-page .ipo-heading>div:first-child { grid-row:1; }
+  .ipo-history-page .ipo-history-controls { grid-row:2; }
+  .ipo-history-page .ipo-trend { grid-row:3; }
+  .ipo-history-page .ipo-heading-actions { grid-row:4; }
+  .ipo-page .ipo-history-controls .wt-input { padding-inline:8px; }
+  .ipo-page .ipo-calc-link { min-height:44px; }
+}
+
+.ipo-summary-months { margin-top:10px; border-top:1px solid var(--wt-ui-border); }
+.ipo-summary-months summary { color:var(--wt-ui-accent); padding:10px 0; cursor:pointer; font-size:var(--wt-font-label); }
+.ipo-summary-months .ipo-table-scroll { max-height:360px; }
+.ipo-summary-months .ipo-table { min-width:650px; }
+.ipo-summary-months .ipo-table td { padding:5px 12px; }
+
+.ipo-month-export { display:flex; align-items:center; justify-content:flex-end; gap:10px; margin-top:8px; font-size:var(--wt-font-caption); color:var(--wt-ui-muted); }
+.wt-night .ipo-page input::placeholder { color:var(--wt-ui-muted); }

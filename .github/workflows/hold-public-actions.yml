@@ -1,0 +1,75 @@
+name: Update HOLD public ownership disclosures
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hold-public-actions-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: startsWith(github.ref, 'refs/heads/') && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Require a configured SEC contact
+        run: python scripts/hold/fetch-public-actions.py --check-config
+      - run: npm ci
+      - name: Fetch official disclosures
+        id: fetch
+        continue-on-error: true
+        run: npm run hold:actions
+      - name: Verify evidence and generated pages
+        run: |
+          npm run hold:verify
+          npm run build
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; assert.deepEqual(JSON.parse(fs.readFileSync("data/hold/public-actions/latest.json")), JSON.parse(fs.readFileSync("public/hold/data/actions.json")));'
+          # Changes to the issuer universe require a reviewed code/index update.
+          git diff --exit-code -- public/hold/data/index.json src/hold/company-coverage.js
+      - name: Save only validated Form 4 data
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          git add -- data/hold/public-actions public/hold/data/actions.json
+          if git diff --cached --quiet; then
+            echo 'No Form 4 data changes.'
+            exit 0
+          fi
+          # Never include IPO, shared sitemap, or unrelated build output.
+          if git diff --cached --name-only | grep -Ev '^(data/hold/public-actions/|public/hold/data/actions\.json$)'; then
+            echo 'Unexpected staged files; publication stopped.'
+            exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'data(hold): refresh public ownership disclosures'
+          # Discard only this isolated CI checkout's regenerated sitemap. It is
+          # rebuilt from the saved source dates at deployment, never committed here.
+          git restore -- public/sitemap.xml
+          # Concurrent IPO/code updates can advance this branch. Rebase cleanly or
+          # fail without force-pushing; never redirect a topic run to main.
+          git pull --rebase origin "$TARGET_BRANCH"
+          git push origin "HEAD:$TARGET_BRANCH"
+      - name: Report incomplete collection
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo 'Some SEC sources failed. Previous records and last-success dates were retained; validated source statuses were saved.'
+          exit 1

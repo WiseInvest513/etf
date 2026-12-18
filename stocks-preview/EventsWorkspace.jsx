@@ -23,7 +23,7 @@ export default function EventsWorkspace({route,go,openEvent,macroSnapshot}){
  const days=[...new Set(events.map(e=>e.date))];
  const update=params=>go('events',{kind,date:anchor,...params},{replace:true,scroll:false});
  return <>
-  <WorkspaceHeading title="事件日历" description="宏观、财报与交易安排，在同一条时间线上" action={<TextButton onClick={()=>go('earnings')}>财报周历 / 月历<Arrow/></TextButton>}/>
+  <WorkspaceHeading title="事件日历" description="宏观、财报与交易安排，在同一条时间线上" action={<div className="sp-actions"><a className="wt-text-button" href="/ipo">IPO 日历<Arrow/></a><TextButton onClick={()=>go('earnings')}>财报周历 / 月历<Arrow/></TextButton></div>}/>
   <div className="sp-calendar-controls">
    <div className="sp-calendar-period"><div className="sp-period-buttons"><button className="wt-button sp-prev" aria-label="前一周事件" onClick={()=>update({date:addDays(anchor,-7)})}><Arrow/></button><button className="wt-button" onClick={()=>{setRange('本周');update({date:today});}}>回到本周</button><button className="wt-button" aria-label="后一周事件" onClick={()=>update({date:addDays(anchor,7)})}><Arrow/></button></div><strong>{range==='全部已收录'?'已收录事件':`${from.slice(5)} — ${to.slice(5)}`}</strong><span>按美东日期分组</span><Segments label="事件时间范围" items={['本周','未来30天','全部已收录']} value={range} onChange={setRange}/></div>
    <button className="sp-event-filter-toggle" aria-expanded={filtersOpen} aria-controls="event-advanced" onClick={()=>setFiltersOpen(!filtersOpen)}><Icon type="search"/>{filtersOpen?'收起搜索与时间设置':`搜索与时间设置${query||confirmed?' · 已筛选':''}`}<span>{zone==='Asia/Shanghai'?'北京时间':'美东时间'}</span></button>

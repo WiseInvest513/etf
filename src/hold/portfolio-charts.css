@@ -1,0 +1,242 @@
+/* Only HOLD detail pages use the paired charts. All surfaces inherit the site theme. */
+.hold-page .hold-portfolio {
+  --portfolio-other:#a2aec3;
+  --portfolio-up:color-mix(in srgb,var(--wt-ui-positive) 80%,var(--wt-ui-text));
+  --portfolio-down:color-mix(in srgb,var(--wt-ui-negative) 80%,var(--wt-ui-text));
+  font-variant-numeric:tabular-nums;
+  min-width:0;
+  container:portfolio / inline-size;
+}
+.hold-page .hold-portfolio .wt-panel-header {margin-bottom:12px;align-items:center;gap:4px 12px}
+.hold-portfolio .is-up {color:var(--portfolio-up)}
+.hold-portfolio .is-down {color:var(--portfolio-down)}
+.hold-portfolio .portfolio-note {font-size:var(--wt-font-caption);color:var(--wt-ui-muted);margin:12px 0 0}
+.hold-portfolio .portfolio-allocation {
+  display:grid;
+  grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr);
+  align-items:center;
+  gap:16px 3%;
+}
+.hold-portfolio .portfolio-rings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;gap:8px}
+.hold-portfolio .portfolio-ring {width:min(100%,272px);position:relative;container-type:inline-size}
+.hold-portfolio .portfolio-ring svg {display:block;width:100%;height:auto;aspect-ratio:1}
+.hold-portfolio .portfolio-ring circle[stroke-dasharray] {cursor:pointer}
+.hold-portfolio .portfolio-center {
+  position:absolute;
+  inset:0;
+  flex-direction:column;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:2px;
+  line-height:1.35;
+  color:var(--wt-ui-muted);
+  font-size:var(--wt-font-caption);
+  pointer-events:none;
+}
+.hold-portfolio .portfolio-short-quarter {display:none}
+.hold-portfolio .portfolio-center strong {color:var(--wt-ui-text);font-size:clamp(15px,10cqi,26px);letter-spacing:-.025em}
+.hold-portfolio .portfolio-key {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-self:center}
+.hold-portfolio .portfolio-key button {
+  background:none;
+  border:0;
+  border-radius:var(--wt-control-radius);
+  color:var(--wt-ui-text);
+  cursor:pointer;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  padding:6px 10px;
+  gap:9px;
+  min-height:44px;
+  font:inherit;
+  font-weight:600;
+  font-size:var(--wt-font-label);
+  text-align:left;
+  line-height:1.35;
+}
+.hold-portfolio .portfolio-key button.is-current {background:color-mix(in srgb,var(--security) 13%,var(--wt-ui-surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--security) 38%,transparent)}
+.hold-portfolio .portfolio-key button span {font-size:var(--wt-font-caption);overflow-wrap:anywhere}
+.hold-portfolio .portfolio-key button b {font-weight:600}
+.hold-portfolio :is(.portfolio-name,.portfolio-key,.portfolio-selection) i {display:inline-block;background:var(--security);width:11px;height:11px;flex:none;border-radius:50%}
+.hold-portfolio .portfolio-selection {
+  grid-column:1/-1;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 18px;
+  background:var(--hold-soft);
+  border-radius:var(--wt-control-radius);
+  padding:12px 16px;
+  font-size:var(--wt-font-label);
+}
+.hold-portfolio .portfolio-selection strong {display:flex;gap:8px;align-items:center;flex:1;min-width:144px;overflow-wrap:anywhere}
+.hold-portfolio .portfolio-selection a {text-decoration:none}
+.hold-portfolio .portfolio-selection a:hover,.hold-portfolio .portfolio-name a:hover {text-decoration:underline}
+.hold-portfolio .portfolio-selection>div {display:flex;gap:8px;align-items:baseline}
+.hold-portfolio .portfolio-selection b {font-weight:600}
+.hold-portfolio .portfolio-heading {display:flex;align-items:center;margin:18px 0 12px;gap:6px 12px;flex-wrap:wrap}
+.hold-portfolio .portfolio-metric {
+  display:flex;
+  margin-left:auto;
+  background:var(--hold-soft);
+  border-radius:var(--wt-control-radius);
+  padding:3px;
+}
+.hold-portfolio .portfolio-metric button {
+  background:none;
+  color:var(--wt-ui-muted);
+  border:0;
+  font:inherit;
+  font-size:var(--wt-font-caption);
+  border-radius:6px;
+  flex:1;
+  font-weight:600;
+  min-height:34px;
+  padding:5px 13px;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.hold-portfolio .portfolio-metric button[aria-pressed=true] {
+  color:var(--wt-ui-accent);
+  background:var(--wt-ui-surface);
+  box-shadow:inset 0 0 0 1px var(--wt-ui-border);
+}
+.hold-portfolio .portfolio-amount-pair {
+  display:block;
+  background:none;
+  -webkit-tap-highlight-color:var(--hold-soft);
+  width:100%;
+  min-height:44px;
+  color:inherit;
+  cursor:pointer;
+  font:inherit;
+  text-align:left;
+  padding:0;
+  border:0;
+}
+.hold-portfolio .portfolio-compare.is-amounts :is(.portfolio-bar,.portfolio-axis) {margin-right:112px}
+.hold-portfolio .portfolio-amount-pair:hover {color:var(--wt-ui-accent)}
+.hold-portfolio .portfolio-compare {border:1px solid var(--wt-ui-border);border-radius:var(--wt-control-radius);overflow:hidden}
+.hold-portfolio .hold-compare-table {table-layout:fixed;width:100%;line-height:1.35;font-size:var(--wt-font-label)}
+.hold-portfolio .hold-compare-table :is(td,th) {text-align:center;padding:11px 16px;white-space:normal;vertical-align:middle}
+.hold-portfolio .hold-compare-table thead th {font-size:var(--wt-font-caption);color:var(--wt-ui-text);padding-block:13px}
+.hold-portfolio .hold-compare-table thead th:first-child {width:23%}
+.hold-portfolio .hold-compare-table thead th:nth-last-child(-n+2) {width:16%}
+.hold-portfolio .hold-compare-table tr>:nth-child(-n+2) {text-align:left}
+.hold-portfolio .hold-compare-table tbody th {background:transparent;color:var(--wt-ui-text);font-size:var(--wt-font-label)}
+.hold-portfolio .hold-compare-table tbody tr:last-child th {border-bottom:0}
+.hold-portfolio .portfolio-name {display:flex;align-items:center;gap:12px;overflow-wrap:anywhere}
+.hold-portfolio .portfolio-name a {display:inline-block;color:inherit;text-decoration:none}
+.hold-portfolio .portfolio-name small {font-weight:400;display:block;margin-top:3px}
+.hold-portfolio .portfolio-guide {font-weight:400;color:var(--wt-ui-muted);white-space:nowrap}
+.hold-portfolio .portfolio-guide i {display:inline-block;margin:0 6px 0 14px;width:13px;height:10px;border-radius:2px;background:var(--wt-ui-accent)}
+.hold-portfolio .portfolio-guide i:first-child {opacity:.28}
+.hold-portfolio :is(.portfolio-bar,.portfolio-axis) {margin-right:72px;font-size:var(--wt-font-caption);line-height:1.25}
+.hold-portfolio .portfolio-bar {display:flex;align-items:center;gap:8px;white-space:nowrap}
+.hold-portfolio .portfolio-bar+.portfolio-bar {margin-top:4px}
+.hold-portfolio .portfolio-bar i {height:14px;flex:none;border-radius:0 2px 2px 0;background:var(--security)}
+.hold-portfolio .portfolio-bar.is-prior i {opacity:.32}
+.hold-portfolio .portfolio-delta {white-space:nowrap;font-weight:600}
+.hold-portfolio .portfolio-delta span {font-size:12px;margin-right:7px;vertical-align:.08em}
+.hold-portfolio .portfolio-delta abbr {text-decoration:none;font-size:var(--wt-font-caption);font-weight:400}
+.hold-portfolio .portfolio-quantity {
+  display:inline-block;
+  padding:3px 9px;
+  font-size:var(--wt-font-caption);
+  line-height:1.4;
+  font-weight:500;
+  background:color-mix(in srgb,currentColor 9%,transparent);
+  border:1px solid color-mix(in srgb,currentColor 20%,transparent);
+  border-radius:6px;
+}
+.hold-portfolio .portfolio-quantity:not(.is-up,.is-down) {color:var(--wt-ui-muted)}
+.hold-portfolio .portfolio-axis {display:flex;justify-content:space-between;border-top:1px solid var(--wt-ui-border);padding-top:7px;color:var(--wt-ui-muted)}
+
+@container portfolio (max-width:1050px) {
+  .hold-portfolio .portfolio-key {column-gap:4px}
+  .hold-portfolio .portfolio-key button {padding-inline:6px;gap:6px;font-size:var(--wt-font-caption)}
+  .hold-portfolio .portfolio-selection>div {flex-direction:column;gap:0}
+  .hold-portfolio .hold-compare-table :is(th,td) {padding:10px}
+}
+@container portfolio (max-width:860px) {
+  .hold-portfolio .portfolio-allocation {grid-template-columns:minmax(0,1fr);gap:12px}
+  .hold-portfolio .portfolio-rings {max-width:462px;width:100%;justify-self:center}
+  .hold-portfolio .portfolio-key {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hold-portfolio .portfolio-selection {grid-row:2}
+  .hold-portfolio .portfolio-guide {display:block}
+  .hold-portfolio .portfolio-guide i:first-child {margin-left:0}
+}
+@container portfolio (max-width:720px) {
+  .hold-portfolio .portfolio-key {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hold-portfolio .portfolio-selection {padding:10px 12px;gap:4px;font-size:var(--wt-font-caption)}
+  .hold-portfolio .portfolio-selection strong {flex:0 0 100%}
+  .hold-portfolio .portfolio-selection>div {flex:0 0 100%;flex-direction:row;justify-content:space-between;gap:6px}
+  .hold-portfolio .portfolio-selection small {flex:none}
+  .hold-portfolio .portfolio-selection b {text-align:right;overflow-wrap:anywhere}
+  .hold-portfolio .portfolio-metric button {min-height:44px}
+  .hold-portfolio .hold-compare-table, .hold-portfolio .hold-compare-table :is(thead,tbody,tfoot) {display:block}
+  .hold-portfolio .hold-compare-table tr {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    align-items:center;
+    gap:7px 10px;
+    padding:12px;
+  }
+  .hold-portfolio .hold-compare-table tbody tr {border-bottom:1px solid var(--wt-ui-border)}
+  .hold-page .hold-portfolio .hold-compare-table tr>:nth-child(n) {width:auto;padding:0;border:0;background:none;font-size:var(--wt-font-caption)}
+  .hold-portfolio .hold-compare-table thead {background:var(--hold-soft)}
+  .hold-portfolio .hold-compare-table tr>:nth-child(2) {grid-column:1/-1;grid-row:2}
+  .hold-portfolio .portfolio-guide {display:inline-block;margin-left:12px}
+  .hold-portfolio .portfolio-name {gap:7px}
+  .hold-portfolio .portfolio-name small {margin:0}
+  .hold-portfolio .portfolio-quantity {padding:3px 5px}
+  .hold-portfolio .portfolio-delta span {display:none}
+  .hold-portfolio .portfolio-bar i {height:11px}
+  .hold-portfolio .hold-compare-table tfoot tr {padding-top:0}
+  .hold-portfolio .portfolio-axis {border:0;padding-top:0}
+}
+@container portfolio (max-width:480px) {
+  .hold-portfolio .portfolio-metric {flex:0 0 100%}
+  .hold-portfolio .portfolio-heading {justify-content:space-between}
+}
+@container portfolio (max-width:435px) {
+  .hold-portfolio .portfolio-key button {font-size:14px;gap:5px;padding:6px 4px}
+  .hold-portfolio .portfolio-key button[data-issuer] {grid-column:1/-1}
+  .hold-portfolio .portfolio-key i {width:8px;height:8px}
+  .hold-portfolio .hold-compare-table tr {padding:11px 8px;gap:6px}
+  .hold-portfolio .hold-compare-table tbody tr {grid-template-columns:minmax(0,1fr) auto}
+  .hold-portfolio .hold-compare-table tbody tr>:nth-child(2) {grid-row:3}
+  .hold-portfolio .hold-compare-table tbody th {grid-row:1/3}
+  .hold-portfolio .hold-compare-table tbody td:nth-last-child(-n+2) {text-align:right}
+  .hold-portfolio .portfolio-delta span {display:inline-block}
+}
+@container portfolio (max-width:300px) {
+  .hold-portfolio .portfolio-compare.is-amounts .portfolio-axis span:nth-child(2) {display:none}
+  .hold-portfolio .portfolio-key button:not([data-issuer]) {
+    grid-template-columns:auto minmax(0,1fr);
+    text-align:left;
+    gap:1px 7px;
+    padding:5px 7px;
+  }
+  .hold-portfolio .portfolio-key button:not([data-issuer]) b {grid-column:2;font-weight:500}
+  .hold-portfolio .portfolio-key button:not([data-issuer]) span {font-weight:700}
+  .hold-portfolio .portfolio-selection {padding:10px 8px}
+  .hold-portfolio .portfolio-selection b {letter-spacing:-.02em}
+  .hold-portfolio .portfolio-delta span {display:none}
+}
+@container (max-width:185px) {
+  .hold-portfolio .portfolio-center span:last-child {display:none}
+  .hold-portfolio .portfolio-center strong {letter-spacing:-.045em}
+}
+@container (max-width:145px) {
+  .hold-portfolio .portfolio-short-quarter {display:block}
+  .hold-portfolio .portfolio-quarter {display:none}
+}
+@media print {
+  .hold-page .hold-portfolio .portfolio-key button {display:grid!important}
+  .hold-page .hold-portfolio .portfolio-amount-pair {display:block!important}
+  .hold-portfolio .portfolio-metric {display:none}
+  .hold-portfolio .hold-compare-table tr {break-inside:avoid}
+  .hold-portfolio {print-color-adjust:exact}
+}

@@ -1,0 +1,32 @@
+.hold-buffett-records{font-variant-numeric:tabular-nums}
+.hold-buffett-records .hold-buffett-record{display:grid;grid-template-columns:220px minmax(0,1fr) 220px;align-items:start;gap:24px;border-top:1px solid var(--wt-ui-border);padding:20px 0}
+.hold-buffett-records .hold-record-identity{display:flex;align-items:flex-start;gap:14px}
+.hold-buffett-records .hold-record-identity>span{color:var(--wt-ui-accent);font-size:24px;font-weight:700;line-height:1.1;letter-spacing:-.05em}
+.hold-buffett-records .hold-buffett-record:nth-of-type(2) .hold-record-identity>span{color:var(--hold-purple)}
+.hold-buffett-records .hold-buffett-record:nth-of-type(3) .hold-record-identity>span{color:var(--hold-teal)}
+.hold-buffett-records .hold-record-identity>div>span,.hold-buffett-records .hold-record-identity small,.hold-buffett-records .hold-record-metrics{font-size:var(--wt-font-caption);color:var(--wt-ui-muted);font-weight:400}
+.hold-buffett-records .hold-record-identity h3{font-size:18px;margin:2px 0 0}
+.hold-buffett-records .hold-record-identity small{margin-left:7px}
+.hold-buffett-records .hold-record-identity a{color:var(--wt-ui-text);text-decoration:none}
+.hold-buffett-records .hold-record-identity a:hover{color:var(--wt-ui-accent)}
+.hold-buffett-records .hold-record-story h4{margin:0;font-size:var(--wt-font-body)}
+.hold-buffett-records .hold-record-story p{margin:6px 0;font-size:var(--wt-font-label);line-height:1.7}
+.hold-buffett-records .hold-record-story a{display:inline-flex;gap:4px;align-items:center;margin-right:18px;font-size:var(--wt-font-caption);min-height:32px}
+.hold-buffett-records .hold-record-metrics{display:grid;text-align:right;gap:3px;align-self:center}
+.hold-buffett-records .hold-record-metrics strong{font-size:22px;color:var(--wt-ui-text);letter-spacing:-.02em}
+.hold-buffett-records .hold-record-metrics>div{display:flex;flex-wrap:wrap;justify-content:end;gap:2px 12px}
+.hold-buffett-records .hold-note{margin:0}
+@media(max-width:1060px){
+  .hold-buffett-records .hold-buffett-record{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+  .hold-buffett-records .hold-record-story{grid-column:1/-1;grid-row:2}
+  .hold-buffett-records .hold-record-metrics strong{font-size:19px}
+}
+@media(max-width:620px){
+  .hold-buffett-records .hold-buffett-record{padding:15px 0;gap:9px;grid-template-columns:1fr 1fr}
+  .hold-buffett-records .hold-record-identity{display:block}
+  .hold-buffett-records .hold-record-identity>span{display:none}
+  .hold-buffett-records .hold-record-identity small{display:block;margin:0}
+  .hold-buffett-records .hold-record-story a{margin-right:12px;min-height:44px}
+  .hold-buffett-records .hold-record-metrics>div{display:grid}
+  .hold-buffett-records .wt-panel-header{flex-wrap:wrap}
+}

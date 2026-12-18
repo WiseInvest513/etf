@@ -1,0 +1,312 @@
+{
+  "bridgewater": {
+    "name": "桥水基金",
+    "entity": "Bridgewater Associates",
+    "person": "Ray Dalio · 创始人",
+    "searchAliases": ["瑞·达利欧"],
+    "category": "全球宏观",
+    "initials": "B",
+    "avatar": "/avatars/瑞·达利欧.png",
+    "intro": "以系统化全球宏观研究和风险分散为特色。13F 无法覆盖其策略中的债券、货币、期货与空头头寸。"
+  },
+  "citadel": {
+    "name": "Citadel",
+    "entity": "Citadel Advisors",
+    "person": "Ken Griffin",
+    "category": "多策略",
+    "initials": "C",
+    "avatar": "/avatars/citadel.jpg",
+    "intro": "多策略投资平台，由 Ken Griffin 创立。申报中的股票、CALL 与 PUT 分别列示，不能把期权标的价值当作股票资产或期权成本。",
+    "avatarSource": {
+      "url": "https://www.citadel.com/who-we-are/leadership/kenneth-c-griffin/",
+      "credit": "www.citadel.com",
+      "retrievedAt": "2026-11-17"
+    }
+  },
+  "pershing": {
+    "name": "Pershing Square",
+    "entity": "Pershing Square Inc.",
+    "person": "Bill Ackman",
+    "searchAliases": ["比尔·阿克曼"],
+    "category": "激进维权",
+    "initials": "P",
+    "avatar": "/avatars/比尔·阿克曼 png.png",
+    "intro": "以集中持仓与企业价值研究见长，由 Pershing Square Capital Management 管理。本页采用上市母公司 Pershing Square Inc. 合并提交的 13F，包含旗下账户及母公司股份，不代表 Bill Ackman 的个人资产。"
+  },
+  "appaloosa": {
+    "name": "Appaloosa",
+    "entity": "Appaloosa Management",
+    "person": "David Tepper",
+    "searchAliases": ["大卫·泰珀"],
+    "category": "事件驱动",
+    "initials": "A",
+    "avatar": "/avatars/大卫·泰珀.png",
+    "intro": "由 David Tepper 创立，关注宏观环境、企业基本面与价格之间的机会。通过两季股数变化观察公开组合的调整。"
+  },
+  "tigerglobal": {
+    "name": "Tiger Global",
+    "entity": "Tiger Global Management",
+    "person": "Chase Coleman",
+    "searchAliases": ["蔡斯·科尔曼"],
+    "category": "科技成长",
+    "initials": "T",
+    "avatar": "/avatars/蔡斯·科尔曼.png",
+    "intro": "关注科技与成长型企业。这里展示公开申报证券，不包含全部私人市场投资。"
+  },
+  "thirdpoint": {
+    "name": "Third Point",
+    "entity": "Third Point LLC",
+    "person": "Dan Loeb",
+    "searchAliases": ["丹·勒布"],
+    "category": "事件驱动",
+    "initials": "3",
+    "avatar": "/avatars/丹·勒布.png",
+    "intro": "结合事件驱动与基本面研究寻找投资机会。公开多头申报不能还原完整的对冲与资本结构策略。"
+  },
+  "baupost": {
+    "name": "Baupost Group",
+    "entity": "Baupost Group",
+    "person": "Seth Klarman",
+    "searchAliases": ["塞思·克拉曼"],
+    "category": "深度价值",
+    "initials": "B",
+    "avatar": "/avatars/baupost.jpg",
+    "intro": "以价值投资和下行风险管理闻名。公开证券只是其资产配置的一部分，不能据此推断整体现金水平。",
+    "avatarSource": {
+      "url": "https://www.baupost.com/Team/Seth-A-Klarman",
+      "credit": "www.baupost.com",
+      "retrievedAt": "2026-11-17"
+    }
+  },
+  "gates": {
+    "name": "盖茨基金",
+    "entity": "Gates Foundation Trust",
+    "person": "Bill Gates",
+    "category": "慈善基金",
+    "initials": "G",
+    "avatar": "/avatars/gates.jpg",
+    "intro": "Gates Foundation Trust 的资产管理申报。信托投资组合与基金会的公益支出用途是不同概念。",
+    "avatarSource": {
+      "url": "https://commons.wikimedia.org/wiki/File:Bill_Gates_at_the_European_Commission_-_P067383-987995_(cropped)_5.jpg",
+      "credit": "Bogdan Hoyaux / European Union",
+      "retrievedAt": "2026-11-17",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "avatarPosition": [
+      0.5,
+      0
+    ]
+  },
+  "hhlr": {
+    "name": "高瓴资本",
+    "entity": "HHLR Advisors",
+    "person": "张磊",
+    "category": "中概科技",
+    "initials": "H",
+    "avatar": "/avatars/hhlr.jpg",
+    "intro": "HH­LR Advisors 的美国证券申报。该主体的持仓不等同于高瓴所有基金、私募投资和全球资产。",
+    "avatarSource": {
+      "url": "https://commons.wikimedia.org/wiki/File:Zhang_Lei,_2012_(cropped).jpg",
+      "credit": "Hillhouse Capital Group",
+      "retrievedAt": "2026-11-17",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "avatarPosition": [
+      0.5,
+      0
+    ]
+  },
+  "greenwoods": {
+    "name": "景林资产",
+    "entity": "Greenwoods Asset Management",
+    "person": "蒋锦志 · 创始人",
+    "category": "中概科技",
+    "initials": "JZ",
+    "avatar": "/avatars/greenwoods.jpg",
+    "intro": "以企业基本面研究为基础，关注中国及全球市场的投资机会。此处为须向 SEC 披露的证券快照。",
+    "avatarSource": {
+      "url": "http://www.shtzsr.com/Home/Mien/view/id/14.html",
+      "credit": "www.shtzsr.com",
+      "retrievedAt": "2026-11-17"
+    },
+    "avatarPosition": [
+      0.5,
+      0
+    ]
+  },
+  "soros": {
+    "name": "索罗斯基金",
+    "entity": "Soros Fund Management",
+    "person": "George Soros · 创始人",
+    "searchAliases": ["乔治·索罗斯"],
+    "category": "全球宏观",
+    "initials": "S",
+    "avatar": "/avatars/乔治·索罗斯.png",
+    "intro": "Soros Fund Management 的公开申报。它反映申报主体的证券头寸，不应将每项变化归因于 George Soros 个人。"
+  },
+  "duquesne": {
+    "name": "Duquesne",
+    "entity": "Duquesne Family Office",
+    "person": "Stan Druckenmiller",
+    "searchAliases": ["斯坦·德鲁肯米勒"],
+    "category": "全球宏观",
+    "initials": "D",
+    "avatar": "/avatars/斯坦·德鲁肯米勒.png",
+    "intro": "Duquesne Family Office 的公开持仓，关注宏观变化与企业机会。季度快照无法反映季内交易路径和完整对冲。"
+  },
+  "coatue": {
+    "name": "Coatue",
+    "entity": "Coatue Management",
+    "person": "Philippe Laffont",
+    "category": "科技成长",
+    "initials": "C",
+    "avatar": "/avatars/coatue.jpg",
+    "intro": "以科技、数据与基本面研究为特色。公开证券申报与私人市场投资分别披露，不能混合计算。",
+    "avatarSource": {
+      "url": "https://www.coatue.com/ctek/why-ctek",
+      "credit": "www.coatue.com",
+      "retrievedAt": "2026-11-17"
+    },
+    "avatarPosition": [
+      0.55,
+      0.2
+    ],
+    "avatarScale": 1.5
+  },
+  "lonepine": {
+    "name": "Lone Pine",
+    "entity": "Lone Pine Capital",
+    "person": "Stephen Mandel",
+    "category": "科技成长",
+    "initials": "L",
+    "avatar": "/avatars/lonepine.jpg",
+    "intro": "以基本面研究筛选长期成长企业。13F 用于比较季度末多头持仓，不代表基金的完整收益或实时交易。",
+    "avatarSource": {
+      "url": "https://som.yale.edu/story/2026/food-finance-stephen-mandel-founder-lone-pine-capital-evolving-markets-and-building",
+      "credit": "som.yale.edu",
+      "retrievedAt": "2026-11-17"
+    },
+    "avatarPosition": [
+      0.68,
+      0.32
+    ],
+    "avatarScale": 1.7
+  },
+  "buffett": {
+    "name": "伯克希尔",
+    "entity": "Berkshire Hathaway",
+    "person": "沃伦·巴菲特",
+    "searchAliases": ["Warren Buffett"],
+    "category": "价值投资",
+    "initials": "WB",
+    "avatar": "/avatars/巴菲特.png",
+    "intro": "从企业所有权出发，关注长期竞争优势与资本配置。这里展示伯克希尔的机构申报，并非巴菲特个人账户。"
+  },
+  "duan": {
+    "name": "H&H International",
+    "entity": "H&H International Investment, LLC",
+    "person": "段永平",
+    "searchAliases": ["Duan Yongping"],
+    "category": "价值投资",
+    "initials": "DY",
+    "avatar": "/avatars/duanyongp.png",
+    "intro": "从企业经营出发，关注商业模式与长期竞争力。H&H 的申报仅覆盖其须披露证券，不代表段永平的全部资产。"
+  },
+  "lilu": {
+    "name": "喜马拉雅资本",
+    "entity": "Himalaya Capital Management LLC",
+    "person": "李录",
+    "searchAliases": ["Li Lu"],
+    "category": "价值投资",
+    "initials": "LL",
+    "avatar": "/avatars/李录.png",
+    "intro": "通过深入理解企业寻找长期投资机会。公开 13F 只呈现组合中的美国申报证券，不能还原其全球投资全貌。"
+  },
+  "cathie": {
+    "name": "ARK Invest",
+    "entity": "ARK Investment Management LLC",
+    "person": "凯茜·伍德",
+    "searchAliases": ["Cathie Wood"],
+    "category": "科技成长",
+    "initials": "CW",
+    "avatar": "/avatars/凯茜·伍德 .png",
+    "intro": "关注颠覆式创新与技术变革。机构 13F 汇总不同账户的申报证券，不等同于某一只 ARK ETF 的完整实时持仓。"
+  },
+  "burry": {
+    "name": "Scion Asset Management",
+    "entity": "Scion Asset Management LLC",
+    "person": "迈克尔·伯里",
+    "searchAliases": ["Michael Burry"],
+    "category": "价值投资",
+    "initials": "MB",
+    "avatar": "/avatars/迈克尔·伯里.png",
+    "intro": "关注价格与价值之间的偏离。尚未取得本轮两个报告期的对应申报，因此不推断本季买卖动作。"
+  },
+  "situational": {
+    "name": "Situational Awareness",
+    "entity": "Situational Awareness LP",
+    "person": "Leopold Aschenbrenner",
+    "category": "科技成长",
+    "initials": "LA",
+    "avatar": "/avatars/situational.jpg",
+    "intro": "围绕人工智能发展进行投资研究。其申报含股票与期权，分别查看两类头寸，才能理解申报中的结构变化。",
+    "avatarSource": {
+      "url": "https://www.forourposterity.com/",
+      "credit": "www.forourposterity.com",
+      "retrievedAt": "2026-11-17"
+    }
+  },
+  "renaissance": {
+    "name": "文艺复兴科技",
+    "entity": "Renaissance Technologies LLC",
+    "person": "Jim Simons · 创始人",
+    "category": "量化投资",
+    "initials": "JS",
+    "avatar": "/avatars/renaissance.jpg",
+    "intro": "由 Jim Simons 创立的系统化投资机构。这里展示机构的公开 13F 快照，不代表创始人个人持仓，也不等于旗下全部策略或完整资产。",
+    "avatarSource": {
+      "url": "https://www.simonsfoundation.org/news/simons-foundation-co-founder-mathematician-and-investor-jim-simons-dies-at-86/",
+      "credit": "Béatrice de Géa / Simons Foundation",
+      "retrievedAt": "2026-11-17"
+    },
+    "avatarPosition": [
+      0.5,
+      0.15
+    ],
+    "avatarScale": 1.35
+  },
+  "millennium": {
+    "name": "千禧管理",
+    "entity": "Millennium Management LLC",
+    "person": "Israel Englander",
+    "category": "多策略",
+    "initials": "M",
+    "avatar": "/avatars/millennium.jpg",
+    "intro": "多团队、多策略投资平台。股票与期权申报需分开解读，13F 无法完整反映其对冲后的净敞口。",
+    "avatarSource": {
+      "url": "https://www.mlp.com/people/leadership/israel-englander/",
+      "credit": "www.mlp.com",
+      "retrievedAt": "2026-11-17"
+    },
+    "avatarPosition": [
+      0.5,
+      0
+    ]
+  },
+  "viking": {
+    "name": "Viking Global",
+    "entity": "Viking Global Investors LP",
+    "person": "Ole Andreas Halvorsen",
+    "category": "基本面选股",
+    "initials": "VG",
+    "avatar": "/avatars/viking.jpg",
+    "intro": "以基本面研究参与全球股票投资。季度末多头申报可用于观察选股变化，不代表完整的多空策略。",
+    "avatarSource": {
+      "url": "https://vikingglobal.com/ourteams/andreas-halvorsen/",
+      "credit": "vikingglobal.com",
+      "retrievedAt": "2026-11-17"
+    }
+  }
+}

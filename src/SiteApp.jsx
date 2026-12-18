@@ -22,9 +22,12 @@ const IndexEncyclopedia = lazy(() => import("./etf/IndexEncyclopedia.jsx"));
 const EtfLearningPage = lazy(() => import("./learn/EtfLearningPage.jsx"));
 const LearningTopicPage = lazy(() => import("./learn/LearningTopicPage.jsx"));
 const FuturesLearningPage = lazy(() => import("./learn/FuturesLearningPage.jsx"));
+const LearningHubPage = lazy(() => import("./learn/LearningHubPage.jsx"));
 const ProductDetailPage = lazy(() => import("./product/ProductDetailPage.jsx"));
 const QDIIPage = lazy(() => import("./QDIIPage.jsx"));
+const HoldPage = lazy(() => import("./hold/HoldPage.jsx"));
 const StocksPage = lazy(() => import("./stocks/StocksPage.jsx"));
+const IPOPage = lazy(() => import("./ipo/IPOPage.jsx"));
 const ToolsPage = lazy(() => import("./tools/PublicTools.jsx"));
 
 const LOCAL_AUTH_BYPASS = resolveLocalAuthBypass({
@@ -92,12 +95,15 @@ function AppRoutes({initialStocksPage}) {
   const destination=legacyDestination(path,window.location.search);
   if(destination)return <LegacyPageRedirect destination={destination}/>;
   if(path==='/etf/encyclopedia')return <DeferredPage><IndexEncyclopedia/></DeferredPage>;
+  if(path==="/hold" || path.startsWith("/hold/"))return <DeferredPage><HoldPage key={visit}/></DeferredPage>;
   if(path==="/crypto")return <DeferredPage><CryptoPage/></DeferredPage>;
   if(path==="/tools")return <DeferredPage><ToolsPage key={visit}/></DeferredPage>;
   if(path==="/today/qdii-limits")return <DeferredPage><ToolsPage key={visit} landing="limits"/></DeferredPage>;
   if(path==="/stocks" || path===EARNINGS_SEO.path || path===MACRO_SEO.path)return <DeferredPage><StockPage/></DeferredPage>;
+  if(path==="/ipo" || path==="/ipo/history" || /^\/ipo\/(us|hk|cn)(?:\/[A-Za-z0-9][A-Za-z0-9._-]{0,127})?$/.test(path))return <DeferredPage><IPOPage key={path} path={path}/></DeferredPage>;
   if(path==="/learn/futures")return <DeferredPage><FuturesLearningPage key={visit}/></DeferredPage>;
-  if(path==="/learn" || LEARNING_ROUTE_META.some(page=>page.path===path))return <DeferredPage><LearningTopicPage path={path}/></DeferredPage>;
+  if(path==="/learn")return <DeferredPage><LearningHubPage/></DeferredPage>;
+  if(LEARNING_ROUTE_META.some(page=>page.path===path))return <DeferredPage><LearningTopicPage path={path}/></DeferredPage>;
   if(path.startsWith("/learn/etf/articles/")) return <DeferredPage><EtfLearningPage path={path}/></DeferredPage>;
   const productMatch=path.match(/^\/(fund|etf)\/(\d{6})\/?$/);
   if(productMatch) return <DeferredPage><ProductDetailPage key={path} type={productMatch[1]} code={productMatch[2]}/></DeferredPage>;

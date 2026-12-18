@@ -1,3 +1,4 @@
+import { mainSiteOrigin } from '../navigation/main-site.js';
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useAuth } from '../auth/AuthProvider.jsx';
@@ -18,7 +19,7 @@ import './learning/futures-learning.css';
 const LESSON_LABELS=['现货与永续','多空与盈亏','名义价值与保证金','市价、限价与条件单','三种价格','杠杆放大什么','逐仓与全仓','强平与维持保证金','资金费率与费用','风险预算','止盈、止损与回报','读懂一根 K 线','周期与闭合 K 线','成交量与价格','结构与多周期','EMA 价格权重','EMA 排列与交叉','布林带与波动','支撑与压力','斐波那契回撤','成交量、OI 与清算','趋势、震荡与突破','证据共振与冲突','触发、确认与失效','计划与逐根回放','风险边界检查'];
 
 function Link({href,children}) {
-  const external=href.startsWith('https:');
+  const external=/^https?:/.test(href);
   return <a className="fl-link" href={href} target={external?'_blank':undefined} rel={external?'noopener noreferrer':undefined}>{children}<Arrow external={external}/></a>;
 }
 
@@ -153,7 +154,7 @@ function LearningWorkspace({course}) {
         {lesson.source&&<div className="fl-source"><span>{lesson.source.note||'规则参考 · 具体以平台适用条款为准'}</span><Link href={lesson.source.url}>{lesson.source.label}</Link></div>}
       </article>
       </div>
-    <div className="fl-footnote"><span>进度与答案仅保留在本次页面内。BTC 案例为真实历史行情；原理练习中的交易参数为教学假设。</span><Link href="https://www.wise-invest.org/articles/series/crypto-basics">到主站阅读完整教程</Link></div>
+    <div className="fl-footnote"><span>进度与答案仅保留在本次页面内。BTC 案例为真实历史行情；原理练习中的交易参数为教学假设。</span><Link href={mainSiteOrigin()+'/articles/series/crypto-basics'}>到主站阅读完整教程</Link></div>
       </div>
     </DirectoryWorkspace>
   </section>;

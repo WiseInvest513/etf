@@ -1,0 +1,474 @@
+{
+  "0001536411-26-000011": {
+    "multiplier": 1000,
+    "status": "inferred-and-cross-checked",
+    "reportDate": "2026-09-30",
+    "reason": "XML values behave as USD thousands despite the current dollar schema. At least five securities were cross-checked against three other SEC filers in the same quarter. The raw filing is preserved unchanged.",
+    "evidence": [
+      {
+        "cusip": "G7997R103",
+        "name": "Seagate Technology Hldngs Pl",
+        "rawValuePerShare": 0.9223412036630679,
+        "peers": [
+          {
+            "fund": "citadel",
+            "valuePerShare": 922.3399994087995,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926128228/0001104659-26-128228-index.html"
+          },
+          {
+            "fund": "millennium",
+            "valuePerShare": 922.3400004834772,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1273087/000127308726000011/0001273087-26-000011-index.html"
+          },
+          {
+            "fund": "renaissance",
+            "valuePerShare": 922.3400003295659,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000062/0001037389-26-000062-index.html"
+          }
+        ]
+      },
+      {
+        "cusip": "023135106",
+        "name": "Amazon Com Inc",
+        "rawValuePerShare": 0.24914962464405901,
+        "peers": [
+          {
+            "fund": "appaloosa",
+            "valuePerShare": 249.15,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1656456/000165645626000004/0001656456-26-000004-index.html"
+          },
+          {
+            "fund": "citadel",
+            "valuePerShare": 249.14999996871023,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926128228/0001104659-26-128228-index.html"
+          },
+          {
+            "fund": "millennium",
+            "valuePerShare": 249.15000003788185,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1273087/000127308726000011/0001273087-26-000011-index.html"
+          }
+        ]
+      },
+      {
+        "cusip": "35137L105",
+        "name": "Fox Corp",
+        "rawValuePerShare": 0.06264998933044434,
+        "peers": [
+          {
+            "fund": "citadel",
+            "valuePerShare": 62.65000007318255,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926128228/0001104659-26-128228-index.html"
+          },
+          {
+            "fund": "millennium",
+            "valuePerShare": 62.65000004457945,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1273087/000127308726000011/0001273087-26-000011-index.html"
+          },
+          {
+            "fund": "renaissance",
+            "valuePerShare": 62.65,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000062/0001037389-26-000062-index.html"
+          }
+        ]
+      },
+      {
+        "cusip": "91332U101",
+        "name": "Unity Software Inc",
+        "rawValuePerShare": 0.040930040933832276,
+        "peers": [
+          {
+            "fund": "citadel",
+            "valuePerShare": 40.930000005468685,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926128228/0001104659-26-128228-index.html"
+          },
+          {
+            "fund": "millennium",
+            "valuePerShare": 40.93000004449898,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1273087/000127308726000011/0001273087-26-000011-index.html"
+          },
+          {
+            "fund": "renaissance",
+            "valuePerShare": 40.92999992752365,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000062/0001037389-26-000062-index.html"
+          }
+        ]
+      },
+      {
+        "cusip": "81141R100",
+        "name": "Sea Ltd",
+        "rawValuePerShare": 0.0973602508844682,
+        "peers": [
+          {
+            "fund": "citadel",
+            "valuePerShare": 97.35999921182439,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926128228/0001104659-26-128228-index.html"
+          },
+          {
+            "fund": "millennium",
+            "valuePerShare": 97.36000004098734,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1273087/000127308726000011/0001273087-26-000011-index.html"
+          },
+          {
+            "fund": "renaissance",
+            "valuePerShare": 97.36,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000062/0001037389-26-000062-index.html"
+          }
+        ]
+      }
+    ]
+  },
+  "0001536411-26-000006": {
+    "multiplier": 1000,
+    "status": "inferred-and-cross-checked",
+    "reportDate": "2026-06-30",
+    "reason": "XML values behave as USD thousands despite the current dollar schema. At least five securities were cross-checked against three other SEC filers in the same quarter. The raw filing is preserved unchanged.",
+    "evidence": [
+      {
+        "cusip": "632307104",
+        "name": "Natera Inc",
+        "rawValuePerShare": 0.2714500741611132,
+        "peers": [
+          {
+            "fund": "citadel",
+            "valuePerShare": 271.44999943525585,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926104387/0001104659-26-104387-index.html"
+          },
+          {
+            "fund": "millennium",
+            "valuePerShare": 271.449998957805,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1273087/000127308726000007/0001273087-26-000007-index.html"
+          },
+          {
+            "fund": "viking",
+            "valuePerShare": 271.4499992321356,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1103804/000110380426000006/0001103804-26-000006-index.html"
+          }
+        ]
+      },
+      {
+        "cusip": "874039100",
+        "name": "Taiwan Semiconductor Manufac",
+        "rawValuePerShare": 0.4775691900691901,
+        "peers": [
+          {
+            "fund": "appaloosa",
+            "valuePerShare": 477.57,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1656456/000165645626000003/0001656456-26-000003-index.html"
+          },
+          {
+            "fund": "citadel",
+            "valuePerShare": 477.5699995626869,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926104387/0001104659-26-104387-index.html"
+          },
+          {
+            "fund": "millennium",
+            "valuePerShare": 477.5700002197878,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1273087/000127308726000007/0001273087-26-000007-index.html"
+          }
+        ]
+      },
+      {
+        "cusip": "861012102",
+        "name": "Stmicroelectronics N V",
+        "rawValuePerShare": 0.0748901020986954,
+        "peers": [
+          {
+            "fund": "citadel",
+            "valuePerShare": 74.88999985202926,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926104387/0001104659-26-104387-index.html"
+          },
+          {
+            "fund": "millennium",
+            "valuePerShare": 74.89000022603467,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1273087/000127308726000007/0001273087-26-000007-index.html"
+          },
+          {
+            "fund": "renaissance",
+            "valuePerShare": 73.68829097767393,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000059/0001037389-26-000059-index.html"
+          }
+        ]
+      },
+      {
+        "cusip": "023135106",
+        "name": "Amazon Com Inc",
+        "rawValuePerShare": 0.2383401033973412,
+        "peers": [
+          {
+            "fund": "appaloosa",
+            "valuePerShare": 238.34,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1656456/000165645626000003/0001656456-26-000003-index.html"
+          },
+          {
+            "fund": "citadel",
+            "valuePerShare": 238.3399999981621,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926104387/0001104659-26-104387-index.html"
+          },
+          {
+            "fund": "millennium",
+            "valuePerShare": 238.33999992712688,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1273087/000127308726000007/0001273087-26-000007-index.html"
+          }
+        ]
+      },
+      {
+        "cusip": "02079K305",
+        "name": "Alphabet Inc",
+        "rawValuePerShare": 0.3573713945881653,
+        "peers": [
+          {
+            "fund": "buffett",
+            "valuePerShare": 357.3700000026653,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526352200/0001193125-26-352200-index.html"
+          },
+          {
+            "fund": "citadel",
+            "valuePerShare": 357.3700000100315,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926104387/0001104659-26-104387-index.html"
+          },
+          {
+            "fund": "millennium",
+            "valuePerShare": 357.36999989392507,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1273087/000127308726000007/0001273087-26-000007-index.html"
+          }
+        ]
+      }
+    ]
+  },
+  "0001061768-26-000015": {
+    "multiplier": 1000,
+    "status": "inferred-and-cross-checked",
+    "reportDate": "2026-09-30",
+    "reason": "XML values behave as USD thousands despite the current dollar schema. At least five securities were cross-checked against three other SEC filers in the same quarter. The raw filing is preserved unchanged.",
+    "evidence": [
+      {
+        "cusip": "023135106",
+        "name": "AMAZON COM INC",
+        "rawValuePerShare": 0.24914994014189656,
+        "peers": [
+          {
+            "fund": "appaloosa",
+            "valuePerShare": 249.15,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1656456/000165645626000004/0001656456-26-000004-index.html"
+          },
+          {
+            "fund": "citadel",
+            "valuePerShare": 249.14999996871023,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926128228/0001104659-26-128228-index.html"
+          },
+          {
+            "fund": "millennium",
+            "valuePerShare": 249.15000003788185,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1273087/000127308726000011/0001273087-26-000011-index.html"
+          }
+        ]
+      },
+      {
+        "cusip": "036752103",
+        "name": "ELEVANCE HEALTH INC FORMERLY",
+        "rawValuePerShare": 0.3888197033456351,
+        "peers": [
+          {
+            "fund": "citadel",
+            "valuePerShare": 388.81999819743265,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926128228/0001104659-26-128228-index.html"
+          },
+          {
+            "fund": "millennium",
+            "valuePerShare": 388.8199184921039,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1273087/000127308726000011/0001273087-26-000011-index.html"
+          },
+          {
+            "fund": "renaissance",
+            "valuePerShare": 388.8200010538943,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000062/0001037389-26-000062-index.html"
+          }
+        ]
+      },
+      {
+        "cusip": "76131D103",
+        "name": "RESTAURANT BRANDS INTL INC",
+        "rawValuePerShare": 0.07109374167050687,
+        "peers": [
+          {
+            "fund": "citadel",
+            "valuePerShare": 71.07999993733334,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926128228/0001104659-26-128228-index.html"
+          },
+          {
+            "fund": "millennium",
+            "valuePerShare": 71.07999939606005,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1273087/000127308726000011/0001273087-26-000011-index.html"
+          },
+          {
+            "fund": "renaissance",
+            "valuePerShare": 71.08000955337951,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000062/0001037389-26-000062-index.html"
+          }
+        ]
+      },
+      {
+        "cusip": "372460105",
+        "name": "GENUINE PARTS CO",
+        "rawValuePerShare": 0.12574007949701385,
+        "peers": [
+          {
+            "fund": "citadel",
+            "valuePerShare": 125.7399998797159,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926128228/0001104659-26-128228-index.html"
+          },
+          {
+            "fund": "millennium",
+            "valuePerShare": 125.73999781968821,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1273087/000127308726000011/0001273087-26-000011-index.html"
+          },
+          {
+            "fund": "viking",
+            "valuePerShare": 125.74000002004858,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1103804/000110380426000010/0001103804-26-000010-index.html"
+          }
+        ]
+      },
+      {
+        "cusip": "02079K107",
+        "name": "ALPHABET INC",
+        "rawValuePerShare": 0.3407394852889315,
+        "peers": [
+          {
+            "fund": "buffett",
+            "valuePerShare": 340.73999998455224,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.html"
+          },
+          {
+            "fund": "appaloosa",
+            "valuePerShare": 340.74,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1656456/000165645626000004/0001656456-26-000004-index.html"
+          },
+          {
+            "fund": "citadel",
+            "valuePerShare": 340.7400000372412,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926128228/0001104659-26-128228-index.html"
+          }
+        ]
+      }
+    ]
+  },
+  "0001061768-26-000010": {
+    "multiplier": 1000,
+    "status": "inferred-and-cross-checked",
+    "reportDate": "2026-06-30",
+    "reason": "XML values behave as USD thousands despite the current dollar schema. At least five securities were cross-checked against three other SEC filers in the same quarter. The raw filing is preserved unchanged.",
+    "evidence": [
+      {
+        "cusip": "023135106",
+        "name": "AMAZON COM INC",
+        "rawValuePerShare": 0.23833995663292426,
+        "peers": [
+          {
+            "fund": "appaloosa",
+            "valuePerShare": 238.34,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1656456/000165645626000003/0001656456-26-000003-index.html"
+          },
+          {
+            "fund": "citadel",
+            "valuePerShare": 238.3399999981621,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926104387/0001104659-26-104387-index.html"
+          },
+          {
+            "fund": "millennium",
+            "valuePerShare": 238.33999992712688,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1273087/000127308726000007/0001273087-26-000007-index.html"
+          }
+        ]
+      },
+      {
+        "cusip": "036752103",
+        "name": "ELEVANCE HEALTH INC FORMERLY",
+        "rawValuePerShare": 0.38672975969961276,
+        "peers": [
+          {
+            "fund": "citadel",
+            "valuePerShare": 386.7300002427222,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926104387/0001104659-26-104387-index.html"
+          },
+          {
+            "fund": "millennium",
+            "valuePerShare": 386.7300006459939,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1273087/000127308726000007/0001273087-26-000007-index.html"
+          },
+          {
+            "fund": "renaissance",
+            "valuePerShare": 386.7299985598864,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000059/0001037389-26-000059-index.html"
+          }
+        ]
+      },
+      {
+        "cusip": "02079K107",
+        "name": "ALPHABET INC",
+        "rawValuePerShare": 0.3533297228504932,
+        "peers": [
+          {
+            "fund": "buffett",
+            "valuePerShare": 353.3300000040458,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526352200/0001193125-26-352200-index.html"
+          },
+          {
+            "fund": "appaloosa",
+            "valuePerShare": 353.33,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1656456/000165645626000003/0001656456-26-000003-index.html"
+          },
+          {
+            "fund": "citadel",
+            "valuePerShare": 353.330000043213,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926104387/0001104659-26-104387-index.html"
+          }
+        ]
+      },
+      {
+        "cusip": "31488V107",
+        "name": "FERGUSON ENTERPRISES INC",
+        "rawValuePerShare": 0.23732967322352086,
+        "peers": [
+          {
+            "fund": "citadel",
+            "valuePerShare": 237.3300025743084,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926104387/0001104659-26-104387-index.html"
+          },
+          {
+            "fund": "millennium",
+            "valuePerShare": 237.3300001146859,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1273087/000127308726000007/0001273087-26-000007-index.html"
+          },
+          {
+            "fund": "renaissance",
+            "valuePerShare": 237.33,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000059/0001037389-26-000059-index.html"
+          }
+        ]
+      },
+      {
+        "cusip": "907818108",
+        "name": "UNION PAC CORP",
+        "rawValuePerShare": 0.2719996288157112,
+        "peers": [
+          {
+            "fund": "citadel",
+            "valuePerShare": 272.0,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926104387/0001104659-26-104387-index.html"
+          },
+          {
+            "fund": "millennium",
+            "valuePerShare": 272.0,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1273087/000127308726000007/0001273087-26-000007-index.html"
+          },
+          {
+            "fund": "renaissance",
+            "valuePerShare": 272.0,
+            "filingUrl": "https://www.sec.gov/Archives/edgar/data/1037389/000103738926000059/0001037389-26-000059-index.html"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -9,7 +9,7 @@ import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-DIRECTORIES = ('src','api','catalog','scripts','public','stocks-preview','assets','docs','tests','.github','skills','prototypes')
+DIRECTORIES = ('src','api','catalog','scripts','public','stocks-preview','assets','docs','tests','.github','skills','prototypes','data/hold')
 FILES = ('package.json','package-lock.json','requirements.txt','requirements.constraints.txt',
          'vercel.json','vite.config.js','eslint.config.js','index.html','.env.example','.env.production',
          '.gitignore','.vercelignore','.nvmrc','.python-version','README.md','AGENTS.md')

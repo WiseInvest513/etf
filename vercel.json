@@ -26,6 +26,30 @@
   ],
   "rewrites": [
     {
+      "source": "/hold",
+      "destination": "/hold/index.html"
+    },
+    {
+      "source": "/hold/:view(institutions|common|companies|celebrities|mag7|activity|trump|methodology)",
+      "destination": "/hold/:view/index.html"
+    },
+    {
+      "source": "/hold/:section(institutions|celebrities|companies|people)/:id([A-Za-z0-9._-]+)",
+      "destination": "/hold/:section/:id/index.html"
+    },
+    {
+      "source": "/ipo",
+      "destination": "/ipo/index.html"
+    },
+    {
+      "source": "/ipo/:section(us|hk|cn|history)",
+      "destination": "/ipo/:section/index.html"
+    },
+    {
+      "source": "/ipo/:market(us|hk|cn)/:id",
+      "destination": "/ipo/:market/:id/index.html"
+    },
+    {
       "source": "/etf/encyclopedia",
       "destination": "/etf/encyclopedia/index.html"
     },

@@ -150,6 +150,7 @@ export const STOCK_COURSE_STAGES = [
     checklist: ['记下公司、财报日期、时区和确认状态', '写下自己下次会核对的一项经营指标', '把已经核实的结果记进同一份观察笔记'],
     links: [
       { href: '/stocks/earnings', label: '站内练习：使用美股财报日历', context: '核对公司、财报日期，以及盘前、盘后与待确认状态。' },
+      { href: '/ipo/us', label: '美股 IPO 日历与上市历史', context: '比较新股发行、上市状态和已有历史表现，并核对数据来源。' },
     ],
   },
 ];

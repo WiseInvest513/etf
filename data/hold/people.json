@@ -1,0 +1,161 @@
+[
+  {
+    "id": "buffett",
+    "name": "沃伦·巴菲特",
+    "nameEn": "Warren Buffett",
+    "title": "伯克希尔·哈撒韦董事长",
+    "avatar": "/avatars/巴菲特.png",
+    "initials": "WB"
+  },
+  {
+    "id": "duan",
+    "name": "段永平",
+    "nameEn": "Duan Yongping",
+    "title": "步步高创始人 · H&H International",
+    "avatar": "/avatars/duanyongp.png",
+    "initials": "DY"
+  },
+  {
+    "id": "munger",
+    "name": "查理·芒格",
+    "nameEn": "Charlie Munger",
+    "title": "伯克希尔·哈撒韦副董事长 · 1924–2023",
+    "avatar": "/avatars/芒格.png",
+    "initials": "CM"
+  },
+  {
+    "id": "lilu",
+    "name": "李录",
+    "nameEn": "Li Lu",
+    "title": "喜马拉雅资本创始人",
+    "avatar": "/avatars/李录.png",
+    "initials": "LL"
+  },
+  {
+    "id": "pelosi",
+    "name": "南希·佩洛西",
+    "title": "前众议院议长",
+    "avatar": "/avatars/pelosi.jpg",
+    "initials": "NP"
+  },
+  {
+    "id": "vance",
+    "name": "JD·万斯",
+    "nameEn": "JD Vance",
+    "title": "美国副总统",
+    "avatar": "/avatars/vance.jpg",
+    "initials": "JD"
+  },
+  {
+    "id": "crenshaw",
+    "name": "丹·克伦肖",
+    "nameEn": "Dan Crenshaw",
+    "title": "共和党众议员",
+    "avatar": "/avatars/crenshaw.jpg",
+    "initials": "DC"
+  },
+  {
+    "id": "cathie",
+    "name": "凯茜·伍德",
+    "nameEn": "Cathie Wood",
+    "title": "ARK Invest 创始人 · CEO",
+    "avatar": "/avatars/凯茜·伍德 .png",
+    "initials": "CW"
+  },
+  {
+    "id": "burry",
+    "name": "迈克尔·伯里",
+    "nameEn": "Michael Burry",
+    "title": "Scion Asset Management 创始人",
+    "avatar": "/avatars/迈克尔·伯里.png",
+    "initials": "MB"
+  },
+  {
+    "id": "ackman",
+    "name": "比尔·阿克曼",
+    "nameEn": "Bill Ackman",
+    "title": "潘兴广场资本管理创始人",
+    "avatar": "/avatars/比尔·阿克曼 png.png",
+    "initials": "BA"
+  },
+  {
+    "id": "dalio",
+    "name": "瑞·达利欧",
+    "nameEn": "Ray Dalio",
+    "title": "桥水基金创始人",
+    "avatar": "/avatars/瑞·达利欧.png",
+    "initials": "RD"
+  },
+  {
+    "id": "druckenmiller",
+    "name": "斯坦·德鲁肯米勒",
+    "nameEn": "Stan Druckenmiller",
+    "title": "Duquesne Family Office 主席",
+    "avatar": "/avatars/斯坦·德鲁肯米勒.png",
+    "initials": "SD"
+  },
+  {
+    "id": "tepper",
+    "name": "大卫·泰珀",
+    "nameEn": "David Tepper",
+    "title": "Appaloosa Management 创始人",
+    "avatar": "/avatars/大卫·泰珀.png",
+    "initials": "DT"
+  },
+  {
+    "id": "soros",
+    "name": "乔治·索罗斯",
+    "nameEn": "George Soros",
+    "title": "量子基金创始人",
+    "avatar": "/avatars/乔治·索罗斯.png",
+    "initials": "GS"
+  },
+  {
+    "id": "tuberville",
+    "name": "汤米·图伯维尔",
+    "nameEn": "Tommy Tuberville",
+    "title": "阿拉巴马州参议员",
+    "avatar": "/avatars/汤米·图伯维尔.png",
+    "initials": "TT"
+  },
+  {
+    "id": "khanna",
+    "name": "罗·卡纳",
+    "nameEn": "Ro Khanna",
+    "title": "民主党众议员",
+    "avatar": "/avatars/罗·卡纳 .png",
+    "initials": "RK"
+  },
+  {
+    "id": "loeb",
+    "name": "丹·勒布",
+    "nameEn": "Dan Loeb",
+    "title": "Third Point LLC 创始人",
+    "avatar": "/avatars/丹·勒布.png",
+    "initials": "DL"
+  },
+  {
+    "id": "coleman",
+    "name": "蔡斯·科尔曼",
+    "nameEn": "Chase Coleman",
+    "title": "Tiger Global Management 创始人",
+    "avatar": "/avatars/蔡斯·科尔曼.png",
+    "initials": "CC"
+  },
+  {
+    "id": "klarman",
+    "name": "塞思·克拉曼",
+    "nameEn": "Seth Klarman",
+    "title": "Baupost Group 创始人",
+    "avatar": "",
+    "initials": "SK"
+  },
+  {
+    "id": "thiel",
+    "name": "彼得·泰尔",
+    "nameEn": "Peter Thiel",
+    "title": "Founders Fund 创始人 · PayPal 联合创始人",
+    "avatar": "",
+    "initials": "PT"
+  }
+]

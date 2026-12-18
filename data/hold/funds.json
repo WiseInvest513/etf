@@ -1,0 +1,200 @@
+[
+  {
+    "id": "buffett",
+    "name": "巴菲特",
+    "entity": "Berkshire",
+    "cik": "0001067983",
+    "aliases": []
+  },
+  {
+    "id": "duan",
+    "name": "段永平",
+    "entity": "H&H International",
+    "cik": "0001759760",
+    "aliases": []
+  },
+  {
+    "id": "lilu",
+    "name": "李录",
+    "entity": "Himalaya Capital",
+    "cik": "0001709323",
+    "aliases": []
+  },
+  {
+    "id": "cathie",
+    "name": "凯茜·伍德",
+    "entity": "ARK Invest",
+    "cik": "0001697748",
+    "aliases": []
+  },
+  {
+    "id": "duquesne",
+    "name": "德鲁肯米勒",
+    "entity": "Duquesne",
+    "cik": "0001536411",
+    "aliases": [
+      "druckenmiller"
+    ]
+  },
+  {
+    "id": "bridgewater",
+    "name": "达利欧",
+    "entity": "Bridgewater",
+    "cik": "0001350694",
+    "aliases": [
+      "dalio"
+    ]
+  },
+  {
+    "id": "soros",
+    "name": "索罗斯",
+    "entity": "Soros Fund Mgmt",
+    "cik": "0001029160",
+    "aliases": []
+  },
+  {
+    "id": "pershing",
+    "name": "阿克曼",
+    "entity": "Pershing Square Inc.",
+    "cik": "0002026053",
+    "aliases": [
+      "ackman"
+    ],
+    "reportingTransition": {
+      "effectiveReportDate": "2026-06-30",
+      "previousCik": "0001336528",
+      "previousEntity": "Pershing Square Capital Management, L.P.",
+      "currentEntity": "Pershing Square Inc.",
+      "reason": "原管理人自 2026 Q2 提交 13F-NT，说明其持仓已纳入上市母公司 Pershing Square Inc. 的报告；两季比较均使用新主体的 13F-HR。",
+      "sources": [
+        {
+          "form": "13F-NT",
+          "reportDate": "2026-06-30",
+          "filingDate": "2026-08-14",
+          "accession": "0001172661-26-003777",
+          "url": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126003777/primary_doc.xml"
+        },
+        {
+          "form": "13F-NT",
+          "reportDate": "2026-09-30",
+          "filingDate": "2026-11-16",
+          "accession": "0001172661-26-005462",
+          "url": "https://www.sec.gov/Archives/edgar/data/1336528/000117266126005462/primary_doc.xml"
+        }
+      ]
+    }
+  },
+  {
+    "id": "burry",
+    "name": "迈克尔·伯里",
+    "entity": "Scion",
+    "cik": "0001649339",
+    "aliases": []
+  },
+  {
+    "id": "appaloosa",
+    "name": "Appaloosa",
+    "entity": "Tepper",
+    "cik": "0001656456",
+    "aliases": [
+      "tepper"
+    ]
+  },
+  {
+    "id": "tigerglobal",
+    "name": "Tiger Global",
+    "entity": "Coleman",
+    "cik": "0001167483",
+    "aliases": [
+      "coleman"
+    ]
+  },
+  {
+    "id": "thirdpoint",
+    "name": "Third Point",
+    "entity": "Loeb",
+    "cik": "0001040273",
+    "aliases": [
+      "loeb"
+    ]
+  },
+  {
+    "id": "baupost",
+    "name": "Baupost",
+    "entity": "Klarman",
+    "cik": "0001061768",
+    "aliases": [
+      "klarman"
+    ]
+  },
+  {
+    "id": "citadel",
+    "name": "Citadel",
+    "entity": "Griffin",
+    "cik": "0001423053",
+    "aliases": []
+  },
+  {
+    "id": "gates",
+    "name": "盖茨基金",
+    "entity": "Gates Foundation",
+    "cik": "0001166559",
+    "aliases": []
+  },
+  {
+    "id": "hhlr",
+    "name": "高瓴资本",
+    "entity": "HHLR",
+    "cik": "0001762304",
+    "aliases": []
+  },
+  {
+    "id": "greenwoods",
+    "name": "景林资产",
+    "entity": "Greenwoods",
+    "cik": "0001848138",
+    "aliases": []
+  },
+  {
+    "id": "coatue",
+    "name": "Coatue Management",
+    "entity": "Coatue Management",
+    "cik": "0001135730",
+    "aliases": []
+  },
+  {
+    "id": "lonepine",
+    "name": "Lone Pine Capital",
+    "entity": "Lone Pine Capital",
+    "cik": "0001061165",
+    "aliases": []
+  },
+  {
+    "id": "situational",
+    "name": "Leopold Aschenbrenner",
+    "entity": "Situational Awareness LP",
+    "cik": "0002045724",
+    "aliases": []
+  },
+  {
+    "id": "renaissance",
+    "name": "文艺复兴科技",
+    "entity": "Renaissance Technologies LLC",
+    "cik": "0001037389",
+    "aliases": []
+  },
+  {
+    "id": "millennium",
+    "name": "千禧管理",
+    "entity": "Millennium Management LLC",
+    "cik": "0001273087",
+    "aliases": []
+  },
+  {
+    "id": "viking",
+    "name": "Viking Global",
+    "entity": "Viking Global Investors LP",
+    "cik": "0001103804",
+    "aliases": []
+  }
+]

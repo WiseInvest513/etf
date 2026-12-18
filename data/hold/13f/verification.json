@@ -1,0 +1,31 @@
+{
+  "funds": 23,
+  "snapshots": 44,
+  "sourceDocuments": 90,
+  "rawRows": 55338,
+  "consolidatedPositions": 49620,
+  "checksumsVerified": true,
+  "normalizedTotalsVerified": true,
+  "quantitiesVerified": true,
+  "crossFilerUnitCheckPassed": true,
+  "documentedCoverDifferences": [
+    {
+      "accession": "0002043585-26-000022",
+      "differenceUSD": 1
+    },
+    {
+      "accession": "0001536411-26-000011",
+      "differenceUSD": 1000
+    },
+    {
+      "accession": "0001536411-26-000006",
+      "differenceUSD": -4000
+    }
+  ],
+  "documentedUnitResolutions": [
+    "0001536411-26-000011",
+    "0001536411-26-000006",
+    "0001061768-26-000015",
+    "0001061768-26-000010"
+  ]
+}

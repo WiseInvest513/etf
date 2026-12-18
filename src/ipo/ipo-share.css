@@ -1,0 +1,59 @@
+.ipo-page .ipo-share-action { display: inline-flex; flex-shrink: 0; }
+.ipo-page .wt-button.hold-share-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  color: var(--wt-ui-accent);
+  border-color: color-mix(in srgb, var(--wt-ui-accent) 35%, var(--wt-ui-border));
+}
+.ipo-page .wt-button.hold-share-trigger:hover {
+  border-color: var(--wt-ui-accent);
+  box-shadow: var(--wt-shadow);
+}
+.ipo-page .ipo-calendar .ipo-panel-heading { grid-template-columns: minmax(0, 1fr); }
+.ipo-page .ipo-calendar .ipo-calendar-controls {
+  display: grid;
+  grid-template-columns: clamp(36px, 13%, 44px) minmax(0, 1fr) clamp(36px, 13%, 44px) 50px;
+  gap: 4px;
+}
+.ipo-page .ipo-calendar .ipo-calendar-controls .wt-input { width: 100%; padding-inline: 5px; }
+.ipo-page .ipo-calendar .ipo-calendar-controls .wt-button { padding-inline: 6px; }
+.ipo-page .ipo-calendar .ipo-panel-heading > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ipo-page .ipo-lens-heading .hold-share-trigger {
+  border: 1px solid color-mix(in srgb, var(--wt-ui-accent) 35%, var(--wt-ui-border));
+}
+@container market-lens (max-width: 680px) {
+  .ipo-page .ipo-lens-heading:has(.ipo-share-action) select {
+    width: clamp(104px, calc(100% - 236px), 150px);
+    margin-left: auto;
+  }
+  .ipo-page .ipo-lens-heading .hold-share-trigger { padding-inline: 9px; }
+}
+@container market-lens (min-width: 314px) and (max-width: 360px) {
+  .ipo-page .ipo-lens-heading { gap:5px; }
+  .ipo-page .ipo-lens-heading h2 { font-size:16px; gap:4px; }
+  .ipo-page .ipo-lens-heading .hold-share-trigger { padding-inline:6px; gap:4px; }
+}
+@container market-lens (max-width: 313px) {
+  .ipo-page .ipo-lens-heading:has(.ipo-share-action) select { width: 100%; order: 1; }
+}
+/* The shared dialog is portaled to body, outside the IPO route's .wt-night. */
+body:has(.ipo-page) .wt-dialog.hold-share-dialog.hold-dark {
+  color-scheme: dark;
+  --wt-ui-bg: #10192b;
+  --wt-ui-surface: #19243a;
+  --wt-ui-text: #edf2fb;
+  --wt-ui-muted: #adbbd3;
+  --wt-ui-border: #35435d;
+  --wt-ui-accent: #9eb3ff;
+}

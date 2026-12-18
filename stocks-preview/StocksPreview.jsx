@@ -88,8 +88,8 @@ export default function StocksPreview() {
         <div className="sp-connected-links">
           <span>研究与实操</span>
           <a href="/indices"><Icon type="earnings"/>ETF 与指数<Arrow/></a>
-          <a href="/tools"><Icon type="tools"/>购买路径与成本<Arrow/></a>
-          <a href="/learn"><Icon type="learn"/>美股与宏观学习<Arrow/></a>
+          <a href="/tools?view=paths&category=stocks"><Icon type="tools"/>购买路径与成本<Arrow/></a>
+          <a href="/learn/stocks"><Icon type="learn"/>美股入门学习<Arrow/></a>
         </div>
       </aside>
 

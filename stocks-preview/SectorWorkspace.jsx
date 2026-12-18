@@ -6,6 +6,7 @@ import {useStockQuotes} from '../src/data/useStockQuotes.js';
 import {SECTOR_STYLE,SECTOR_INTRO,sectorChange} from './stock-model.js';
 import catalog from './taxonomy.json';
 import IndustryRelationships from './IndustryRelationships.jsx';
+import {industryFor} from './industry-catalog.js';
 const FEATURED=['ai_chip','memory','optical_network','platform_cloud','power_equipment','robotics','commercial_space','foundry_equipment'];
 export default function SectorWorkspace({sectorId,productId='',setSectorId,openCompany,onNews,go}){
  const [direction,setDirection]=useState('all'),[expanded,setExpanded]=useState(false),[sort,setSort]=useState('default');
@@ -27,7 +28,7 @@ export default function SectorWorkspace({sectorId,productId='',setSectorId,openC
   <div className="sp-sector-grid">{shown.map(s=>{const [label,icon,tone]=SECTOR_STYLE[s.id],change=sectorChange(s.primary_symbols,quotes);return <section key={s.id} className={`sp-sector-card wt-tone-${tone} ${s.id===sectorId?'is-selected':''}`}>
    <button className="sp-sector-card-heading" aria-label={`查看${s.label}赛道`} aria-pressed={s.id===sectorId} onClick={()=>select(s.id)}><span><Icon type={icon}/><b>{label}</b></span><Change value={change.value}/></button>
    <div className="sp-sector-card-companies">{s.primary_symbols.slice(0,2).map(symbol=><QuoteRow key={symbol} symbol={symbol} openCompany={openCompany}/>)}</div>
-   <div className="sp-sector-card-foot"><span>{change.date?.slice(5)||'暂无'} · 等权 {change.count}/{change.total}</span><TextButton onClick={()=>select(s.id)}>{['ai_chip','memory'].includes(s.id)?'产业关系 · ':''}{s.primary_symbols.length} 家公司<Arrow/></TextButton></div>
+   <div className="sp-sector-card-foot"><span>{change.date?.slice(5)||'暂无'} · 等权 {change.count}/{change.total}</span><TextButton onClick={()=>select(s.id)}>{industryFor(s.id)?'产业关系 · ':''}{s.primary_symbols.length} 家公司<Arrow/></TextButton></div>
   </section>;})}</div>
   <div className="sp-sector-grid-foot"><span>上涨绿色 · 下跌红色 · 成分等权变化，不代表行业指数</span>{direction==='all'&&<TextButton onClick={()=>setExpanded(!expanded)}>{expanded?'收起部分赛道':`展开全部 ${catalog.sectors.length} 个赛道`}<Arrow/></TextButton>}</div>
   <section className="sp-selected-sector" ref={detail}>

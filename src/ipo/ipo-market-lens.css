@@ -1,0 +1,121 @@
+.ipo-lens {
+  container: market-lens / inline-size;
+  scroll-margin-top: calc(var(--wt-header-height, 60px) + 16px);
+  font-variant-numeric: tabular-nums;
+  --lens-wash: color-mix(in srgb, var(--ipo-market-accent) 6%, var(--wt-ui-surface));
+}
+.ipo-lens-heading, .ipo-lens-foot, .ipo-lens-pages, .ipo-lens-modes {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.ipo-lens-heading { justify-content: space-between; margin-bottom: 10px; }
+.ipo-page .ipo-lens-heading select { width: 150px; font-size: var(--wt-font-caption); }
+.ipo-lens button {
+  color: var(--wt-ui-text);
+  font-size: var(--wt-font-caption);
+  font-weight: 600;
+  border: 0;
+  border-radius: var(--wt-control-radius);
+  background: transparent;
+  min-height: 40px;
+  padding: 0 10px;
+}
+.ipo-lens button:hover:not(:disabled) { background: var(--lens-wash); }
+.ipo-lens-modes { gap: 3px; margin-left: auto; }
+.ipo-lens .ipo-lens-modes button[aria-pressed="true"] { background: var(--ipo-market-accent); color: white; }
+.ipo-lens-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16% 16% 23%;
+  column-gap: 14px;
+  align-items: center;
+  text-align: right;
+}
+.ipo-lens-labels {
+  font-size: var(--wt-font-caption);
+  color: var(--wt-ui-muted);
+  border-bottom: 1px solid var(--wt-ui-border);
+}
+.ipo-lens-labels > span:first-child { text-align: left; }
+.ipo-lens-labels button { color: var(--ipo-market-accent); justify-self: end; padding-inline: 0; }
+.ipo-page .ipo-lens-row {
+  border-bottom: 1px solid var(--wt-ui-border);
+  color: var(--wt-ui-text);
+  padding-block: 8px;
+  line-height: 1.45;
+  font-size: var(--wt-font-label);
+}
+.ipo-page .ipo-lens-row:is(:hover,:focus-visible) { background: var(--lens-wash); }
+.ipo-lens-company {
+  display: grid;
+  grid-template-columns: auto auto minmax(0,1fr);
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+}
+.ipo-lens-company > span, .ipo-lens-company small, .ipo-lens-foot, .ipo-lens-empty {
+  color: var(--wt-ui-muted);
+  font-size: var(--wt-font-caption);
+}
+.ipo-lens-company small { display: flex; flex-wrap: wrap; align-items: center; }
+.ipo-lens-company :is(span,time) { white-space: nowrap; }
+.ipo-lens-company small > * + *::before { content: '·'; margin-inline: 5px; }
+.ipo-lens-company strong { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ipo-lens-row:is(:hover,:focus-visible) .ipo-lens-company strong { color: var(--wt-ui-accent); text-decoration: underline; }
+.ipo-lens-field > span { display: none; }
+.ipo-lens-value {
+  position: relative;
+  isolation: isolate;
+  color: var(--ipo-market-accent);
+  font-weight: 700;
+  padding: 6px 8px 6px 0;
+  font-size: var(--wt-font-body);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.ipo-lens-value i {
+  position: absolute;
+  left: 0;
+  inset-block: 0;
+  z-index: -1;
+  background: currentColor;
+  opacity: .12;
+  border-radius: 4px;
+}
+.ipo-lens .is-up { color: var(--wt-ui-positive); }
+.ipo-lens .is-down { color: var(--wt-ui-negative); }
+.ipo-lens-foot { margin-top: 12px; line-height: 1.55; justify-content: space-between; }
+.ipo-lens-foot a { display: inline; }
+.ipo-lens-pages { flex: 0 0 auto; }
+.ipo-lens-pages button { border: 1px solid var(--wt-ui-border); min-width: 40px; font-size: 20px; }
+.ipo-lens-pages button:disabled { opacity: .45; cursor: default; }
+.ipo-lens-empty { padding-block: 16px; text-align: center; }
+.ipo-lens-empty button { color: var(--wt-ui-accent); }
+
+@container market-lens (max-width: 735px) {
+  .ipo-lens-heading { flex-wrap: wrap; gap: 8px; margin: 0; }
+  .ipo-lens-modes { order: 1; width: 100%; }
+  .ipo-lens-modes button { flex: 1; padding-inline: 2px; }
+  .ipo-lens-grid { column-gap: 8px; }
+  .ipo-lens-company > span:first-child { display: none; }
+  .ipo-lens-company { grid-template-columns:auto minmax(0,1fr); gap:6px; }
+  .ipo-lens-company small { gap: 0 5px; }
+  .ipo-lens-company small > * + *::before { content: none; }
+}
+@container market-lens (max-width: 535px) {
+  .ipo-page .ipo-lens-heading select { width: min(150px, 49%); padding-inline: 6px; }
+  .ipo-lens button { min-height: 44px; }
+  .ipo-lens-pages button { min-width: 44px; }
+  .ipo-lens-grid { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 6px; }
+  .ipo-lens-supplement { display: none; }
+  .ipo-lens-value { grid-column: 2; grid-row: 1; min-width: 105px; padding-right: 3px; }
+  .ipo-lens-field { font-size: var(--wt-font-caption); white-space: nowrap; }
+  .ipo-lens-field:first-of-type { text-align: left; }
+  .ipo-lens-field > span { display: inline; color: var(--wt-ui-muted); }
+  .ipo-lens-foot { align-items: stretch; flex-direction: column-reverse; }
+  .ipo-lens-pages { justify-content: center; }
+}
+@container market-lens (max-width: 340px) {
+  .ipo-lens-company small { letter-spacing: -.15px; }
+  .ipo-lens-value { min-width: 92px; font-size: var(--wt-font-label); }
+}

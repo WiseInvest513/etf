@@ -1,3 +1,4 @@
+import {HOLD_COMPANIES} from '../src/hold/company-coverage.js';
 import {useState} from 'react';
 import {Arrow,Dialog} from '../src/platform/PlatformUI.jsx';
 import {CompanyMark,Note,Segments,Icon} from './StockPrimitives.jsx';
@@ -44,6 +45,7 @@ export function CompanyContent({symbol,initialTab='overview',event,goSector,onTa
  const name=NAMES[symbol]||EXTRA_NAMES[symbol]||quote?.name||upcoming?.name||symbol;
  return <>
   <div className="sp-company-summary"><div className="sp-company-brand"><CompanyMark symbol={symbol}/><div><strong>{name}</strong><span>{quote?.name||sector?.label||'公司资料'}</span></div></div><div className="sp-company-price"><Quote symbol={symbol}/><QuoteStamp quote={quote}/></div><Sparkline symbol={symbol}/></div>
+  <a className="sp-profile-reading" href={HOLD_COMPANIES.includes(symbol)?`/hold?symbol=${encodeURIComponent(symbol)}`:'/hold/companies'}><div><small>HOLD · 公开披露</small><b>{HOLD_COMPANIES.includes(symbol)?`查看 ${symbol} 的机构持仓与季度变化`:'进入机构持仓检索'}</b><p>{HOLD_COMPANIES.includes(symbol)?'按报告期比较数量，回查 SEC 原件。':`${symbol} 暂未收录可核对的证券映射，不代表机构没有持有。`}</p></div><Arrow/></a>
   <Segments items={Object.values(TABS)} label="公司详情栏目" value={tab} onChange={setTab}/>
   {tab==='公司概览'&&<>
    <div className="sp-company-intro"><h3>这家公司做什么</h3><p>{symbol==='MU'?'美光面向数据中心、终端与汽车等场景，提供 DRAM、NAND 和 NOR 存储产品。观察它时，需要分别看 HBM 的交付、传统存储价格和资本开支。':products.length?`在当前研究目录中，${name}关联${products.slice(0,4).map(p=>p.label).join('、')}。下列产品帮助定位业务，完整经营范围仍以公司披露为准。`:'公司概览待补充，可先查看已收录财报日程与相关新闻。'}</p>{sector&&<button className="wt-text-button" onClick={()=>goSector(sector.id)}>{sector.label}<Arrow/></button>}</div>

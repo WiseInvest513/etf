@@ -1,0 +1,1392 @@
+{
+  "basis": "对照已归档的两季 SEC 申报名称；不是交易所实时报价认证",
+  "quarantined": {
+    "G0176J109": "ALLEGION PLC 与 CB / 安达保险冲突",
+    "G65163100": "JOBY AVIATION INC 与 NBIS / Nebius 冲突",
+    "57667L107": "MATCH GROUP INC NEW 与 MCHP / Microchip 冲突",
+    "G6683N103": "NU HLDGS LTD 与 NCLH / 挪威邮轮冲突"
+  },
+  "entries": [
+    {
+      "cusip": "136375102",
+      "originalTicker": "CNI",
+      "label": "加拿大国家铁路",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "CANADIAN NATL RY CO",
+        "CANADIAN   NATL   RY   CO",
+        "CANADIAN   NATL     RY  CO"
+      ],
+      "normalizedNames": [
+        "CANADIANNATLRYCO"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "149123101",
+      "originalTicker": "CAT",
+      "label": "卡特彼勒",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "Caterpillar Inc",
+        "CATERPILLAR INC",
+        "CATERPILLAR   INC",
+        "CATERPILLAR     INC"
+      ],
+      "normalizedNames": [
+        "CATERPILLARINC"
+      ],
+      "sample": {
+        "fund": "cathie",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126785/0001104659-26-126785-index.html"
+      }
+    },
+    {
+      "cusip": "166764100",
+      "originalTicker": "CVX",
+      "label": "雪佛龙",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "CHEVRON CORPORATION",
+        "CHEVRON   CORPORATION"
+      ],
+      "normalizedNames": [
+        "CHEVRONCORPORATION"
+      ],
+      "sample": {
+        "fund": "buffett",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.html"
+      }
+    },
+    {
+      "cusip": "172573107",
+      "originalTicker": "CRCL",
+      "label": "Circle",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "CIRCLE INTERNET GROUP INC",
+        "Circle Internet Group Inc",
+        "CIRCLE  INTERNET          GROUP  INC"
+      ],
+      "normalizedNames": [
+        "CIRCLEINTERNETGROUPINC"
+      ],
+      "sample": {
+        "fund": "duan",
+        "reportDate": "2026-06-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1759760/000175976026000007/0001759760-26-000007-index.html"
+      }
+    },
+    {
+      "cusip": "191216100",
+      "originalTicker": "KO",
+      "label": "可口可乐",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "COCA COLA CO",
+        "COCA   COLA  CO",
+        "COCA   COLA   CO"
+      ],
+      "normalizedNames": [
+        "COCACOLACO"
+      ],
+      "sample": {
+        "fund": "buffett",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.html"
+      }
+    },
+    {
+      "cusip": "244199105",
+      "originalTicker": "DE",
+      "label": "迪尔",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "Deere & Co",
+        "DEERE & CO",
+        "DEERE   &  CO",
+        "DEERE   &   CO"
+      ],
+      "normalizedNames": [
+        "DEERECO"
+      ],
+      "sample": {
+        "fund": "cathie",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126785/0001104659-26-126785-index.html"
+      }
+    },
+    {
+      "cusip": "254687106",
+      "originalTicker": "DIS",
+      "label": "迪士尼",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "DISNEY WALT CO",
+        "DISNEY  WALT   CO"
+      ],
+      "normalizedNames": [
+        "DISNEYWALTCO"
+      ],
+      "sample": {
+        "fund": "duan",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1759760/000175976026000008/0001759760-26-000008-index.html"
+      }
+    },
+    {
+      "cusip": "278865100",
+      "originalTicker": "ECL",
+      "label": "艺康",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "ECOLAB INC",
+        "ECOLAB   INC"
+      ],
+      "normalizedNames": [
+        "ECOLABINC"
+      ],
+      "sample": {
+        "fund": "citadel",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926128228/0001104659-26-128228-index.html"
+      }
+    },
+    {
+      "cusip": "437076102",
+      "originalTicker": "HD",
+      "label": "家得宝",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "HOME DEPOT INC",
+        "HOME   DEPOT   INC",
+        "HOME   DEPOT     INC"
+      ],
+      "normalizedNames": [
+        "HOMEDEPOTINC"
+      ],
+      "sample": {
+        "fund": "citadel",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926128228/0001104659-26-128228-index.html"
+      }
+    },
+    {
+      "cusip": "457642205",
+      "originalTicker": "INOD",
+      "label": "Innodata",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "INNODATA INC",
+        "INNODATA   INC"
+      ],
+      "normalizedNames": [
+        "INNODATAINC"
+      ],
+      "sample": {
+        "fund": "duan",
+        "reportDate": "2026-06-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1759760/000175976026000007/0001759760-26-000007-index.html"
+      }
+    },
+    {
+      "cusip": "458140100",
+      "originalTicker": "INTC",
+      "label": "英特尔",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "INTEL CORP",
+        "INTEL  CORP"
+      ],
+      "normalizedNames": [
+        "INTELCORP"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "464287200",
+      "originalTicker": "IVV",
+      "label": "标普 500 ETF",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "ISHARES TR",
+        "ISHARES  TR"
+      ],
+      "normalizedNames": [
+        "ISHARESTR"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "512807306",
+      "originalTicker": "LRCX",
+      "label": "泛林集团",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "Lam Research Corp",
+        "LAM RESEARCH CORP",
+        "LAM   RESEARCH     CORP",
+        "LAM     RESEARCH   CORP"
+      ],
+      "normalizedNames": [
+        "LAMRESEARCHCORP"
+      ],
+      "sample": {
+        "fund": "duquesne",
+        "reportDate": "2026-06-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1536411/000153641126000006/0001536411-26-000006-index.html"
+      }
+    },
+    {
+      "cusip": "580135101",
+      "originalTicker": "MCD",
+      "label": "麦当劳",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "MCDONALDS CORP",
+        "MCDONALDS       CORP"
+      ],
+      "normalizedNames": [
+        "MCDONALDSCORP"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "594918104",
+      "originalTicker": "MSFT",
+      "label": "微软",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "MICROSOFT CORP",
+        "Microsoft Corp",
+        "MICROSOFT     CORP",
+        "MICROSOFT      CORP"
+      ],
+      "normalizedNames": [
+        "MICROSOFTCORP"
+      ],
+      "sample": {
+        "fund": "duan",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1759760/000175976026000008/0001759760-26-000008-index.html"
+      }
+    },
+    {
+      "cusip": "595112103",
+      "originalTicker": "MU",
+      "label": "美光",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "MICRON TECHNOLOGY INC",
+        "MICRON   TECHNOLOGY   INC"
+      ],
+      "normalizedNames": [
+        "MICRONTECHNOLOGYINC"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "615369105",
+      "originalTicker": "MCO",
+      "label": "穆迪",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "MOODYS CORP",
+        "MOODYS   CORP"
+      ],
+      "normalizedNames": [
+        "MOODYSCORP"
+      ],
+      "sample": {
+        "fund": "buffett",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.html"
+      }
+    },
+    {
+      "cusip": "632307104",
+      "originalTicker": "NTRA",
+      "label": "Natera",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "Natera Inc",
+        "NATERA INC",
+        "NATERA   INC"
+      ],
+      "normalizedNames": [
+        "NATERAINC"
+      ],
+      "sample": {
+        "fund": "cathie",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126785/0001104659-26-126785-index.html"
+      }
+    },
+    {
+      "cusip": "674599105",
+      "originalTicker": "OXY",
+      "label": "西方石油",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "OCCIDENTAL PETE CORP",
+        "OCCIDENTAL      PETE  CORP",
+        "OCCIDENTAL     PETE     CORP"
+      ],
+      "normalizedNames": [
+        "OCCIDENTALPETECORP"
+      ],
+      "sample": {
+        "fund": "buffett",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.html"
+      }
+    },
+    {
+      "cusip": "722304102",
+      "originalTicker": "PDD",
+      "label": "拼多多",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "PDD HOLDINGS INC",
+        "PDD    HOLDINGS   INC",
+        "PDD    HOLDINGS    INC"
+      ],
+      "normalizedNames": [
+        "PDDHOLDINGSINC"
+      ],
+      "sample": {
+        "fund": "duan",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1759760/000175976026000008/0001759760-26-000008-index.html"
+      }
+    },
+    {
+      "cusip": "747525103",
+      "originalTicker": "QCOM",
+      "label": "高通",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "QUALCOMM INC",
+        "QUALCOMM       INC",
+        "QUALCOMM   INC"
+      ],
+      "normalizedNames": [
+        "QUALCOMMINC"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "808513105",
+      "originalTicker": "SCHW",
+      "label": "嘉信理财",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "CHARLES SCHWAB CORP (THE)",
+        "SCHWAB CHARLES CORP",
+        "CHARLES  SCHWAB      CORP  (THE)",
+        "SCHWAB   CHARLES     CORP"
+      ],
+      "normalizedNames": [
+        "CHARLESSCHWABCORPTHE",
+        "SCHWABCHARLESCORP"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "874039100",
+      "originalTicker": "TSM",
+      "label": "台积电",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "Taiwan Semiconductor Manufactu",
+        "Taiwan Semiconductor Manufacturing Company Ltd",
+        "Taiwan Semiconductor Manufac",
+        "TAIWAN SEMICONDUCTOR MANUFAC",
+        "TAIWAN     SEMICONDUCTOR        MANUFAC",
+        "TAIWAN    SEMICONDUCTOR         MANUFAC"
+      ],
+      "normalizedNames": [
+        "TAIWANSEMICONDUCTORMANUFACTU",
+        "TAIWANSEMICONDUCTORMANUFACTURINGCOMPANYLTD",
+        "TAIWANSEMICONDUCTORMANUFAC"
+      ],
+      "sample": {
+        "fund": "cathie",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126785/0001104659-26-126785-index.html"
+      }
+    },
+    {
+      "cusip": "922908363",
+      "originalTicker": "VOO",
+      "label": "标普 500 ETF",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "VANGUARD INDEX FDS",
+        "VANGUARD  INDEX    FDS",
+        "VANGUARD  INDEX     FDS"
+      ],
+      "normalizedNames": [
+        "VANGUARDINDEXFDS"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "931142103",
+      "originalTicker": "WMT",
+      "label": "沃尔玛",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "WALMART INC",
+        "WALMART       INC",
+        "WALMART     INC"
+      ],
+      "normalizedNames": [
+        "WALMARTINC"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "037833100",
+      "originalTicker": "AAPL",
+      "label": "苹果",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "APPLE INC",
+        "APPLE   INC"
+      ],
+      "normalizedNames": [
+        "APPLEINC"
+      ],
+      "sample": {
+        "fund": "buffett",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.html"
+      }
+    },
+    {
+      "cusip": "025816109",
+      "originalTicker": "AXP",
+      "label": "美国运通",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "AMERICAN EXPRESS CO",
+        "AMERICAN  EXPRESS      CO"
+      ],
+      "normalizedNames": [
+        "AMERICANEXPRESSCO"
+      ],
+      "sample": {
+        "fund": "buffett",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.html"
+      }
+    },
+    {
+      "cusip": "02079K305",
+      "originalTicker": "GOOGL",
+      "label": "谷歌 A",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "ALPHABET INC",
+        "Alphabet Inc",
+        "ALPHABET     INC"
+      ],
+      "normalizedNames": [
+        "ALPHABETINC"
+      ],
+      "sample": {
+        "fund": "buffett",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.html"
+      }
+    },
+    {
+      "cusip": "060505104",
+      "originalTicker": "BAC",
+      "label": "美国银行",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "BANK OF AMER CORP",
+        "BANK   OF  AMER     CORP"
+      ],
+      "normalizedNames": [
+        "BANKOFAMERCORP"
+      ],
+      "sample": {
+        "fund": "buffett",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.html"
+      }
+    },
+    {
+      "cusip": "02079K107",
+      "originalTicker": "GOOG",
+      "label": "谷歌 C",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "ALPHABET INC",
+        "Alphabet Inc",
+        "ALPHABET     INC"
+      ],
+      "normalizedNames": [
+        "ALPHABETINC"
+      ],
+      "sample": {
+        "fund": "buffett",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.html"
+      }
+    },
+    {
+      "cusip": "084670702",
+      "originalTicker": "BRK.B",
+      "label": "伯克希尔",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "BERKSHIRE HATHAWAY INC DEL",
+        "BERKSHIRE      HATHAWAY        INC  DEL",
+        "BERKSHIRE     HATHAWAY     INC    DEL"
+      ],
+      "normalizedNames": [
+        "BERKSHIREHATHAWAYINCDEL"
+      ],
+      "sample": {
+        "fund": "duan",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1759760/000175976026000008/0001759760-26-000008-index.html"
+      }
+    },
+    {
+      "cusip": "88160R101",
+      "originalTicker": "TSLA",
+      "label": "特斯拉",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "TESLA INC",
+        "Tesla Inc",
+        "TESLA  INC"
+      ],
+      "normalizedNames": [
+        "TESLAINC"
+      ],
+      "sample": {
+        "fund": "duan",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1759760/000175976026000008/0001759760-26-000008-index.html"
+      }
+    },
+    {
+      "cusip": "67066G104",
+      "originalTicker": "NVDA",
+      "label": "英伟达",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "NVIDIA CORPORATION",
+        "NVIDIA Corp",
+        "NVIDIA  CORPORATION"
+      ],
+      "normalizedNames": [
+        "NVIDIACORPORATION",
+        "NVIDIACORP"
+      ],
+      "sample": {
+        "fund": "duan",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1759760/000175976026000008/0001759760-26-000008-index.html"
+      }
+    },
+    {
+      "cusip": "91324P102",
+      "originalTicker": "UNH",
+      "label": "联合健康",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "UNITEDHEALTH GROUP INC",
+        "UNITEDHEALTH       GROUP   INC",
+        "UNITEDHEALTH       GROUP  INC"
+      ],
+      "normalizedNames": [
+        "UNITEDHEALTHGROUPINC"
+      ],
+      "sample": {
+        "fund": "duan",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1759760/000175976026000008/0001759760-26-000008-index.html"
+      }
+    },
+    {
+      "cusip": "G25457105",
+      "originalTicker": "CRDO",
+      "label": "Credo",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "CREDO TECHNOLOGY GROUP HOLDI",
+        "CREDO   TECHNOLOGY   GROUP       HOLDI"
+      ],
+      "normalizedNames": [
+        "CREDOTECHNOLOGYGROUPHOLDI"
+      ],
+      "sample": {
+        "fund": "duan",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1759760/000175976026000008/0001759760-26-000008-index.html"
+      }
+    },
+    {
+      "cusip": "84615Q103",
+      "originalTicker": "SPCX",
+      "label": "SpaceX",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "SPACE EXPLORATION TECHN CORP",
+        "Space Exploration Technologies",
+        "Space Exploration Technologies Corp",
+        "Space Exploration Techn Corp",
+        "SPACE   EXPLORATION         TECHN    CORP",
+        "SPACE  EXPLORATION        TECHN   CORP"
+      ],
+      "normalizedNames": [
+        "SPACEEXPLORATIONTECHNCORP",
+        "SPACEEXPLORATIONTECHNOLOGIES",
+        "SPACEEXPLORATIONTECHNOLOGIESCORP"
+      ],
+      "sample": {
+        "fund": "duan",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1759760/000175976026000008/0001759760-26-000008-index.html"
+      }
+    },
+    {
+      "cusip": "69608A108",
+      "originalTicker": "PLTR",
+      "label": "Palantir",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "PALANTIR TECHNOLOGIES INC",
+        "Palantir Technologies Inc",
+        "PALANTIR     TECHNOLOGIES          INC"
+      ],
+      "normalizedNames": [
+        "PALANTIRTECHNOLOGIESINC"
+      ],
+      "sample": {
+        "fund": "duan",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1759760/000175976026000008/0001759760-26-000008-index.html"
+      }
+    },
+    {
+      "cusip": "01609W102",
+      "originalTicker": "BABA",
+      "label": "阿里巴巴",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "ALIBABA GROUP HLDG LTD",
+        "Alibaba Group Holding Ltd",
+        "ALIBABA  GROUP      HLDG   LTD",
+        "ALIBABA   GROUP     HLDG      LTD"
+      ],
+      "normalizedNames": [
+        "ALIBABAGROUPHLDGLTD",
+        "ALIBABAGROUPHOLDINGLTD"
+      ],
+      "sample": {
+        "fund": "duan",
+        "reportDate": "2026-06-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1759760/000175976026000007/0001759760-26-000007-index.html"
+      }
+    },
+    {
+      "cusip": "023135106",
+      "originalTicker": "AMZN",
+      "label": "亚马逊",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "Amazon.com Inc",
+        "Amazon Com Inc",
+        "AMAZON COM INC",
+        "AMAZON    COM    INC",
+        "AMAZON   COM   INC"
+      ],
+      "normalizedNames": [
+        "AMAZONCOMINC"
+      ],
+      "sample": {
+        "fund": "cathie",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126785/0001104659-26-126785-index.html"
+      }
+    },
+    {
+      "cusip": "007903107",
+      "originalTicker": "AMD",
+      "label": "AMD",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "Advanced Micro Devices Inc",
+        "ADVANCED MICRO DEVICES INC",
+        "ADVANCED   MICRO   DEVICES   INC",
+        "ADVANCED   MICRO     DEVICES     INC"
+      ],
+      "normalizedNames": [
+        "ADVANCEDMICRODEVICESINC"
+      ],
+      "sample": {
+        "fund": "cathie",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126785/0001104659-26-126785-index.html"
+      }
+    },
+    {
+      "cusip": "30303M102",
+      "originalTicker": "META",
+      "label": "Meta",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "Meta Platforms Inc",
+        "META PLATFORMS INC",
+        "META      PLATFORMS     INC",
+        "META  PLATFORMS        INC"
+      ],
+      "normalizedNames": [
+        "METAPLATFORMSINC"
+      ],
+      "sample": {
+        "fund": "cathie",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126785/0001104659-26-126785-index.html"
+      }
+    },
+    {
+      "cusip": "11135F101",
+      "originalTicker": "AVGO",
+      "label": "博通",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "Broadcom Inc",
+        "BROADCOM INC",
+        "BROADCOM   INC"
+      ],
+      "normalizedNames": [
+        "BROADCOMINC"
+      ],
+      "sample": {
+        "fund": "cathie",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126785/0001104659-26-126785-index.html"
+      }
+    },
+    {
+      "cusip": "G65163100",
+      "originalTicker": "NBIS",
+      "label": "Nebius",
+      "status": "quarantined",
+      "reason": "JOBY AVIATION INC 与 NBIS / Nebius 冲突",
+      "issuerNames": [
+        "Joby Aviation Inc",
+        "JOBY AVIATION INC",
+        "JOBY  AVIATION      INC"
+      ],
+      "normalizedNames": [
+        "JOBYAVIATIONINC"
+      ],
+      "sample": {
+        "fund": "cathie",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126785/0001104659-26-126785-index.html"
+      }
+    },
+    {
+      "cusip": "46120E602",
+      "originalTicker": "ISRG",
+      "label": "直觉外科",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "Intuitive Surgical Inc",
+        "INTUITIVE SURGICAL INC",
+        "INTUITIVE   SURGICAL    INC",
+        "INTUITIVE    SURGICAL     INC"
+      ],
+      "normalizedNames": [
+        "INTUITIVESURGICALINC"
+      ],
+      "sample": {
+        "fund": "cathie",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126785/0001104659-26-126785-index.html"
+      }
+    },
+    {
+      "cusip": "64110L106",
+      "originalTicker": "NFLX",
+      "label": "奈飞",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "Netflix Inc",
+        "NETFLIX INC.",
+        "NETFLIX  INC.",
+        "NETFLIX   INC."
+      ],
+      "normalizedNames": [
+        "NETFLIXINC"
+      ],
+      "sample": {
+        "fund": "cathie",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126785/0001104659-26-126785-index.html"
+      }
+    },
+    {
+      "cusip": "G6683N103",
+      "originalTicker": "NCLH",
+      "label": "挪威邮轮",
+      "status": "quarantined",
+      "reason": "NU HLDGS LTD 与 NCLH / 挪威邮轮冲突",
+      "issuerNames": [
+        "NU Holdings Ltd/Cayman Islands",
+        "NU Holdings Ltd",
+        "NU HLDGS LTD",
+        "NU  HLDGS    LTD"
+      ],
+      "normalizedNames": [
+        "NUHOLDINGSLTDCAYMANISLANDS",
+        "NUHOLDINGSLTD",
+        "NUHLDGSLTD"
+      ],
+      "sample": {
+        "fund": "cathie",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926126785/0001104659-26-126785-index.html"
+      }
+    },
+    {
+      "cusip": "78462F103",
+      "originalTicker": "SPY",
+      "label": "标普 500 ETF",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "State Street SPDR S&P 500 ETF Trust",
+        "State Str Spdr S&P 500 Etf T",
+        "STATE STR SPDR S&P 500 ETF T",
+        "STATE   STR   SPDR  S&P   500  ETF   T",
+        "STATE  STR    SPDR  S&P  500  ETF   T"
+      ],
+      "normalizedNames": [
+        "STATESTREETSPDRSP500ETFTRUST",
+        "STATESTRSPDRSP500ETFT"
+      ],
+      "sample": {
+        "fund": "cathie",
+        "reportDate": "2026-06-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926096910/0001104659-26-096910-index.html"
+      }
+    },
+    {
+      "cusip": "80004C200",
+      "originalTicker": "SNDK",
+      "label": "闪迪",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "Sandisk Corp",
+        "SANDISK CORP",
+        "SANDISK     CORP"
+      ],
+      "normalizedNames": [
+        "SANDISKCORP"
+      ],
+      "sample": {
+        "fund": "duquesne",
+        "reportDate": "2026-06-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1536411/000153641126000006/0001536411-26-000006-index.html"
+      }
+    },
+    {
+      "cusip": "038222105",
+      "originalTicker": "AMAT",
+      "label": "应用材料",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "APPLIED MATLS INC",
+        "APPLIED    MATLS   INC"
+      ],
+      "normalizedNames": [
+        "APPLIEDMATLSINC"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "68389X105",
+      "originalTicker": "ORCL",
+      "label": "甲骨文",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "ORACLE CORP",
+        "ORACLE   CORP"
+      ],
+      "normalizedNames": [
+        "ORACLECORP"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "92826C839",
+      "originalTicker": "V",
+      "label": "Visa",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "VISA INC",
+        "VISA   INC"
+      ],
+      "normalizedNames": [
+        "VISAINC"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "24703L202",
+      "originalTicker": "DELL",
+      "label": "戴尔",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "DELL TECHNOLOGIES INC",
+        "DELL   TECHNOLOGIES       INC",
+        "DELL   TECHNOLOGIES        INC"
+      ],
+      "normalizedNames": [
+        "DELLTECHNOLOGIESINC"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "37940X102",
+      "originalTicker": "GPN",
+      "label": "Global Payments",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "GLOBAL PMTS INC",
+        "GLOBAL  PMTS    INC",
+        "GLOBAL    PMTS    INC"
+      ],
+      "normalizedNames": [
+        "GLOBALPMTSINC"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "81762P102",
+      "originalTicker": "NOW",
+      "label": "ServiceNow",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "SERVICENOW INC",
+        "SERVICENOW   INC",
+        "SERVICENOW     INC"
+      ],
+      "normalizedNames": [
+        "SERVICENOWINC"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "70450Y103",
+      "originalTicker": "PYPL",
+      "label": "PayPal",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "PAYPAL HLDGS INC",
+        "PAYPAL   HLDGS  INC"
+      ],
+      "normalizedNames": [
+        "PAYPALHLDGSINC"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "00206R102",
+      "originalTicker": "T",
+      "label": "AT&T",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "AT&T INC",
+        "AT&T  INC"
+      ],
+      "normalizedNames": [
+        "ATTINC"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "G0176J109",
+      "originalTicker": "CB",
+      "label": "安达保险",
+      "status": "quarantined",
+      "reason": "ALLEGION PLC 与 CB / 安达保险冲突",
+      "issuerNames": [
+        "ALLEGION PLC",
+        "ALLEGION     PLC"
+      ],
+      "normalizedNames": [
+        "ALLEGIONPLC"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "57667L107",
+      "originalTicker": "MCHP",
+      "label": "Microchip",
+      "status": "quarantined",
+      "reason": "MATCH GROUP INC NEW 与 MCHP / Microchip 冲突",
+      "issuerNames": [
+        "MATCH GROUP INC NEW",
+        "MATCH   GROUP  INC   NEW"
+      ],
+      "normalizedNames": [
+        "MATCHGROUPINCNEW"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "093712107",
+      "originalTicker": "BE",
+      "label": "Bloom Energy",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "BLOOM ENERGY CORP",
+        "BLOOM  ENERGY     CORP",
+        "BLOOM   ENERGY      CORP"
+      ],
+      "normalizedNames": [
+        "BLOOMENERGYCORP"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "G0403H108",
+      "originalTicker": "AON",
+      "label": "怡安",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "AON PLC",
+        "AON   PLC"
+      ],
+      "normalizedNames": [
+        "AONPLC"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-06-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000003/0001350694-26-000003-index.html"
+      }
+    },
+    {
+      "cusip": "79466L302",
+      "originalTicker": "CRM",
+      "label": "Salesforce",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "SALESFORCE INC",
+        "SALESFORCE       INC",
+        "SALESFORCE     INC"
+      ],
+      "normalizedNames": [
+        "SALESFORCEINC"
+      ],
+      "sample": {
+        "fund": "soros",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1029160/000090266426004530/0000902664-26-004530-index.html"
+      }
+    },
+    {
+      "cusip": "46090E103",
+      "originalTicker": "QQQ",
+      "label": "纳指 100 ETF",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "INVESCO QQQ TR",
+        "INVESCO  QQQ  TR"
+      ],
+      "normalizedNames": [
+        "INVESCOQQQTR"
+      ],
+      "sample": {
+        "fund": "citadel",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926128228/0001104659-26-128228-index.html"
+      }
+    },
+    {
+      "cusip": "98980L101",
+      "originalTicker": "ZM",
+      "label": "Zoom",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "ZOOM COMMUNICATIONS INC",
+        "ZOOM   COMMUNICATIONS  INC",
+        "ZOOM   COMMUNICATIONS   INC"
+      ],
+      "normalizedNames": [
+        "ZOOMCOMMUNICATIONSINC"
+      ],
+      "sample": {
+        "fund": "citadel",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926128228/0001104659-26-128228-index.html"
+      }
+    },
+    {
+      "cusip": "94106L109",
+      "originalTicker": "WM",
+      "label": "Waste Management",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "WASTE MGMT INC DEL",
+        "WASTE   MGMT     INC   DEL"
+      ],
+      "normalizedNames": [
+        "WASTEMGMTINCDEL"
+      ],
+      "sample": {
+        "fund": "citadel",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926128228/0001104659-26-128228-index.html"
+      }
+    },
+    {
+      "cusip": "084670108",
+      "originalTicker": "BRK.A",
+      "label": "伯克希尔 A",
+      "status": "issuer-name-consistent",
+      "reason": "原始发行人名称交叉核对一致；不改变 CUSIP 合并规则",
+      "issuerNames": [
+        "BERKSHIRE HATHAWAY INC DEL",
+        "BERKSHIRE      HATHAWAY        INC  DEL",
+        "BERKSHIRE     HATHAWAY     INC    DEL"
+      ],
+      "normalizedNames": [
+        "BERKSHIREHATHAWAYINCDEL"
+      ],
+      "sample": {
+        "fund": "citadel",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1423053/000110465926128228/0001104659-26-128228-index.html"
+      }
+    },
+    {
+      "cusip": "H1467J104",
+      "ticker": "CB",
+      "label": "安达保险",
+      "status": "corrected-issuer-name-consistent",
+      "issuerNames": [
+        "CHUBB LIMITED",
+        "CHUBB   LIMITED"
+      ],
+      "normalizedNames": [
+        "CHUBBLIMITED"
+      ],
+      "sample": {
+        "fund": "buffett",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.html"
+      }
+    },
+    {
+      "cusip": "595017104",
+      "ticker": "MCHP",
+      "label": "Microchip",
+      "status": "corrected-issuer-name-consistent",
+      "issuerNames": [
+        "MICROCHIP TECHNOLOGY INC.",
+        "MICROCHIP  TECHNOLOGY        INC."
+      ],
+      "normalizedNames": [
+        "MICROCHIPTECHNOLOGYINC"
+      ],
+      "sample": {
+        "fund": "bridgewater",
+        "reportDate": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1350694/000135069426000004/0001350694-26-000004-index.html"
+      }
+    },
+    {
+      "cusip": "N97284108",
+      "ticker": "NBIS",
+      "label": "Nebius",
+      "status": "corrected-issuer-name-consistent",
+      "issuerNames": [
+        "NEBIUS GROUP N.V.",
+        "NEBIUS     GROUP        N.V.",
+        "NEBIUS   GROUP    N.V."
+      ],
+      "normalizedNames": [
+        "NEBIUSGROUPNV"
+      ],
+      "sample": {
+        "fund": "soros",
+        "reportDate": "2026-06-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1029160/000090266426003507/0000902664-26-003507-index.html"
+      }
+    },
+    {
+      "cusip": "G66721104",
+      "ticker": "NCLH",
+      "label": "挪威邮轮",
+      "status": "corrected-issuer-name-consistent",
+      "issuerNames": [
+        "NORWEGIAN CRUISE LINE HLDGS",
+        "NORWEGIAN     CRUISE     LINE  HLDGS"
+      ],
+      "normalizedNames": [
+        "NORWEGIANCRUISELINEHLDGS"
+      ],
+      "sample": {
+        "fund": "baupost",
+        "reportDate": "2026-06-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1061768/000106176826000010/0001061768-26-000010-index.html"
+      }
+    }
+  ]
+}

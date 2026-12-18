@@ -1,0 +1,167 @@
+.wt-platform .hold-page{gap:16px;font-variant-numeric:tabular-nums}
+.wt-platform .hold-page h1{font-size:24px;line-height:1.35;margin:0;overflow-wrap:anywhere}
+.hold-page .hold-heading>div,.hold-name-controls,.hold-report-nav,.hold-jumps,.hold-officials,.hold-officials>div,.hold-extra-line,.hold-quarter-insight{display:flex;align-items:center;gap:16px}
+.hold-page .hold-heading>div{flex-wrap:wrap;gap:4px 20px}
+.hold-page .hold-return{display:inline-flex;gap:6px;align-items:center;min-height:44px;font-weight:600;font-size:15px;white-space:nowrap}
+.hold-page .hold-return svg{width:18px;height:18px}
+.hold-page .hold-return:hover,.hold-jumps a:hover,.hold-name-controls a:hover{text-decoration:underline}
+.hold-name-controls{font-size:14px;color:var(--wt-ui-muted);margin-top:-7px}
+.hold-name-controls b{font-size:16px;color:var(--wt-ui-accent)}
+.hold-name-controls a{margin-left:auto;display:flex;align-items:center;min-height:44px;white-space:nowrap}
+.hold-name-controls .hold-search{max-width:300px}
+.hold-person-features,.hold-name-list>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hold-page :is(.hold-person-feature,.hold-investor,.hold-officials){display:flex;gap:16px;min-width:0;padding:20px;background:var(--wt-ui-surface);border:1px solid var(--wt-ui-border);border-radius:var(--wt-panel-radius);color:var(--wt-ui-text)}
+.hold-page :is(.hold-person-feature,.hold-investor){flex-direction:column;transition:border-color .15s,box-shadow .15s}
+.hold-page :is(.hold-person-feature,.hold-investor):hover{border-color:var(--wt-ui-accent);box-shadow:0 6px 20px #2048a510}
+.hold-page .hold-person-feature .hold-avatar,.hold-page .hold-report-summary .hold-avatar{height:60px;width:60px;border-radius:50%}
+.hold-page .hold-person-feature h2{font-size:20px}
+.hold-page .hold-person-value{flex:none;display:grid;justify-items:end;line-height:1.5}
+.hold-person-value strong{font-size:18px;letter-spacing:-.02em}
+.hold-person-positions{flex:1;display:grid;align-items:center;grid-template-columns:minmax(100px,.92fr) minmax(155px,1fr);gap:18px;border-block:1px solid var(--wt-ui-border);padding:17px 0}
+.hold-person-pie{width:100%;max-width:174px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;justify-self:center}
+.hold-person-pie>div{display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:50%;width:68%;height:68%;background:var(--wt-ui-surface);line-height:1.4}
+.hold-person-pie strong{font-size:20px;letter-spacing:-.035em}
+.hold-mini-legend{display:grid;gap:10px;line-height:1.35;font-size:15px}
+.hold-mini-legend>div{display:grid;align-items:center;grid-template-columns:10px 1fr auto;gap:8px}
+.hold-mini-legend i{width:10px;height:10px;border-radius:50%}
+.hold-mini-legend span{overflow-wrap:anywhere}
+.hold-person-bottom,.hold-investor-data{display:flex;gap:8px;align-items:center;color:var(--wt-ui-muted);font-size:14px}
+.hold-person-bottom strong{color:var(--wt-ui-accent);font-size:15px;margin-left:auto;white-space:nowrap}
+.hold-page .hold-officials{padding:14px 20px;gap:16px 24px}
+.hold-officials h2{flex:none}
+.hold-officials h2 span{display:block;font-size:14px;font-weight:400;color:var(--wt-ui-muted)}
+.hold-officials>div{gap:0 17px;flex-wrap:wrap;justify-content:space-between;flex:1}
+.hold-officials a{font-size:15px;display:flex;align-items:center;min-height:44px;font-weight:550}
+.hold-officials a:hover{text-decoration:underline}
+.hold-name-list h2{margin:6px 0 14px}
+.hold-name-list small{font-weight:400;margin-left:8px}
+.hold-name-list>div{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hold-page .hold-investor{padding:18px;gap:6px}
+.hold-investor .hold-identity{margin-bottom:auto;padding-bottom:10px}
+.hold-investor .hold-identity h3{font-size:16px;margin:0;line-height:1.4}
+.hold-investor .wt-arrow{color:var(--wt-ui-accent)}
+.hold-investor-data span:first-child{margin-right:auto;flex:none}
+.hold-investor-data strong{font-size:15px;color:var(--wt-ui-text);overflow-wrap:anywhere}
+.hold-investor-data b{color:var(--wt-ui-accent)}
+.hold-issuer-symbol{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--hold-soft);color:var(--hold-fund-accent);font-weight:700}
+.hold-page .hold-fund-card footer a:first-child{gap:8px}
+.hold-fund-card footer .hold-avatar{width:28px;height:28px}
+.hold-report-nav{gap:20px}
+.hold-report-nav select{max-width:260px;min-width:0}
+.hold-report-nav .hold-share-trigger{margin-left:auto}
+.hold-page .hold-report-summary{padding:0 0 14px;display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(310px,1fr);gap:3vw;align-items:center}
+.hold-page .hold-report-summary .hold-identity{gap:16px}
+.hold-page .hold-report-summary .hold-change-counts{padding:0;border:0;grid-template-columns:repeat(auto-fit,minmax(60px,1fr))}
+.hold-page .hold-report-summary .hold-change-counts button{background:var(--wt-ui-surface);border:1px solid var(--wt-ui-border)}
+.hold-page .hold-report-summary .hold-change-counts button:hover:not(:disabled){border-color:var(--wt-ui-accent)}
+.hold-page .hold-report-summary .hold-change-counts button:disabled{opacity:1;cursor:default;color:var(--wt-ui-muted)}
+.hold-page .hold-jumps{flex-wrap:wrap;font-size:15px;gap:0 24px;margin:-6px 0}
+.hold-jumps a{min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.hold-page [id^=hold-]{scroll-margin-top:calc(var(--wt-header-height) + 14px)}
+.hold-quarter-insight{padding:14px 18px;border-radius:var(--wt-control-radius);background:var(--hold-soft);font-size:15px}
+.hold-quarter-insight strong{color:var(--wt-ui-accent);flex:none}
+.hold-extra details{border-top:1px solid var(--wt-ui-border)}
+.hold-extra summary{cursor:pointer;padding:12px 0;min-height:44px}
+.hold-extra summary>span{float:right;color:var(--wt-ui-muted);font-size:14px}
+.hold-extra-line{border-top:1px solid var(--wt-ui-border);padding:8px 0;display:grid;grid-template-columns:minmax(0,1fr) 1fr 160px;text-align:right;font-size:15px}
+.hold-extra-line .hold-security{text-align:left}
+.hold-extra-line>.hold-state{justify-self:end}
+.hold-page #hold-filing{overflow-wrap:anywhere}
+@media(max-width:1310px){
+  .hold-page .hold-person-feature{padding:16px}
+  .hold-person-positions{gap:12px}
+  .hold-page .hold-person-feature .hold-avatar{width:48px;height:48px}
+  .hold-page .hold-person-feature h2{font-size:18px}
+  .hold-person-value strong{font-size:16px}
+  .hold-name-list>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hold-page .hold-report-summary{gap:20px}
+  .hold-page .hold-report-values{gap:16px}
+  .hold-page .hold-report-values>div+div{padding-left:16px}
+  .hold-page .hold-report-values strong{font-size:21px}
+}
+@media(min-width:761px) and (max-width:1080px){
+  .hold-person-features{gap:12px}
+  .hold-page .hold-person-feature .hold-identity{flex-wrap:wrap;gap:8px}
+  .hold-page .hold-person-value{display:flex;align-items:center;justify-content:space-between;width:100%}
+  .hold-person-positions{grid-template-columns:1fr}
+  .hold-person-pie{width:136px}
+  .hold-person-bottom{flex-wrap:wrap;justify-content:center}
+  .hold-person-bottom strong{margin:0}
+  .hold-name-controls{flex-wrap:wrap;gap:4px 14px}
+  .hold-officials>div{justify-content:flex-start}
+  .hold-name-list>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1030px){
+  .hold-page .hold-report-summary{grid-template-columns:1fr 1fr;gap:12px}
+  .hold-page .hold-report-summary .hold-change-counts{grid-column:1/-1}
+  .hold-page .hold-report-summary .hold-change-counts button{flex-direction:row;gap:12px;justify-content:center}
+}
+@media(max-width:760px){
+  .wt-platform .hold-page{gap:12px}
+  .wt-platform .hold-page h1{font-size:22px}
+  .hold-name-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:0}
+  .hold-name-controls>div{grid-column:1/-1}
+  .hold-name-controls .hold-search{min-width:0;max-width:none;grid-row:2}
+  .hold-name-controls a{grid-column:2}
+  .hold-person-features,.hold-name-list>div{grid-template-columns:1fr;gap:12px}
+  .hold-page .hold-person-feature{gap:12px}
+  .hold-person-positions{padding:12px 0}
+  .hold-mini-legend{gap:7px;font-size:14px}
+  .hold-page .hold-officials{align-items:stretch;flex-direction:column;gap:4px;padding:15px}
+  .hold-officials h2 span{display:inline;margin-left:8px}
+  .hold-officials>div{justify-content:flex-start}
+  .hold-name-list small{display:block;margin:3px 0}
+  .hold-page .hold-report-summary{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:12px}
+  .hold-page .hold-report-summary .hold-identity{gap:12px}
+  .hold-page .hold-report-summary .hold-change-counts button{gap:5px}
+  .hold-page .hold-report-summary .hold-change-counts strong{font-size:18px}
+  .hold-page .hold-report-summary .hold-change-counts{gap:4px}
+  .hold-page .hold-report-nav{display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+  .hold-page .hold-report-nav select{grid-row:2;grid-column:1/-1;max-width:none;width:100%}
+  .hold-page .hold-jumps{gap:0 12px;font-size:14px}
+  .hold-page .hold-jumps select{padding:6px;font-size:14px}
+  .hold-quarter-insight{display:block;font-size:14px}
+  .hold-extra-line{grid-template-columns:minmax(0,1fr) auto;gap:4px;font-size:14px}
+  .hold-extra-line .hold-security{grid-column:1/-1}
+  .hold-extra-line>span:nth-child(2){text-align:left}
+  .hold-page .hold-heading:has(.hold-return){align-items:start}
+}
+@media(max-width:365px){
+  .hold-page .hold-person-feature{padding:12px}
+  .hold-page .hold-person-feature .hold-identity{gap:6px}
+  .hold-page .hold-person-feature .hold-avatar{width:38px;height:38px}
+  .hold-person-positions{grid-template-columns:minmax(96px,.9fr) minmax(140px,1fr);gap:8px}
+  .hold-person-pie strong{font-size:16px}
+  .hold-page .hold-report-values strong{font-size:18px}
+  .hold-person-bottom{gap:4px}
+  .hold-person-bottom strong{font-size:14px}
+  .hold-page .hold-report-summary .hold-change-counts button{flex-direction:column}
+}
+
+.hold-page .hold-fund-card footer a:first-child{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+.hold-page .hold-fund-card footer a:last-child{flex:none}
+@media(max-width:760px){
+  .hold-page .hold-jumps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+  .hold-page .hold-jumps select{flex:none}
+}
+
+.hold-switch-portraits{display:flex;align-items:center;gap:6px}
+.hold-switch-portraits a{display:grid;place-items:center;width:44px;height:44px;border:2px solid transparent;border-radius:50%}
+.hold-switch-portraits .hold-avatar{width:36px;height:36px}
+.hold-switch-portraits a:hover,.hold-switch-portraits a[aria-current]{border-color:var(--wt-ui-accent)}
+.hold-page .hold-fund-card .hold-category{white-space:normal;flex-shrink:0}
+.hold-page .hold-fund-card .hold-identity h2{overflow-wrap:anywhere}
+@media(max-width:900px){.hold-switch-portraits{display:none}}
+@media(max-width:760px){
+  .hold-page .hold-heading:has(.hold-return){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+  .hold-page .hold-heading:has(.hold-return)>div{display:contents}
+  .hold-page .hold-heading:has(.hold-return) h1{grid-row:2;grid-column:1/-1}
+  .hold-page .hold-report-nav{position:relative;grid-template-columns:minmax(0,1fr) auto}
+  .hold-page .hold-report-nav select{font-size:14px}
+  .hold-page .hold-name-controls .hold-search input{padding-right:4px}
+}
+@media(min-width:400px) and (max-width:760px){
+  .hold-switch-portraits{display:flex;grid-row:2;grid-column:2;gap:2px}
+  .hold-page .hold-report-nav select{grid-column:1}
+  .hold-report-nav .hold-share-trigger{grid-column:2;grid-row:1}
+}
