@@ -173,6 +173,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 60,
+      "excludeFiles": "{dist/**,public/**,data/hold/**,src/**,tests/**,docs/**}",
       "includeFiles": "{api/*_snapshot.json,api/data/*.json,catalog/*.json,stocks-preview/taxonomy.json}",
       "memory": 1024
     }

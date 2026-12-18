@@ -257,6 +257,10 @@ class ReleasePreflightTests(unittest.TestCase):
     def test_serverless_package_includes_catalog_and_all_seed_snapshots(self):
         config=json.loads(Path('vercel.json').read_text())
         patterns = config['functions']['api/index.py']['includeFiles'].strip('{}').split(',')
+        excluded = config['functions']['api/index.py']['excludeFiles'].strip('{}').split(',')
+        for name in ('dist/ipo-social/us/example.jpg', 'public/ipo-data/us.json',
+                     'public/hold/data/index.json', 'data/hold/13f/buffett.json'):
+            self.assertTrue(any(fnmatchcase(name, pattern) for pattern in excluded), name)
         required = (
             'api/crypto_history_snapshot.json', 'api/index_history_snapshot.json',
             'api/index_reference_snapshot.json', 'api/macro_snapshot.json',
@@ -267,6 +271,7 @@ class ReleasePreflightTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertTrue(Path(name).is_file())
                 self.assertTrue(any(fnmatchcase(name, pattern) for pattern in patterns))
+                self.assertFalse(any(fnmatchcase(name, pattern) for pattern in excluded))
 
 
 class ReleaseExportTests(unittest.TestCase):
