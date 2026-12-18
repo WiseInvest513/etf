@@ -1,5 +1,5 @@
 import { holdPages } from './hold/seo.mjs';
-import { access, readFile } from "node:fs/promises";
+import { access, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { productRoute } from "../src/product/product-detail-model.js";
@@ -410,6 +410,7 @@ const learnEtfHtml = await readFile(htmlFile("/learn/etf"), "utf8");
 if (!learnEtfHtml.includes("<h1>从零读懂 ETF</h1>")) throw new Error("/learn/etf must keep the ETF course heading");
 
 const ipoPages = [...IPO_PAGE_META, ...ipoDetails];
+if ((await readdir(dist)).includes("ipo-social")) throw new Error("Unexpected generated IPO preview files");
 const ipoTitles = new Set();
 const ipoDescriptions = new Set();
 const ipoPathSet = new Set(ipoPages.map(page => `${origin}${page.path}`));
@@ -424,10 +425,8 @@ for (const page of ipoPages) {
   if (ipoTitles.has(page.title) || ipoDescriptions.has(page.description)) throw new Error('Duplicate IPO metadata: '+page.path);
   ipoTitles.add(page.title);
   ipoDescriptions.add(page.description);
-  const imagePath = '/ipo-social/' + (page.path.slice(5) || 'index') + '.jpg';
-  await access(path.join(dist,imagePath));
-  for (const tag of ['property="og:image"','name="twitter:image"']) {
-    if (!html.includes(tag+' content="'+origin+imagePath+'"')) throw new Error('IPO card is missing: '+page.path);
+  if (html.includes('/ipo-social/') || /<meta (?:name|property)="(?:og|twitter):image"/.test(html)) {
+    throw new Error('IPO pages must share text only: ' + page.path);
   }
   if (page.record) {
     if (!decoded.includes(page.summary) || (ipoDetails.some(p=>p.market===page.market && p.path!==page.path) && !html.includes('同市场新股对照'))) throw new Error('IPO facts or peer links missing: '+page.path);

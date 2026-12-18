@@ -4,7 +4,6 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 // Serve prerendered pages on clean paths, like the index.html rewrites in vercel.json.
-// The dev server keeps its live HTML entry and uses only the built social cards.
 const staticPreview = {
   name: 'wiseticks-static-preview',
   configurePreviewServer(server) {
@@ -15,14 +14,6 @@ const staticPreview = {
         if (existsSync(resolve(server.config.root, server.config.build.outDir, '.' + entry))) {
           req.url = entry + req.url.slice(pathname.length)
         }
-      }
-      next()
-    })
-  },
-  configureServer(server) {
-    server.middlewares.use((req, _res, next) => {
-      if (/^\/ipo-social\/(?:index|history|(?:us|hk|cn)(?:\/[a-zA-Z0-9][a-zA-Z0-9._-]{0,127})?)\.jpg$/.test(req.url.split('?')[0])) {
-        req.url = '/dist' + req.url
       }
       next()
     })

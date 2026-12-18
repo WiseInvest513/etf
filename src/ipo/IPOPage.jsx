@@ -663,10 +663,11 @@ function useDetailMeta(route, snapshots, errors, loading, pathname) {
     document.title = meta?.title ?? '暂未收录的 IPO - WiseTicks';
     const description = meta?.description ?? '该 IPO 详情当前暂未收录，查看市场发行资料。';
     const canonical = `${SITE_ORIGIN}${meta?.path ?? pathname}`;
-    const image = meta ? SITE_ORIGIN + '/ipo-social/' + (meta.path.slice(5) || 'index') + '.jpg' : null;
     const tags = [['meta[name="description"]','meta',{name:'description',content:description}],['meta[name="robots"]','meta',{name:'robots',content:meta ? 'index,follow' : 'noindex,follow'}],['meta[property="og:title"]','meta',{property:'og:title',content:document.title}],['meta[property="og:description"]','meta',{property:'og:description',content:description}],['meta[property="og:url"]','meta',{property:'og:url',content:canonical}],['link[rel="canonical"]','link',{rel:'canonical',href:canonical}]];
-    if (image) tags.push(['meta[property="og:image"]','meta',{property:'og:image',content:image}],
-      ['meta[name="twitter:image"]','meta',{name:'twitter:image',content:image}]);
+    document.querySelectorAll('meta[property="og:image"],meta[name="twitter:image"]').forEach(node => node.remove());
+    tags.push(['meta[name="twitter:card"]','meta',{name:'twitter:card',content:'summary'}],
+      ['meta[name="twitter:title"]','meta',{name:'twitter:title',content:document.title}],
+      ['meta[name="twitter:description"]','meta',{name:'twitter:description',content:description}]);
     for (const [selector, tag, attributes] of tags) {
       const node = document.head.querySelector(selector) || document.createElement(tag);
       for (const [key,value] of Object.entries(attributes)) node.setAttribute(key,value);

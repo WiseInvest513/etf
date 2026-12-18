@@ -35,7 +35,6 @@ import { LEGACY_ROUTES } from "../src/navigation/legacy-routes.js";
 import { loadHubAssets, platformFallback } from "../src/seo/platform-prerender.js";
 import { IPO_PAGE_META, getIpoDetailPages } from "../src/ipo/ipo-seo.js";
 import { ipoFallback, ipoStructuredData } from "../src/ipo/ipo-prerender.js";
-import { createIpoSocial } from "./ipo-social.mjs";
 import { loadIpoSnapshots } from "./ipo-seo-data.mjs";
 import { EARNINGS_CALENDAR_API_PATH } from "../stocks-preview/earnings-calendar-model.js";
 
@@ -422,11 +421,13 @@ for (const page of PLATFORM_PAGE_META) {
 const ipoSnapshots = await loadIpoSnapshots(dist);
 const ipoPages = [...IPO_PAGE_META, ...getIpoDetailPages(ipoSnapshots)];
 await rm(path.join(dist, "ipo"), { recursive: true, force: true });
-const renderIpoSocial = await createIpoSocial(dist);
+// IPO links share the title and summary only. Other channels keep their own artwork.
+const ipoTemplate = template
+  .replace(/<meta property="og:image"[^>]*>/g, "")
+  .replace('content="summary_large_image"', 'content="summary"');
 for (const page of ipoPages) {
-  const image = origin + await renderIpoSocial(page);
-  const html = replaceHead(template, { title: page.title, description: page.description,
-    url: `${origin}${page.path}`, image, structured: ipoStructuredData(page, origin, image), marker: 'data-wise-ipo="true"' });
+  const html = replaceHead(ipoTemplate, { title: page.title, description: page.description,
+    url: `${origin}${page.path}`, structured: ipoStructuredData(page, origin), marker: 'data-wise-ipo="true"' });
   await writeRoute(page.path, withFallback(html, `${fallbackStyle}${ipoFallback(page, ipoSnapshots, siteNav())}`));
 }
 

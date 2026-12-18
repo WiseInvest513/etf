@@ -198,7 +198,7 @@ export function ipoFallback(page, snapshots, siteNav) {
   return `<style>.seo-ipo nav{flex-wrap:wrap}.seo-ipo .ipo-static-scroll{max-width:100%;overflow-x:auto}.seo-ipo table{width:100%;border-collapse:collapse;text-align:left}.seo-ipo caption{text-align:left;font-weight:600;margin:8px 0}.seo-ipo th,.seo-ipo td{padding:9px 12px;border-bottom:1px solid #e7ebf1;font-size:14px;vertical-align:top}.seo-ipo .ipo-static-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.seo-ipo dd{margin:4px 0;font-weight:600}.seo-ipo dt{font-size:14px;color:#667389}</style><main class="seo-fallback seo-ipo" data-wise-ipo="true">${siteNav}${channelNavigation()}<section class="hero"><h1>${h(page.heading)}</h1><p class="lead">${h(page.description)}</p></section>${body}</main>`;
 }
 
-export function ipoStructuredData(page, origin, image) {
+export function ipoStructuredData(page, origin) {
   const r = page.record;
   const sources = r && [...new Set([r.sourceUrl,r.profileSourceUrl,r.identitySourceUrl,r.listingSourceUrl,r.securitySourceUrl,
     r.firstDaySourceUrl,...Object.values(r.milestones || {}).map(p=>p.sourceUrl)].map(ipoSourceUrl).filter(Boolean))];
@@ -209,7 +209,6 @@ export function ipoStructuredData(page, origin, image) {
     '@context': 'https://schema.org', '@type': page.record ? 'WebPage' : 'CollectionPage',
     name: page.heading, description: page.description, url: `${origin}${page.path}`,
     inLanguage:'zh-CN',
-    ...(image && {image}),
     ...(r && {
       about:{'@type':'Organization',name:r.fullNameZh || r.name, alternateName:[...new Set([r.name,r.nameHant,r.nameEn].filter(Boolean))],
         ...(r.mainBusiness && {description:r.mainBusiness})},
