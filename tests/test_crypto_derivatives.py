@@ -2,10 +2,11 @@ import copy
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from unittest.mock import patch
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from api.crypto_derivatives import CryptoDerivatives, create_crypto_derivatives_router, normalize_okx, normalize_bybit
+from api.crypto_derivatives import CryptoDerivatives, create_crypto_derivatives_router, fetch_snapshot, normalize_okx, normalize_bybit
 
 
 NOW = 1796500000
@@ -59,9 +60,11 @@ class DerivativesTest(unittest.TestCase):
         f, oi, b = fixtures()
         self.now, self.calls, self.store = NOW, 0, {}
         self.result = {'OKX': normalize_okx('BTC', f, oi, NOW), 'Bybit': normalize_bybit('BTC', b, NOW)}
-        def fetch(symbol, now):
+        self.requested = []
+        def fetch(symbol, now, venues):
             self.calls += 1
-            return copy.deepcopy(self.result)
+            self.requested.append(venues)
+            return {v: copy.deepcopy(self.result[v]) for v in venues}
         return CryptoDerivatives(read=self.store.get, write=lambda k,v,ttl:self.store.__setitem__(k,v),
                                  fetch=fetch, clock=lambda:self.now)
 
@@ -85,8 +88,46 @@ class DerivativesTest(unittest.TestCase):
         self.assertEqual(result['data']['rows'][1]['status'], 'stale')
         self.assertEqual(result['data']['rows'][0]['status'], 'fresh')
         self.now += 61
+        self.result['OKX']['funding_rate'] = 0.001
+        updated = service.get('BTC')['data']['rows']
+        self.assertEqual(self.requested, [('OKX', 'Bybit'), ('OKX', 'Bybit'), ('OKX',)])
+        self.assertEqual(updated[0]['funding_rate'], 0.001)
+        self.assertEqual(updated[1], result['data']['rows'][1])
+        # A second worker must inherit the failed venue's original deadline.
+        other = CryptoDerivatives(read=self.store.get, write=service.write,
+                                  fetch=service.fetch, clock=lambda:self.now)
+        self.now = NOW + 360
+        other.get('BTC')
+        self.assertEqual(self.requested[-1], ('OKX',))
+        self.now += 1
+        self.result['Bybit'] = normalize_bybit('BTC', fixtures()[2], NOW)
+        self.result['Bybit']['oi_as_of'] = self.result['Bybit']['funding_as_of'] = datetime.fromtimestamp(
+            self.now, timezone.utc).isoformat()
+        recovered = service.get('BTC')['data']['rows']
+        self.assertEqual(self.requested[-1], ('Bybit',))
+        self.assertEqual(recovered[1]['status'], 'fresh')
+
+    def test_missing_okx_does_not_pause_bybit_or_retry_okx_early(self):
+        service = self.service()
+        self.result['OKX'] = None
         service.get('BTC')
-        self.assertEqual(self.calls, 2)
+        self.now += 60
+        self.result['Bybit']['open_interest'] = 123
+        rows = service.get('BTC')['data']['rows']
+        self.assertEqual(self.requested, [('OKX', 'Bybit'), ('Bybit',)])
+        self.assertEqual(rows[0]['status'], 'unavailable')
+        self.assertEqual(rows[1]['open_interest'], 123)
+        self.assertEqual(rows[1]['status'], 'fresh')
+
+    def test_fetch_does_not_contact_a_venue_in_backoff(self):
+        with patch('api.crypto_derivatives.requests.get') as get:
+            get.return_value.content = b'{}'
+            get.return_value.json.return_value = fixtures()[2]
+            result = fetch_snapshot('BTC', NOW, ('Bybit',))
+            self.assertEqual(get.call_count, 1)
+            self.assertEqual(get.call_args.args[0], 'https://api.bybit.com/v5/market/tickers')
+            self.assertEqual(list(result), ['Bybit'])
+            self.assertEqual(result['Bybit']['instrument'], 'BTCUSDT')
 
     def test_empty_failure_does_not_invent_values(self):
         service = self.service()

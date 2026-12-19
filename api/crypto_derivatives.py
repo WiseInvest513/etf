@@ -12,6 +12,7 @@ SYMBOLS = {'BTC', 'ETH'}
 VENUES = ('OKX', 'Bybit')
 PREFIX = 'wiseticks:crypto-derivatives:v1:'
 TTL = 60
+FAILURE_BACKOFF = 300
 MAX_AGE = 300
 SOURCES = {
     'OKX': 'https://www.okx.com/docs-v5/en/#public-data-rest-api-get-funding-rate',
@@ -74,7 +75,7 @@ def normalize_bybit(symbol, payload, now):
     }
 
 
-def fetch_snapshot(symbol, now):
+def fetch_snapshot(symbol, now, venues=VENUES):
     def read(url, params):
         response = requests.get(url, params=params, timeout=(2, 4))
         response.raise_for_status()
@@ -95,7 +96,7 @@ def fetch_snapshot(symbol, now):
             return None
 
     with ThreadPoolExecutor(max_workers=2) as pool:
-        return dict(zip(VENUES, pool.map(venue, VENUES)))
+        return dict(zip(venues, pool.map(venue, venues)))
 
 
 class CryptoDerivatives:
@@ -126,6 +127,26 @@ class CryptoDerivatives:
         return {'data': {'symbol': symbol, 'contract_type': 'USDT perpetual', 'rows': rows},
                 'status': status, 'checked_at': datetime.fromtimestamp(record['checked_at'], timezone.utc).isoformat()}
 
+    def _refresh(self, symbol, now, old):
+        # A failing venue should back off independently, even across workers.
+        # The shared retry_at is the earliest due time, including legacy readers.
+        previous = old['rows'] if old else {}
+        retry = dict(old.get('retry_by_venue', {})) if old else {}
+        due = tuple(name for name in VENUES if retry.get(name, 0) <= now)
+        results = self.fetch(symbol, now, due)
+        rows = dict(previous)
+        for name in due:
+            row = results.get(name)
+            if row and any(row.get(field) is not None for field in ('funding_rate', 'open_interest')):
+                rows[name] = {**row, 'fetch_failed': False}
+                retry[name] = now + TTL
+            else:
+                retry[name] = now + FAILURE_BACKOFF
+                if name in previous:
+                    rows[name] = {**previous[name], 'fetch_failed': True}
+        return {'rows': rows, 'checked_at': now, 'retry_by_venue': retry,
+                'retry_at': min(retry[name] for name in VENUES)}
+
     def get(self, symbol):
         if symbol not in SYMBOLS:
             raise ValueError('Unsupported symbol')
@@ -138,7 +159,7 @@ class CryptoDerivatives:
         try:
             now = self.clock()
             old = self.memory.get(symbol)
-            if not old or not 0 <= now - old['checked_at'] < TTL:
+            if not old or now >= old['retry_at'] or now < old['checked_at']:
                 shared = self.read(key)
                 if shared and (not old or shared['checked_at'] > old['checked_at']):
                     old = shared
@@ -154,19 +175,15 @@ class CryptoDerivatives:
                 raise ValueError('Snapshot refreshing')
             try:
                 shared = self.read(key)
-                if shared and 0 <= now - shared['checked_at'] < TTL:
-                    self.memory[symbol] = shared
-                    return self.envelope(symbol, shared)
-                results = self.fetch(symbol, now)
-                rows = {}
-                for name in VENUES:
-                    row = results.get(name)
-                    if row and any(row.get(field) is not None for field in ('funding_rate', 'open_interest')):
-                        rows[name] = {**row, 'fetch_failed': False}
-                    elif old and old['rows'].get(name):
-                        rows[name] = {**old['rows'][name], 'fetch_failed': True}
-                record = {'rows': rows, 'checked_at': now,
-                          'retry_at': now + (TTL if all(results.values()) else 300)}
+                # Another instance may have refreshed one venue before we
+                # acquired the lease. Preserve its row and its retry deadline.
+                if shared and 0 <= now - shared['checked_at'] < 86400 and (
+                        not old or shared['checked_at'] > old['checked_at']):
+                    old = shared
+                if old and now < old['retry_at']:
+                    self.memory[symbol] = old
+                    return self.envelope(symbol, old)
+                record = self._refresh(symbol, now, old)
                 self.write(key, record, 86400)
                 self.memory[symbol] = record
                 return self.envelope(symbol, record)
