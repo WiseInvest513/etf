@@ -1,0 +1,15 @@
+{
+  "formats": {
+    "public/电报图片.png": "b3f572df22ef45863efd42c8c4f88b8fa8e62932a19e3706dd3950f9293df611",
+    "stocks-preview/assets/crwd.ico": "9b24aef7f1f536c9a5dbf4fd94bcd37e372737765f9d0530f1cd286f255b764c",
+    "stocks-preview/assets/hpq.ico": "49680babe4f6f5f9f535f0b3aa0529f3fa953b68c6a08c05ac6b8cc15f42b5dd"
+  },
+  "aliases": [
+    [
+      "public/favicon.svg",
+      "public/learn/etf/wise-etf-mark.svg",
+      "public/wiseticks/brand/wiseticks-icon.svg",
+      "public/wiseticks/brands/wise-invest.svg"
+    ]
+  ]
+}

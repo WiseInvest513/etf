@@ -22,6 +22,7 @@ from api.refresh_control import RefreshControl
 from api.snapshot_files import save_snapshot, merge_snapshot
 from api.storage_client import bounded_redis
 from scripts.check_release_readiness import audit
+from scripts import prepare_release
 from scripts.prepare_release import prepare
 
 
@@ -228,6 +229,24 @@ class ReleasePreflightTests(unittest.TestCase):
         self.assertIn('untracked_runtime',{row['code'] for row in result['blockers']})
         self.assertEqual(git.call_args.args[0],['git','ls-files','-z'])
 
+    def test_git_checks_public_learning_and_onchain_images_but_not_design_sources(self):
+        required = ['public/learn/etf/example.jpg', 'public/onchain/guide.webp', 'assets/runtime/chart.svg']
+        for name in required + [prefix + 'draft.png' for prefix in prepare_release.IMAGE_SOURCE_DIRS]:
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b'fixture')
+        tracked = ['package.json','package-lock.json','requirements.txt','requirements.constraints.txt',
+                   'vercel.json','.python-version','.vercelignore']
+        tracked += [f'stocks-preview/data/{name}.json' for name in ('news','calendar','quotes')]
+        with patch('scripts.check_release_readiness.subprocess.run',
+                   return_value=SimpleNamespace(stdout='\0'.join(tracked).encode())):
+            result = audit(root=self.root, env=self.env, now=self.now)
+        [blocker] = result['blockers']
+        self.assertEqual(blocker['code'], 'untracked_runtime')
+        self.assertTrue(blocker['message'].startswith('3 runtime files'))
+        for name in required:
+            self.assertIn(name, blocker['message'])
+
     def test_git_preflight_checks_merged_inputs_but_not_generated_hold_data(self):
         expected=['data/hold/13f/index.json','public/hold/avatars/example.jpg','public/ipo-data/hk.json',
                   'public/ipo-logos/example.png','.github/workflows/ipo-refresh.yml','.github/workflows/hold-public-actions.yml']
@@ -275,6 +294,36 @@ class ReleasePreflightTests(unittest.TestCase):
 
 
 class ReleaseExportTests(unittest.TestCase):
+    def test_export_omits_only_source_directories_and_keeps_the_checker(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / 'repo'
+            required = ['scripts/check-images.mjs', 'public/learn/etf/example.jpg', 'public/onchain/guide.webp',
+                        'assets/source-images-other/logo.svg', 'skills/wiseticks-ui/SKILL.md']
+            excluded = ['assets/source-images/originals/large.png',
+                        'assets/fed-july-2026-illustrations/draft.jpg',
+                        'skills/wiseticks-ui/references/example.png']
+            for name in required + excluded:
+                file = root / name
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes(b'fixture')
+            destination = Path(tmp) / 'candidate'
+            prepare(destination, root=root)
+            manifest = json.loads((destination / 'source-manifest.json').read_text())
+            self.assertEqual({item['path'] for item in manifest['files']}, set(required))
+            with zipfile.ZipFile(destination / 'wiseticks-source.zip') as archive:
+                self.assertEqual(set(archive.namelist()), {'wiseticks/'+name for name in required})
+
+    def test_cli_stops_before_writing_candidate_on_image_check_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            destination = Path(tmp) / 'candidate'
+            with patch.object(prepare_release.subprocess, 'run', return_value=SimpleNamespace(returncode=2)) as run, \
+                    patch.object(prepare_release, 'prepare') as export:
+                self.assertEqual(prepare_release.main(['--output', str(destination)]), 2)
+                run.assert_called_once_with(['node', 'scripts/check-images.mjs'], cwd=prepare_release.ROOT,
+                                            stdout=prepare_release.sys.stderr)
+                export.assert_not_called()
+            self.assertFalse(destination.exists())
+
     def test_hold_build_inputs_are_included_without_other_private_data(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)/'repo';root.mkdir()

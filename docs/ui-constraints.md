@@ -224,6 +224,25 @@
 - 圆底用于头像裁切、品牌对比或实际状态，不默认给所有功能图标加同色圆盘。不同品牌保持适当内部留白，透明素材不能压扁、拉伸或裁掉轮廓。
 - 资产缺失时保留完整名称，使用中性的文字缩写或准确功能标记回退；不能找相似头像冒充本人或造一个近似 Logo。先查本地资产，需要外部材料时核实身份并记录资产出处；不因美化新增每行网络请求。这里的品牌图标不等于恢复用户已删除的数据源展示。
 
+### 图片存放与压缩上限
+
+先查现有资源、引用和来源，复用同一品牌的正确版本。原稿、设计稿与退役素材存 `assets/source-images/<业务>/`，私人资料保存在本机私有目录。网页只保留实际需要的轻量成品，沿用根目录的既有图标和二维码地址。位图优先按最大显示宽度约 2 倍导出，保留透明背景与宽高比。下表最后一列是每张图片的硬上限，1 KiB 为 1024 字节。
+
+| 用途 | 位置 | 压缩目标 | 上限 |
+| --- | --- | --- | --- |
+| 交易渠道、公司、社媒标识 | `public/brands/`、`public/crypto/`、`public/ipo-logos/`、`public/wiseticks/{brand,brands,social}/`、`stocks-preview/assets/` | 真实 SVG 或 96–192 px 位图，优先 5–30 KiB | 64 KiB |
+| HOLD 人物及机构 | `public/hold/avatars/` | 兼顾导出，保留清晰人脸，优先 30–70 KiB | 96 KiB |
+| 课程封面和组件自用图 | `public/wiseticks/learning/`、`src/` 内随组件导入的图片 | 课程图优先 40–100 KiB，IPO 图标复用 `src/ipo/ipo-art.svg` | 128 KiB |
+| 学习和购买路径图标合集 | `public/wiseticks/learning/*-objects.webp` | 约 960×640 透明 WebP，优先 80–150 KiB，保留网格 | 256 KiB |
+| 操作图和课程图解 | `public/onchain/`、`public/learn/etf/` | 优先 100–200 KiB，截图保留小字和放大能力 | 256 KiB |
+| 公众号 | `public/wiseticks/community/` | `*-preview.webp` 约 15 KiB，点开加载完整原图，实测扫码 | 预览 24 KiB，原图 256 KiB |
+
+IPO 公司标识由 `src/ipo/ipo-logos.js` 按市场和发行 ID 维护，无可靠标识时回退行业图标。购买路径、课程和 IPO 指引共用 `src/platform/channel-logo.js`。核对地区、钱包与交易所的区别。IPO 和 HOLD 的分享图在用户点击时生成，禁止将按记录批量生成的海报、原型图或演示截图写进发布目录。切换页面前后检查清晰度、深浅背景和移动端显示。
+
+- `npm run images:check` 扫描网页目录、组件与公司图标，合计上限 6 MiB。`npm run build` 自动前置该检查，生成静态页后再独立检查 `dist/`，图片合计同样上限 6 MiB。总量分别计数，和服务端函数包、单次浏览下载量分开统计。
+- `npm run check:release` 和 `python3 scripts/prepare_release.py --output <仓库外空目录>` 也先查图片。保持 `.vercelignore`、API 的 `excludeFiles` 和发布 ZIP 排除规则有效，避免图片随 Python 函数或制图原稿随发布包上传。
+- [检查脚本](../scripts/check-images.mjs) 拦截超限、错放、空图、无法读取尺寸、格式错配、新增重复文件和可识别的本地缺图。现有格式例外只对原路径和原文件哈希生效。不要修改兼容名单来跳过错误。排查用 `npm run images:check -- --report`，未匹配静态引用的图片再核对拼接地址、旧链接和手动导出用途，禁止自动删除。新增目录或调整预算时同步维护本节、脚本和回归测试。
+
 ### 从截图到验收
 
 - 同视口比较整页与局部；固定缩放，说明滚动状态与DPR未知项。用户截图被裁切或侧栏滚动状态不明时，只记录现象并复现，不直接断言某个CSS属性是原因。
