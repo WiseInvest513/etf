@@ -6,6 +6,11 @@ import react from '@vitejs/plugin-react'
 // Serve prerendered pages on clean paths, like the index.html rewrites in vercel.json.
 const staticPreview = {
   name: 'wiseticks-static-preview',
+  // Deployed clean routes have a generated document. Do not let the SPA
+  // fallback turn unknown documents into a successful copy of the homepage.
+  config(_, { isPreview }) {
+    if (isPreview) return { appType: 'mpa' }
+  },
   configurePreviewServer(server) {
     server.middlewares.use((req, _res, next) => {
       const [pathname] = req.url.split('?')

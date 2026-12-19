@@ -129,7 +129,9 @@ import {ISSUER_NAMES} from './security-issuer-allowlist.js';
   function select(snapshot, kind = "STOCK") {
     return snapshot
       ? snapshot.holdings.filter(
-          (h) => kind === "ALL" || securityKind(h) === kind,
+          // A filing may retain a dollar amount for zero shares. Keep the
+          // original line in ALL, but exclude it from stock counts and weights.
+          (h) => kind === "ALL" || (securityKind(h) === kind && (kind !== "STOCK" || h.shares > 0)),
         )
       : [];
   }

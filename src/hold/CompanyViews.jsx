@@ -7,6 +7,7 @@ import {Avatar,Search,Empty,Export,External,Change,Method,ChartExport} from './H
 import {EquityMark} from './EquityMark.jsx';
 import {useVisibleSelection} from './equity-selection.js';
 import {companyDirectory,companyResearch,formatWeight,magTicker,MAG_SEVEN} from './company-research.js';
+import {holderReports,filingNote} from './company-filings.js';
 
 const fundLink=id=>'/hold/institutions/'+id;
 const palette=['#4164ed','#9059db','#119b9c','#ea9650','#cc649d','#5b83c7','#49a059','#b0823f'];
@@ -111,21 +112,33 @@ function RelatedCompanies({companies,company}){
   </Panel>;
 }
 
-function Filings({company}){
-  const rows=[...company.holders].sort((a,b)=>b.weight-a.weight);
+function ReportCell({period,date,report}){
+  return <td className="eq-filing" data-label={period+'报告期 / 提交日'}>
+    {date}
+    {report?report.sources.map(s=><small key={s.url}><External href={s.url}>
+      {s.form && s.filed ? <><span>{s.form}</span> <time dateTime={s.filed}>{s.filed}</time></> : 'SEC 原件'}
+    </External></small>):<small>报告缺失</small>}
+  </td>;
+}
+
+const sourceField=(report,key)=>report?.sources.map(s=>s[key]).join(' ');
+function Filings({company,funds}){
+  const byFund=new Map(funds.map(f=>[f.id,f.reports]));
+  const rows=company.holders.map(h=>({...h,...holderReports(h,byFund.get(h.fundId))})).sort((a,b)=>b.weight-a.weight);
   return <div id="filings" className="eq-anchor">
     <Panel title={company.name+' · 13F 申报明细'} action={<Export name={'hold-'+company.symbol}
-      headers={['机构','CUSIP','申报原名','证券类别','报告期','提交日','上期股数','本期股数','变化%','申报价值USD','权重%','本期来源','上期来源']}
-      rows={rows.map(h=>[h.fundName,h.cusip,h.name,h.securityClass,h.reportDate,h.filingDate,h.priorShares,h.shares,h.shareChangePct,h.value,h.weight,h.source,h.previousSource])}/>}>
-      <p className="hold-note">按本季组合仓位排序，保留上季持有、本季退出的记录。持股变化按股数计算，期权在机构详情中单列。</p>
+      headers={['机构','CUSIP','申报原名','证券类别','本期报告期','本期提交日','上期股数','本期股数','变化%','申报价值USD','权重%','本期来源','上期来源','上期报告期','上期提交日','本期表单','上期表单','状态']}
+      rows={rows.map(h=>[h.fundName,h.cusip,h.name,h.securityClass,h.reportDate,sourceField(h.current,'filed')||h.filingDate,h.priorShares,h.shares,h.shareChangePct,h.value,h.weight,
+        sourceField(h.current,'url'),sourceField(h.previous,'url'),h.previousReportDate,sourceField(h.previous,'filed'),sourceField(h.current,'form'),sourceField(h.previous,'form'),labels[h.state]])}/>}>
+      <p className="hold-note">按本季仓位排序，含清仓记录。期权见机构详情。{filingNote}</p>
       <div className="hold-table-scroll eq-table" tabIndex={0} role="region" aria-label="两季持仓明细">
-        <table><thead><tr>{['机构 / 证券','本期仓位','申报市值','股数变化','状态','本期股数','上期股数','报告期 / 提交日','原件'].map(t=><th key={t}>{t}</th>)}</tr></thead>
+        <table><thead><tr>{['机构 / 证券','本期仓位','申报市值','股数变化率','状态','本期股数','上期股数','本期报告期 / 提交日','上期报告期 / 提交日'].map(t=><th key={t}>{t}</th>)}</tr></thead>
           <tbody>{rows.map(h=><tr key={h.fundId+h.key}>
             <td><a href={fundLink(h.fundId)}><strong>{h.fundName}</strong></a><small>{h.cusip} · {h.securityClass}</small><small>{h.name}</small></td>
-            <td data-label="本期仓位"><strong>{formatWeight(h.weight)}</strong></td><td data-label="申报市值">{money(h.value)}</td><td data-label="股数变化">{percent(h.shareChangePct)}</td>
+            <td data-label="本期仓位"><strong>{formatWeight(h.weight)}</strong></td><td data-label="申报市值">{money(h.value)}</td><td data-label="股数变化率">{percent(h.shareChangePct)}</td>
             <td data-label="调仓状态"><span className={'hold-state is-'+h.state}>{labels[h.state]}</span></td><td data-label="本期股数">{num(h.shares)}</td><td data-label="上期股数">{num(h.priorShares)}</td>
-            <td data-label="报告期 / 提交日">{h.reportDate}<small>{h.filingDate||'本期报告缺失'}</small></td>
-            <td data-label="SEC 原件"><External href={h.source}>本期</External> <External href={h.previousSource}>上期</External></td>
+            <ReportCell period="本期" date={h.reportDate} report={h.current}/>
+            <ReportCell period="上期" date={h.previousReportDate} report={h.previous}/>
           </tr>)}</tbody>
         </table>
       </div>
@@ -145,7 +158,7 @@ export default function Companies({index,symbol,activity}){
         <HolderChart company={company} index={index}/>
         <RelatedCompanies companies={all} company={company}/>
       </div>
-      <Filings company={company}/>{MAG_SEVEN.includes(magTicker(company.symbol))&&activity}<Method/>
+      <Filings company={company} funds={index.funds}/>{MAG_SEVEN.includes(magTicker(company.symbol))&&activity}<Method/>
     </>;
   }
   return <CompanyDirectory all={all} index={index}/>;

@@ -8,9 +8,9 @@ import './onchain-research.css';
 const BITGET_SOURCE='https://www.bitget.com/academy/what-is-bitget-rtoken-tokenized-us-stocks-with-usdt-how-it-works';
 const BINANCE_SOURCE='https://www.bnbchain.org/en/blog/introducing-bstocks-on-bnb-chain-trade-24-7-with-zero-fees-deploy-across-defi-protocols-with-full-self-custody';
 const PROVIDERS=[
-  {key:'bitget',name:'Bitget · rToken',logo:'/brands/bitget-wallet.jpeg',source:BITGET_SOURCE,asOf:'官方说明 2026-07-07',guide:'https://www.wise-invest.org/articles/crypto/k3RVVcw4',image:'/onchain/bitget-rqqq-buy-guide.webp',search:'rQQQ',
+  {key:'bitget',name:'Bitget · rToken',logo:'/brands/bitget-wallet.jpeg',source:BITGET_SOURCE,asOf:'官方说明 2026-07-07',guide:'https://www.wise-invest.org/articles/crypto/bitget-register',image:'/onchain/bitget-rqqq-buy-guide.webp',search:'rQQQ',
     products:[['rQQQ','QQQ · 纳斯达克100'],['rVOO','VOO · 标普500'],['rSPY','SPY · 标普500']],facts:[['计价','USDT；实际成交以平台盘口为准'],['发行与支持','Reality 发行；官方描述为真实证券1:1支持，需核对托管与证明'],['持有人权利','经济敞口不等于登记持股，通常不享有股东表决权'],['交易与赎回','先核对产品资格、时段、转移与赎回条款，不将交易和赎回视为同一流程']]},
-  {key:'binance',name:'Binance · bStocks',logo:'/brands/binance.svg',source:BINANCE_SOURCE,asOf:'官方产品清单 2026-07-02',guide:'https://www.wise-invest.org/articles/crypto/GaM38JYk',image:'/onchain/binance-qqqb-buy-guide.webp',search:'QQQB',
+  {key:'binance',name:'Binance · bStocks',logo:'/brands/binance.svg',source:BINANCE_SOURCE,asOf:'官方产品清单 2026-07-02',guide:'https://www.wise-invest.org/articles/crypto/binance-register',image:'/onchain/binance-qqqb-buy-guide.webp',search:'QQQB',
     products:[['QQQB','QQQ · 纳斯达克100']],facts:[['计价与网络','QQQB/USDT；BEP-20 · BNB Chain'],['证券支持','官方描述为受监管托管机构持有证券，并提供抵押品证明'],['持有人权利','具体证券权利、分红处理与服务主体以产品条款核对'],['交易与转换','官方列有现货交易、证券与代币转换及钱包提取；资格与可用性分别核对']]},
 ];
 const DEFAULT_ROUTES=[{key:'otc',name:'场外 QDII',color:'#8492ad',buyFee:.1,annualFee:.6},{key:'exchange',name:'场内 ETF',color:'#4164ed',buyFee:.1,annualFee:.6},{key:'onchain',name:'链上现货',color:'#369b91',buyFee:.1,annualFee:.6}];

@@ -16,6 +16,7 @@ import {
 import { productResearchFor } from "./product-research.js";
 import { productSeoTitle, SITE_ORIGIN } from "../seo/seo-content.js";
 import { productBreadcrumb, productCategoryPath } from "../seo/product-breadcrumb.js";
+import { productEvidence } from "../seo/product-evidence.js";
 import { beijingTime } from "../crypto/crypto-model.js";
 import { etfPremiumView, premiumHistoryView } from "../data/model.js";
 import { emptyHistoryCopy, historyEventsFromPayload, splitHistoryChannels } from "../data/subscription-history.js";
@@ -60,9 +61,10 @@ function upsertMeta(selector, attributes) {
   Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
 }
 
-function useProductMetadata(product, description) {
+function useProductMetadata(product, research) {
   useEffect(() => {
-    if (!product || !description) return undefined;
+    if (!product || !research) return undefined;
+    const { description } = research;
     const title = productSeoTitle(product);
     const url = `${SITE_ORIGIN}${productRoute(product)}`;
     document.title = title;
@@ -84,24 +86,26 @@ function useProductMetadata(product, description) {
     canonical.href = url;
 
     let structured = document.head.querySelector(`script[data-wise-product="${product.code}"]`);
-    const created = !structured;
+    // Keep the prerendered page's board provenance on direct visits.
+    // Client-only navigation has product documents but no build snapshot.
     if (!structured) {
       structured = document.createElement("script");
       structured.type = "application/ld+json";
       structured.dataset.wiseProduct = product.code;
+      structured.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: title,
+        description,
+        url,
+        isPartOf: { "@type": "WebSite", name: "WiseTicks", url: SITE_ORIGIN },
+        breadcrumb: productBreadcrumb(product),
+        ...productEvidence(product, research),
+      });
       document.head.appendChild(structured);
     }
-    structured.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      name: title,
-      description,
-      url,
-      isPartOf: { "@type": "WebSite", name: "WiseTicks", url: SITE_ORIGIN },
-      breadcrumb: productBreadcrumb(product),
-    });
-    return () => { if (created) structured.remove(); };
-  }, [product, description]);
+    return () => structured.remove();
+  }, [product, research]);
 }
 
 function Metric({ label, value, note, tone = "neutral" }) {
@@ -228,7 +232,7 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
       return order[subscriptionState(a)] - order[subscriptionState(b)] || Number(a.fee_rate || Infinity) - Number(b.fee_rate || Infinity);
     }).slice(0, 4);
   }, [isEtf, liveRows, product]);
-  useProductMetadata(product, research?.description);
+  useProductMetadata(product, research);
 
   useEffect(() => {
     if (!product) return undefined;

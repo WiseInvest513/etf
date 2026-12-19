@@ -64,7 +64,7 @@ export const OFFICIAL_PRODUCT_DETAILS = {
     classesNote: "人民币 A 类为 019524，C 类为 019525。",
     links: [
       { label: "华泰柏瑞基金 · 2026 年三季度报告", href: "https://notice.10jqka.com.cn/api/pdf/b260bd228ca4529e.pdf#page=4" },
-      { label: "上交所 · 目标 ETF 513110 年度报告", href: "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/513110_20260331_UXAY.pdf#page=5" },
+      { productCode: "513110", label: "上交所 · 目标 ETF 513110 年度报告", href: "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/513110_20260331_UXAY.pdf#page=5" },
     ],
   },
   "019547": {
@@ -88,14 +88,14 @@ export const OFFICIAL_PRODUCT_DETAILS = {
     summary: "096001 是大成标普 500 等权重指数基金的人民币 A 类份额，业绩比较基准采用标普 500 等权重全收益指数。等权指数和常见的市值加权标普 500 使用相同的成分公司，每季度把公司权重调回相等。比较两类产品时，可以看头部公司和各行业占比如何变化。",
     links: [
       { label: "大成基金 · 096001 产品资料概要（2025 年）", href: "https://www.dcfund.com.cn/home/working/download/202506/271650487hxk.pdf" },
-      { label: "标普指数公司 · 等权指数编制说明", href: "https://www.spglobal.com/spdji/en/indices/equity/sp-500-equal-weight-index/" },
+      { productCode: null, label: "标普指数公司 · 等权指数编制说明", href: "https://www.spglobal.com/spdji/en/indices/equity/sp-500-equal-weight-index/" },
     ],
   },
   "159509": {
     summary: "159509 在深交所上市，跟踪纳斯达克科技市值加权指数。这个指数从纳斯达克 100 中筛选科技行业股票，基金资料以经估值汇率调整的价格指数收益率作为业绩比较基准。与纳指 100 ETF 比较时，可以从重仓股和行业分布看出两类敞口的差异。",
     links: [
       { label: "景顺长城基金 · 159509 产品资料概要", href: "https://www.igwfmc.com/upload/flwj/20261127/2026-11-27%E6%99%AF%E9%A1%BA%E9%95%BF%E5%9F%8E%E7%BA%B3%E6%96%AF%E8%BE%BE%E5%85%8B%E7%A7%91%E6%8A%80%E5%B8%82%E5%80%BC%E5%8A%A0%E6%9D%83%E4%BA%A4%E6%98%93%E5%9E%8B%E5%BC%80%E6%94%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%EF%BC%88QDII%EF%BC%89%E5%9F%BA%E9%87%91%E4%BA%A7%E5%93%81%E8%B5%84%E6%96%99%E6%A6%82%E8%A6%81%E6%9B%B4%E6%96%B0.pdf" },
-      { label: "景顺长城基金 · 指数筛选说明", href: "https://www.igwfmc.com/main/zxzx/gsxw/a/20260204/1077077.html" },
+      { productCode: null, label: "景顺长城基金 · 指数筛选说明", href: "https://www.igwfmc.com/main/zxzx/gsxw/a/20260204/1077077.html" },
     ],
   },
   "159941": {

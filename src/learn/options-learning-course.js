@@ -11,7 +11,7 @@ const OIC_ASSIGNMENT = 'https://www.optionseducation.org/referencelibrary/faq/op
 const FIDELITY_CHAIN = 'https://www.fidelity.com/products/atbt/help/ActiveTraderTools_Option_Chain_Help.html';
 const OIC_LIFE_CYCLE = 'https://www.optionseducation.org/news/understanding-the-life-cycle-of-an-option-trade';
 const CBOE_COMPARISON = 'https://www.cboe.com/tradable-products/product-comparison';
-const STOCK_ORDER_BASICS = 'https://www.wise-invest.org/articles/domestic/8iSauzix';
+const STOCK_ORDER_BASICS = 'https://www.wise-invest.org/articles/us-stocks/first-order';
 const OPTIONS_36 = 'https://www.tup.tsinghua.edu.cn/bookscenter/book_07853101.html';
 const VOLATILITY_BOOK = 'https://www.mheducation.com/highered/mhp/product/option-volatility-pricing-advanced-trading-strategies-techniques-2nd-edition.html';
 

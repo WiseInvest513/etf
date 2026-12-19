@@ -7,7 +7,8 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {SITE_ORIGIN} from '../../src/seo/seo-content.js';
 import {stats,money,labels,quarter} from '../../src/hold/holdings-model.js';
-import {commonPositions,anthologyHref} from '../../src/hold/hold-utils.js';
+import {commonPositions,anthologyHref,percent} from '../../src/hold/hold-utils.js';
+import {filingReports,holderReports,filingNote} from '../../src/hold/company-filings.js';
 const directory=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../public/hold/data');
 const read=async name=>JSON.parse(await readFile(path.join(directory,name+'.json'),'utf8'));
 const escape=value=>String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -17,10 +18,36 @@ const table=(headers,rows)=>`<div style="overflow:auto"><table><thead><tr>${head
 const sources=items=>list((items||[]).map(s=>link(s.url,s.label||`${s.form} · ${s.filed}`)));
 const definitions='13F 为报告期末证券申报，不是实时持仓或完整资产。股票、CALL、PUT 分列；季度变化按数量比较。缺失报告不记为零。Form 4 与 OGE、国会交易记录按各自披露口径保留日期、金额区间和来源。';
 
+function reportCitations(entityName,reports){
+  return reports.flatMap(report=>report.sources.map(s=>({
+    '@type':'Report',name:entityName+' '+s.form+' '+report.reportDate,
+    url:s.url,datePublished:s.filed,temporalCoverage:report.reportDate,
+  })));
+}
+
+export function companyFilingTable(holders,filings){
+  const citations=new Map();
+  const cell=(date,report)=>escape(date)+'<br>'+(report
+    ? report.sources.map(s=>link(s.url,s.form+' · '+s.filed)).join('<br>')
+    : '报告缺失');
+  const rows=holders.map(h=>{
+    const {entityName,reports}=filings.get(h.fundId);
+    const {current,previous}=holderReports(h,reports);
+    for(const item of reportCitations(entityName,[current,previous].filter(Boolean))) citations.set(item.url,item);
+    return [
+      link('/hold/institutions/'+h.fundId,h.fundName),escape(h.name+' · '+h.cusip+' · '+h.securityClass),
+      escape(h.priorShares),escape(h.shares),escape(percent(h.shareChangePct)),escape(labels[h.state]),
+      cell(h.reportDate,current),cell(h.previousReportDate,previous),
+    ];
+  });
+  const html=table(['机构','申报证券原名 / CUSIP','上期股数','本期股数','股数变化率','状态','本期报告期 / SEC 提交日','上期报告期 / SEC 提交日'],rows);
+  return {html,citation:[...citations.values()]};
+}
+
 export async function holdPages(){
   const [index,people,actions,strategic,trump]=await Promise.all(['index','disclosures','actions','strategic','trump'].map(read));
   const pages=[];
-  const add=(route,heading,body,updatedAt,description=definitions)=>pages.push({path:route,heading,title:`${heading} · HOLD - WiseTicks`,description,updatedAt,body});
+  const add=(route,heading,body,updatedAt,description=definitions,evidence)=>pages.push({path:route,heading,title:`${heading} · HOLD - WiseTicks`,description,updatedAt,body,evidence});
   const base=[['/hold','名人持仓'],['/hold/institutions','机构持仓'],['/hold/mag7','七巨头'],['/hold/common','共同持仓'],['/hold/companies','公司反查'],['/hold/activity','公开动态'],['/hold/trump','特朗普'],['/hold/celebrities','政商人物披露'],['/hold/methodology','公开披露怎么读']];
   const nav=`<nav aria-label="持仓栏目">${base.map(([url,title])=>link(url,title)).join(' · ')}</nav>`;
   const fundRows=index.funds.map(f=>[link(`/hold/institutions/${f.id}`,f.profile.name),escape(f.profile.person),escape(f.currentReportDate),escape(f.filingDate),escape(money(f.value)),escape(f.count==null?'缺失报告':`${f.count} 项`)]);
@@ -34,8 +61,10 @@ export async function holdPages(){
   const mapped=commonPositions(index.companies,[],index.currentReportDate);
   add('/hold/common','同报告期共同持仓',`<p>${escape(index.currentReportDate)} · 已映射普通证券，不含期权；仅限收录机构样本。交互页可选择机构求交集并导出 CSV。</p>${list(mapped.map(c=>`${link('/hold/companies/'+c.symbol,c.symbol+' '+c.name)}：${[...new Set(c.holders.map(h=>h.fundName))].map(escape).join('、')}`))}`,index.fetchedAt);
   add('/hold/companies','公司与机构持仓反查',list(index.companies.map(c=>link('/hold/companies/'+c.symbol,c.symbol+' · '+c.name))),index.fetchedAt);
+  const filings = new Map();
   for(const f of index.funds){
     const fund=await read(f.id);
+    filings.set(f.id, {entityName:fund.entityName,reports:filingReports(fund)});
     if(f.profile.person){
       const summary=stats(fund.current,fund.previous,'STOCK');
       const {positions}=portfolioChartModel(summary.rows,summary);
@@ -60,8 +89,12 @@ export async function holdPages(){
   }
   for(const c of index.companies){
     const {intro,summary}=companyResearch(c,index.currentReportDate);
-    const rows=c.holders.map(h=>[link(`/hold/institutions/${h.fundId}`,h.fundName),escape(h.name+' · '+h.cusip+' · '+h.securityClass),escape(h.reportDate),escape(h.filingDate),escape(h.priorShares),escape(h.shares),escape(labels[h.state]),h.source?link(h.source,'SEC 原件'):escape('本期缺失')]);
-    add(`/hold/companies/${c.symbol}`,`${c.symbol} ${c.name} · 机构持仓与披露`,`<p>${escape(summary)}</p>${intro?`<p>${escape(intro)}</p>`:''}<p>股票 / ETF 口径，期权在机构详情分列。以下是收录样本，不代表全部机构。</p>${table(['机构','申报证券原名 / CUSIP','报告期','提交日','上期股数','本期股数','变化','来源'],rows)}<p>${c.profileHref?link(c.profileHref,'公司档案、财报与相关研究'):'本站暂未收录该公司的完整档案。'+link('/stocks?view=companies','浏览已有公司研究')}</p>`,index.fetchedAt,holdDescription(index,'company',c));
+    const {html,citation}=companyFilingTable(c.holders,filings);
+    add(`/hold/companies/${c.symbol}`,`${c.symbol} ${c.name} · 机构持仓与披露`,
+      `<p>${escape(summary)}</p>${intro?`<p>${escape(intro)}</p>`:''}`+
+      `<p>仅统计样本机构申报的股票与 ETF，期权在机构详情分列。${escape(filingNote)}</p>${html}`+
+      `<p>${c.profileHref?link(c.profileHref,'公司档案、财报与相关研究'):'本站暂未收录该公司的完整档案。'+link('/stocks?view=companies','浏览已有公司研究')}</p>`,
+      index.fetchedAt,holdDescription(index,'company',c),{about:{'@type':'Thing',name:c.name,identifier:c.symbol},citation});
   }
   add('/hold/celebrities','政商人物公开披露',list(people.people.map(p=>`${link('/hold/people/'+p.id,p.name)} · ${escape(p.periodLabel)}：${escape(p.summary)}`)),people.verifiedAt);
   for(const p of people.people){
@@ -79,13 +112,16 @@ export async function holdPages(){
     const [,,section,id]=page.path.split('/');
     const f=id&&index.funds.find(fund=>fund.id===id);
     const description=page.description===definitions?holdDescription(index,section||'home'):page.description;
-    const about=f&&section==='celebrities'?{'@type':'Person',name:personName(f)}:f&&section==='institutions'?{'@type':'Organization',name:f.profile.entity}:null;
+    const filing = f && ['institutions','celebrities'].includes(section) ? filings.get(f.id) : null;
+    const citation=filing?reportCitations(filing.entityName,filing.reports):page.evidence?.citation;
+    const about=f&&section==='celebrities'?{'@type':'Person',name:personName(f)}:f&&section==='institutions'?{'@type':'Organization',name:f.profile.entity}:page.evidence?.about;
     const body=nav+'<h1>'+escape(page.heading)+'</h1>'+page.body+'<p>'+definitions+'</p><p>'+
       link('/hold/methodology','口径与更新')+' · '+link(anthologyHref(f?.id||(section==='people'?id:null)),'智慧文集')+'</p>';
     return {...page,body,description,structured:{
       '@context':'https://schema.org','@type':about?'WebPage':'CollectionPage',
       name:page.heading,description,url:SITE_ORIGIN+page.path,inLanguage:'zh-CN',
       ...(page.updatedAt?{dateModified:page.updatedAt}:{}),...(about?{about}:{}),
+      ...(citation?.length ? {citation} : {}),
     }};
   });
 }

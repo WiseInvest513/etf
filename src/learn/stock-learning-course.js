@@ -6,7 +6,7 @@ const BROKER_TUTORIAL = {
   icon: 'account',
   topic: '券商与账户准备',
   label: '美资券商对比',
-  href: `${ARTICLES}/broker/MSUuI0Ln`,
+  href: `${ARTICLES}/cross-border/bbae-schwab-ibkr-comparison`,
   context: '比较开户条件、账户类型和收费项目，再到券商官网核对适用条件。',
 };
 
@@ -14,7 +14,7 @@ const FUNDING_TUTORIAL = {
   icon: 'funding',
   topic: '入金与资金核对',
   label: '资金入账与结算',
-  href: `${ARTICLES}/domestic/QKEIghQr`,
+  href: `${ARTICLES}/us-stocks/settlement-and-withdrawal`,
   context: '沿着汇出、入账、结算和提现核对资金状态。',
 };
 
@@ -22,7 +22,7 @@ const ORDER_TUTORIAL = {
   icon: 'order',
   topic: '读懂第一笔美股订单',
   label: '第一笔美股订单',
-  href: `${ARTICLES}/domestic/8iSauzix`,
+  href: `${ARTICLES}/us-stocks/first-order`,
   context: '用教程中的限价单示例核对交易时间、报价和成交状态。',
 };
 
@@ -109,7 +109,7 @@ export const STOCK_COURSE_STAGES = [
     icon: 'account',
     checklist: ['分清银行账户和证券账户各自的用途', '在券商的官方说明里核对居住地和账户条件', '找到账户类型、收费项目及支持产品的说明'],
     links: [
-      { href: `${ARTICLES}/domestic/mIBTWi7b`, label: '美股投资流程入门', context: '从已有账户和资金条件找到需要补学的一步。' },
+      { href: `${ARTICLES}/us-stocks/accounts-and-funding`, label: '美股投资流程入门', context: '从已有账户和资金条件找到需要补学的一步。' },
       BROKER_TUTORIAL,
     ],
   },
@@ -122,7 +122,7 @@ export const STOCK_COURSE_STAGES = [
     icon: 'funding',
     checklist: ['在官方页面辨认收款资料与支持币种', '分清汇款费用与货币换汇成本', '能分别找到汇出凭证、入账记录和可用资金'],
     links: [
-      { href: `${ARTICLES}/bank/OmOzlPII`, label: '香港银行账户怎么选', context: '了解文章如何按开户方式、费用和资金用途比较。' },
+      { href: `${ARTICLES}/cross-border/hk-bank-comparison`, label: '香港银行账户怎么选', context: '了解文章如何按开户方式、费用和资金用途比较。' },
       FUNDING_TUTORIAL,
     ],
   },
@@ -135,7 +135,7 @@ export const STOCK_COURSE_STAGES = [
     icon: 'order',
     checklist: ['指出订单上的交易代码、买卖方向、数量和价格条件', '分辨已提交、部分成交和全部成交', '从成交记录找到实际价格、数量和费用'],
     links: [
-      { href: `${ARTICLES}/domestic/oe62xl0g`, label: '账户余额与购买力', context: '分清账户现金、已结算资金和可用购买力。' },
+      { href: `${ARTICLES}/us-stocks/buying-power`, label: '账户余额与购买力', context: '分清账户现金、已结算资金和可用购买力。' },
       ORDER_TUTORIAL,
       { href: '/learn/options', label: '美股期权入门', context: '读懂一张期权与普通股票订单的区别，再练习看期权链和算到期盈亏。' },
     ],

@@ -56,13 +56,13 @@ function IndexPaths({ index, onBrokers, onTool }) {
       <div className="pp-card-actions">{route.href?<Jump href={route.href} primary>{route.action}</Jump>:<button type="button" className="wt-button wt-primary" onClick={onBrokers}>{route.action}<Arrow/></button>}{route.query&&<button className="pp-link" type="button" onClick={()=>onTool('availability',{mode:route.query,index:index.query})}>{route.queryLabel}<Arrow/></button>}</div>
     </article>)}</div>
     <DigitalRoutes/>
-    <div className="pp-reading"><h3>{index.id==='DIA'?'继续了解道琼斯指数':'继续看图文教程'}</h3><div>{index.id==='QQQ'?<><Jump href={article('index/gCSTzdEB?series=nasdaq-investing')}>纳斯达克怎么买？六类入口怎么选</Jump><Jump href={article('index/sobbWYSr?series=nasdaq-investing')}>纳指从 0 到 1：开户、入金与下单图解</Jump></>:<>{index.id==='DIA'?<Jump href="/etf/encyclopedia?index=DJI">查看道琼斯指数百科</Jump>:<Jump href={article('index/KGs3Ns3k')}>纳指与标普基金怎么选？</Jump>}<Jump href={`/guide?index=${index.id==='VOO'?'SPX':'DJI'}`}>查看{index.short}的详细购买路径</Jump></>}</div></div>
+    <div className="pp-reading"><h3>{index.id==='DIA'?'继续了解道琼斯指数':'继续看图文教程'}</h3><div>{index.id==='QQQ'?<><Jump href={article('etf/nasdaq-100-investment-options?series=nasdaq-investing')}>纳斯达克怎么买？六类入口怎么选</Jump><Jump href={article('etf/nasdaq-100-buying-guide?series=nasdaq-investing')}>纳指从 0 到 1：开户、入金与下单图解</Jump></>:<>{index.id==='DIA'?<Jump href="/etf/encyclopedia?index=DJI">查看道琼斯指数百科</Jump>:<Jump href={article('etf/nasdaq-sp500-fund-selection')}>纳指与标普基金怎么选？</Jump>}<Jump href={`/guide?index=${index.id==='VOO'?'SPX':'DJI'}`}>查看{index.short}的详细购买路径</Jump></>}</div></div>
   </>;
 }
 function BrokerPaths({ index, kind }) {
   const groups=[
     {title:'港资券商',caption:'从开户材料到同名入金。',tone:'blue',art:'exchange',ids:['fosun','chief','giga'],note:'看清开户实体、交易权限与资金规则。',href:article('series/hk-stock-funding?stage=brokers#stage-brokers'),action:'查看港资券商路线'},
-    {title:'美资券商',caption:'从账户结构到第一笔订单。',tone:'teal',art:'office',ids:['ibkr','schwab','bbae','firstrade'],note:'按本人资格核对开户、费用与可用市场。',href:article('broker/MSUuI0Ln'),action:'比较账户与费用'},
+    {title:'美资券商',caption:'从账户结构到第一笔订单。',tone:'teal',art:'office',ids:['ibkr','schwab','bbae','firstrade'],note:'按本人资格核对开户、费用与可用市场。',href:article('cross-border/bbae-schwab-ibkr-comparison'),action:'比较账户与费用'},
   ];
   return <>
     <div className="pp-path-heading"><h3>购买{kind==='etf'?` ${index.id}`:'美股'}，先选证券账户。</h3><p>从开户、入金到第一笔订单，接上主站完整教程。</p></div>
@@ -72,7 +72,7 @@ function BrokerPaths({ index, kind }) {
       <footer><p>{group.note}</p><Jump href={group.href} primary>{group.action}</Jump></footer>
     </section>)}</div>
     <div className="pp-bit"><Brand id="bit"/><b>数字证券账户 · BIT</b><p>先了解证券账户结构与资金划转，再阅读开户教程。</p><Jump href={brands.bit.href}>查看 BIT 教程</Jump></div>
-    <div className="pp-next"><h3>开好账户以后，下一步是什么？</h3><Jump href={article('series/us-stock-funding')}>01 银行与入金准备</Jump><Jump href={article('domestic/8iSauzix')}>02 第一笔美股订单</Jump><Jump href={article('domestic/QKEIghQr')}>03 卖出、结算与提现</Jump><Jump href={series.stocks}>美股从 0 到 1 · 完整学习路线</Jump></div>
+    <div className="pp-next"><h3>开好账户以后，下一步是什么？</h3><Jump href={article('series/us-stock-funding')}>01 银行与入金准备</Jump><Jump href={article('us-stocks/first-order')}>02 第一笔美股订单</Jump><Jump href={article('us-stocks/settlement-and-withdrawal')}>03 卖出、结算与提现</Jump><Jump href={series.stocks}>美股从 0 到 1 · 完整学习路线</Jump></div>
   </>;
 }
 function CryptoPaths({ asset, onTool }) {
@@ -85,7 +85,7 @@ function CryptoPaths({ asset, onTool }) {
       <header><Brand id={exchange.id} size={40}/><h4>{brands[exchange.id].name}</h4></header><ol>{exchange.steps.map((step,j)=><li key={step}><span>{String(j+1).padStart(2,'0')}</span>{step}</li>)}</ol>{exchange.note&&<p className="pp-card-note">ⓘ {exchange.note}</p>}<Jump href={brands[exchange.id].href} primary>{exchange.action}</Jump>
     </article>)}</div>
     <div className="pp-next pp-crypto-next"><h3>第一次购买，顺着这条线看。</h3><ol className="pp-process">{['了解资格与账户','核对资金入口','学会现货下单','决定保管方式'].map((label,i)=><li key={label}><span>{String(i+1).padStart(2,'0')}</span>{label}</li>)}</ol><div><Jump href={series.crypto}>阅读加密入门系列</Jump><button type="button" className="pp-link" onClick={()=>onTool('crypto')}>算一笔买币与提币成本<Arrow/></button></div></div>
-    <div className="pp-custody"><Art kind="wallet"/><div><h3>买到以后，放哪里？</h3><p>服务范围与可用产品因地区和账户而异。</p></div><Jump href={article('crypto/kYI0KszR?series=crypto-basics')}>留在交易所：了解账户安全</Jump><Jump href={article('crypto/oWHIVCLt?series=crypto-basics')}>转入自己的钱包：学习网络、地址与备份</Jump></div>
+    <div className="pp-custody"><Art kind="wallet"/><div><h3>买到以后，放哪里？</h3><p>服务范围与可用产品因地区和账户而异。</p></div><Jump href={article('crypto/exchange-account-security?series=crypto-basics')}>留在交易所：了解账户安全</Jump><Jump href={article('crypto/transfer-networks?series=crypto-basics')}>转入自己的钱包：学习网络、地址与备份</Jump></div>
   </>;
 }
 export default function PurchasePaths({ onTool, initialCategory = 'indices' }) {

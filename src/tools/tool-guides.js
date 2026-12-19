@@ -3,37 +3,37 @@ const etfArticle = slug => `${articles}/${slug}?series=nasdaq-investing`;
 
 const fundSelection = [
   '纳指与标普基金怎么选？',
-  etfArticle('how-to-choose-nasdaq-sp500-funds'),
+  etfArticle('etf/nasdaq-sp500-fund-selection'),
   '按跟踪标的、综合费用和流动性比较三类渠道。',
 ];
 const buyingRoutes = [
   '纳斯达克怎么买？六类入口怎么选',
-  `${articles}/nasdaq-100-investment-options`,
+  `${articles}/etf/nasdaq-100-investment-options`,
   '对照场外基金、券商与链上产品的账户和交易条件。',
 ];
 const limitsAndNav = [
   '限购、溢价与净值，怎么看？',
-  etfArticle('qdii-etf-premiums-and-net-asset-value'),
+  etfArticle('etf/qdii-premiums'),
   '核对申购状态、价格时点与参考净值。',
 ];
 const accountReturns = [
   '为什么你的收益和指数不一样？',
-  etfArticle('etf-index-and-portfolio-returns'),
+  etfArticle('etf/index-vs-investor-returns'),
   '统一分红、费用、汇率和现金流的统计口径。',
 ];
 const compounding = [
   '长期定投能积累多少财富？',
-  etfArticle('dollar-cost-averaging-and-compound-growth'),
+  etfArticle('etf/dca-compounding'),
   '把本金、投入时点与复利放在同一份计划里比较。',
 ];
 const periodicInvesting = [
   '定投、一次性买入与建仓时机',
-  etfArticle('nasdaq-sp500-dca-vs-lump-sum'),
+  etfArticle('etf/dca-vs-lump-sum'),
   '分清每月新增资金和已有本金，再安排投入节奏。',
 ];
 const derivatives = [
   '买币和开合约有什么区别？',
-  `${articles}/crypto-spot-vs-futures-trading?series=crypto-basics`,
+  `${articles}/crypto/spot-vs-futures?series=crypto-basics`,
   '对照现货与合约，理解名义仓位、保证金和强平。',
 ];
 
@@ -123,11 +123,11 @@ export const TOOL_GUIDES = {
     ],
     reading: [[
       '美股第一次怎么下单？',
-      `${articles}/how-to-place-your-first-us-stock-order?series=us-stock-zero-to-one`,
+      `${articles}/us-stocks/first-order?series=us-stock-zero-to-one`,
       '看懂买卖报价、市价与限价，并核对成交回报。',
     ], [
       '港美股券商开户教程',
-      `${articles}/broker`,
+      `${articles}/categories/cross-border/brokers`,
       '按账户查看具体券商的开户、入金与使用说明。',
     ]],
   },
@@ -147,7 +147,7 @@ export const TOOL_GUIDES = {
     ],
     reading: [[
       '第一次买币去哪？从资格到整笔费用',
-      `${articles}/how-to-choose-a-crypto-exchange`,
+      `${articles}/crypto/choose-an-exchange`,
       '按入口核对交易价差、手续费和提币成本。',
     ], derivatives],
   },
@@ -159,7 +159,7 @@ export const TOOL_GUIDES = {
     ],
     reading: [[
       '稳定币、赎回与多链版本',
-      `${articles}/usdt-usdc-and-stablecoins-explained`,
+      `${articles}/crypto/stablecoins-vs-dollars`,
       '从报价、保管和退出条件理解稳定币收益产品。',
     ], compounding],
   },

@@ -1,4 +1,7 @@
-import { holdPages } from './hold/seo.mjs';
+import { verifyPublicRules, verifyIpoSnapshot, verifyReports } from './market-evidence.mjs';
+import { mainDestinations, sourceArticlePaths, verifyHead, verifyMainPath, verifyMap } from './url-integrity.mjs';
+import { buildSitemapXml } from './generate_sitemap.mjs';
+import { holdPages, holdSitemapEntries } from './hold/seo.mjs';
 import { access, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,6 +30,7 @@ const ipoSnapshots = await loadIpoSnapshots(dist);
 const ipoDetails = getIpoDetailPages(ipoSnapshots);
 const holdingPages = await holdPages();
 const corePages = [HOME_SEO, GUIDE_SEO, ONCHAIN_SEO];
+const mainLinks = new Set();
 const routes = [
   ...holdingPages.map(page=>page.path),
   ...corePages.map((page) => page.path),
@@ -49,8 +53,8 @@ for (const route of routes) {
   await access(file);
   const html = await readFile(file, "utf8");
   const target = LEARNING_PAGES.find(page => page.path === route)?.canonical || `${origin}${route}`;
-  const canonical = `<link rel="canonical" href="${target}" />`;
-  if (!html.includes(canonical)) throw new Error(`Missing canonical: ${route}`);
+  verifyHead(html, target);
+  for (const href of mainDestinations(html)) mainLinks.add(href);
   if (!PRIVATE_SEO_PAGES.some(page => page.path === route) && !html.includes('type="application/ld+json"')) {
     throw new Error(`Missing structured data: ${route}`);
   }
@@ -82,7 +86,21 @@ for (const product of catalog.products) {
   const html = await readFile(htmlFile(route), "utf8");
   const productData = html.match(new RegExp(`<script type="application/ld\\+json" data-wise-product="${product.code}">([^<]+)</script>`))?.[1];
   if (!productData) throw new Error(`Missing product structured data: ${product.code}`);
-  const breadcrumbs = JSON.parse(productData).breadcrumb?.itemListElement;
+  const data = JSON.parse(productData);
+  if (data.url !== origin + route || data.about?.["@type"] !== "InvestmentFund" ||
+      data.about.identifier !== product.code || data.about.name !== product.name ||
+      !decodeHtml(html).includes(`<h1>${product.name}</h1>`)) {
+    throw new Error("Invalid product identity: " + product.code);
+  }
+  const isEtf = product.product_type === "etf";
+  const fact = metricValue(html, isEtf ? "最近收录溢价" : "最近收录代销额度");
+  const feed = data.isBasedOn;
+  if (fact === "待确认" ? feed !== undefined :
+      !/（\d{4}-\d{2}-\d{2}）/.test(fact) || (isEtf && !/净值 \d{4}-\d{2}-\d{2}/.test(fact)) ||
+      feed?.["@type"] !== "DataFeed" || feed.url !== origin + "/api/daily-board") {
+    throw new Error("Daily evidence disagrees with visible observation: " + product.code);
+  }
+  const breadcrumbs = data.breadcrumb?.itemListElement;
   if (breadcrumbs?.length !== 3 || breadcrumbs[0].item !== `${origin}/` || breadcrumbs[1].item !== `${origin}${productCategoryPath(product)}` || breadcrumbs[2].item !== `${origin}${route}`) {
     throw new Error(`Invalid product breadcrumb links: ${product.code}`);
   }
@@ -103,11 +121,13 @@ for (const product of catalog.products) {
   if (!decodedBody.includes(`<h2 id="product-research-heading">${research.title}</h2>`)) {
     throw new Error(`Missing static research heading: ${product.code}`);
   }
+  const documents = new Map();
   for (const { title, text, links } of research.topics) {
     if (!decodedBody.includes(`<h3>${title}</h3><p>${text}</p>`)) {
       throw new Error(`Missing static research topic: ${product.code} (${title})`);
     }
-    for (const { label, href } of links) {
+    for (const { label, href, productCode } of links) {
+      if (productCode === product.code) documents.set(href, label);
       if (!decodedBody.includes(`<a href="${href}">${label}</a>`)) {
         throw new Error(`Missing static research link: ${product.code} (${href})`);
       }
@@ -116,7 +136,13 @@ for (const product of catalog.products) {
       }
     }
   }
-  const isEtf = product.product_type === "etf";
+  const citations = data.citation;
+  if (!documents.size || !Array.isArray(citations) || citations.length !== documents.size ||
+      citations.some(({ "@type": type, url, name }) => type !== "CreativeWork" || !name ||
+        !url.startsWith("https://") || new URL(url).origin === origin || documents.get(url) !== name) ||
+      new Set(citations.map(({ url }) => url)).size !== documents.size) {
+    throw new Error("Product citations disagree with visible product sources: " + product.code);
+  }
   const price = metricValue(html, "场内价格");
   if (isEtf ? !/^(待确认|\d+\.\d{4} 元（\d{4}-\d{2}-\d{2}）)$/.test(price) : Boolean(price)) {
     throw new Error(`Incorrect dated market price: ${product.code}`);
@@ -131,7 +157,43 @@ for (const product of catalog.products) {
 
 const sitemap = await readFile(path.join(dist, "sitemap.xml"), "utf8");
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-if (new Set(sitemapUrls).size !== sitemapUrls.length) throw new Error("Sitemap contains duplicate URLs");
+const { entries } = buildSitemapXml({ catalog, ipoSnapshots, holdEntries: await holdSitemapEntries() });
+verifyMap(entries, sitemapUrls);
+verifyPublicRules(await readFile(path.join(dist, 'robots.txt'), 'utf8'),
+  JSON.parse(await readFile(path.join(root, 'vercel.json'), 'utf8')), origin, sitemapUrls);
+console.log('13F evidence', await verifyReports(dist));
+const renderedCount = mainLinks.size;
+const src = path.join(root, 'src');
+for (const file of await readdir(src, {recursive:true})) {
+  if (!/\.jsx?$/.test(file) || file.endsWith('.test.js')) continue;
+  const source = await readFile(path.join(src, file), 'utf8');
+  for (const href of sourceArticlePaths(source)) mainLinks.add(href);
+}
+const mainXml = process.env.WISE_INVEST_SITEMAP && await readFile(process.env.WISE_INVEST_SITEMAP, 'utf8');
+const mainMap = mainXml && new Set([...mainXml.matchAll(/<loc>https:\/\/www\.wise-invest\.org([^<]*)<\/loc>/g)]
+  .map(([, path]) => path.replaceAll('&amp;', '&') || '/'));
+// A standalone WiseTicks checkout does not depend on another repository.
+// In the shared workspace also check literal article paths against the authoring registry.
+const registryFile = path.resolve(root, '../MyBlog/lib/article-url-registry.json');
+const registryText = await readFile(registryFile, 'utf8').catch(error => {
+  if (error.code !== 'ENOENT') throw error;
+});
+const registry = registryText && JSON.parse(registryText);
+if (registry) {
+  const articles = new Set(Object.values(registry).map(row => '/articles/' + row.routeCategory + '/' + row.slug));
+  for (const href of mainLinks) {
+    const { pathname } = new URL(href, 'https://www.wise-invest.org');
+    if (/^\/articles\/(?!series\/|categories\/)[^/]+\/[^/]+$/.test(pathname) && !articles.has(pathname))
+      throw Error('Article not in main registry: ' + pathname);
+  }
+  for (const {mainUrl, mainArticleId} of LEARNING_ARTICLES) {
+    const entry = registry[mainArticleId];
+    if (!entry || new URL(mainUrl).pathname !== '/articles/' + entry.routeCategory + '/' + entry.slug)
+      throw Error('ETF tutorial identity mismatch: ' + mainArticleId);
+  }
+}
+for (const href of mainLinks) verifyMainPath(href, mainMap);
+console.log(`Checked ${mainLinks.size} Wise Invest destinations, including ${renderedCount} rendered links (${mainMap ? 'main sitemap' : 'route format'}).`);
 for (const route of routes.filter(route => !LEARNING_PAGES.some(page => page.path === route && page.canonical))) {
   if (PLATFORM_ROUTE_META.some(page=>page.path===route&&page.robots?.includes('noindex'))) continue;
   if (!sitemap.includes(`<loc>${origin}${route}</loc>`)) throw new Error(`Route missing from sitemap: ${route}`);
@@ -418,6 +480,8 @@ const ipoSitemapEntries = new Map([...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/l
 const ipoMarketHtml = Object.fromEntries(await Promise.all(["us", "hk", "cn"].map(async market => [market, await readFile(htmlFile(`/ipo/${market}`), "utf8")])));
 if (sitemapUrls.some(url => url.startsWith(`${origin}/ipo/`) && !ipoPathSet.has(url))) throw new Error("Unknown or ineligible IPO page in sitemap");
 if (!homeHtml.includes('href="/ipo"')) throw new Error("Homepage missing IPO channel link");
+for (const [market, snapshot] of Object.entries(ipoSnapshots))
+  console.log('IPO evidence', verifyIpoSnapshot(snapshot, ipoMarketHtml[market]));
 for (const page of ipoPages) {
   const html = await readFile(htmlFile(page.path), "utf8");
   const decoded = decodeHtml(html);
@@ -429,6 +493,11 @@ for (const page of ipoPages) {
     throw new Error('IPO pages must share text only: ' + page.path);
   }
   if (page.record) {
+    const snapshot = ipoSnapshots[page.market];
+    if (!decoded.includes('上次完整更新 ' + (snapshot.updatedAt || '待确认')) ||
+        (snapshot.partialUpdatedAt && !decoded.includes('部分资料补充 ' + snapshot.partialUpdatedAt))) {
+      throw new Error('IPO detail update dates differ from market snapshot: ' + page.path);
+    }
     if (!decoded.includes(page.summary) || (ipoDetails.some(p=>p.market===page.market && p.path!==page.path) && !html.includes('同市场新股对照'))) throw new Error('IPO facts or peer links missing: '+page.path);
     const data = JSON.parse(html.match(/<script type="application\/ld\+json" data-wise-ipo="true">([\s\S]*?)<\/script>/)?.[1] || 'null');
     if (data?.url!==origin+page.path || data?.about?.name!==(page.record.fullNameZh || page.record.name) || !data?.citation?.length) throw new Error('Invalid issuer structured data: '+page.path);

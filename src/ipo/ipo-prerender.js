@@ -47,9 +47,9 @@ function sourceLabel(source, sourceUrl) {
 }
 
 function snapshotNote(snapshot) {
-  const state = snapshot.status === 'stale' ? '部分数据更新延迟或失败，保留最近已收录的资料。'
+  const state = snapshot.status === 'stale' || snapshot.partialUpdatedAt ? '部分数据更新延迟或失败，保留最近已收录的资料。'
     : snapshot.status === 'unavailable' ? '当前无可用更新。' : '已收录数据仅对应标注时点。';
-  return `<p>来源 ${sourceLabel(snapshot.source, snapshot.sourceUrl)} · 最近成功快照 ${h(snapshot.updatedAt || '待确认')}${snapshot.partialUpdatedAt ? ` · 部分资料补充 ${h(snapshot.partialUpdatedAt)}` : ''}${snapshot.attemptedAt ? ` · 最近尝试 ${h(snapshot.attemptedAt)}` : ''}。${state}${snapshot.warning ? ` ${h(snapshot.warning)}` : ''}</p>`;
+  return `<p>来源 ${sourceLabel(snapshot.source, snapshot.sourceUrl)} · 上次完整更新 ${h(snapshot.updatedAt || '待确认')}${snapshot.partialUpdatedAt ? ` · 部分资料补充 ${h(snapshot.partialUpdatedAt)}` : ''}${snapshot.attemptedAt ? ` · 最近尝试 ${h(snapshot.attemptedAt)}` : ''}。${state}${snapshot.warning ? ` ${h(snapshot.warning)}` : ''}</p>`;
 }
 
 function recordLabel(market, record) {

@@ -2400,7 +2400,7 @@ function GuideTab({isMobile,resourcesOnly=false}) {
               </div>
             ))}
           </div>
-          <a href="https://www.wise-invest.org/articles/broker/sQSbLRe8" target="_blank" rel="noopener noreferrer"
+          <a href="https://www.wise-invest.org/articles/cross-border/fosun-securities-account" target="_blank" rel="noopener noreferrer"
             style={{display:"flex",alignItems:"center",justifyContent:"space-between",
               padding:"12px 16px",borderRadius:10,
               background:`linear-gradient(135deg,${C.green}15,${C.green}25)`,

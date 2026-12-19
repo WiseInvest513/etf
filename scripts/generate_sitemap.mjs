@@ -30,6 +30,14 @@ export function buildSitemapXml({ catalog, ipoSnapshots = {}, holdEntries = [] }
       lastmod: null,
     })),
   ];
+  const paths = new Set();
+  for (const { route, lastmod } of entries) {
+    if (!/^\/(?!\/)[^?#]*$/.test(route) || paths.has(route))
+      throw Error('Duplicate or noncanonical sitemap route: ' + route);
+    if (lastmod && (!/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2}))?$/.test(lastmod)
+        || !Number.isFinite(Date.parse(lastmod)))) throw Error('Invalid lastmod: ' + route);
+    paths.add(route);
+  }
   const urls = entries.map(({ route, lastmod }) => [
     "  <url>",
     `    <loc>${escapeXml(`${origin}${route}`)}</loc>`,

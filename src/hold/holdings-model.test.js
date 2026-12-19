@@ -96,3 +96,13 @@ test("an unknown ticker remains null; CUSIP is kept as a separate display identi
   assert.equal(record.ticker, null);
   assert.equal(record.displaySymbol, "UNKNOWN00");
 });
+
+test('zero shares keep the SEC line but do not contribute to stock totals or changes', () => {
+  const prior=s([h('A',0,344),h('B',2,40)]);
+  const stats=core.stats(s([h('B',2,40)]),prior);
+  assert.equal(stats.priorCount,1);
+  assert.equal(stats.priorValue,40);
+  assert.equal(stats.rows.length,1);
+  assert.equal(stats.rows[0].priorWeight,100);
+  assert.equal(core.select(prior,'ALL').length,2);
+});

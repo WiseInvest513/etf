@@ -17,6 +17,7 @@
     "build": "vite build",
     "postbuild": "node scripts/generate_seo_pages.mjs && node scripts/verify_seo_output.mjs && node scripts/check-images.mjs --dist",
     "hold:build": "node scripts/hold/build.mjs",
+    "geo:check": "npm run hold:verify && node --test src/seo/*.test.js src/ipo/*.test.js && node scripts/verify_seo_output.mjs",
     "hold:verify": "python3 scripts/hold/verify-13f.py && python3 scripts/hold/verify-actions.py && python3 -m unittest discover -s scripts/hold/tests -p 'test_*.py' && node --test src/hold/*.test.js",
     "hold:fetch": "python3 scripts/hold/fetch-13f.py",
     "hold:actions": "python3 scripts/hold/fetch-public-actions.py",

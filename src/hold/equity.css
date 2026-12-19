@@ -148,8 +148,7 @@
   .eq-table td:first-child small {display:inline;margin-left:6px}
   .eq-table td:first-child small:last-child {display:block;margin:0}
   .eq-table td[data-label]::before {display:block;content:attr(data-label);font-size:14px;color:var(--wt-ui-muted)}
-  .eq-table td:last-child a {display:inline-flex;align-items:center;min-height:44px}
-  .eq-table td:last-child svg {display:none}
-  .eq-table td:last-child a+a {margin-left:12px}
-  .eq-table td:nth-child(8) small {margin:0}
+  .eq-table .eq-filing a {display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;white-space:nowrap}
+  .eq-table .eq-filing svg {display:none}
+  .eq-table .eq-filing small {margin:0}
 }

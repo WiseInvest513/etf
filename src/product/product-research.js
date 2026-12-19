@@ -12,15 +12,15 @@ const PRODUCT_RESEARCH = {
         title: "跟踪标的与业绩基准",
         text: "513100 是国泰基金管理的 QDII ETF，在上交所以人民币交易，跟踪纳斯达克100指数。其业绩比较基准采用经汇率调整的总收益指数，比较基金净值表现时要同时考虑股息和汇率口径。",
         links: [
-          { label: "国泰基金产品概况", href: "https://www.gtfund.com/product/productlist/haiwai/513100/summary/index.html" },
-          { label: "2026 年招募说明书", href: "https://dataclouds.cninfo.com.cn/sjother2/fund/2026/20260914/f412668ada6f6b35a25b055d7c0a1d16.pdf" },
+          { productCode: "513100", ...ETF_OFFICIAL_LINKS["513100"] },
+          { productCode: "513100", label: "2026 年招募说明书", href: "https://dataclouds.cninfo.com.cn/sjother2/fund/2026/20260914/f412668ada6f6b35a25b055d7c0a1d16.pdf" },
         ],
       },
       {
         title: "溢价先看价格与净值日期",
         text: "盘中可比较同一时点的场内价格与份额参考净值（IOPV）。复盘用同一交易日的收盘价和官方公布净值。若报价比净值新，差额还可能含有尚未反映在净值里的市场和汇率变动。比较产品时，先统一交易日和溢价口径。",
         links: [
-          { label: "国泰基金公告与资料", href: "https://www.gtfund.com/product/productlist/haiwai/513100/index.html" },
+          { productCode: "513100", label: "国泰基金公告与资料", href: "https://www.gtfund.com/product/productlist/haiwai/513100/index.html" },
         ],
       },
       {
@@ -28,7 +28,7 @@ const PRODUCT_RESEARCH = {
         text: "广发纳指100 ETF（159941）也跟踪纳斯达克100，广发披露的业绩基准为经汇率调整的纳斯达克100指数收益率。比较两只基金时，短期先看同一时段的溢价和买卖价差，长期可对照同一报告期的运作费率与跟踪偏离。",
         links: [
           { label: "查看 159941 产品详情", href: "/etf/159941" },
-          { label: "广发基金产品概况", href: "https://www.gffunds.com.cn/funds/cpmp/201506/t20150612_45569.shtml" },
+          { productCode: "159941", ...ETF_OFFICIAL_LINKS["159941"] },
         ],
       },
     ],
@@ -93,7 +93,10 @@ export function productResearchFor(product, products) {
 
   const official = OFFICIAL_PRODUCT_DETAILS[product.code];
   const disclosure = ETF_OFFICIAL_LINKS[product.code] || PRODUCT_DISCLOSURE_LINKS[product.code];
-  const sourceLinks = official?.links || (disclosure ? [disclosure] : []);
+  // Code-keyed disclosures belong to this share unless explicitly scoped to
+  // another product (e.g. the target ETF) or to an index (null).
+  const sourceLinks = (official?.links || (disclosure ? [disclosure] : []))
+    .map((link) => ({ productCode: product.code, ...link }));
   const headline = `${product.name}（${product.code}）`;
   if (product.product_type === "etf") {
     const comparison = relatedEtfTopic(product, products);

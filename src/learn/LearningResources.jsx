@@ -42,8 +42,8 @@ export default function LearningResources() {
           <h3 className="tl-site-subtitle">文章、教程与系统学习</h3>
           <p className="tl-description">汇集投资基础、ETF、美股、加密资产，以及开户、入金与出海工具教程。想先了解一个问题，从这里开始。</p>
           <div className="tl-category-links">
-            <Jump href={`${ARTICLES}/index`}>投资与市场</Jump><Jump href={`${ARTICLES}/crypto`}>加密与 Web3</Jump>
-            <Jump href={`${ARTICLES}/broker`}>开户与资金</Jump><Jump href={`${ARTICLES}/outside`}>工具与出海</Jump>
+            <Jump href={`${ARTICLES}/categories/etf/selection`}>投资与市场</Jump><Jump href={`${ARTICLES}/categories/crypto`}>加密与 Web3</Jump>
+            <Jump href={`${ARTICLES}/categories/cross-border/brokers`}>开户与资金</Jump><Jump href={`${ARTICLES}/categories/cross-border/preparation`}>工具与出海</Jump>
           </div>
           <div className="tl-site-bottom"><Jump className="wt-button wt-primary" href={ARTICLES}>浏览全部文章</Jump><small>wise-invest.org/articles</small></div>
         </Panel>
@@ -68,7 +68,7 @@ export default function LearningResources() {
           <p>{site.description}</p><Jump href={site.href}>{site.label}</Jump>
         </div>)}
       </Panel>
-      <div className="tl-map-link"><Jump href={`${ARTICLES}/web/EYO11DG3`}>第一次来？查看 Wise 网站使用地图</Jump></div>
+      <div className="tl-map-link"><Jump href={`${ARTICLES}/site-guides/wise-sites-and-tools`}>第一次来？查看 Wise 网站使用地图</Jump></div>
     </section>
   </div>;
 }

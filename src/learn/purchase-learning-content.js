@@ -76,7 +76,7 @@ export const CRYPTO_PURCHASE_LESSON = {
           { title: '进入现货、核对成交', detail: '例如 BTC/USDT、ETH/USDT；检查未启用借币或杠杆，填价格与数量，查看成交及费用。' },
         ],
         distinction: '入金只是准备资金，现货买单成交才换成目标资产。需要自己保管时，再学习提币。',
-        tutorial: { label: '看第一笔现货买卖教程', href: article('crypto/ma48m64c') },
+        tutorial: { label: '看第一笔现货买卖教程', href: article('crypto/bitcoin-spot-orders') },
         source: { label: 'OKX 现货操作说明', href: 'https://www.okx.com/help/cryptocurrency-trading-app-web' },
       },
       {
@@ -88,7 +88,7 @@ export const CRYPTO_PURCHASE_LESSON = {
           { title: '确认交易、查询到账', detail: '看清网络费后签署，在对应区块浏览器确认交易状态和钱包余额。' },
         ],
         distinction: '以太坊上的封装 BTC 等代币不等于比特币主网原生 BTC，不能仅凭简称判断资产。',
-        tutorial: { label: '先看钱包准备与收发教程', href: article('crypto/EglOot9G') },
+        tutorial: { label: '先看钱包准备与收发教程', href: article('crypto/metamask-setup') },
         source: { label: '以太坊官方兑换步骤', href: 'https://ethereum.org/guides/how-to-swap-tokens/' },
       },
     ],

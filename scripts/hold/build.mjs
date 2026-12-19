@@ -3,6 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {stats} from '../../src/hold/holdings-model.js';
 import {holdingHighlights} from '../../src/hold/hold-view-model.js';
+import {filingReports} from '../../src/hold/company-filings.js';
 import {SITE_ORIGIN} from '../../src/seo/seo-content.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
@@ -24,7 +25,7 @@ for(const entry of registry){
     currentReportDate:fund.currentReportDate,previousReportDate:fund.previousReportDate,
     filingDate:fund.current?.filingDate||null,previousFilingDate:fund.previous?.filingDate||null,
     lastAvailableReportDate:fund.lastAvailableReportDate,comparable:!!(fund.current&&fund.previous),
-    source:fund.current?.sources[0]?.url||null,
+    source:fund.current?.sources[0]?.url||null,reports:filingReports(fund),
     ...holdingHighlights(rows)};
   funds.push(metadata);
   await write(entry.id,{...fund,profile:metadata.profile,attribution:{author:'WiseInvest · @WiseInvest513',url:SITE_ORIGIN+'/hold'}});

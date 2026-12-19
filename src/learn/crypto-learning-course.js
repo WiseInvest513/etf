@@ -8,7 +8,7 @@ const SECURITY_REFERENCE = 'https://ethereum.org/security/';
 const SECURITY_TUTORIAL = {
   icon: 'account',
   topic: '保护交易平台账户',
-  href: `${ARTICLES}/crypto/kYI0KszR`,
+  href: `${ARTICLES}/crypto/exchange-account-security`,
   label: '入金前的账户安全与恢复',
   context: '学会核对官方登录入口、启用多因素验证，提前弄清账户恢复步骤。',
 };
@@ -16,7 +16,7 @@ const SECURITY_TUTORIAL = {
 const SPOT_TUTORIAL = {
   icon: 'order',
   topic: '读懂第一笔现货订单',
-  href: `${ARTICLES}/crypto/ma48m64c`,
+  href: `${ARTICLES}/crypto/bitcoin-spot-orders`,
   label: '第一笔现货买卖',
   context: '跟着示例读懂交易对、报价、数量、成交状态和扣费后的余额。',
 };
@@ -24,7 +24,7 @@ const SPOT_TUTORIAL = {
 const TRANSFER_TUTORIAL = {
   icon: 'funding',
   topic: '核对转账网络与到账',
-  href: `${ARTICLES}/crypto/oWHIVCLt`,
+  href: `${ARTICLES}/crypto/transfer-networks`,
   label: '第一次转币与到账检查',
   context: '分清发送方处理、链上确认和接收方记账，逐项核对网络、地址与到账记录。',
 };
@@ -42,7 +42,7 @@ export const CRYPTO_LEARNING_PAGE = {
       icon: 'stock',
       checklist: ['区分比特币网络、以太坊和各自的原生资产', '核对代币简称、所在网络和合约标识', '说清余额记录在交易平台还是区块链上'],
       links: [
-        { label: 'BTC、ETH 与 USDT 入门', href: `${ARTICLES}/crypto/UOMdQwU3`, context: '用一张资产与账户关系图，理解三类资产的角色。' },
+        { label: 'BTC、ETH 与 USDT 入门', href: `${ARTICLES}/crypto/btc-eth-usdt`, context: '用一张资产与账户关系图，理解三类资产的角色。' },
         SECURITY_TUTORIAL,
       ],
     },
@@ -68,7 +68,7 @@ export const CRYPTO_LEARNING_PAGE = {
       icon: 'funding',
       checklist: ['指出一项入金记录的币种、金额和处理状态', '分别找到入账记录、实际到账和可用余额', '说清入金费用、换汇成本与成交费用分别发生在哪一步'],
       links: [
-        { label: 'C2C 付款与到账核对', href: `${ARTICLES}/crypto/mk7xplfU`, context: '了解不同订单状态、实际到账及出现异常时的核对入口。' },
+        { label: 'C2C 付款与到账核对', href: `${ARTICLES}/crypto/buy-usdt-p2p`, context: '了解不同订单状态、实际到账及出现异常时的核对入口。' },
         SPOT_TUTORIAL,
       ],
     },
@@ -94,7 +94,7 @@ export const CRYPTO_LEARNING_PAGE = {
       checklist: ['确认两端的币种、网络、完整地址和必要备注一致', '在对应网络里辨认交易哈希与链上状态', '分清钱包恢复资料、收款地址与平台登录凭据'],
       links: [
         TRANSFER_TUTORIAL,
-        { label: '钱包创建、备份与收发', href: `${ARTICLES}/crypto/EglOot9G`, context: '理解钱包如何签署操作、助记词如何用于恢复，以及需要自己保管哪些资料。' },
+        { label: '钱包创建、备份与收发', href: `${ARTICLES}/crypto/metamask-setup`, context: '理解钱包如何签署操作、助记词如何用于恢复，以及需要自己保管哪些资料。' },
       ],
     },
     {

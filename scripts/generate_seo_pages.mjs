@@ -25,8 +25,9 @@ import {
   faqStructuredData,
   productSeoTitle,
 } from "../src/seo/seo-content.js";
-import { datedDailyText, formatAsOf, formatEtfDaily, formatFundDaily, formatLastmod, snapshotByCode } from "../src/seo/daily-snapshot.js";
+import { publicObservation, formatAsOf, formatLastmod, snapshotByCode } from "../src/seo/daily-snapshot.js";
 import { productBreadcrumb } from "../src/seo/product-breadcrumb.js";
+import { productEvidence } from "../src/seo/product-evidence.js";
 import { loadDailySnapshot, loadEarningsCalendarSnapshot, loadMacroCalendarSnapshot } from "./load-daily-snapshot.mjs";
 import { buildSitemapXml, writeSitemap } from "./generate_sitemap.mjs";
 import { PLATFORM_PAGE_META } from "../src/platform/platform-model.js";
@@ -62,9 +63,8 @@ const [snapshot, earningsCalendar, macroCalendar] = await Promise.all([
 const dailyByCode = snapshotByCode(snapshot);
 const fundAsOf = formatAsOf(snapshot.funds.as_of);
 const etfAsOf = formatAsOf(snapshot.etfs.as_of);
-const snapshotDate = formatAsOf(snapshot.generatedAt);
 const buildDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }).format(new Date());
-const archivedSnapshot = snapshotDate && snapshotDate < buildDate;
+
 
 const escapeHtml = (value) => String(value ?? "")
   .replaceAll("&", "&amp;")
@@ -119,11 +119,7 @@ function productSnapshotRow(product) {
 }
 
 function snapshotText(kind, row) {
-  const isEtf = kind === "etf";
-  const daily = isEtf ? formatEtfDaily(row) : formatFundDaily(row);
-  const status = isEtf ? row?.premium_snapshot_status : row?.subscription_snapshot_status;
-  const historical = daily.usable && (status === "stale" || archivedSnapshot);
-  return `${datedDailyText(daily)}${historical ? " · 历史快照" : ""}`;
+  return publicObservation(kind, row, snapshot, buildDate).text;
 }
 
 function productSnapshotLink(product) {
@@ -168,8 +164,8 @@ function productFallback(product, research) {
     <section class="hero"><span class="eyebrow">${escapeHtml(categoryLabel(product))} · ${escapeHtml(product.code)}</span><h1>${escapeHtml(product.name)}</h1><p class="lead">${escapeHtml(research.description)}</p></section>
     <section class="grid">
       ${productFact(isEtf ? "最近收录溢价" : "最近收录代销额度", snapshotText(product.product_type, row))}
-      ${isEtf ? productFact("场内价格", datedProductValue(row?.market_price, row?.quote_as_of, 4, " 元")) : ""}
-      ${productFact("基金净值", datedProductValue(row?.nav, row?.nav_as_of || row?.nav_date, 4))}
+      ${isEtf ? productFact("场内价格", datedProductValue(row?.market_price, row?.premium_quote_as_of ?? row?.quote_as_of, 4, " 元")) : ""}
+      ${productFact("基金净值", datedProductValue(row?.nav, row?.premium_nav_as_of ?? row?.nav_as_of ?? row?.nav_date, 4))}
       ${classification}
       ${productFact("基金规模", datedProductValue(snapshotData.scale, snapshotData.scale_as_of, 2, " 亿元"))}
       ${productFact("参考运作费率", display(snapshotData.fee, "%"))}
@@ -238,6 +234,7 @@ for (const product of catalog.products) {
   const structured = {
     ...websiteStructured(title, description, url),
     breadcrumb: productBreadcrumb(product),
+    ...productEvidence(product, research, publicObservation(product.product_type, productSnapshotRow(product), snapshot, buildDate)),
   };
   let html = replaceHead(template, {
     title,
@@ -340,7 +337,7 @@ const guideMethods = [
 
 {
   const url = `${origin}${ONCHAIN_SEO.path}`;
-    const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">TOKENIZED US STOCKS</span><h1>${escapeHtml(ONCHAIN_SEO.heading)}</h1><p class="lead">${escapeHtml(ONCHAIN_SEO.lead)}</p></section><section class="grid"><div class="card"><small>Bitget · rToken</small><b>rQQQ / rVOO / rSPY</b><p class="lead" style="margin:12px 0 0;font-size:14px">官方说明强调与底层美股 ETF 对应的经济敞口；资格、托管证明与赎回条款需单独核对。</p></div><div class="card"><small>Binance · bStocks</small><b>QQQB 等代币化现货</b><p class="lead" style="margin:12px 0 0;font-size:14px">官方产品清单指向受监管托管与 BNB Chain 流通；证券权利与转换规则以产品条款为准。</p></div><div class="card"><small>场外 QDII</small><b>先看额度</b></div><div class="card"><small>场内 ETF</small><b>先看溢价</b></div></section><p class="note">链上路径适合已经理解稳定币和交易平台规则的人。本页不做收益承诺；若你主要在国内账户配置纳指或标普500，可先回到三种购买方式对比，并核对今日额度和溢价。</p><div class="links"><a href="/guide">三种购买路径对比</a><a href="/today/qdii-limits">今日额度</a><a href="/etf?sort=premium&amp;direction=desc">今日溢价</a><a href="https://www.wise-invest.org/articles/crypto/k3RVVcw4" rel="noopener noreferrer">Bitget 教程</a><a href="https://www.wise-invest.org/articles/crypto/GaM38JYk" rel="noopener noreferrer">币安教程</a></div>${tutorialLinks()}</main>`;
+    const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">TOKENIZED US STOCKS</span><h1>${escapeHtml(ONCHAIN_SEO.heading)}</h1><p class="lead">${escapeHtml(ONCHAIN_SEO.lead)}</p></section><section class="grid"><div class="card"><small>Bitget · rToken</small><b>rQQQ / rVOO / rSPY</b><p class="lead" style="margin:12px 0 0;font-size:14px">官方说明强调与底层美股 ETF 对应的经济敞口；资格、托管证明与赎回条款需单独核对。</p></div><div class="card"><small>Binance · bStocks</small><b>QQQB 等代币化现货</b><p class="lead" style="margin:12px 0 0;font-size:14px">官方产品清单指向受监管托管与 BNB Chain 流通；证券权利与转换规则以产品条款为准。</p></div><div class="card"><small>场外 QDII</small><b>先看额度</b></div><div class="card"><small>场内 ETF</small><b>先看溢价</b></div></section><p class="note">链上路径适合已经理解稳定币和交易平台规则的人。本页不做收益承诺；若你主要在国内账户配置纳指或标普500，可先回到三种购买方式对比，并核对今日额度和溢价。</p><div class="links"><a href="/guide">三种购买路径对比</a><a href="/today/qdii-limits">今日额度</a><a href="/etf?sort=premium&amp;direction=desc">今日溢价</a><a href="https://www.wise-invest.org/articles/crypto/bitget-register" rel="noopener noreferrer">Bitget 教程</a><a href="https://www.wise-invest.org/articles/crypto/binance-register" rel="noopener noreferrer">币安教程</a></div>${tutorialLinks()}</main>`;
   let html = replaceHead(template, {
     title: ONCHAIN_SEO.title,
     description: ONCHAIN_SEO.description,
@@ -354,7 +351,7 @@ const guideMethods = [
 {
   const url = `${origin}/`;
   const fundRows = snapshot.funds.data
-    .filter((row) => formatFundDaily(row).usable && ["open", "limited"].includes(row.subscription_status))
+    .filter((row) => publicObservation("fund", row, snapshot, buildDate).usable && ["open", "limited"].includes(row.subscription_channels?.agency?.status ?? row.subscription_status))
     .slice(0, 5)
     .map((row) => {
       const product = catalog.products.find((item) => String(item.code) === String(row.code));
@@ -363,15 +360,12 @@ const guideMethods = [
     })
     .join("");
   const etfRows = snapshot.etfs.data
-    .filter((row) => formatEtfDaily(row).usable)
+    .filter((row) => publicObservation("etf", row, snapshot, buildDate).usable)
     .slice(0, 5)
     .map((row) => {
-      const quoteDate = formatAsOf(row.premium_quote_as_of || row.quote_as_of);
-      const navDate = formatAsOf(row.premium_nav_as_of || row.nav_as_of || row.nav_date);
-      const dates = `价格 ${quoteDate || "待确认"} / 净值 ${navDate || "待确认"}`;
       const product = catalog.products.find((item) => String(item.code) === String(row.code));
       const href = product?.product_type === "etf" ? productRoute(product) : "/etf?sort=premium&amp;direction=desc";
-      return `<a href="${href}">${escapeHtml(row.name || row.code)} · ${escapeHtml(snapshotText("etf", row))} · ${escapeHtml(dates)}</a>`;
+      return `<a href="${href}">${escapeHtml(row.name || row.code)} · ${escapeHtml(snapshotText("etf", row))}</a>`;
     }).join("");
   const sections = `
     <h2>市场行情</h2>

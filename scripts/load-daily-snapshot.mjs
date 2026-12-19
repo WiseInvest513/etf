@@ -16,14 +16,16 @@ export async function loadDailySnapshot({ timeoutMs = 8000 } = {}) {
     const payload = await response.json();
     const funds = Array.isArray(payload?.funds?.data) ? payload.funds : null;
     const etfs = Array.isArray(payload?.etfs?.data) ? payload.etfs : null;
-    if (!funds || !etfs) return emptyDailySnapshot("invalid_payload");
+    if (!funds && !etfs) return emptyDailySnapshot("invalid_payload");
+    const empty = emptyDailySnapshot();
+    const missing = !funds || !etfs;
     return {
-      ok: true,
-      reason: null,
+      ok: !missing,
+      reason: missing ? "partial_payload" : null,
       generatedAt: payload.generated_at || null,
       expected: payload.expected || null,
-      funds,
-      etfs,
+      funds: funds || empty.funds,
+      etfs: etfs || empty.etfs,
     };
   } catch {
     return emptyDailySnapshot("unavailable");
