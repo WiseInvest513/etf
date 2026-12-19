@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T06:36:33+00:00",
+  "updatedAt": "2026-12-19T17:46:08+00:00",
   "records": {
     "hk": {
       "07682": {
@@ -11613,7 +11613,7 @@
         "industrySourceUrl": "https://www.bse.cn/disclosure/2026/2026-12-14/833e9e4dfe0f4b7b935327b5f1e38941.pdf#page=102",
         "industryAsOf": "2026-12-14",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301698": {
@@ -11624,7 +11624,7 @@
         "industrySourceUrl": "https://yc.cfi.cn/p20261215000009.html",
         "industryAsOf": "2026-12-15",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "920097": {
@@ -11636,7 +11636,7 @@
         "industrySourceUrl": "https://www.bse.cn/disclosure/2026/2026-12-07/677b8a5fc233430480b2bca0c5e6248e.pdf#page=14",
         "industryAsOf": "2026-12-07",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688815": {
@@ -11645,9 +11645,9 @@
         "applyDate": "2026-12-16",
         "industry": "软件和信息技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "920113": {
@@ -11659,7 +11659,7 @@
         "industrySourceUrl": "https://www.bse.cn/disclosure/2026/2026-10-30/1793350992326_330949.pdf#page=16",
         "industryAsOf": "2026-10-30",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301639": {
@@ -11668,9 +11668,9 @@
         "applyDate": "2026-12-10",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301661": {
@@ -11680,9 +11680,9 @@
         "listingDate": "2026-12-08",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "920319": {
@@ -11694,7 +11694,7 @@
         "industrySourceUrl": "https://www.bse.cn/disclosure/2026/2026-08-04/1785845775_163720.pdf#page=131",
         "industryAsOf": "2026-08-04",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688845": {
@@ -11704,9 +11704,9 @@
         "listingDate": "2026-12-02",
         "industry": "仪器仪表制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "920067": {
@@ -11718,7 +11718,7 @@
         "industrySourceUrl": "https://www.bse.cn/disclosure/2026/2026-11-09/1794216433853_702376.pdf#page=15",
         "industryAsOf": "2026-11-09",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "920309": {
@@ -11730,7 +11730,7 @@
         "industrySourceUrl": "https://www.bse.cn/disclosure/2026/2026-11-13/1794561006861_870474.pdf#page=51",
         "industryAsOf": "2026-11-13",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688827": {
@@ -11740,9 +11740,9 @@
         "listingDate": "2026-11-10",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001381": {
@@ -11752,9 +11752,9 @@
         "listingDate": "2026-11-03",
         "industry": "橡胶和塑料制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301718": {
@@ -11764,9 +11764,9 @@
         "listingDate": "2026-10-22",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301569": {
@@ -11776,9 +11776,9 @@
         "listingDate": "2026-10-15",
         "industry": "医药制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301660": {
@@ -11788,9 +11788,9 @@
         "listingDate": "2026-10-13",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001246": {
@@ -11800,9 +11800,9 @@
         "listingDate": "2026-09-30",
         "industry": "有色金属冶炼和压延加工业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301716": {
@@ -11812,9 +11812,9 @@
         "listingDate": "2026-09-29",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301686": {
@@ -11824,9 +11824,9 @@
         "listingDate": "2026-09-22",
         "industry": "橡胶和塑料制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "601091": {
@@ -11836,9 +11836,9 @@
         "listingDate": "2026-09-17",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688837": {
@@ -11848,9 +11848,9 @@
         "listingDate": "2026-09-16",
         "industry": "医药制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688801": {
@@ -11860,9 +11860,9 @@
         "listingDate": "2026-09-11",
         "industry": "软件和信息技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301689": {
@@ -11872,9 +11872,9 @@
         "listingDate": "2026-09-10",
         "industry": "仪器仪表制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301699": {
@@ -11884,9 +11884,9 @@
         "listingDate": "2026-09-09",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603448": {
@@ -11896,9 +11896,9 @@
         "listingDate": "2026-09-07",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301688": {
@@ -11908,9 +11908,9 @@
         "listingDate": "2026-09-02",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "601123": {
@@ -11920,9 +11920,9 @@
         "listingDate": "2026-09-01",
         "industry": "黑色金属矿采选业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301697": {
@@ -11932,9 +11932,9 @@
         "listingDate": "2026-09-01",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688835": {
@@ -11944,9 +11944,9 @@
         "listingDate": "2026-08-25",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301655": {
@@ -11956,9 +11956,9 @@
         "listingDate": "2026-08-20",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688836": {
@@ -11968,9 +11968,9 @@
         "listingDate": "2026-08-19",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688826": {
@@ -11980,9 +11980,9 @@
         "listingDate": "2026-08-18",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688828": {
@@ -11992,9 +11992,9 @@
         "listingDate": "2026-08-11",
         "industry": "仪器仪表制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301717": {
@@ -12004,9 +12004,9 @@
         "listingDate": "2026-08-11",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301707": {
@@ -12016,9 +12016,9 @@
         "listingDate": "2026-08-07",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603468": {
@@ -12028,9 +12028,9 @@
         "listingDate": "2026-08-06",
         "industry": "铁路、船舶、航空航天和其他运输设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001232": {
@@ -12040,9 +12040,9 @@
         "listingDate": "2026-08-04",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301677": {
@@ -12052,9 +12052,9 @@
         "listingDate": "2026-07-30",
         "industry": "金属制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688825": {
@@ -12064,9 +12064,9 @@
         "listingDate": "2026-07-27",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688806": {
@@ -12076,9 +12076,9 @@
         "listingDate": "2026-07-21",
         "industry": "医药制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301583": {
@@ -12088,9 +12088,9 @@
         "listingDate": "2026-07-10",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001248": {
@@ -12100,9 +12100,9 @@
         "listingDate": "2026-07-02",
         "industry": "电力、热力生产和供应业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001399": {
@@ -12112,9 +12112,9 @@
         "listingDate": "2026-06-26",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688797": {
@@ -12124,9 +12124,9 @@
         "listingDate": "2026-06-24",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301669": {
@@ -12136,9 +12136,9 @@
         "listingDate": "2026-06-09",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688635": {
@@ -12148,9 +12148,9 @@
         "listingDate": "2026-05-27",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603435": {
@@ -12160,9 +12160,9 @@
         "listingDate": "2026-05-22",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001237": {
@@ -12172,9 +12172,9 @@
         "listingDate": "2026-05-22",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001365": {
@@ -12184,9 +12184,9 @@
         "listingDate": "2026-05-18",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001393": {
@@ -12196,9 +12196,9 @@
         "listingDate": "2026-05-15",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603407": {
@@ -12208,9 +12208,9 @@
         "listingDate": "2026-05-11",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301531": {
@@ -12220,9 +12220,9 @@
         "listingDate": "2026-05-11",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301599": {
@@ -12232,9 +12232,9 @@
         "listingDate": "2026-04-30",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688808": {
@@ -12244,9 +12244,9 @@
         "listingDate": "2026-04-24",
         "industry": "仪器仪表制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001312": {
@@ -12256,9 +12256,9 @@
         "listingDate": "2026-04-21",
         "industry": "纺织业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688820": {
@@ -12268,9 +12268,9 @@
         "listingDate": "2026-04-21",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301513": {
@@ -12280,9 +12280,9 @@
         "listingDate": "2026-04-17",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603293": {
@@ -12292,9 +12292,9 @@
         "listingDate": "2026-04-16",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301666": {
@@ -12304,9 +12304,9 @@
         "listingDate": "2026-04-16",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688811": {
@@ -12316,9 +12316,9 @@
         "listingDate": "2026-04-10",
         "industry": "有色金属冶炼和压延加工业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301696": {
@@ -12328,9 +12328,9 @@
         "listingDate": "2026-04-10",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603459": {
@@ -12340,9 +12340,9 @@
         "listingDate": "2026-04-08",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301683": {
@@ -12352,9 +12352,9 @@
         "listingDate": "2026-04-01",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688813": {
@@ -12364,9 +12364,9 @@
         "listingDate": "2026-03-31",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001257": {
@@ -12376,9 +12376,9 @@
         "listingDate": "2026-03-31",
         "industry": "有色金属矿采选业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688781": {
@@ -12388,9 +12388,9 @@
         "listingDate": "2026-03-25",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301682": {
@@ -12400,9 +12400,9 @@
         "listingDate": "2026-03-25",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301680": {
@@ -12412,9 +12412,9 @@
         "listingDate": "2026-03-06",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688816": {
@@ -12424,9 +12424,9 @@
         "listingDate": "2026-02-11",
         "industry": "仪器仪表制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688818": {
@@ -12436,9 +12436,9 @@
         "listingDate": "2026-02-10",
         "industry": "铁路、船舶、航空航天和其他运输设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603284": {
@@ -12448,9 +12448,9 @@
         "listingDate": "2026-02-10",
         "industry": "造纸和纸制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688712": {
@@ -12460,9 +12460,9 @@
         "listingDate": "2026-02-05",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001220": {
@@ -12472,9 +12472,9 @@
         "listingDate": "2026-02-03",
         "industry": "道路运输业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "601112": {
@@ -12484,9 +12484,9 @@
         "listingDate": "2026-01-29",
         "industry": "非金属矿物制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688785": {
@@ -12496,9 +12496,9 @@
         "listingDate": "2026-01-28",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603352": {
@@ -12508,9 +12508,9 @@
         "listingDate": "2026-01-15",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603402": {
@@ -12520,9 +12520,9 @@
         "listingDate": "2026-01-06",
         "industry": "文化艺术业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301687": {
@@ -12532,9 +12532,9 @@
         "listingDate": "2025-12-31",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688809": {
@@ -12544,9 +12544,9 @@
         "listingDate": "2025-12-30",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001396": {
@@ -12556,9 +12556,9 @@
         "listingDate": "2025-12-30",
         "industry": "专业技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001369": {
@@ -12568,9 +12568,9 @@
         "listingDate": "2025-12-30",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688805": {
@@ -12580,9 +12580,9 @@
         "listingDate": "2025-12-24",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603248": {
@@ -12592,9 +12592,9 @@
         "listingDate": "2025-12-23",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301449": {
@@ -12604,9 +12604,9 @@
         "listingDate": "2025-12-23",
         "industry": "专业技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301667": {
@@ -12616,9 +12616,9 @@
         "listingDate": "2025-12-23",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688807": {
@@ -12628,9 +12628,9 @@
         "listingDate": "2025-12-19",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001325": {
@@ -12640,9 +12640,9 @@
         "listingDate": "2025-12-18",
         "industry": "橡胶和塑料制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688802": {
@@ -12652,9 +12652,9 @@
         "listingDate": "2025-12-17",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688790": {
@@ -12664,9 +12664,9 @@
         "listingDate": "2025-12-16",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688796": {
@@ -12676,9 +12676,9 @@
         "listingDate": "2025-12-10",
         "industry": "研究和试验发展",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688795": {
@@ -12688,9 +12688,9 @@
         "listingDate": "2025-12-05",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001280": {
@@ -12700,9 +12700,9 @@
         "listingDate": "2025-12-03",
         "industry": "有色金属矿采选业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001233": {
@@ -12712,9 +12712,9 @@
         "listingDate": "2025-11-25",
         "industry": "橡胶和塑料制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688727": {
@@ -12724,9 +12724,9 @@
         "listingDate": "2025-11-18",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301638": {
@@ -12736,9 +12736,9 @@
         "listingDate": "2025-11-18",
         "industry": "软件和信息技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603092": {
@@ -12748,9 +12748,9 @@
         "listingDate": "2025-11-07",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603376": {
@@ -12760,9 +12760,9 @@
         "listingDate": "2025-11-06",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603334": {
@@ -12772,9 +12772,9 @@
         "listingDate": "2025-11-05",
         "industry": "废弃资源综合利用业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688759": {
@@ -12784,9 +12784,9 @@
         "listingDate": "2025-10-28",
         "industry": "医药制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688783": {
@@ -12796,9 +12796,9 @@
         "listingDate": "2025-10-28",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688765": {
@@ -12808,9 +12808,9 @@
         "listingDate": "2025-10-28",
         "industry": "医药制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603175": {
@@ -12820,9 +12820,9 @@
         "listingDate": "2025-10-24",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001386": {
@@ -12832,9 +12832,9 @@
         "listingDate": "2025-10-22",
         "industry": "非金属矿物制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "601026": {
@@ -12844,9 +12844,9 @@
         "listingDate": "2025-10-17",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301563": {
@@ -12856,9 +12856,9 @@
         "listingDate": "2025-09-30",
         "industry": "批发业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001285": {
@@ -12868,9 +12868,9 @@
         "listingDate": "2025-09-30",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301668": {
@@ -12880,9 +12880,9 @@
         "listingDate": "2025-09-26",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301584": {
@@ -12892,9 +12892,9 @@
         "listingDate": "2025-09-25",
         "industry": "批发业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301656": {
@@ -12904,9 +12904,9 @@
         "listingDate": "2025-09-25",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603418": {
@@ -12916,9 +12916,9 @@
         "listingDate": "2025-09-23",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301575": {
@@ -12928,9 +12928,9 @@
         "listingDate": "2025-09-10",
         "industry": "金属制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603370": {
@@ -12940,9 +12940,9 @@
         "listingDate": "2025-09-05",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301632": {
@@ -12952,9 +12952,9 @@
         "listingDate": "2025-08-12",
         "industry": "专业技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603406": {
@@ -12964,9 +12964,9 @@
         "listingDate": "2025-08-08",
         "industry": "化学纤维制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301491": {
@@ -12976,9 +12976,9 @@
         "listingDate": "2025-08-06",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001221": {
@@ -12988,9 +12988,9 @@
         "listingDate": "2025-07-30",
         "industry": "金属制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603262": {
@@ -13000,9 +13000,9 @@
         "listingDate": "2025-07-23",
         "industry": "食品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301609": {
@@ -13012,9 +13012,9 @@
         "listingDate": "2025-07-23",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "600930": {
@@ -13024,9 +13024,9 @@
         "listingDate": "2025-07-16",
         "industry": "电力、热力生产和供应业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301630": {
@@ -13036,9 +13036,9 @@
         "listingDate": "2025-07-10",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688729": {
@@ -13048,9 +13048,9 @@
         "listingDate": "2025-07-08",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001388": {
@@ -13060,9 +13060,9 @@
         "listingDate": "2025-07-01",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301678": {
@@ -13072,9 +13072,9 @@
         "listingDate": "2025-06-20",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603400": {
@@ -13084,9 +13084,9 @@
         "listingDate": "2025-06-20",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603382": {
@@ -13096,9 +13096,9 @@
         "listingDate": "2025-06-12",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688775": {
@@ -13108,9 +13108,9 @@
         "listingDate": "2025-06-11",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301590": {
@@ -13120,9 +13120,9 @@
         "listingDate": "2025-06-05",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603049": {
@@ -13132,9 +13132,9 @@
         "listingDate": "2025-06-05",
         "industry": "橡胶和塑料制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001390": {
@@ -13144,9 +13144,9 @@
         "listingDate": "2025-05-29",
         "industry": "皮革、毛皮、羽毛及其制品和制鞋业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603014": {
@@ -13156,9 +13156,9 @@
         "listingDate": "2025-05-19",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301595": {
@@ -13168,9 +13168,9 @@
         "listingDate": "2025-05-19",
         "industry": "橡胶和塑料制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688755": {
@@ -13180,9 +13180,9 @@
         "listingDate": "2025-05-16",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301636": {
@@ -13192,9 +13192,9 @@
         "listingDate": "2025-05-16",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301560": {
@@ -13204,9 +13204,9 @@
         "listingDate": "2025-04-25",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001400": {
@@ -13216,9 +13216,9 @@
         "listingDate": "2025-04-24",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603202": {
@@ -13228,9 +13228,9 @@
         "listingDate": "2025-04-24",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301662": {
@@ -13240,9 +13240,9 @@
         "listingDate": "2025-04-17",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603120": {
@@ -13252,9 +13252,9 @@
         "listingDate": "2025-04-16",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001335": {
@@ -13264,9 +13264,9 @@
         "listingDate": "2025-04-15",
         "industry": "批发业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301665": {
@@ -13276,9 +13276,9 @@
         "listingDate": "2025-04-11",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603210": {
@@ -13288,9 +13288,9 @@
         "listingDate": "2025-04-09",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603257": {
@@ -13300,9 +13300,9 @@
         "listingDate": "2025-04-08",
         "industry": "专业技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301658": {
@@ -13312,9 +13312,9 @@
         "listingDate": "2025-04-02",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301616": {
@@ -13324,9 +13324,9 @@
         "listingDate": "2025-03-27",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301535": {
@@ -13336,9 +13336,9 @@
         "listingDate": "2025-03-27",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688757": {
@@ -13348,9 +13348,9 @@
         "listingDate": "2025-03-25",
         "industry": "专业技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301629": {
@@ -13360,9 +13360,9 @@
         "listingDate": "2025-03-24",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001382": {
@@ -13372,9 +13372,9 @@
         "listingDate": "2025-03-21",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603124": {
@@ -13384,9 +13384,9 @@
         "listingDate": "2025-03-20",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301501": {
@@ -13396,9 +13396,9 @@
         "listingDate": "2025-03-19",
         "industry": "造纸和纸制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301479": {
@@ -13408,9 +13408,9 @@
         "listingDate": "2025-03-18",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603271": {
@@ -13420,9 +13420,9 @@
         "listingDate": "2025-03-11",
         "industry": "有色金属冶炼和压延加工业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301275": {
@@ -13432,9 +13432,9 @@
         "listingDate": "2025-03-11",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603409": {
@@ -13444,9 +13444,9 @@
         "listingDate": "2025-03-04",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301557": {
@@ -13456,9 +13456,9 @@
         "listingDate": "2025-03-04",
         "industry": "非金属矿物制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301173": {
@@ -13468,9 +13468,9 @@
         "listingDate": "2025-03-03",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688411": {
@@ -13480,9 +13480,9 @@
         "listingDate": "2025-01-27",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001395": {
@@ -13492,9 +13492,9 @@
         "listingDate": "2025-01-27",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001356": {
@@ -13504,9 +13504,9 @@
         "listingDate": "2025-01-23",
         "industry": "橡胶和塑料制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688545": {
@@ -13516,9 +13516,9 @@
         "listingDate": "2025-01-22",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301602": {
@@ -13528,9 +13528,9 @@
         "listingDate": "2025-01-22",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688583": {
@@ -13540,9 +13540,9 @@
         "listingDate": "2025-01-15",
         "industry": "仪器仪表制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301601": {
@@ -13552,9 +13552,9 @@
         "listingDate": "2025-01-15",
         "industry": "专业技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688758": {
@@ -13564,9 +13564,9 @@
         "listingDate": "2025-01-10",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301458": {
@@ -13576,9 +13576,9 @@
         "listingDate": "2025-01-10",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301581": {
@@ -13588,9 +13588,9 @@
         "listingDate": "2025-01-03",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603072": {
@@ -13600,9 +13600,9 @@
         "listingDate": "2025-01-03",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001391": {
@@ -13612,9 +13612,9 @@
         "listingDate": "2024-12-30",
         "industry": "航空运输业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603194": {
@@ -13624,9 +13624,9 @@
         "listingDate": "2024-12-24",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301598": {
@@ -13636,9 +13636,9 @@
         "listingDate": "2024-12-20",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301585": {
@@ -13648,9 +13648,9 @@
         "listingDate": "2024-12-20",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688605": {
@@ -13660,9 +13660,9 @@
         "listingDate": "2024-12-12",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301617": {
@@ -13672,9 +13672,9 @@
         "listingDate": "2024-12-11",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688708": {
@@ -13684,9 +13684,9 @@
         "listingDate": "2024-12-05",
         "industry": "其他制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301622": {
@@ -13696,9 +13696,9 @@
         "listingDate": "2024-12-04",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688449": {
@@ -13708,9 +13708,9 @@
         "listingDate": "2024-11-29",
         "industry": "软件和信息技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603395": {
@@ -13720,9 +13720,9 @@
         "listingDate": "2024-11-26",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301631": {
@@ -13732,9 +13732,9 @@
         "listingDate": "2024-11-22",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688750": {
@@ -13744,9 +13744,9 @@
         "listingDate": "2024-11-20",
         "industry": "有色金属冶炼和压延加工业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603205": {
@@ -13756,9 +13756,9 @@
         "listingDate": "2024-11-07",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301633": {
@@ -13768,9 +13768,9 @@
         "listingDate": "2024-11-07",
         "industry": "软件和信息技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301628": {
@@ -13780,9 +13780,9 @@
         "listingDate": "2024-10-31",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688726": {
@@ -13792,9 +13792,9 @@
         "listingDate": "2024-10-29",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301613": {
@@ -13804,9 +13804,9 @@
         "listingDate": "2024-10-25",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301626": {
@@ -13816,9 +13816,9 @@
         "listingDate": "2024-10-24",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301592": {
@@ -13828,9 +13828,9 @@
         "listingDate": "2024-10-24",
         "industry": "软件和信息技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301556": {
@@ -13840,9 +13840,9 @@
         "listingDate": "2024-10-17",
         "industry": "软件和信息技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301522": {
@@ -13852,9 +13852,9 @@
         "listingDate": "2024-10-16",
         "industry": "金属制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001279": {
@@ -13864,9 +13864,9 @@
         "listingDate": "2024-10-11",
         "industry": "印刷和记录媒介复制业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301618": {
@@ -13876,9 +13876,9 @@
         "listingDate": "2024-09-30",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688615": {
@@ -13888,9 +13888,9 @@
         "listingDate": "2024-09-26",
         "industry": "软件和信息技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301551": {
@@ -13900,9 +13900,9 @@
         "listingDate": "2024-09-26",
         "industry": "电信、广播电视和卫星传输服务",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603091": {
@@ -13912,9 +13912,9 @@
         "listingDate": "2024-09-20",
         "industry": "造纸和纸制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301600": {
@@ -13924,9 +13924,9 @@
         "listingDate": "2024-09-11",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301607": {
@@ -13936,9 +13936,9 @@
         "listingDate": "2024-09-04",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688710": {
@@ -13948,9 +13948,9 @@
         "listingDate": "2024-09-03",
         "industry": "研究和试验发展",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001277": {
@@ -13960,9 +13960,9 @@
         "listingDate": "2024-09-03",
         "industry": "金属制品、机械和设备修理业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301586": {
@@ -13972,9 +13972,9 @@
         "listingDate": "2024-08-28",
         "industry": "铁路、船舶、航空航天和其他运输设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603207": {
@@ -13984,9 +13984,9 @@
         "listingDate": "2024-08-26",
         "industry": "医药制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301571": {
@@ -13996,9 +13996,9 @@
         "listingDate": "2024-08-21",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301611": {
@@ -14008,9 +14008,9 @@
         "listingDate": "2024-08-16",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603310": {
@@ -14020,9 +14020,9 @@
         "listingDate": "2024-08-14",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688721": {
@@ -14032,9 +14032,9 @@
         "listingDate": "2024-08-06",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301608": {
@@ -14044,9 +14044,9 @@
         "listingDate": "2024-08-01",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603391": {
@@ -14056,9 +14056,9 @@
         "listingDate": "2024-07-31",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301606": {
@@ -14068,9 +14068,9 @@
         "listingDate": "2024-07-26",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301552": {
@@ -14080,9 +14080,9 @@
         "listingDate": "2024-07-22",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301603": {
@@ -14092,9 +14092,9 @@
         "listingDate": "2024-07-10",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603285": {
@@ -14104,9 +14104,9 @@
         "listingDate": "2024-07-05",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603350": {
@@ -14116,9 +14116,9 @@
         "listingDate": "2024-07-03",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603381": {
@@ -14128,9 +14128,9 @@
         "listingDate": "2024-06-26",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301580": {
@@ -14140,9 +14140,9 @@
         "listingDate": "2024-06-26",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301565": {
@@ -14152,9 +14152,9 @@
         "listingDate": "2024-06-20",
         "industry": "橡胶和塑料制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688692": {
@@ -14164,9 +14164,9 @@
         "listingDate": "2024-06-12",
         "industry": "软件和信息技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "300784": {
@@ -14176,9 +14176,9 @@
         "listingDate": "2024-06-07",
         "industry": "橡胶和塑料制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301392": {
@@ -14188,9 +14188,9 @@
         "listingDate": "2024-06-05",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301596": {
@@ -14200,9 +14200,9 @@
         "listingDate": "2024-05-13",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688530": {
@@ -14212,9 +14212,9 @@
         "listingDate": "2024-05-09",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301539": {
@@ -14224,9 +14224,9 @@
         "listingDate": "2024-04-15",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688691": {
@@ -14236,9 +14236,9 @@
         "listingDate": "2024-04-11",
         "industry": "软件和信息技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301587": {
@@ -14248,9 +14248,9 @@
         "listingDate": "2024-04-08",
         "industry": "金属制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001389": {
@@ -14260,9 +14260,9 @@
         "listingDate": "2024-04-02",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301536": {
@@ -14272,9 +14272,9 @@
         "listingDate": "2024-03-28",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001359": {
@@ -14284,9 +14284,9 @@
         "listingDate": "2024-03-28",
         "industry": "非金属矿物制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603344": {
@@ -14296,9 +14296,9 @@
         "listingDate": "2024-03-20",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301538": {
@@ -14308,9 +14308,9 @@
         "listingDate": "2024-03-20",
         "industry": "橡胶和塑料制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688695": {
@@ -14320,9 +14320,9 @@
         "listingDate": "2024-03-13",
         "industry": "软件和信息技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301588": {
@@ -14332,9 +14332,9 @@
         "listingDate": "2024-03-13",
         "industry": "橡胶和塑料制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603341": {
@@ -14344,9 +14344,9 @@
         "listingDate": "2024-03-01",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301591": {
@@ -14356,9 +14356,9 @@
         "listingDate": "2024-02-28",
         "industry": "橡胶和塑料制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688584": {
@@ -14368,9 +14368,9 @@
         "listingDate": "2024-02-08",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301589": {
@@ -14380,9 +14380,9 @@
         "listingDate": "2024-02-08",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688709": {
@@ -14392,9 +14392,9 @@
         "listingDate": "2024-02-07",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301502": {
@@ -14404,9 +14404,9 @@
         "listingDate": "2024-02-02",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603082": {
@@ -14416,9 +14416,9 @@
         "listingDate": "2024-01-30",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603375": {
@@ -14428,9 +14428,9 @@
         "listingDate": "2024-01-24",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301577": {
@@ -14440,9 +14440,9 @@
         "listingDate": "2024-01-24",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001379": {
@@ -14452,9 +14452,9 @@
         "listingDate": "2024-01-19",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "601033": {
@@ -14464,9 +14464,9 @@
         "listingDate": "2024-01-18",
         "industry": "生态保护和环境治理业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301567": {
@@ -14476,9 +14476,9 @@
         "listingDate": "2024-01-16",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603312": {
@@ -14488,9 +14488,9 @@
         "listingDate": "2024-01-11",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001387": {
@@ -14500,9 +14500,9 @@
         "listingDate": "2024-01-11",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603325": {
@@ -14512,9 +14512,9 @@
         "listingDate": "2024-01-10",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688717": {
@@ -14524,9 +14524,9 @@
         "listingDate": "2024-01-03",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301566": {
@@ -14536,9 +14536,9 @@
         "listingDate": "2023-12-29",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301578": {
@@ -14548,9 +14548,9 @@
         "listingDate": "2023-12-28",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603004": {
@@ -14560,9 +14560,9 @@
         "listingDate": "2023-12-27",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301526": {
@@ -14572,9 +14572,9 @@
         "listingDate": "2023-12-26",
         "industry": "非金属矿物制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "601096": {
@@ -14584,9 +14584,9 @@
         "listingDate": "2023-12-22",
         "industry": "金属制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001358": {
@@ -14596,9 +14596,9 @@
         "listingDate": "2023-12-21",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603373": {
@@ -14608,9 +14608,9 @@
         "listingDate": "2023-12-20",
         "industry": "商务服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301413": {
@@ -14620,9 +14620,9 @@
         "listingDate": "2023-12-18",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603231": {
@@ -14632,9 +14632,9 @@
         "listingDate": "2023-12-15",
         "industry": "农副食品加工业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301459": {
@@ -14644,9 +14644,9 @@
         "listingDate": "2023-12-13",
         "industry": "橡胶和塑料制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001239": {
@@ -14656,9 +14656,9 @@
         "listingDate": "2023-12-12",
         "industry": "金属制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301516": {
@@ -14668,9 +14668,9 @@
         "listingDate": "2023-12-08",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688720": {
@@ -14680,9 +14680,9 @@
         "listingDate": "2023-12-06",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "601083": {
@@ -14692,9 +14692,9 @@
         "listingDate": "2023-12-05",
         "industry": "水上运输业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301508": {
@@ -14704,9 +14704,9 @@
         "listingDate": "2023-12-01",
         "industry": "专业技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688652": {
@@ -14716,9 +14716,9 @@
         "listingDate": "2023-11-29",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301568": {
@@ -14728,9 +14728,9 @@
         "listingDate": "2023-11-28",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688653": {
@@ -14740,9 +14740,9 @@
         "listingDate": "2023-11-17",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001306": {
@@ -14752,9 +14752,9 @@
         "listingDate": "2023-11-16",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688648": {
@@ -14764,9 +14764,9 @@
         "listingDate": "2023-11-13",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001326": {
@@ -14776,9 +14776,9 @@
         "listingDate": "2023-11-09",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603062": {
@@ -14788,9 +14788,9 @@
         "listingDate": "2023-11-07",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001376": {
@@ -14800,9 +14800,9 @@
         "listingDate": "2023-11-03",
         "industry": "电力、热力生产和供应业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603107": {
@@ -14812,9 +14812,9 @@
         "listingDate": "2023-11-01",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301555": {
@@ -14824,9 +14824,9 @@
         "listingDate": "2023-10-31",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "001378": {
@@ -14836,9 +14836,9 @@
         "listingDate": "2023-10-30",
         "industry": "橡胶和塑料制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301489": {
@@ -14848,9 +14848,9 @@
         "listingDate": "2023-10-24",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603273": {
@@ -14860,9 +14860,9 @@
         "listingDate": "2023-10-23",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603193": {
@@ -14872,9 +14872,9 @@
         "listingDate": "2023-10-17",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301517": {
@@ -14884,9 +14884,9 @@
         "listingDate": "2023-10-17",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301559": {
@@ -14896,9 +14896,9 @@
         "listingDate": "2023-10-11",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688657": {
@@ -14908,9 +14908,9 @@
         "listingDate": "2023-10-10",
         "industry": "软件和信息技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301558": {
@@ -14920,9 +14920,9 @@
         "listingDate": "2023-09-28",
         "industry": "零售业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688719": {
@@ -14932,9 +14932,9 @@
         "listingDate": "2023-09-28",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603276": {
@@ -14944,9 +14944,9 @@
         "listingDate": "2023-09-25",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301520": {
@@ -14956,9 +14956,9 @@
         "listingDate": "2023-09-25",
         "industry": "研究和试验发展",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301500": {
@@ -14968,9 +14968,9 @@
         "listingDate": "2023-09-21",
         "industry": "废弃资源综合利用业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688716": {
@@ -14980,9 +14980,9 @@
         "listingDate": "2023-09-20",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301548": {
@@ -14992,9 +14992,9 @@
         "listingDate": "2023-09-20",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301550": {
@@ -15004,9 +15004,9 @@
         "listingDate": "2023-09-15",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688702": {
@@ -15016,9 +15016,9 @@
         "listingDate": "2023-09-14",
         "industry": "软件和信息技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603075": {
@@ -15028,9 +15028,9 @@
         "listingDate": "2023-09-11",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301529": {
@@ -15040,9 +15040,9 @@
         "listingDate": "2023-09-11",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688549": {
@@ -15052,9 +15052,9 @@
         "listingDate": "2023-09-08",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301251": {
@@ -15064,9 +15064,9 @@
         "listingDate": "2023-09-06",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301507": {
@@ -15076,9 +15076,9 @@
         "listingDate": "2023-09-05",
         "industry": "医药制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603270": {
@@ -15088,9 +15088,9 @@
         "listingDate": "2023-09-01",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301525": {
@@ -15100,9 +15100,9 @@
         "listingDate": "2023-08-30",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301528": {
@@ -15112,9 +15112,9 @@
         "listingDate": "2023-08-28",
         "industry": "仪器仪表制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688591": {
@@ -15124,9 +15124,9 @@
         "listingDate": "2023-08-25",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603275": {
@@ -15136,9 +15136,9 @@
         "listingDate": "2023-08-23",
         "industry": "仪器仪表制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301421": {
@@ -15148,9 +15148,9 @@
         "listingDate": "2023-08-23",
         "industry": "仪器仪表制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301469": {
@@ -15160,9 +15160,9 @@
         "listingDate": "2023-08-22",
         "industry": "造纸和纸制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301418": {
@@ -15172,9 +15172,9 @@
         "listingDate": "2023-08-21",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688693": {
@@ -15184,9 +15184,9 @@
         "listingDate": "2023-08-18",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301533": {
@@ -15196,9 +15196,9 @@
         "listingDate": "2023-08-18",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688573": {
@@ -15208,9 +15208,9 @@
         "listingDate": "2023-08-17",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301511": {
@@ -15220,9 +15220,9 @@
         "listingDate": "2023-08-17",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301498": {
@@ -15232,9 +15232,9 @@
         "listingDate": "2023-08-16",
         "industry": "农副食品加工业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688592": {
@@ -15244,9 +15244,9 @@
         "listingDate": "2023-08-16",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688548": {
@@ -15256,9 +15256,9 @@
         "listingDate": "2023-08-15",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301510": {
@@ -15268,9 +15268,9 @@
         "listingDate": "2023-08-15",
         "industry": "仪器仪表制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301372": {
@@ -15280,9 +15280,9 @@
         "listingDate": "2023-08-11",
         "industry": "生态保护和环境治理业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301348": {
@@ -15292,9 +15292,9 @@
         "listingDate": "2023-08-10",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688671": {
@@ -15304,9 +15304,9 @@
         "listingDate": "2023-08-09",
         "industry": "仪器仪表制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "300904": {
@@ -15316,9 +15316,9 @@
         "listingDate": "2023-08-09",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301487": {
@@ -15328,9 +15328,9 @@
         "listingDate": "2023-08-09",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603296": {
@@ -15340,9 +15340,9 @@
         "listingDate": "2023-08-08",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688347": {
@@ -15352,9 +15352,9 @@
         "listingDate": "2023-08-07",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301362": {
@@ -15364,9 +15364,9 @@
         "listingDate": "2023-08-04",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301518": {
@@ -15376,9 +15376,9 @@
         "listingDate": "2023-08-03",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301509": {
@@ -15388,9 +15388,9 @@
         "listingDate": "2023-08-03",
         "industry": "医药制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301371": {
@@ -15400,9 +15400,9 @@
         "listingDate": "2023-08-01",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "603119": {
@@ -15412,9 +15412,9 @@
         "listingDate": "2023-08-01",
         "industry": "非金属矿物制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688646": {
@@ -15424,9 +15424,9 @@
         "listingDate": "2023-07-28",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301519": {
@@ -15436,9 +15436,9 @@
         "listingDate": "2023-07-27",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688651": {
@@ -15448,9 +15448,9 @@
         "listingDate": "2023-07-26",
         "industry": "软件和信息技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688612": {
@@ -15460,9 +15460,9 @@
         "listingDate": "2023-07-26",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301172": {
@@ -15472,9 +15472,9 @@
         "listingDate": "2023-07-26",
         "industry": "软件和信息技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301515": {
@@ -15484,9 +15484,9 @@
         "listingDate": "2023-07-25",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301446": {
@@ -15496,9 +15496,9 @@
         "listingDate": "2023-07-25",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688450": {
@@ -15508,9 +15508,9 @@
         "listingDate": "2023-07-24",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301468": {
@@ -15520,9 +15520,9 @@
         "listingDate": "2023-07-24",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301499": {
@@ -15532,9 +15532,9 @@
         "listingDate": "2023-07-21",
         "industry": "汽车制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688602": {
@@ -15544,9 +15544,9 @@
         "listingDate": "2023-07-20",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301512": {
@@ -15556,9 +15556,9 @@
         "listingDate": "2023-07-20",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688563": {
@@ -15568,9 +15568,9 @@
         "listingDate": "2023-07-19",
         "industry": "铁路、船舶、航空航天和其他运输设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301505": {
@@ -15580,9 +15580,9 @@
         "listingDate": "2023-07-19",
         "industry": "专业技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688610": {
@@ -15592,9 +15592,9 @@
         "listingDate": "2023-07-19",
         "industry": "仪器仪表制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688627": {
@@ -15604,9 +15604,9 @@
         "listingDate": "2023-07-18",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301329": {
@@ -15616,9 +15616,9 @@
         "listingDate": "2023-07-17",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301503": {
@@ -15628,9 +15628,9 @@
         "listingDate": "2023-07-17",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301456": {
@@ -15640,9 +15640,9 @@
         "listingDate": "2023-07-14",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301272": {
@@ -15652,9 +15652,9 @@
         "listingDate": "2023-07-13",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301393": {
@@ -15664,9 +15664,9 @@
         "listingDate": "2023-07-12",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301381": {
@@ -15676,9 +15676,9 @@
         "listingDate": "2023-07-12",
         "industry": "零售业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688638": {
@@ -15688,9 +15688,9 @@
         "listingDate": "2023-07-12",
         "industry": "专用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301370": {
@@ -15700,9 +15700,9 @@
         "listingDate": "2023-07-12",
         "industry": "批发业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688603": {
@@ -15712,9 +15712,9 @@
         "listingDate": "2023-07-10",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301261": {
@@ -15724,9 +15724,9 @@
         "listingDate": "2023-07-10",
         "industry": "通用设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301486": {
@@ -15736,9 +15736,9 @@
         "listingDate": "2023-07-07",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301292": {
@@ -15748,9 +15748,9 @@
         "listingDate": "2023-07-07",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301202": {
@@ -15760,9 +15760,9 @@
         "listingDate": "2023-07-05",
         "industry": "金属制品业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301488": {
@@ -15772,9 +15772,9 @@
         "listingDate": "2023-07-04",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301395": {
@@ -15784,9 +15784,9 @@
         "listingDate": "2023-07-03",
         "industry": "化学原料和化学制品制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688582": {
@@ -15796,9 +15796,9 @@
         "listingDate": "2023-06-30",
         "industry": "计算机、通信和其他电子设备制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301291": {
@@ -15808,9 +15808,9 @@
         "listingDate": "2023-06-30",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "301210": {
@@ -15820,9 +15820,9 @@
         "listingDate": "2023-06-30",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688429": {
@@ -15832,9 +15832,9 @@
         "listingDate": "2023-06-29",
         "industry": "电气机械和器材制造业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       },
       "688631": {
@@ -15844,9 +15844,9 @@
         "listingDate": "2023-06-28",
         "industry": "软件和信息技术服务业",
         "industrySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "industryAsOf": "2026-12-19",
+        "industryAsOf": "2026-12-20",
         "identitySourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-        "identityAsOf": "2026-12-19",
+        "identityAsOf": "2026-12-20",
         "updatedAt": "2026-12-18T12:44:46+00:00"
       }
     }
