@@ -48,10 +48,11 @@
 .sp-earnings-export-dialog .wt-dialog-header button{width:44px;min-height:44px;line-height:1;border-radius:var(--wt-control-radius)}
 .sp-export-actions{display:flex;flex:none;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
 .sp-export-actions p{margin:0;color:#596780;font-size:var(--wt-font-caption);line-height:1.45}
-.sp-export-buttons{display:flex;flex:none;align-items:center;gap:8px}
+.sp-export-buttons{display:flex;flex:none;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
 .sp-export-buttons button{align-items:center;justify-content:center;min-height:40px;font:inherit;white-space:nowrap;cursor:pointer}
 .sp-export-buttons button:disabled{opacity:.58;cursor:default}
 .sp-export-error{flex:none;margin:0 0 10px;color:#a92f3a}
+.sp-export-notice{flex:none;margin:0 0 10px;color:var(--wt-ui-positive);font-size:var(--wt-font-caption)}
 .sp-poster-scroll {
   min-height:0;
   flex:0 1 auto;

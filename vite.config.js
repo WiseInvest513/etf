@@ -33,7 +33,8 @@ export default defineConfig({
     port: 5555,
     strictPort: true,
     proxy: {
-      '/api': 'http://127.0.0.1:8000',
+      // This public snapshot is a frontend JSON module as well as API data.
+      '^/api(?!/data/earnings-calendar-backup\\.json(?:\\?|$))': 'http://127.0.0.1:8000',
     },
   },
 })

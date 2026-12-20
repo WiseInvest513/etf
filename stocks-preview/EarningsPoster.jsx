@@ -73,7 +73,7 @@ function PosterDay({day,label,coverage,holdings}){
 }
 
 export default function EarningsPoster({events,anchor,coverage,tracked,filtered,selectionLabel,etfHoldings,onClose}){
-  const ref=useRef(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
+  const ref=useRef(null),[busy,setBusy]=useState(null),[error,setError]=useState(''),[notice,setNotice]=useState('');
   const [expanded,setExpanded]=useState(false);
   const days=posterDays(events,anchor,8,tracked),shown=days.reduce((n,d)=>n+d.events.length,0);
   const total=days.reduce((n,d)=>n+d.total,0),health=periodHealth(coverage,days.map(d=>d.date));
@@ -89,24 +89,46 @@ export default function EarningsPoster({events,anchor,coverage,tracked,filtered,
     `${first.replaceAll('-','/')} – ${last.replaceAll('-','/')}`;
   const download=async()=>{
     if(!ref.current||busy)return;
-    setBusy(true);setError('');
+    setBusy('download');setError('');setNotice('');
     try{
       const blob=await exportEarningsPoster(ref.current);
       const url=URL.createObjectURL(blob),link=document.createElement('a');
       link.href=url;link.download=`WiseTicks-earnings-${days[0].date}.png`;link.click();
       setTimeout(()=>URL.revokeObjectURL(url),10000);
     }catch{setError('图片未能生成，请稍后重试。');}
-    finally{setBusy(false);}
+    finally{setBusy(null);}
+  };
+  const copyImage=async()=>{
+    if(!ref.current||busy)return;
+    setError('');setNotice('');
+    if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined'){
+      setError('当前浏览器不支持直接复制图片，请使用下载 PNG。');
+      return;
+    }
+    setBusy('copy');
+    const image=exportEarningsPoster(ref.current);
+    try{
+      // Start writing during the click so browsers with transient user-gesture
+      // requirements can wait for the PNG to finish rendering.
+      await navigator.clipboard.write([new ClipboardItem({'image/png':image})]);
+      setNotice('图片已复制，可以直接粘贴。');
+    }catch{setError('复制图片失败，请检查剪贴板权限后重试，或使用下载 PNG。');}
+    finally{
+      await image.catch(()=>{});
+      setBusy(null);
+    }
   };
   return <Dialog title="财报周历图片" onClose={onClose} className="sp-earnings-export-dialog">
     <div className="sp-export-actions">
       <p>采用当前筛选，每天最多 8 家。PNG 宽 2200 px。</p>
       <div className="sp-export-buttons">
         <button type="button" className="wt-button" onClick={()=>setExpanded(value=>!value)}>{expanded?'适应窗口':'放大查看'}</button>
-        <button type="button" className="wt-button wt-primary" disabled={busy||!shown} onClick={download}>{busy?'正在生成…':'下载 PNG'}</button>
+        <button type="button" className="wt-button" disabled={Boolean(busy)||!shown} onClick={copyImage}>{busy==='copy'?'正在复制…':'复制图片'}</button>
+        <button type="button" className="wt-button wt-primary" disabled={Boolean(busy)||!shown} onClick={download}>{busy==='download'?'正在生成…':'下载 PNG'}</button>
       </div>
     </div>
     {error&&<p className="sp-export-error" role="alert">{error}</p>}
+    {notice&&<p className="sp-export-notice" role="status">{notice}</p>}
     <EarningsPosterPreview expanded={expanded}>
       <article ref={ref} className="sp-earnings-poster">
         <header className="sp-poster-heading">
