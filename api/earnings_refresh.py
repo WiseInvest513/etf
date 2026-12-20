@@ -88,6 +88,12 @@ def result_due(company, now, expected=None):
 
 def _calendar_targets(calendar, now):
     today = now.astimezone(NY).date()
+    # The calendar opens on the next Monday during the weekend. Complete that
+    # whole displayed week before spending requests on older or distant dates.
+    week_start = today - timedelta(days=today.weekday())
+    if today.weekday() >= 5:
+        week_start += timedelta(days=7)
+    week_end = week_start + timedelta(days=4)
     previous = {row["date"]: row for row in calendar.get("coverage", [])}
     candidates = []
     for offset in range(-7, 35):
@@ -95,7 +101,16 @@ def _calendar_targets(calendar, now):
         key = day.isoformat()
         old = previous.get(key, {})
         if day.weekday() < 5 and calendar_due(day, old, now):
-            priority = 0 if offset == 0 else 1 if -1 <= offset <= 3 else 2
+            urgent = -1 <= offset <= 3
+            missing_week = week_start <= day <= week_end and not old.get("lastSuccessAt")
+            if offset == 0:
+                priority = 0
+            elif missing_week or (urgent and not old.get("lastSuccessAt")):
+                priority = 1
+            elif urgent:
+                priority = 2
+            else:
+                priority = 3
             candidates.append((priority, old.get("checkedAt") or "", abs(offset), key))
     return [key for _, _, _, key in sorted(candidates)[:MAX_CALENDAR_DAYS]]
 

@@ -87,6 +87,42 @@ class EarningsRefreshTests(unittest.TestCase):
             self.assertNotIn(SYMBOL, _result_targets(calendar, results, NOW))
         self.assertIn(DAY, _calendar_targets(calendar, NOW))
 
+    def test_calendar_retry_prioritizes_missing_days_in_next_week_on_weekend(self):
+        # Saturday evening in New York: the public calendar opens on Mon 12/21.
+        now = datetime(2026, 12, 20, 3, 15, tzinfo=timezone.utc)
+        checked = (now - timedelta(hours=2)).isoformat()
+        success = (now - timedelta(hours=72)).isoformat()
+        coverage = [
+            {"date": day, "status": "stale", "checkedAt": checked, "lastSuccessAt": success}
+            for day in ("2026-12-18", "2026-12-21", "2026-12-22")
+        ] + [
+            {"date": day, "status": "unavailable", "checkedAt": checked, "lastSuccessAt": None}
+            for day in ("2026-12-23", "2026-12-24", "2026-12-25")
+        ]
+        targets = _calendar_targets({"coverage": coverage}, now)
+        self.assertEqual(targets[:3], ["2026-12-23", "2026-12-24", "2026-12-25"])
+        self.assertEqual(set(targets[3:]), {"2026-12-18", "2026-12-21", "2026-12-22"})
+
+        sunday = now + timedelta(days=1)
+        self.assertEqual(_calendar_targets({"coverage": coverage}, sunday)[:3],
+                         ["2026-12-23", "2026-12-24", "2026-12-25"])
+
+    def test_calendar_retry_keeps_current_week_and_urgent_dates_on_workday(self):
+        now = datetime(2026, 12, 18, 19, 15, tzinfo=timezone.utc)
+        checked = (now - timedelta(hours=2)).isoformat()
+        success = (now - timedelta(hours=72)).isoformat()
+        coverage = [
+            {"date": day, "status": "stale", "checkedAt": checked, "lastSuccessAt": success}
+            for day in ("2026-12-17", "2026-12-18", "2026-12-21")
+        ] + [
+            {"date": day, "status": "unavailable", "checkedAt": checked, "lastSuccessAt": None}
+            for day in ("2026-12-14", "2026-12-15", "2026-12-16")
+        ]
+        targets = _calendar_targets({"coverage": coverage}, now)
+        self.assertEqual(targets[0], "2026-12-18")
+        self.assertEqual(targets[1:4], ["2026-12-16", "2026-12-15", "2026-12-14"])
+        self.assertEqual(set(targets[4:]), {"2026-12-17", "2026-12-21"})
+
     def test_publish_fresh_validated_routes_and_cached_request(self):
         with patch("api.earnings_refresh.fetch_day", side_effect=calendar_payload) as dates, \
              patch("api.earnings_refresh.fetch_company", side_effect=lambda symbol: results_payload(symbol, [report("12/8/2026")])) as companies:

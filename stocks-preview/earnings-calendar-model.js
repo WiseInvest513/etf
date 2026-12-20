@@ -56,6 +56,17 @@ export function periodHealth(coverage,days){
     stale:selected.filter(d=>d?.lastSuccessAt&&d.status!=='available').length,
     oldest:success.map(d=>d.lastSuccessAt).sort()[0]||null};
 }
+export function emptyCalendarDayMessage(day,{hasUnfilteredEvents=false,loading=false,readError=false}={}){
+  if(hasUnfilteredEvents)return '当前筛选无匹配公司';
+  if(day?.lastSuccessAt){
+    if(day.status==='available')return '来源日历暂无财报安排';
+    return day.errorCode==='TimeoutError'?'旧快照未收录 · 来源超时':'旧快照未收录 · 待更新';
+  }
+  if(day?.errorCode==='TimeoutError')return '日程未取得 · 来源超时';
+  if(day?.errorCode)return '日程未取得 · 采集失败';
+  if(loading)return '正在读取日程…';
+  return readError?'日程未取得 · 快照读取失败':'该日数据尚未取得';
+}
 export function rankCalendarEvents(events,tracked=new Set()){
   return [...events].sort((a,b)=>Number(tracked.has(b.symbol))-Number(tracked.has(a.symbol))||
     Number(b.confirmation==='confirmed')-Number(a.confirmation==='confirmed')||

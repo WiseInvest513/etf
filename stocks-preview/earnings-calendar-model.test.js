@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {earningsUniverse,filterCalendarEvents,calendarEvents,initialCalendarDate,mergeCoverage,periodHealth,posterDays,earningsWeekSummary} from './earnings-calendar-model.js';
+import {earningsUniverse,filterCalendarEvents,calendarEvents,initialCalendarDate,mergeCoverage,periodHealth,posterDays,earningsWeekSummary,emptyCalendarDayMessage} from './earnings-calendar-model.js';
 
 test('the earnings focus roster uses the sector representatives and deduplicates cross-listed companies',()=>{
   const catalog={sectors:[
@@ -25,6 +25,16 @@ test('failure keeps archive; successful empty day removes obsolete events',()=>{
   assert.equal(mergeCoverage([old],[{date:old.date,events:[],status:'unavailable'}])[0].events.length,1);
   assert.equal(mergeCoverage([old],[{...old,events:[],status:'available'}])[0].events.length,0);
   assert.deepEqual(periodHealth([old],['2026-12-07','2026-12-08']),{missing:1,stale:1,oldest:old.lastSuccessAt});
+});
+test('empty calendar columns distinguish verified empty snapshots, missing coverage and filtering',()=>{
+  const available={status:'available',lastSuccessAt:'2026-12-21T00:00:00Z',events:[]};
+  assert.equal(emptyCalendarDayMessage(available),'来源日历暂无财报安排');
+  assert.equal(emptyCalendarDayMessage(available,{hasUnfilteredEvents:true}),'当前筛选无匹配公司');
+  assert.equal(emptyCalendarDayMessage({...available,status:'stale',errorCode:'TimeoutError'}),'旧快照未收录 · 来源超时');
+  assert.equal(emptyCalendarDayMessage({status:'unavailable',errorCode:'TimeoutError',lastSuccessAt:null}),'日程未取得 · 来源超时');
+  assert.equal(emptyCalendarDayMessage({status:'unavailable',errorCode:'ValueError',lastSuccessAt:null}),'日程未取得 · 采集失败');
+  assert.equal(emptyCalendarDayMessage(undefined),'该日数据尚未取得');
+  assert.equal(emptyCalendarDayMessage(undefined,{loading:true}),'正在读取日程…');
 });
 test('confirmed release overrides estimate; confirmed call cannot confirm a release',()=>{
   const event={symbol:'TEST',date:'2026-12-07',session:'after',confirmation:'estimated'};

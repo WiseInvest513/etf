@@ -11,7 +11,12 @@ export const QUOTE_SNAPSHOT=quoteSnapshot;
 export const QUOTES=Object.fromEntries(quoteSnapshot.quotes.map(q=>[q.symbol,q]));
 export const CALENDAR_COVERAGE=calendarSnapshot.coverage;
 export const SNAPSHOT_AT=calendarSnapshot.fetchedAt;
-export const MARKET_NOTES={'2026-11-26':{title:'感恩节 · 美股休市',text:'交易休市，财报披露仍以公司公告为准。'},'2026-11-27':{title:'提前收市',text:'常规交易于美东 13:00 结束。'}};
+export const MARKET_NOTES={
+  '2026-11-26':{title:'感恩节 · 美股休市',text:'交易休市，财报披露仍以公司公告为准。'},
+  '2026-11-27':{title:'提前收市',text:'常规交易于美东 13:00 结束。',at:'2026-11-27T18:00:00Z'},
+  '2026-12-24':{title:'平安夜 · 提前收市',text:'常规交易于美东 13:00 结束，财报安排以公司公告为准。',at:'2026-12-24T18:00:00Z',checkedOn:'2026-12-20'},
+  '2026-12-25':{title:'圣诞节 · 美股休市',text:'交易休市，财报披露仍以公司公告为准。',checkedOn:'2026-12-20'},
+};
 export const MU_REPORT_URL='https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/';
 export const EVENTS=[...CALENDAR_COVERAGE.flatMap(d=>d.events),...OFFICIAL_EVENTS];
 export const MU_FINANCIALS={period:'FY2026 Q4',released:'2026-09-30',periodEnd:'2026-09-03',currency:'USD',basis:'GAAP',revenueB:54.229,eps:32.87,netIncomeB:37.701,grossMargin:86.8,operatingCashflowB:43.97,source:MU_REPORT_URL,

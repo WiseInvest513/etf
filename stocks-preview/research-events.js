@@ -22,6 +22,6 @@ export const MACRO_EVENTS=[
  macro('2026-12-23','gdp','GDP 第三次估计','2026年第三季度','BEA',BEA),
 ];
 export const EVENT_KINDS={all:['全部事件','calendar','blue'],macro:['宏观数据','macro','amber'],fed:['美联储','macro','purple'],earnings:['财报与电话会','earnings','teal'],market:['交易安排','calendar','blue'],company:['公司活动','companies','purple']};
-const market=Object.entries(MARKET_NOTES).map(([date,e])=>({id:`market-${date}`,date,kind:'market',title:e.title,note:e.text,at:date==='2026-11-27'?'2026-11-27T18:00:00Z':null,symbols:[],source:'NYSE',url:'https://www.nyse.com/trade/hours-calendars',confirmation:'confirmed'}));
+const market=Object.entries(MARKET_NOTES).map(([date,e])=>({id:`market-${date}`,date,kind:'market',title:e.title,note:e.text,at:e.at||null,checkedOn:e.checkedOn,symbols:[],source:'NYSE',url:'https://www.nyse.com/trade/hours-calendars',confirmation:'confirmed'}));
 export const RESEARCH_EVENTS=filterEvents([...MACRO_EVENTS,...mergeEarningsEvents(EVENTS),...market].map(e=>({...e,checkedOn:e.checkedOn||EVENT_CHECKED_ON,searchText:(e.symbols||[]).map(s=>NAMES[s]||EXTRA_NAMES[s]||s).join(' ')})));
 export const NEXT_EVENTS=filterEvents(RESEARCH_EVENTS,{from:RESEARCH_DATE,confirmed:true});
