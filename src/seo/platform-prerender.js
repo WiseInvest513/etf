@@ -10,6 +10,8 @@ import { formatAsOf } from "./daily-snapshot.js";
 import { EARNINGS_SOURCE_URL, earningsUniverse, earningsWeekSummary, SESSION_LABELS } from "../../stocks-preview/earnings-calendar-model.js";
 import { OFFICIAL_EVENTS } from "../../stocks-preview/earnings-official-events.js";
 import { NAMES } from "../../stocks-preview/stock-content.js";
+import { STOCK_COMPANY_PAGES, companyFallback, getStockCompanyPage, stockCompanyPageFromPath } from "../../stocks-preview/company-seo.js";
+import { CRYPTO_ASSET_PAGES, cryptoAssetFallback, cryptoAssetPageFromPath } from "../crypto/crypto-seo.js";
 import { defaultMacroWeek, macroWeek, macroReleaseTime, macroTimestamp, releaseStatus, WEEK_OFFSETS } from "../../stocks-preview/macro-model.js";
 import { macroPrerenderRows } from "./market-lastmods.js";
 import { humanPoint } from "../../stocks-preview/macro-insights.js";
@@ -75,6 +77,8 @@ export async function loadHubAssets(root, publishedCalendar = null) {
 
 export function platformFallback({ page, navHtml, assets, escape = escapeHtml, now = new Date() }) {
   const pathName = page.path;
+  if (stockCompanyPageFromPath(pathName)) return companyFallback(page, navHtml, escape);
+  if (cryptoAssetPageFromPath(pathName)) return cryptoAssetFallback(page, navHtml, escape);
   if (pathName === "/stocks") return stocksFallback(page, navHtml, assets, escape, now);
   if (pathName === EARNINGS_SEO.path) return earningsFallback(page, navHtml, assets, escape, now);
   if (pathName === MACRO_SEO.path) return macroFallback(page, navHtml, assets?.macroCalendar, escape, now);
@@ -114,7 +118,14 @@ function stocksFallback(page, navHtml, assets, escape, now) {
     const external = item.url ? ` rel="noopener noreferrer"` : "";
     return `<a href="${href}"${external}>${escape(item.title || "美股快讯")}${when ? ` · ${escape(when)}` : ""}</a>`;
   }).join("");
-  return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section>${earningsSummary(assets, escape, now)}<div class="links"><a href="${EARNINGS_SEO.path}">查看完整美股财报日历</a><a href="/stocks?view=events">事件日历</a></div><h2>美股快讯摘要${fetched ? ` · 快照 ${escape(fetched)}` : ""}</h2><div class="links">${newsLinks || "<span>快讯快照待更新</span>"}<a href="/stocks?view=news">打开快讯</a></div><div class="links"><a href="${MACRO_SEO.path}">美国经济数据日历</a><a href="/stocks?view=companies">公司档案</a><a href="/learn/stocks">美股学习入口</a></div>`;
+  return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section>${earningsSummary(assets, escape, now)}<div class="links"><a href="${EARNINGS_SEO.path}">查看完整美股财报日历</a><a href="/stocks?view=events">事件日历</a></div><h2>美股快讯摘要${fetched ? ` · 快照 ${escape(fetched)}` : ""}</h2><div class="links">${newsLinks || "<span>快讯快照待更新</span>"}<a href="/stocks?view=news">打开快讯</a></div><div class="links"><a href="${MACRO_SEO.path}">美国经济数据日历</a><a href="/stocks?view=companies">公司档案</a><a href="/learn/stocks">美股学习入口</a></div>${stockCompanyDirectory(escape)}`;
+}
+
+function stockCompanyDirectory(escape) {
+  const primary = STOCK_COMPANY_PAGES.filter(page => page.primary !== false);
+  const candidates = STOCK_COMPANY_PAGES.filter(page => page.primary === false);
+  const links = pages => pages.map(page => `<li><a href="${escape(page.path)}">${escape(page.heading)}</a></li>`).join("");
+  return `<section data-stock-company-directory="true"><h2>公司研究档案</h2><h3>主要覆盖公司</h3><ul>${links(primary)}</ul>${candidates.length ? `<h3>候选观察公司</h3><ul>${links(candidates)}</ul>` : ""}</section>`;
 }
 
 function earningsFallback(page, navHtml, assets, escape, now) {
@@ -165,7 +176,10 @@ function earningsSummary(assets, escape, now) {
       const stale = event.dataStatus === "stale" ? " · 快照待更新" : "";
       const companyName = NAMES[event.symbol] || event.name;
       const name = companyName && companyName !== event.symbol ? ` ${escape(companyName)}` : "";
-      return `<li><b>${escape(event.symbol)}${name}</b> · ${escape(period)} · ${confirmation}${stale}${source} ${eventSource}</li>`;
+      const detail = getStockCompanyPage(event.symbol);
+      const label = `${escape(event.symbol)}${name}`;
+      const companyLink = detail ? `<a href="${escape(detail.path)}">${label}</a>` : label;
+      return `<li><b>${companyLink}</b> · ${escape(period)} · ${confirmation}${stale}${source} ${eventSource}</li>`;
     }).join("");
     const rows = items ? `<ul>${items}</ul>` : `<p>${coverage?.lastSuccessAt ? "已取得快照，未收录公司" : "暂无可核对日程"}</p>`;
     return `<section data-earnings-date="${date}"><h3><time datetime="${date}">${date}</time> · ${status}</h3>${rows}</section>`;
@@ -175,7 +189,7 @@ function earningsSummary(assets, escape, now) {
 
 function cryptoFallback(page, navHtml, escape) {
   const channels = NEWS_CHANNELS.map((item) => `<article class="card"><small>${escape(item.group)}</small><b>${escape(item.label)}</b><p class="lead" style="margin:12px 0 0;font-size:14px">${escape(item.description)}</p></article>`).join("");
-  return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section><p class="note">本页预渲染频道说明与入口。实时行情、恐惧贪婪与清算数字在页面加载后按接口日期展示；没有当日快照时不会用旧数字冒充今日。</p><h2>快讯与监控频道</h2><section class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${channels}</section><div class="links"><a href="/crypto?view=market">打开行情矩阵</a><a href="/learn/crypto">加密学习入口</a><a href="https://www.wise-invest.org/articles/series/crypto-basics" rel="noopener noreferrer">主站加密入门</a></div>`;
+  return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section><p class="note">本页预渲染频道说明与入口。实时行情、恐惧贪婪与清算数字在页面加载后按接口日期展示；没有当日快照时不会用旧数字冒充今日。</p><section data-crypto-asset-directory="true"><h2>币种深入分析</h2><div class="links">${CRYPTO_ASSET_PAGES.map(asset=>`<a href="${escape(asset.path)}">${escape(asset.heading)}</a>`).join("")}</div></section><h2>快讯与监控频道</h2><section class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${channels}</section><div class="links"><a href="/crypto?view=market">打开行情矩阵</a><a href="/learn/crypto">加密学习入口</a><a href="https://www.wise-invest.org/articles/series/crypto-basics" rel="noopener noreferrer">主站加密入门</a></div>`;
 }
 
 function indicesFallback(page, navHtml, assets, escape) {

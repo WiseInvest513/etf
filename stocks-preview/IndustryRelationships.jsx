@@ -1,3 +1,4 @@
+import {stockViewHref} from './stock-routing.js';
 import {useState} from 'react';
 import {Arrow,Dialog} from '../src/platform/PlatformUI.jsx';
 import {CompanyMark,Icon} from './StockPrimitives.jsx';
@@ -21,7 +22,7 @@ function CompanyResearch({company,onClose,onCompany}) {
   {company.buyers?.length>0&&<p className="ir-caption">客户类别：{company.buyers.join('、')}（研究框架）</p>}
   <ResearchLists metrics={company.keyVariables} invalidations={company.invalidationSignals}/>
   <p className="ir-footnote">CHAIN 人工研究资料，未提供统一资料时点；{CHAIN_IMPORTED_ON} 接入不代表资料更新。业务与上市状态需按公司最新披露核对。客户类别不等于已确认订单关系。</p>
-  {symbol?(onCompany?<button className="wt-button wt-primary" onClick={()=>{onClose();onCompany(symbol);}}>查看 {symbol} 公司档案、财报与资讯<Arrow/></button>:<a className="ir-profile-link" href={`/stocks?view=companies&symbol=${encodeURIComponent(symbol)}`}>查看 {symbol} 公司档案<Arrow/></a>):<p className="ir-caption">此主体未纳入本站股票覆盖；仅提供产业资料，保留源代码与市场边界。</p>}
+  {symbol?(onCompany?<button className="wt-button wt-primary" onClick={()=>{onClose();onCompany(symbol);}}>查看 {symbol} 公司档案、财报与资讯<Arrow/></button>:<a className="ir-profile-link" href={stockViewHref('companies',{symbol})}>查看 {symbol} 公司档案<Arrow/></a>):<p className="ir-caption">此主体未纳入本站股票覆盖；仅提供产业资料，保留源代码与市场边界。</p>}
  </Dialog>;
 }
 function ResearchLists({metrics=[],invalidations=[]}) {

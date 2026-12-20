@@ -8,6 +8,7 @@ import { assetEventThread, assetNewsFilter, selectAssetNews } from './asset-deta
 import { useCryptoResource } from './useCryptoResource.js';
 import { series } from '../tools/purchase-path-data.js';
 import AssetDerivatives from './AssetDerivatives.jsx';
+import { getCryptoAssetPage } from './crypto-seo.js';
 import './asset-detail.css';
 
 export function AssetTrend({ row }) {
@@ -58,6 +59,7 @@ export default function MarketAssetDetail({ row, rows = [], liquidation, failed 
   const compareId = useId();
   const peer = rows.find(asset => asset.symbol === (row.symbol === 'BTC' ? 'ETH' : 'BTC') && asset.group === 0);
   const major = ['BTC', 'ETH'].includes(row.symbol);
+  const analysisPage = getCryptoAssetPage(row.symbol);
   const openNews = (query, coin) => { onClose(); onNews(query, coin); };
   const supplyShare = row.max_supply > 0 && row.circulating_supply >= 0 && row.circulating_supply != null && row.circulating_supply <= row.max_supply ? row.circulating_supply / row.max_supply * 100 : null;
   return <Dialog className="ca-dialog" title={<span className="cad-identity">{major && <BrandIcon symbol={row.symbol} />}<span>{row.symbol}<small>{row.name}</small></span></span>} onClose={onClose}>
@@ -71,7 +73,7 @@ export default function MarketAssetDetail({ row, rows = [], liquidation, failed 
         {supplyShare != null && <details className="cad-supply"><summary>流通 / 最大供应量 <span>{supplyShare.toFixed(1)}%</span></summary><div className="cad-supply-track" role="img" aria-label={`流通占最大供应量 ${supplyShare.toFixed(1)}%`}><i style={{ width: `${supplyShare}%` }} /></div><p className="cad-note">相对最大供应量的比例，不代表剩余部分近期解锁。最大供应量未提供时不计算。</p></details>}
         <p className="cad-note cad-quote-time">报价 · {beijingTime(row.as_of, { full: true })}（北京）{failed || !freshAt(row.as_of, 300) ? ' · 延迟快照' : ''}</p>
       </section>
-      {major&&<a className="cad-research-entry" href={`/crypto?view=analysis&asset=${row.symbol}`}><span><b>打开 {row.symbol} 深入分析</b><small>多周期 K 线、成交量、关键区域与风险工具</small></span><Arrow/></a>}
+      {analysisPage&&<a className="cad-research-entry" href={analysisPage.path}><span><b>打开 {row.symbol} 深入分析</b><small>多周期 K 线、成交量、关键区域与风险工具</small></span><Arrow/></a>}
       {major && <AssetDerivatives symbol={row.symbol} liquidation={liquidation} failed={failed} />}
       <AssetNews row={row} onNews={openNews} />
       {compare && peer && <AssetCompare row={row} peer={peer} id={compareId} />}

@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildTickerItems, tickerScope } from './market-ticker-model.js';
+import { getCryptoAssetPage } from '../crypto/crypto-seo.js';
+import { getStockCompanyPage } from '../../stocks-preview/company-seo.js';
 const now=Date.parse('2026-12-08T15:00:00Z');
 const date='2026-12-08';
 const fund={code:'000001',name:'测试基金',daily_board_category:'nasdaq_passive',data_status:'fresh',daily_status:'fresh',subscription_status:'limited',subscription_as_of:date,subscription_status_status:'fresh',daily_limit:'100元',daily_limit_cny:100};
@@ -16,6 +18,12 @@ test('home mixes asset classes, while category scopes stay separate',()=>{
  assert.deepEqual(build({scope:'etf',path:'/etf'}).map(i=>i.id),['513100']);
  assert.equal(tickerScope('/learn/futures','学习'),null);
  assert.equal(tickerScope('/etf/513100','ETF'),null);
+});
+test('exact asset links use their individual public pages while other coins open the market',()=>{
+ const rows=build();
+ for(const symbol of ['NVDA','AAPL','MSFT'])assert.equal(rows.find(i=>i.id===symbol).href,getStockCompanyPage(symbol).path);
+ for(const symbol of ['BTC','ETH'])assert.equal(rows.find(i=>i.id===symbol).href,getCryptoAssetPage(symbol).path);
+ for(const symbol of ['SOL','BNB'])assert.equal(rows.find(i=>i.id===symbol).href,'/crypto?view=market');
 });
 test('quota preserves dated agency limits; stale, suspended and zero never become unlimited',()=>{
  assert.equal(build().find(i=>i.id==='000001').value,'限购 100元');

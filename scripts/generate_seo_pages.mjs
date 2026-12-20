@@ -33,6 +33,9 @@ import { productEvidence } from "../src/seo/product-evidence.js";
 import { loadDailySnapshot, loadEarningsCalendarSnapshot, loadMacroCalendarSnapshot } from "./load-daily-snapshot.mjs";
 import { buildSitemapXml, writeSitemap } from "./generate_sitemap.mjs";
 import { PLATFORM_PAGE_META } from "../src/platform/platform-model.js";
+import { getStockCompanyPage, stockCompanyPageFromPath } from "../stocks-preview/company-seo.js";
+import { CRYPTO_ASSET_PAGES, cryptoAssetPageFromPath } from "../src/crypto/crypto-seo.js";
+import { assetStructuredData, homeStructuredData, platformWebPageStructured } from "../src/seo/asset-structured.js";
 import { HOME_LEARNING_SERIES, homeLearningHref } from "../src/platform/home-learning-links.js";
 import { LEGACY_ROUTES } from "../src/navigation/legacy-routes.js";
 import { loadHubAssets, platformFallback } from "../src/seo/platform-prerender.js";
@@ -380,7 +383,7 @@ const guideMethods = [
     }).join("");
   const sections = `
     <h2>市场行情</h2>
-    <div class="links"><a href="/stocks">美股快讯</a><a href="/indices">指数与基金总览</a><a href="/crypto">Web3 快讯与行情</a></div>
+    <div class="links"><a href="/stocks">美股快讯</a><a href="/indices">指数与基金总览</a><a href="/crypto">Web3 快讯与行情</a>${CRYPTO_ASSET_PAGES.map(asset=>`<a href="${escapeHtml(asset.path)}">${escapeHtml(asset.heading)}</a>`).join("")}${["NVDA","MU","AVGO","MSFT"].map(getStockCompanyPage).filter(Boolean).map(company=>`<a href="${escapeHtml(company.path)}">${escapeHtml(company.heading)}</a>`).join("")}</div>
     <h2>最近收录的申购额度</h2>
     <p>额度对应标注日期及代销渠道，下单时请核对渠道的实际状态。</p>
     <div class="links">${fundRows || "<span>暂无已确认的开放或限额申购快照</span>"}<a href="/today/qdii-limits">查询申购额度</a></div>
@@ -402,7 +405,7 @@ const guideMethods = [
     title: HOME_SEO.title,
     description: HOME_SEO.description,
     url,
-    structured: { "@context": "https://schema.org", "@type": "WebSite", name: "WiseTicks", url, description: HOME_SEO.description },
+    structured: homeStructuredData(HOME_SEO),
     marker: 'data-wise-home="true"',
   });
   await writeRoute("/", withFallback(html, fallback));
@@ -429,9 +432,11 @@ for (const page of PLATFORM_PAGE_META) {
   if (page.path === MACRO_SEO.path && macroCalendar?.status !== 'unavailable' && macroCalendar?.data?.releases?.length) {
     pageTemplate = withStockSnapshot(pageTemplate, { '/api/market/macro': macroCalendar });
   }
+  const asset = stockCompanyPageFromPath(page.path) || cryptoAssetPageFromPath(page.path);
   const html = replaceHead(pageTemplate, {
-    title: page.title, description: page.description, url, structured: websiteStructured(page.heading, page.description, url),
-    marker: 'data-wiseticks-platform="true"', robots: page.robots,
+    title: page.title, description: page.description, url,
+    structured: asset ? assetStructuredData(asset) : platformWebPageStructured(page),
+    marker: asset ? 'data-wise-asset-detail="true"' : 'data-wiseticks-platform="true"', robots: page.robots,
   });
   await writeRoute(page.path,withFallback(html,fallback));
 }

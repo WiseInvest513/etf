@@ -1,9 +1,11 @@
+import { CRYPTO_ASSET_PAGES } from '../crypto-seo.js';
+
 export function lessonTool(kind) {
   if(['risk-budget','notional-margin-breakdown'].includes(kind))return {href:'/tools?view=risk',label:'风险预算与数量'};
   if(['risk-reward-plan','plan-builder','historical-replay','graduation-review'].includes(kind))return {href:'/tools?view=reward',label:'风险回报计算'};
   if(['leverage-simulator','margin-mode-comparison','liquidation-boundary','direction-scenario'].includes(kind))return {href:'/tools?view=leverage',label:'杠杆情景测算'};
   if(kind==='spot-perpetual-comparison')return {href:'/tools?view=paths',label:'产品与购买路径'};
-  return {href:'/crypto?view=analysis&asset=BTC',label:'对照 BTC / ETH 真实行情'};
+  return {href:CRYPTO_ASSET_PAGES[0].path,label:'对照 BTC / ETH 真实行情'};
 }
 
 // An illustrative linear contract with fixed notional, excluding costs/funding.

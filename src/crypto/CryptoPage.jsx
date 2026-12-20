@@ -1,6 +1,7 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from 'react';
 import { Arrow, Panel } from '../platform/PlatformUI.jsx';
-import { currentCryptoView, CRYPTO_NAVIGATION_EVENT } from './crypto-navigation.js';
+import { PAGE_NAVIGATION_EVENT } from '../navigation/page-navigation.js';
+import { currentCryptoUrl, navigateCrypto, normalizeCryptoLocation, readCryptoNavigation, subscribeCryptoView } from './crypto-navigation.js';
 import { useCryptoResource } from './useCryptoResource.js';
 import { newsPath } from './market-model.js';
 import MarketDashboard from './MarketDashboard.jsx';
@@ -13,31 +14,34 @@ import './research/research.css';
 const CryptoResearch=lazy(()=>import('./CryptoResearch.jsx'));
 
 export default function CryptoPage() {
-  const [view, setView] = useState(currentCryptoView);
-  const market = useCryptoResource('market');
-  const [analysisAsset,setAnalysisAsset]=useState(()=>new URLSearchParams(location.search).get('asset')==='ETH'?'ETH':'BTC');
-  const [channel, setChannel] = useState(() => { const key = new URLSearchParams(location.search).get('channel'); return NEWS_CHANNELS.some(row => row.key === key) ? key : 'main'; });
-  const [coin, setCoin] = useState(() => { const value = new URLSearchParams(location.search).get('coin'); return ['BTC', 'ETH'].includes(value) ? value : ''; });
-  const [query, setQuery] = useState(() => (new URLSearchParams(location.search).get('query') || '').slice(0, 80));
+  const href = useSyncExternalStore(subscribeCryptoView, currentCryptoUrl);
+  const { pathname, search } = new URL(href);
+  const { view, symbol: analysisAsset } = readCryptoNavigation(pathname, search);
+  const params = new URLSearchParams(search);
+  const channelKey = params.get('channel');
+  const coinKey = params.get('coin');
+  const channel = NEWS_CHANNELS.some(row => row.key === channelKey) ? channelKey : 'main';
+  const coin = ['BTC', 'ETH'].includes(coinKey) ? coinKey : '';
+  const query = (params.get('query') || '').slice(0, 80);
   const [draft, setDraft] = useState(query);
-  useEffect(()=>{
-    const syncNavigation=()=>{
-      const params=new URLSearchParams(location.search);
-      setView(currentCryptoView());setAnalysisAsset(params.get('asset')==='ETH'?'ETH':'BTC');
-      const channelKey=params.get('channel'),coinKey=params.get('coin'),search=(params.get('query')||'').slice(0,80);
-      setChannel(NEWS_CHANNELS.some(row=>row.key===channelKey)?channelKey:'main');
-      setCoin(['BTC','ETH'].includes(coinKey)?coinKey:'');setQuery(search);setDraft(search);
-    };
-    window.addEventListener('popstate',syncNavigation);window.addEventListener('wise:page-navigation',syncNavigation);
-    return()=>{window.removeEventListener('popstate',syncNavigation);window.removeEventListener('wise:page-navigation',syncNavigation);};
-  },[]);
-  useEffect(() => { const url = new URL(location.href); for (const [key, value] of Object.entries({ view: view !== 'news' ? view : '', asset:view==='analysis'?analysisAsset:'', channel: channel === 'main' ? '' : channel, coin, query })) { if (value) url.searchParams.set(key, value); else url.searchParams.delete(key); } history.replaceState(history.state, '', url); window.dispatchEvent(new Event(CRYPTO_NAVIGATION_EVENT)); }, [view, analysisAsset, channel, coin, query]);
-  const chooseChannel = key => { setChannel(key); setCoin(''); setQuery(''); setDraft(''); };
-  const openNews = (search, asset = '') => { chooseChannel('main'); setCoin(asset); setQuery(search); setDraft(search); setView('news'); window.scrollTo({ top: 0, behavior: 'instant' }); };
+  const market = useCryptoResource('market');
+  useEffect(normalizeCryptoLocation, [href]);
+  useEffect(() => {
+    const syncDraft = () => setDraft((new URLSearchParams(window.location.search).get('query') || '').slice(0, 80));
+    const events = ['popstate', 'pageshow', PAGE_NAVIGATION_EVENT];
+    events.forEach(event => window.addEventListener(event, syncDraft));
+    return () => events.forEach(event => window.removeEventListener(event, syncDraft));
+  }, []);
+  const setView = nextView => navigateCrypto({ view: nextView });
+  const setAnalysisAsset = symbol => navigateCrypto({ view: 'analysis', symbol });
+  const setCoin = value => navigateCrypto({ coin: value });
+  const setQuery = value => navigateCrypto({ query: value });
+  const chooseChannel = key => { navigateCrypto({ channel: key, coin: '', query: '' }); setDraft(''); };
+  const openNews = (value, asset = '') => { navigateCrypto({ view: 'news', channel: 'main', coin: asset, query: value }); setDraft(value); window.scrollTo({ top: 0, behavior: 'instant' }); };
   return <main className="wt-main crypto-workspace">
     {(market.error || market.data?.status === 'stale') && <div className="wt-data-notice" role="status">{market.error || '行情暂未更新，保留原始时间的上次快照。'}<button className="wt-text-button" onClick={market.refresh}>重试行情</button></div>}
 
-    {view==='analysis'?<Suspense fallback={<p className="cr-caption">正在打开分析工作区…</p>}><CryptoResearch key={analysisAsset} symbol={analysisAsset} onSymbol={setAnalysisAsset} onBack={()=>setView('market')} onNews={openNews} market={market}/></Suspense>:view === 'market' ? <><div className="cn-market-heading"><h1>加密行情</h1><span>市场全貌与阶段观察</span><button className="wt-text-button" onClick={market.refresh}>刷新行情</button></div><MarketDashboard resource={market} moves={<MarketMoves onBrowse={key => { chooseChannel(key); setView('news'); window.scrollTo({ top: 0, behavior: 'instant' }); }} />} onNews={openNews} /></> : <NewsWorkspace key={`${channel}:${coin}:${query}`} channel={channel} coin={coin} query={query} draft={draft} setDraft={setDraft} setCoin={setCoin} setQuery={setQuery} chooseChannel={chooseChannel} market={market} onMarket={() => { setView('market'); window.scrollTo({ top: 0, behavior: 'instant' }); }} />}
+    {view==='analysis'?<Suspense fallback={<p className="cr-caption">正在打开分析工作区…</p>}><CryptoResearch key={analysisAsset} symbol={analysisAsset} onSymbol={setAnalysisAsset} onBack={()=>setView('market')} onNews={openNews} market={market}/></Suspense>:view === 'market' ? <><div className="cn-market-heading"><h1>加密行情</h1><span>市场全貌与阶段观察</span><button className="wt-text-button" onClick={market.refresh}>刷新行情</button></div><MarketDashboard resource={market} moves={<MarketMoves onBrowse={key => { navigateCrypto({ view: 'news', channel: key, coin: '', query: '' }); setDraft(''); window.scrollTo({ top: 0, behavior: 'instant' }); }} />} onNews={openNews} /></> : <NewsWorkspace key={`${channel}:${coin}:${query}`} channel={channel} coin={coin} query={query} draft={draft} setDraft={setDraft} setCoin={setCoin} setQuery={setQuery} chooseChannel={chooseChannel} market={market} onMarket={() => { setView('market'); window.scrollTo({ top: 0, behavior: 'instant' }); }} />}
   </main>;
 }
 function MarketMoves({ onBrowse }) {

@@ -1,6 +1,6 @@
 export {STOCK_VIEWS as VIEWS} from '../src/platform/platform-model.js';
 export const CHANNELS = [['all', '全部动态', 'news'], ['macro', '宏观与美联储', 'macro'], ['company', '公司与产业', 'sectors'], ['earnings', '财报动态', 'earnings'], ['wise', 'Wise 解读', 'recap']];
-export const NAMES = {NVDA:'英伟达',AMD:'超威半导体',AVGO:'博通',MU:'美光科技',INTC:'英特尔',MSFT:'微软',GOOGL:'谷歌',AMZN:'亚马逊',META:'Meta',AAPL:'苹果',TSLA:'特斯拉',ORCL:'甲骨文',TSM:'台积电',VRT:'维谛技术',GEV:'GE Vernova'};
+export {NAMES} from './company-catalog.js';
 export const NEWS = [
   {id:'fomc', channel:'macro', category:'美联储', title:'利率决议之外，市场还在等什么？', text:'声明措辞、点阵图与发布会，决定政策路径的预期差。一次会议，沿着同一事件持续跟踪。', tags:['FOMC','利率预期'], destination:'macro', label:'查看宏观事件'},
   {id:'nvda', channel:'earnings', category:'科技财报', title:'英伟达：数据中心增长，如何兑现为利润？', text:'营收与 EPS 之外，继续追踪产品交付、毛利率与下一季指引。', tags:['NVDA','AI 芯片'], destination:'earnings', label:'查看财报跟踪', symbol:'NVDA'},

@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import {stockViewHref} from './stock-routing.js';
 import {Arrow} from '../src/platform/PlatformUI.jsx';
 import {learningHref} from '../src/learn/learning-content.js';
 import {earningsFollowup,earningsChecklist} from './earnings-followup-model.js';
@@ -18,7 +19,7 @@ export default function EarningsFollowThrough({symbol,sector,related=[],holdingS
   const access=holdingState.data?.access;
   const scope=holdingState.loading?'持仓快照读取中。':holdingState.error||`仅检索当前权限可见的 ${access?.visible_count??holdingState.data?.funds?.length??0} 只基金${access?.locked_count?`，另有 ${access.locked_count} 只受权限限制`:''}。`;
   const available=!holdingState.loading&&!holdingState.error;
-  const profileUrl=new URL(`/stocks?view=companies&symbol=${encodeURIComponent(symbol)}&tab=earnings`,window.location.origin).href;
+  const profileUrl=new URL(stockViewHref('companies',{symbol,tab:'earnings'}),window.location.origin).href;
   const template=earningsChecklist({symbol,sectorId:sector?.id,related:available?related:[],fundScope:scope,resources,profileUrl});
   const copy=async()=>{
     try{await navigator.clipboard.writeText(template);setCopyState('跟踪清单已复制，可粘贴后填写。');}

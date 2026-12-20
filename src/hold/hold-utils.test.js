@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {commonPositions,csvTable} from './hold-utils.js';
 import {holdPages,holdSitemapEntries} from '../../scripts/hold/seo.mjs';
+import {getStockCompanyPage} from '../../stocks-preview/company-seo.js';
 
 test('common holdings require same period, positive ordinary positions and every selected fund',()=>{
   const companies=[{symbol:'A',holders:[{fundId:'one',reportDate:'2026-09-30',shares:5},{fundId:'two',reportDate:'2026-06-30',shares:5}]},{symbol:'B',holders:[{fundId:'one',reportDate:'2026-09-30',shares:5},{fundId:'two',reportDate:'2026-09-30',shares:3},{fundId:'three',reportDate:'2026-09-30',shares:0}]}];
@@ -26,8 +27,9 @@ test('actual company reverse index keeps missing quarters and independent eviden
   assert.ok(chubb.holders.every(h=>h.cusip==='H1467J104'&&/CHUBB/.test(h.name)));
   const bad=new Set(['G0176J109','G65163100','57667L107','G6683N103']);
   assert.ok(index.companies.every(c=>c.holders.every(h=>!bad.has(h.cusip))));
-  assert.equal(index.companies.find(c=>c.symbol==='NVDA').profileHref,'/stocks?view=companies&symbol=NVDA');
+  assert.equal(index.companies.find(c=>c.symbol==='NVDA').profileHref,getStockCompanyPage('NVDA').path);
   assert.equal(index.companies.find(c=>c.symbol==='CB').profileHref,null);
+  for(const company of index.companies)assert.equal(company.profileHref,getStockCompanyPage(company.symbol)?.path || null,company.symbol);
 });
 test('public HOLD pages have unique canonical paths, source-rich HTML and matching sitemap',async()=>{
   const pages=await holdPages(),entries=await holdSitemapEntries();
@@ -54,7 +56,7 @@ test('public HOLD pages have unique canonical paths, source-rich HTML and matchi
   assert.match(amzn.description,/AMZN/);
   const nvda=pages.find(p=>p.path==='/hold/companies/NVDA');
   assert.match(nvda.body,/sec\.gov/);
-  assert.match(nvda.body,/stocks\?view=companies&amp;symbol=NVDA/);
+  assert.ok(nvda.body.includes(`href="${getStockCompanyPage('NVDA').path}"`));
   assert.ok(pages.every(p=>p.body.includes('/anthology')));
   for(const id of ['buffett','duan','lilu'])assert.ok(pages.find(p=>p.path===`/hold/institutions/${id}`).body.includes(`https://www.wise-invest.org/anthology?person=${id}`));
   assert.ok(pages.find(p=>p.path==='/hold/institutions/citadel').body.includes('href="https://www.wise-invest.org/anthology"'));

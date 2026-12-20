@@ -3,6 +3,8 @@ import {legacyDestination} from '../navigation/legacy-routes.js';
 import {COST_TOOL_SEO,EARNINGS_SEO,MACRO_SEO,TODAY_PAGE_META} from '../seo/seo-content.js';
 import {LEARNING_ROUTE_META} from '../learn/learning-route-meta.js';
 import {IPO_PAGE_META} from '../ipo/ipo-seo.js';
+import {STOCK_COMPANY_PAGES} from '../../stocks-preview/company-seo.js';
+import {CRYPTO_ASSET_PAGES} from '../crypto/crypto-seo.js';
 export const PRIMARY_NAV=[['ETF','/indices'],['美股','/stocks'],['持仓','/hold'],['IPO','/ipo'],['Web3','/crypto'],['工具','/tools'],['学习','/learn']];
 export const IPO_NAV=[['IPO 总览','/ipo'],['美股 IPO','/ipo/us'],['港股 IPO','/ipo/hk'],['A 股 IPO','/ipo/cn'],['上市历史','/ipo/history']];
 export const HOLD_NAV=[['名人持仓','/hold'],['机构持仓','/hold/institutions'],['七巨头','/hold/mag7'],['共同持仓','/hold/common'],['公司反查','/hold/companies'],['公开动态','/hold/activity'],['特朗普','/hold/trump']];
@@ -20,6 +22,8 @@ export const PLATFORM_PAGE_META=[
   {path:'/stocks',title:'美股快讯、财报与公司研究 - WiseTicks',heading:'美股研究',description:'查看美股快讯、宏观日程、财报、赛道、公司档案与持续观察。行情和新闻保留来源与快照日期，区分官方确认、日历估计和研究底稿。'},
   EARNINGS_SEO,
   MACRO_SEO,
+  ...STOCK_COMPANY_PAGES,
+  ...CRYPTO_ASSET_PAGES,
 ];
 export const PLATFORM_ROUTE_META=[...PLATFORM_PAGE_META,...Object.values(TODAY_PAGE_META),...LEARNING_ROUTE_META,...IPO_PAGE_META];
 export const ETF_NAV=[['纳指基金','/nasdaq'],['标普基金','/sp500'],['主动基金','/active'],['场内 ETF','/etf'],['QDII 估值','/qdii'],['ETF 百科','/etf/encyclopedia'],['购买路径','/guide'],['链上美股','/onchain']];

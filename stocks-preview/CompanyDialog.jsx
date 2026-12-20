@@ -4,8 +4,8 @@ import {Arrow,Dialog} from '../src/platform/PlatformUI.jsx';
 import {CompanyMark,Note,Segments,Icon} from './StockPrimitives.jsx';
 import {Quote,Sparkline,QuoteStamp} from './StockQuotes.jsx';
 import {useStockQuotes} from '../src/data/useStockQuotes.js';
-import {NAMES} from './stock-content.js';
-import {EXTRA_NAMES,MU_FINANCIALS,PUBLIC_NEWS,relatedHoldings,dateTime,money} from './stock-model.js';
+import {knownCompanyName,companyIntroduction} from './company-catalog.js';
+import {MU_FINANCIALS,PUBLIC_NEWS,relatedHoldings,dateTime,money} from './stock-model.js';
 import {useEarningsCalendar} from './useEarningsCalendar.js';
 import {EarningsHistory} from './EarningsResults.jsx';
 import {EarningsFocus,EarningsQuestions} from './EarningsStudy.jsx';
@@ -21,7 +21,7 @@ import {learningHref} from '../src/learn/learning-content.js';
 const TABS={overview:'公司概览',earnings:'财报拆解',funds:'国内基金',news:'相关新闻'};
 
 export default function CompanyDialog({symbol,initialTab='overview',event,close,goSector,openProfile}){
- const name=NAMES[symbol]||EXTRA_NAMES[symbol]||symbol;
+ const name=knownCompanyName(symbol)||symbol;
  const [tab,setTab]=useState(initialTab);
  return <Dialog title={`${symbol} · ${name}`} className="sp-dialog sp-company-dialog" onClose={close}>
   {openProfile&&<div className="sp-profile-entry"><button className="wt-text-button" onClick={()=>openProfile(symbol,tab)}>打开完整公司档案<Arrow/></button></div>}
@@ -42,13 +42,13 @@ export function CompanyContent({symbol,initialTab='overview',event,goSector,onTa
  const upcoming=event||nextEarningsEvent(calendar.events,symbol,today);
  const {quotes}=useStockQuotes();
  const quote=quotes[symbol];
- const name=NAMES[symbol]||EXTRA_NAMES[symbol]||quote?.name||upcoming?.name||symbol;
+ const name=knownCompanyName(symbol)||quote?.name||upcoming?.name||symbol;
  return <>
   <div className="sp-company-summary"><div className="sp-company-brand"><CompanyMark symbol={symbol}/><div><strong>{name}</strong><span>{quote?.name||sector?.label||'公司资料'}</span></div></div><div className="sp-company-price"><Quote symbol={symbol}/><QuoteStamp quote={quote}/></div><Sparkline symbol={symbol}/></div>
   <a className="sp-profile-reading" href={HOLD_COMPANIES.includes(symbol)?`/hold?symbol=${encodeURIComponent(symbol)}`:'/hold/companies'}><div><small>HOLD · 公开披露</small><b>{HOLD_COMPANIES.includes(symbol)?`查看 ${symbol} 的机构持仓与季度变化`:'进入机构持仓检索'}</b><p>{HOLD_COMPANIES.includes(symbol)?'按报告期比较数量，回查 SEC 原件。':`${symbol} 暂未收录可核对的证券映射，不代表机构没有持有。`}</p></div><Arrow/></a>
   <Segments items={Object.values(TABS)} label="公司详情栏目" value={tab} onChange={setTab}/>
   {tab==='公司概览'&&<>
-   <div className="sp-company-intro"><h3>这家公司做什么</h3><p>{symbol==='MU'?'美光面向数据中心、终端与汽车等场景，提供 DRAM、NAND 和 NOR 存储产品。观察它时，需要分别看 HBM 的交付、传统存储价格和资本开支。':products.length?`在当前研究目录中，${name}关联${products.slice(0,4).map(p=>p.label).join('、')}。下列产品帮助定位业务，完整经营范围仍以公司披露为准。`:'公司概览待补充，可先查看已收录财报日程与相关新闻。'}</p>{sector&&<button className="wt-text-button" onClick={()=>goSector(sector.id)}>{sector.label}<Arrow/></button>}</div>
+   <div className="sp-company-intro"><h3>这家公司做什么</h3><p>{companyIntroduction(symbol,name,products)}</p>{sector&&<button className="wt-text-button" onClick={()=>goSector(sector.id)}>{sector.label}<Arrow/></button>}</div>
    {mainResearch && <a className="sp-profile-reading" href={learningHref(mainResearch.url)} target="_blank" rel="noopener noreferrer">
     <div><small>Wise Invest · 历史财报案例 · {mainResearch.casePeriod}</small><b>{mainResearch.title}</b><p>{mainResearch.reason}</p></div>
     <Arrow external/>

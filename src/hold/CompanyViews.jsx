@@ -8,6 +8,7 @@ import {EquityMark} from './EquityMark.jsx';
 import {useVisibleSelection} from './equity-selection.js';
 import {companyDirectory,companyResearch,formatWeight,magTicker,MAG_SEVEN} from './company-research.js';
 import {holderReports,filingNote} from './company-filings.js';
+import {getStockCompanyPage} from '../../stocks-preview/company-seo.js';
 
 const fundLink=id=>'/hold/institutions/'+id;
 const palette=['#4164ed','#9059db','#119b9c','#ea9650','#cc649d','#5b83c7','#49a059','#b0823f'];
@@ -40,7 +41,8 @@ function CompanyList({companies,query,setQuery,sort,setSort,selected,choose,tota
 
 function CompanyOverview({company:c,index,preview}){
   const ticker=magTicker(c.symbol);
-  const profile=c.profileHref||index.companies.find(other=>other.symbol===ticker)?.profileHref;
+  const profile=getStockCompanyPage(c.symbol)?.path || getStockCompanyPage(ticker)?.path ||
+    c.profileHref || index.companies.find(other=>other.symbol===ticker)?.profileHref;
   const movements=['new','increase','decrease','exit'];
   const nonzero=movements.some(key=>c.changes[key]);
   return <Panel className="eq-overview">
@@ -56,7 +58,7 @@ function CompanyOverview({company:c,index,preview}){
       <div key={key}><span>{labels[key]}</span><strong className={'hold-state is-'+key}>{c.changes[key]}</strong></div>)}</div>}
     <div className="eq-links">
       {preview?<a className="wt-button wt-primary" href={companyHref(c.symbol)}>完整持仓 <Arrow/></a>:<a className="wt-button wt-primary" href="#filings">申报明细 <Arrow/></a>}
-      {profile?<><a href={profile}>公司档案 <Arrow/></a><a href={profile+'&tab=earnings'}>财报拆解 <Arrow/></a></>:<a href="/stocks?view=companies">美股研究 <Arrow/></a>}
+      {profile?<><a href={profile}>公司档案 <Arrow/></a><a href={profile+(profile.includes('?')?'&':'?')+'tab=earnings'}>财报拆解 <Arrow/></a></>:<a href="/stocks?view=companies">美股研究 <Arrow/></a>}
       {(MAG_SEVEN.includes(ticker)||ticker==='BRK.B')&&<a href={'/hold/mag7?company='+ticker}>投资与合作 <Arrow/></a>}
     </div>
   </Panel>;

@@ -2,9 +2,12 @@ import { lazy,Suspense,useEffect,useRef,useState,useSyncExternalStore } from 're
 import { useAuth } from '../auth/AuthProvider.jsx';
 import { currentReturnTo } from '../auth/auth-client.js';
 import { pageVisits, navigateWithinSite } from '../navigation/page-navigation.js';
-import { PRIMARY_NAV,ETF_NAV,IPO_NAV,HOLD_NAV,CRYPTO_VIEWS,SECTION_NAV_ICONS,TOOL_LINKS,PLATFORM_ROUTE_META,activeSection } from './platform-model.js';
+import { PRIMARY_NAV,ETF_NAV,IPO_NAV,HOLD_NAV,CRYPTO_VIEWS,SECTION_NAV_ICONS,TOOL_LINKS,PLATFORM_PAGE_META,PLATFORM_ROUTE_META,activeSection } from './platform-model.js';
 import {currentCryptoView,subscribeCryptoView} from '../crypto/crypto-navigation.js';
-import { SITE_ORIGIN } from '../seo/seo-content.js';
+import { HOME_SEO, SITE_ORIGIN } from '../seo/seo-content.js';
+import { stockCompanyPageFromPath } from '../../stocks-preview/company-seo.js';
+import { CRYPTO_ASSET_PAGES, cryptoAssetPageFromPath } from '../crypto/crypto-seo.js';
+import { assetStructuredData, homeStructuredData, platformWebPageStructured } from '../seo/asset-structured.js';
 import { Arrow,Dialog,Emoji } from './PlatformUI.jsx';
 import PlatformFooter from './PlatformFooter.jsx';
 import MarketTicker from './MarketTicker.jsx';
@@ -18,7 +21,8 @@ import PlatformIcon from './PlatformIcon.jsx';
 import productCatalog from '../../catalog/products.v1.json';
 
 const INTERNAL_PATHS=new Set(['/',...PRIMARY_NAV.map(([,href])=>href),...ETF_NAV.map(([,href])=>href),...IPO_NAV.map(([,href])=>href),...HOLD_NAV.map(([,href])=>href),...PLATFORM_ROUTE_META.map(page=>page.path)]);
-const searchEntries=[...PRIMARY_NAV,...ETF_NAV,...IPO_NAV,...HOLD_NAV,...CRYPTO_VIEWS.map(([key,label])=>[`Web3 · ${label}`,`/crypto?view=${key}`]),...TOOL_LINKS.map(i=>[i.title,i.href])];
+const cryptoViewHref = key => key === 'analysis' ? CRYPTO_ASSET_PAGES[0].path : `/crypto?view=${key}`;
+const searchEntries=[...PRIMARY_NAV,...ETF_NAV,...IPO_NAV,...HOLD_NAV,...CRYPTO_VIEWS.map(([key,label])=>[`Web3 · ${label}`,cryptoViewHref(key)]),...TOOL_LINKS.map(i=>[i.title,i.href])];
 const PlatformAccount=lazy(()=>import('./PlatformAccount.jsx'));
 export default function PlatformLayout({children}) {
   const {pathname}=useSyncExternalStore(pageVisits.subscribe,pageVisits.getSnapshot);
@@ -26,7 +30,11 @@ export default function PlatformLayout({children}) {
   const {user,loading,login}=useAuth();
   const [menu,setMenu]=useState(false),[dialog,setDialog]=useState(null),[query,setQuery]=useState(''),[channel,setChannel]=useState('wechat');
   const section=activeSection(pathname);
-  const marketScope=tickerScope(pathname,section);
+  const stockCompany = stockCompanyPageFromPath(pathname);
+  const cryptoAsset = cryptoAssetPageFromPath(pathname);
+  const assetPage = stockCompany || cryptoAsset;
+  const tickerPath = stockCompany ? '/stocks' : cryptoAsset ? '/crypto' : pathname;
+  const marketScope=tickerScope(tickerPath,section);
   const detailCode=pathname.match(/^\/(?:fund|etf)\/(\d{6})$/)?.[1];
   const detailProduct=detailCode?productCatalog.products.find(product=>product.code===detailCode):null;
   const secondaryPath=detailProduct?.product_type==='etf'?'/etf':detailProduct?.categories.includes('us_active')?'/active':detailProduct?.categories.includes('nasdaq_passive')?'/nasdaq':detailProduct?.categories.includes('sp500_passive')?'/sp500':pathname;
@@ -53,11 +61,25 @@ export default function PlatformLayout({children}) {
     return()=>resize.disconnect();
   },[secondaryPath,cryptoView,holdPath,ipoPath]);
   useEffect(()=>{
-    const meta=PLATFORM_ROUTE_META.find(item=>item.path===pathname);if(!meta)return;
+    const meta=assetPage || PLATFORM_ROUTE_META.find(item=>item.path===pathname) || (pathname==='/'?HOME_SEO:null);
+    if(!meta)return;
     document.title=meta.title;
-    const tags=[['meta[name="description"]','meta',{name:'description',content:meta.description}],['meta[property="og:title"]','meta',{property:'og:title',content:meta.title}],['meta[property="og:description"]','meta',{property:'og:description',content:meta.description}],['meta[property="og:url"]','meta',{property:'og:url',content:`${SITE_ORIGIN}${pathname}`}],['meta[name="robots"]','meta',{name:'robots',content:meta.robots||'index,follow'}],['link[rel="canonical"]','link',{rel:'canonical',href:`${SITE_ORIGIN}${pathname}`}]];
+    const tags=[['meta[name="description"]','meta',{name:'description',content:meta.description}],['meta[property="og:title"]','meta',{property:'og:title',content:meta.title}],['meta[property="og:description"]','meta',{property:'og:description',content:meta.description}],['meta[property="og:url"]','meta',{property:'og:url',content:`${SITE_ORIGIN}${meta.path}`}],['meta[name="robots"]','meta',{name:'robots',content:meta.robots||'index,follow'}],['link[rel="canonical"]','link',{rel:'canonical',href:`${SITE_ORIGIN}${meta.path}`}],['meta[name="twitter:title"]','meta',{name:'twitter:title',content:meta.title}],['meta[name="twitter:description"]','meta',{name:'twitter:description',content:meta.description}]];
     for(const [selector,tag,attrs] of tags){const node=document.head.querySelector(selector)||document.createElement(tag);for(const [key,value]of Object.entries(attrs))node.setAttribute(key,value);if(!node.isConnected)document.head.append(node);}
-  },[pathname]);
+    // These pages use the same schema on a direct load and a client-side visit.
+    // Specialised products, articles and IPO details keep their own metadata.
+    const isHome=pathname==='/', isPlatform=PLATFORM_PAGE_META.some(page=>page.path===meta.path);
+    if (!assetPage && !isHome && !isPlatform) return;
+    const marker = assetPage ? 'data-wise-asset-detail' : isHome ? 'data-wise-home' : 'data-wiseticks-platform';
+    const structured = assetPage ? assetStructuredData(assetPage) : isHome ? homeStructuredData(meta) : platformWebPageStructured(meta);
+    const schema = document.head.querySelector(`script[${marker}]`) || document.createElement('script');
+    document.head.querySelectorAll('script[type="application/ld+json"]').forEach(node=>{if(node!==schema)node.remove();});
+    schema.type='application/ld+json';
+    schema.setAttribute(marker,'true');
+    schema.textContent=JSON.stringify(structured);
+    if (!schema.isConnected) document.head.append(schema);
+    return ()=>schema.remove();
+  },[pathname,assetPage]);
   const onNavigation=e=>{
     const anchor=e.target.closest('a[href]');
     if(!anchor||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||anchor.target||anchor.download)return;
@@ -79,10 +101,10 @@ export default function PlatformLayout({children}) {
       </div>
     </div></header>
     {section==='ETF'&&<nav className="wt-secondary-nav" aria-label="ETF 栏目"><div className="wt-secondary-inner wt-section-tabs" ref={secondaryRef}>{ETF_NAV.map(([label,href])=><a key={href} href={href} aria-current={secondaryPath===href?'page':undefined}><PlatformIcon type={SECTION_NAV_ICONS[href]}/>{label}</a>)}</div></nav>}
-    {section==='Web3'&&<nav className="wt-secondary-nav" aria-label="Web3 栏目"><div className="wt-secondary-inner wt-section-tabs" ref={secondaryRef}>{CRYPTO_VIEWS.map(([key,label])=><a key={key} href={`/crypto?view=${key}`} aria-current={cryptoView===key?'page':undefined}><PlatformIcon type={SECTION_NAV_ICONS[key]}/>{label}</a>)}</div></nav>}
+    {section==='Web3'&&<nav className="wt-secondary-nav" aria-label="Web3 栏目"><div className="wt-secondary-inner wt-section-tabs" ref={secondaryRef}>{CRYPTO_VIEWS.map(([key,label])=><a key={key} href={cryptoViewHref(key)} aria-current={cryptoView===key?'page':undefined}><PlatformIcon type={SECTION_NAV_ICONS[key]}/>{label}</a>)}</div></nav>}
     {section==='IPO'&&<nav className="wt-secondary-nav" aria-label="IPO 栏目"><div className="wt-secondary-inner wt-section-tabs" ref={secondaryRef}>{IPO_NAV.map(([label,href])=><a key={href} href={href} aria-current={ipoPath===href?'page':undefined}><PlatformIcon type={SECTION_NAV_ICONS[href]}/>{label}</a>)}</div></nav>}
     {section==='持仓'&&<nav className="wt-secondary-nav" aria-label="持仓栏目"><div className="wt-secondary-inner wt-section-tabs" ref={secondaryRef}>{HOLD_NAV.map(([label,href])=><a key={href} href={href} aria-current={holdPath===href?'page':undefined}><PlatformIcon type={SECTION_NAV_ICONS[href]}/>{label}</a>)}</div></nav>}
-    <div id="wt-content" className={`wt-route wt-section-${section==='ETF'?'etf':section==='工具'?'tools':section==='学习'?'learn':'other'}`}>{marketScope&&<MarketTicker key={`${marketScope}:${pathname}`} scope={marketScope} path={pathname}/>} <Appearance.Provider value={dark}>{children}</Appearance.Provider></div>
+    <div id="wt-content" className={`wt-route wt-section-${section==='ETF'?'etf':section==='工具'?'tools':section==='学习'?'learn':'other'}`}>{marketScope&&<MarketTicker key={`${marketScope}:${tickerPath}`} scope={marketScope} path={tickerPath}/>} <Appearance.Provider value={dark}>{children}</Appearance.Provider></div>
     <PlatformFooter/>
     {dialog==='search'&&<Dialog title="查找内容与工具" onClose={()=>setDialog(null)}><input className="wt-input" aria-label="搜索栏目与工具" placeholder="搜索 ETF、汇率、学习…" value={query} onChange={e=>setQuery(e.target.value)}/><div className="wt-dialog-links">{searchEntries.filter(([label])=>label.includes(query)).filter(([,href],index,all)=>all.findIndex(([,target])=>target===href)===index).map(([label,href])=><a key={href} href={href}>{label}<Arrow/></a>)}</div></Dialog>}
     {dialog==='account'&&<Suspense fallback={null}><PlatformAccount onClose={()=>setDialog(null)}/></Suspense>}

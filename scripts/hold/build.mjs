@@ -5,6 +5,7 @@ import {stats} from '../../src/hold/holdings-model.js';
 import {holdingHighlights} from '../../src/hold/hold-view-model.js';
 import {filingReports} from '../../src/hold/company-filings.js';
 import {SITE_ORIGIN} from '../../src/seo/seo-content.js';
+import {getStockCompanyPage} from '../../stocks-preview/company-seo.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const source=path.join(root,'data/hold'), destination=path.join(root,'public/hold/data');
@@ -14,9 +15,6 @@ const stage=`${destination}.stage`;
 await fs.mkdir(stage,{recursive:true});
 const write=async(name,data)=>fs.writeFile(path.join(stage,name+'.json'),JSON.stringify(data));
 const funds=[], companies=new Map();
-const taxonomy=JSON.parse(await fs.readFile(path.join(root,'stocks-preview/taxonomy.json'),'utf8'));
-const primarySymbols=new Set(taxonomy.sectors.flatMap(s=>s.primary_symbols));
-const profileSymbols=new Set(taxonomy.companies.filter(c=>primarySymbols.has(c.symbol)).map(c=>c.symbol));
 for(const entry of registry){
   const fund=await read(`13f/${entry.id}.json`);
   const {rows,...summary}=stats(fund.current,fund.previous);
@@ -41,7 +39,7 @@ for(const entry of registry){
 for(const company of actions.coverage||[]){
   if(!companies.has(company.ticker))companies.set(company.ticker,{symbol:company.ticker,name:company.name,holders:[]});
 }
-for(const company of companies.values())company.profileHref=profileSymbols.has(company.symbol)?`/stocks?view=companies&symbol=${company.symbol}`:null;
+for(const company of companies.values())company.profileHref=getStockCompanyPage(company.symbol)?.path || null;
 await write('index',{currentReportDate:index.currentReportDate,previousReportDate:index.previousReportDate,fetchedAt:index.fetchedAt,funds,people:Object.keys(disclosures.people).map(id=>({id,name:people.find(p=>p.id===id)?.name||id})),companies:[...companies.values()]});
 await write('disclosures',{...disclosures,people:Object.entries(disclosures.people).map(([id,data])=>{
   const person=people.find(p=>p.id===id)||{id,name:id};

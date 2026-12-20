@@ -58,12 +58,20 @@
       "destination": "/crypto/index.html"
     },
     {
+      "source": "/crypto/:asset([a-z0-9-]+)",
+      "destination": "/crypto/:asset/index.html"
+    },
+    {
       "source": "/indices",
       "destination": "/indices/index.html"
     },
     {
       "source": "/stocks",
       "destination": "/stocks/index.html"
+    },
+    {
+      "source": "/stocks/companies/:symbol([A-Z0-9._-]+)",
+      "destination": "/stocks/companies/:symbol/index.html"
     },
     {
       "source": "/tools",

@@ -4,6 +4,7 @@ import { Arrow } from '../platform/PlatformUI.jsx';
 import PlatformIcon from '../platform/PlatformIcon.jsx';
 import { SITE_ORIGIN } from '../seo/seo-content.js';
 import stockTaxonomy from '../../stocks-preview/taxonomy.json';
+import { getStockCompanyPage } from '../../stocks-preview/company-seo.js';
 import { IPO_GUIDES, IPO_SERVICE_URL } from './ipo-guides.js';
 import { IPO_PAGE_META, getIpoPageMeta, ipoDetailPath, ipoSourceUrl, ipoStatusLabel } from './ipo-seo.js';
 import {
@@ -465,9 +466,10 @@ function CostTool({ record }) {
 }
 
 function Guides({ market, record }) {
-  const companyHref = record?.market === 'us' && STOCK_SYMBOLS.has(record.symbol) ? `/stocks?view=companies&symbol=${encodeURIComponent(record.symbol)}` : '/stocks?view=companies';
+  const hasCompanyProfile = record?.market === 'us' && STOCK_SYMBOLS.has(record.symbol);
+  const companyHref = hasCompanyProfile ? getStockCompanyPage(record.symbol)?.path || `/stocks?view=companies&symbol=${encodeURIComponent(record.symbol)}` : '/stocks?view=companies';
   const guides = market ? IPO_GUIDES.filter(guide => !guide.market || guide.market === market || guide.market === 'all') : IPO_GUIDES;
-  return <section className="ipo-panel ipo-guides"><header className="ipo-panel-heading"><div><h2><IPOArt kind="book"/>IPO 与账户学习</h2><p>先理解发行流程、费用和账户条件，再核对原始发行资料</p></div><Link className="ipo-inline-link" href={IPO_SERVICE_URL}>Wise Invest IPO 服务</Link></header><div className="ipo-guide-list"><Link href="/etf/encyclopedia"><IPOIcon type="units" tone="blue"/><b>ETF 百科</b><span>从基金成分与市场指数了解行业配置</span><Arrow/></Link><Link href="/learn/stocks"><IPOIcon type="learn" tone="violet"/><b>美股学习</b><span>认识公司、财报与证券订单</span><Arrow/></Link><Link href="/stocks?view=events"><IPOIcon type="calendar" tone="amber"/><b>市场事件日历</b><span>结合财报与市场日程核对事件</span><Arrow/></Link><Link href={companyHref}><IPOIcon type="companies" tone="teal"/><b>{companyHref.includes('&symbol=') ? `${record.symbol} 公司研究` : '公司研究'}</b><span>跟进赛道、公司业务与公开信息</span><Arrow/></Link>{guides.map(guide => <Link key={guide.id} href={guide.href}><GuideMark id={guide.id}/><b>{guide.label}</b><span>{guide.description}</span></Link>)}</div></section>;
+  return <section className="ipo-panel ipo-guides"><header className="ipo-panel-heading"><div><h2><IPOArt kind="book"/>IPO 与账户学习</h2><p>先理解发行流程、费用和账户条件，再核对原始发行资料</p></div><Link className="ipo-inline-link" href={IPO_SERVICE_URL}>Wise Invest IPO 服务</Link></header><div className="ipo-guide-list"><Link href="/etf/encyclopedia"><IPOIcon type="units" tone="blue"/><b>ETF 百科</b><span>从基金成分与市场指数了解行业配置</span><Arrow/></Link><Link href="/learn/stocks"><IPOIcon type="learn" tone="violet"/><b>美股学习</b><span>认识公司、财报与证券订单</span><Arrow/></Link><Link href="/stocks?view=events"><IPOIcon type="calendar" tone="amber"/><b>市场事件日历</b><span>结合财报与市场日程核对事件</span><Arrow/></Link><Link href={companyHref}><IPOIcon type="companies" tone="teal"/><b>{hasCompanyProfile ? `${record.symbol} 公司研究` : '公司研究'}</b><span>跟进赛道、公司业务与公开信息</span><Arrow/></Link>{guides.map(guide => <Link key={guide.id} href={guide.href}><GuideMark id={guide.id}/><b>{guide.label}</b><span>{guide.description}</span></Link>)}</div></section>;
 }
 
 function DetailInfo({ label, value }) { return <div><dt>{label}</dt><dd>{value ?? '—'}</dd></div>; }

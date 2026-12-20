@@ -31,7 +31,7 @@ export const SECTOR_STYLE={
  robotics:['机器人','robot','amber'],commercial_space:['商业航天','rocket','purple'],defense_aerospace:['航空与国防','plane','blue'],
 };
 export const SECTOR_INTRO={memory:'从 HBM、DRAM 到 NAND、SSD，分别观察带宽、容量、价格与供给节奏。先区分产品，再追踪对应公司。',ai_chip:'从 GPU 到定制 ASIC，沿着芯片设计、客户需求与算力部署观察订单、交付和盈利。',power_equipment:'数据中心的扩张连接供配电、液冷、备用电源与电网设备。关注订单转化和交付节奏。',platform_cloud:'云平台把算力变成服务；观察云收入、资本开支与 AI 服务的变现进度。'};
-export const EXTRA_NAMES={MRVL:'迈威尔',ASML:'阿斯麦',AMAT:'应用材料',LRCX:'拉姆研究',SNDK:'闪迪',WDC:'西部数据',SIMO:'慧荣科技',RMBS:'Rambus',DELL:'戴尔',SMCI:'超微电脑',APLD:'Applied Digital',IREN:'IREN',LITE:'Lumentum',COHR:'Coherent',AAOI:'应用光电',ANET:'Arista',ETN:'伊顿',PWR:'Quanta',CEG:'星座能源',VST:'Vistra',NRG:'NRG Energy',NEE:'新纪元能源',OKLO:'Oklo',SMR:'NuScale',CCJ:'Cameco',LEU:'Centrus',BWXT:'BWX Technologies',FLNC:'Fluence',SNOW:'Snowflake',PLTR:'Palantir',MDB:'MongoDB',DDOG:'Datadog',PANW:'Palo Alto',CRWD:'CrowdStrike',NET:'Cloudflare',CRM:'Salesforce',NOW:'ServiceNow',APP:'AppLovin',SHOP:'Shopify',TER:'泰瑞达',HSAI:'禾赛',RKLB:'火箭实验室',ASTS:'AST SpaceMobile',LUNR:'Intuitive Machines',PL:'Planet Labs',LMT:'洛克希德马丁',NOC:'诺斯罗普格鲁曼',RTX:'RTX',BA:'波音',WMT:'沃尔玛',DE:'迪尔',BIDU:'百度',BILI:'哔哩哔哩',PDD:'拼多多',LI:'理想汽车',COST:'好市多',ZM:'Zoom',INTU:'Intuit',WDAY:'Workday',HPQ:'惠普'};
+export {EXTRA_NAMES} from './company-catalog.js';
 export {finite,pct,money,dateKey,dateTime,addDays,weekDates,monthDates,relatedHoldings} from './stock-data-helpers.js';
 export function sectorChange(symbols,quotes=QUOTES){return calculateSectorChange(symbols,quotes);}
 const aliases={NVDA:/nvidia|英伟达/i,MU:/micron|美光/i,MSFT:/microsoft|微软/i,AVGO:/broadcom|博通/i,AMZN:/amazon|亚马逊/i,GOOGL:/google|alphabet|谷歌/i,TSLA:/tesla|特斯拉/i};

@@ -22,6 +22,9 @@ import { IPO_GUIDES, IPO_SERVICE_URL } from "../src/ipo/ipo-guides.js";
 import { ipoPageLastmod, loadIpoSnapshots } from "./ipo-seo-data.mjs";
 import { EARNINGS_CALENDAR_API_PATH } from "../stocks-preview/earnings-calendar-model.js";
 import { STOCK_SNAPSHOT_SEED_ID } from "../src/data/stock-snapshot-seed.js";
+import { STOCK_COMPANY_PAGES } from "../stocks-preview/company-seo.js";
+import { CRYPTO_ASSET_PAGES } from "../src/crypto/crypto-seo.js";
+import { assetStructuredData } from "../src/seo/asset-structured.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -176,8 +179,38 @@ const sitemap = await readFile(path.join(dist, "sitemap.xml"), "utf8");
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 const { entries } = buildSitemapXml({ catalog, ipoSnapshots, holdEntries: await holdSitemapEntries() });
 verifyMap(entries, sitemapUrls);
-verifyPublicRules(await readFile(path.join(dist, 'robots.txt'), 'utf8'),
-  JSON.parse(await readFile(path.join(root, 'vercel.json'), 'utf8')), origin, sitemapUrls);
+const hosting = JSON.parse(await readFile(path.join(root, 'vercel.json'), 'utf8'));
+verifyPublicRules(await readFile(path.join(dist, 'robots.txt'), 'utf8'), hosting, origin, sitemapUrls);
+
+// Cross-check the business catalog and public analysis registry, not just the
+// sitemap generator's own inputs, and require direct crawlable discovery links.
+const stockCatalog = JSON.parse(await readFile(path.join(root, 'stocks-preview/taxonomy.json'), 'utf8'));
+const cryptoCatalog = JSON.parse(await readFile(path.join(root, 'catalog/crypto-research.v1.json'), 'utf8'));
+for (const [source, pages, hub, pathPattern, rewrite] of [
+  [stockCatalog.companies, STOCK_COMPANY_PAGES, '/stocks', /^\/stocks\/companies\/[A-Z0-9._-]+$/, '/stocks/companies/:symbol/index.html'],
+  [cryptoCatalog.assets, CRYPTO_ASSET_PAGES, '/crypto', /^\/crypto\/[a-z0-9-]+$/, '/crypto/:asset/index.html'],
+]) {
+  const symbols = new Set(source.map(entry => entry.symbol));
+  const hubHtml = await readFile(htmlFile(hub), 'utf8');
+  if (symbols.size !== source.length || pages.length !== symbols.size ||
+      new Set(pages.map(page=>page.symbol)).size !== pages.length ||
+      !hosting.rewrites.some(route=>route.destination===rewrite)) {
+    throw Error(`Asset catalogue or hosting rule mismatch: ${hub}`);
+  }
+  for (const page of pages) {
+    const url = origin + page.path;
+    const html = await readFile(htmlFile(page.path), 'utf8');
+    const schema = html.match(/<script type="application\/ld\+json" data-wise-asset-detail="true">([^<]+)<\/script>/)?.[1];
+    const data = schema && JSON.parse(schema);
+    if (!symbols.has(page.symbol) || !pathPattern.test(page.path) || !sitemapUrls.includes(url) ||
+        !hubHtml.includes(`href="${page.path}"`) || !decodeHtml(html).includes(`<h1>${page.heading}</h1>`) ||
+        JSON.stringify(data) !== JSON.stringify(assetStructuredData(page)) ||
+        (html.match(/<h2>/g) || []).length < 2) {
+      throw Error(`Incomplete indexable asset detail: ${page.path}`);
+    }
+  }
+  console.log(`${hub}: verified ${pages.length} canonical, linked asset pages.`);
+}
 console.log('13F evidence', await verifyReports(dist));
 const renderedCount = mainLinks.size;
 const src = path.join(root, 'src');

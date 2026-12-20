@@ -1,15 +1,17 @@
 import { etfPremiumView, formatPercent } from '../data/model.js';
 import { fundOverview } from './overview-model.js';
 import { beijingTime, priceText } from '../crypto/crypto-model.js';
+import { getCryptoAssetPage } from '../crypto/crypto-seo.js';
+import { getStockCompanyPage } from '../../stocks-preview/company-seo.js';
 
 const QUOTES = [
   ['NDX','纳斯达克100','stocks','/etf/encyclopedia?index=NDX'],
   ['SPX','标普500','stocks','/etf/encyclopedia?index=SPX'],
   ['QQQ','QQQ','stocks','/etf/encyclopedia?index=NDX'],
   ['DJI','道琼斯','stocks','/etf/encyclopedia?index=DJI'],
-  ['NVDA','英伟达','stocks','/stocks?view=companies&symbol=NVDA'],
-  ['AAPL','苹果','stocks','/stocks?view=companies&symbol=AAPL'],
-  ['MSFT','微软','stocks','/stocks?view=companies&symbol=MSFT'],
+  ['NVDA','英伟达','stocks',getStockCompanyPage('NVDA')?.path || '/stocks?view=companies'],
+  ['AAPL','苹果','stocks',getStockCompanyPage('AAPL')?.path || '/stocks?view=companies'],
+  ['MSFT','微软','stocks',getStockCompanyPage('MSFT')?.path || '/stocks?view=companies'],
   ['GOLD','黄金期货','metals','https://finance.yahoo.com/quote/GC=F/'],
   ['SILVER','白银期货','metals','https://finance.yahoo.com/quote/SI=F/'],
 ];
@@ -45,9 +47,9 @@ export function buildTickerItems({scope,path='/',quotes={},board,market,sentimen
     const row=(data?.universe||data?.assets||[]).find(item=>item.symbol===symbol);
     const available=dated(row?.price_usd,row?.as_of)&&row.price_usd>0;
     const stale=available&&(market.status!=='fresh'||failed.crypto||old(row.as_of,1,now));
-    return {id:symbol,symbol,name:symbol,group:'crypto',href:`/crypto?view=analysis&asset=${symbol==='ETH'?'ETH':'BTC'}`,value:available?priceText(row.price_usd):'—',change:available?row.change_24h_pct:null,
+    return {id:symbol,symbol,name:symbol,group:'crypto',href:getCryptoAssetPage(symbol)?.path || '/crypto?view=market',value:available?priceText(row.price_usd):'—',change:available?row.change_24h_pct:null,
       note:available?`24h · ${time(row.as_of)}${stale?' · 历史快照':''}`:'报价暂缺',detail:`${market?.source||'EquationNews'} · 美元报价 · 滚动 24 小时涨跌 · ${time(row?.as_of)}${stale?' · 历史快照':''}`};
-  }).map(item=>['BTC','ETH'].includes(item.id)?item:{...item,href:'/crypto?view=market'});
+  });
   const category={'/nasdaq':'nasdaq_passive','/sp500':'sp500_passive','/active':'us_active'}[path];
   const funds=(board?.funds?.data||[]).filter(row=>!category||row.daily_board_category===category);
   const fundGroups=Object.keys(CATEGORY).map(key=>funds.filter(row=>row.daily_board_category===key).sort((a,b)=>a.code.localeCompare(b.code)));

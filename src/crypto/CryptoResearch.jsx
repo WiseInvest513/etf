@@ -10,6 +10,7 @@ import VolumeProfile from './research/VolumeProfile.jsx';
 import {EMA_COLORS} from './research/chart-options.js';
 import AssetDerivatives from './AssetDerivatives.jsx';
 import {learningHref} from '../learn/learning-content.js';
+import {CRYPTO_ASSET_PAGES,getCryptoAssetPage} from './crypto-seo.js';
 
 const number=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('zh-CN',{maximumFractionDigits:d,minimumFractionDigits:d}):'—';
 const date=v=>v?new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(v)):'—';
@@ -34,7 +35,7 @@ export default function CryptoResearch({symbol,onSymbol,onBack,onNews,market}) {
  return <section className="cr-workspace" aria-label={`${symbol} 深入分析`}>
   <header className="wt-page-heading cr-heading">
     <div className="cr-page-title">
-      <h1><BrandIcon symbol={symbol}/>{symbol} 深入分析</h1>
+      <h1><BrandIcon symbol={symbol}/>{getCryptoAssetPage(symbol).heading}</h1>
       <p>查看价格与成交量、关键价格区域和衍生品持仓。</p>
     </div>
     <button type="button" className="wt-text-button cr-back" onClick={onBack}><Arrow/>返回加密行情</button>
@@ -42,7 +43,7 @@ export default function CryptoResearch({symbol,onSymbol,onBack,onNews,market}) {
   <div className="cr-layout"><Panel title={`${symbol} / USDT · 现货`} className="cr-price-panel" action={
     <div className="cr-chart-actions">
       <div className="cm-controls cr-asset-switch" role="group" aria-label="深入分析币种">
-        {['BTC','ETH'].map(asset => <button key={asset} type="button" aria-pressed={symbol===asset} onClick={()=>onSymbol(asset)}><BrandIcon symbol={asset}/>{asset}</button>)}
+        {CRYPTO_ASSET_PAGES.map(({symbol:asset}) => <button key={asset} type="button" aria-pressed={symbol===asset} onClick={()=>onSymbol(asset)}><BrandIcon symbol={asset}/>{asset}</button>)}
       </div>
       <button type="button" className="wt-text-button" disabled={resource.loading} onClick={resource.refresh}>{resource.loading?'读取中…':'刷新数据'}</button>
     </div>

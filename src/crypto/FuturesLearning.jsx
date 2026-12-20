@@ -11,6 +11,7 @@ import LearningDirectionMenu from '../learn/LearningDirectionMenu.jsx';
 import { lessonTool, lessonProgress, completedLessons } from './learning/learning-model.js';
 import useImmersiveLearning from './learning/useImmersiveLearning.js';
 import { decisionReducer, initialDecision } from './learning/btc-decision-model.js';
+import { CRYPTO_ASSET_PAGES } from './crypto-seo.js';
 import '../learn/learning-course.css';
 import '../learn/learning-directory-nav.css';
 import './learning/futures-learning.css';
@@ -123,7 +124,7 @@ function LearningWorkspace({course}) {
       <header className="wt-page-heading fl-heading">
       <div><h1>合约学习</h1><p>{immersive?'专注当前一节 · Esc 可退出':'弄懂一个问题，动手验证，再带着答案进入下一节。'}</p></div>
       <div className="fl-heading-actions">
-        {!immersive&&<nav className="fl-heading-links" aria-label="案例、分析与工具"><button className="wt-text-button fl-link" onClick={()=>selectLesson(lessons[16].id)}>看 BTC 历史案例<Arrow/></button><Link href="/crypto?view=analysis&asset=BTC">BTC / ETH 分析</Link><Link href="/tools?view=risk">风险工具</Link></nav>}
+        {!immersive&&<nav className="fl-heading-links" aria-label="案例、分析与工具"><button className="wt-text-button fl-link" onClick={()=>selectLesson(lessons[16].id)}>看 BTC 历史案例<Arrow/></button><Link href={CRYPTO_ASSET_PAGES[0].path}>BTC / ETH 分析</Link><Link href="/tools?view=risk">风险工具</Link></nav>}
         <button className={`wt-button ${immersive?'':'wt-primary'}`} data-exit-immersive={immersive?'true':undefined} onClick={immersive?close:enter}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d={immersive?'M3 9h6V3m12 6h-6V3M3 15h6v6m12-6h-6v6':'M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6'}/></svg>{immersive?'退出沉浸':'全屏沉浸学习'}</button>
       </div>
     </header>

@@ -8,6 +8,7 @@ import EarningsWorkspace from './EarningsWorkspace.jsx';
 import {useMacroSnapshot} from './useMacroSnapshot.js';
 import {useStockRoute,navigateStock} from './useStockRoute.js';
 import {stockViewHref} from './stock-routing.js';
+import {getStockCompanyPage} from './company-seo.js';
 import {STOCK_CALENDAR_VIEW} from '../src/platform/platform-model.js';
 import {EARNINGS_SEO,MACRO_SEO} from '../src/seo/seo-content.js';
 import {NEXT_EVENTS} from './research-events.js';
@@ -38,7 +39,7 @@ export default function StocksPreview() {
   const today=useMarketDate();
   const viewTabs=useRef(null);
   useLayoutEffect(()=>{const nav=viewTabs.current,selected=nav?.querySelector('[aria-pressed=true],[aria-current=page]');if(!selected)return;const n=nav.getBoundingClientRect(),s=selected.getBoundingClientRect();if(s.left<n.left||s.right>n.right)nav.scrollLeft+=s.left-n.left-(nav.clientWidth-s.width)/2;},[view]);
-  useEffect(()=>{document.title=view==='earnings'?EARNINGS_SEO.title:view==='macro'?MACRO_SEO.title:`${route.symbol?route.symbol+' · ':''}${VIEWS.find(([key])=>key===view)?.[1]||'事件日历'} · 美股 - WiseTicks`;},[view,route.symbol]);
+  useEffect(()=>{const company=view==='companies'?getStockCompanyPage(route.symbol):undefined;document.title=company?.title||(view==='earnings'?EARNINGS_SEO.title:view==='macro'?MACRO_SEO.title:`${route.symbol?route.symbol+' · ':''}${VIEWS.find(([key])=>key===view)?.[1]||'事件日历'} · 美股 - WiseTicks`);},[view,route.symbol]);
   const [channel,setChannel]=useState('all');
   const [query,setQuery]=useState('');
   const [filterOpen,setFilterOpen]=useState(false);
