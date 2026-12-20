@@ -70,6 +70,10 @@
       "destination": "/tools/index.html"
     },
     {
+      "source": "/tools/cost",
+      "destination": "/tools/cost/index.html"
+    },
+    {
       "source": "/learn",
       "destination": "/learn/index.html"
     },
@@ -307,7 +311,19 @@
     },
     {
       "source": "/chooser",
-      "destination": "/tools?view=cost",
+      "destination": "/tools/cost",
+      "permanent": true
+    },
+    {
+      "source": "/tools",
+      "has": [{"type": "query", "key": "view", "value": "cost"}],
+      "destination": "/tools/cost",
+      "permanent": true
+    },
+    {
+      "source": "/tools",
+      "has": [{"type": "query", "key": "view", "value": "entry"}],
+      "destination": "/tools/cost",
       "permanent": true
     },
     {

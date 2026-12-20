@@ -17,6 +17,7 @@ import { useCountdownClock } from '../../stocks-preview/useCountdownClock.js';
 import { Icon } from '../../stocks-preview/StockPrimitives.jsx';
 import { NAMES } from '../../stocks-preview/stock-content.js';
 import { stockViewHref } from '../../stocks-preview/stock-routing.js';
+import { COST_TOOL_SEO } from '../seo/seo-content.js';
 import './home.css';
 
 const CHANNELS = [['all','综合'],['stocks','美股'],['macro','宏观'],['crypto','Web3']];
@@ -58,7 +59,7 @@ function NewsPanel({resource}) {
     <div className="wh-tabs" role="group" aria-label="首页资讯频道">{CHANNELS.map(([key,label])=><button key={key} data-channel={key} aria-pressed={channel===key} onClick={()=>setChannel(key)}>{label}</button>)}</div>
     <ol className="wh-news-list">{rows.map(row=><li key={row.id} data-channel={row.channel}><div className="wh-news-meta"><span className={`wh-tag wh-tag-${row.channel}`}><span aria-hidden="true">{row.channel==='stocks'?'📈':row.channel==='macro'?'🏛️':'🪙'}</span> {CHANNELS.find(([key])=>key===row.channel)?.[1]}</span><time dateTime={row.publishedAt} title={beijingTime(row.publishedAt,{full:true})}>{beijingTime(row.publishedAt)}</time>{row.archived&&<span className="wh-news-archive">已收录</span>}</div><Link href={row.url} className="wh-news-title">{row.title}</Link>{row.symbols.filter(symbol=>typeof symbol==='string').length>0&&<div className="wh-news-symbols" aria-label="关联标的">{row.symbols.filter(symbol=>typeof symbol==='string').slice(0,3).map(symbol=><span key={symbol}>{symbol}</span>)}</div>}</li>)}</ol>
     {!rows.length&&<p className="wh-empty">{resource.loading&&channel==='crypto'?'正在读取快讯…':'当前频道暂未收录内容。'}</p>}
-    <div className="wh-panel-foot"><span>{channel==='crypto' ? cryptoNote : `美股资料收录于 ${beijingTime(NEWS_FETCHED_AT)}${channel==='all' ? ` · ${cryptoNote}` : ''}`}</span><Link href={channel==='crypto'?'/crypto?view=news':channel==='macro'?'/stocks?view=macro':'/stocks?view=news'}>更多动态</Link></div>
+    <div className="wh-panel-foot"><span>{channel==='crypto' ? cryptoNote : `美股资料收录于 ${beijingTime(NEWS_FETCHED_AT)}${channel==='all' ? ` · ${cryptoNote}` : ''}`}</span><Link href={channel==='crypto'?'/crypto?view=news':stockViewHref(channel==='macro'?'macro':'news')}>更多动态</Link></div>
   </Panel>;
 }
 function HomeAgenda({now}) {
@@ -70,7 +71,7 @@ function HomeAgenda({now}) {
     {!events.length&&<p className="wh-empty">尚未收录后续官方日程。</p>}
     {checkedDates.length>0&&<p className="wh-agenda-checked">日程核对日期 <time dateTime={checkedDates[0]}>{checkedDates[0]}</time>{checkedDates.length>1&&<> 至 <time dateTime={checkedDates.at(-1)}>{checkedDates.at(-1)}</time></>}</p>}
     <div className="wh-agenda-links">
-      <Link className="wt-tone-purple" href="/stocks?view=macro"><Emoji>🏛️</Emoji><span>宏观数据</span></Link>
+      <Link className="wt-tone-purple" href={stockViewHref('macro')}><Emoji>🏛️</Emoji><span>宏观数据</span></Link>
       <Link className="wt-tone-teal" href="/stocks/earnings"><Emoji>📋</Emoji><span>财报日历</span></Link>
     </div>
   </Panel>;
@@ -78,7 +79,7 @@ function HomeAgenda({now}) {
 
 const HOME_TOOLS = [
   { icon:'⚖️', tone:'blue', title:'产品对比', description:'比较基金费率、规模与跟踪误差', href:'/tools?view=compare' },
-  { icon:'🧮', tone:'purple', title:'买入成本', description:'算清申购费、佣金与折溢价', href:'/tools?view=cost' },
+  { icon:'🧮', tone:'purple', title:'买入成本', description:'算清申购费、佣金与折溢价', href:COST_TOOL_SEO.path },
   { icon:'🌱', tone:'teal', title:'定投计算器', description:'估算本金和回报，倒推目标所需月投', href:'/tools?view=dca' },
 ];
 

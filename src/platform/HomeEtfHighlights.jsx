@@ -39,7 +39,7 @@ export default function HomeEtfHighlights({funds,etfs,datasets}) {
     </div>
     <div className="wt-panel-note">
       <span>{isQuota ? '仅展示有效申购快照；额度以实际代销平台为准。' : '价格与净值分别标注时点，时间按北京时间显示。'}</span>
-      <a href="/tools?view=cost">计算买入成本<Arrow/></a>
+      <a href="/tools/cost">计算买入成本<Arrow/></a>
     </div>
   </Panel>;
 }

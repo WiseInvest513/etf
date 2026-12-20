@@ -7,6 +7,7 @@ import {ipoDate, ipoSourceUrl} from '../src/ipo/ipo-seo.js';
 import {labels, stats} from '../src/hold/holdings-model.js';
 import {percent} from '../src/hold/hold-utils.js';
 import {formatAsOf} from '../src/seo/daily-snapshot.js';
+import {PUBLIC_STOCK_SNAPSHOT_PATHS} from '../src/data/stock-snapshot-seed.js';
 
 function assert(condition, label) {
   if (!condition) throw Error('Market evidence: ' + label);
@@ -20,6 +21,8 @@ function observation(value, label) {
 export function verifyPublicRules(robots, config, origin, urls) {
   const lines = robots.split(/\r?\n/).map(s=>s.split('#')[0].trim().toLowerCase()).filter(Boolean);
   assert(lines.filter(s=>s.startsWith('user-agent:')).join() === 'user-agent: *', 'review robots groups');
+  const allowed = ['allow: /', ...PUBLIC_STOCK_SNAPSHOT_PATHS.map(path => `allow: ${path}$`)].sort();
+  assert(lines.filter(s=>s.startsWith('allow:')).sort().join('\n') === allowed.join('\n'), 'review public API robots exceptions');
   for (const rule of ['allow: /', 'disallow: /api/', 'disallow: /admin', 'disallow: /login', 'disallow: /qdii',
     'sitemap: ' + origin + '/sitemap.xml']) assert(lines.includes(rule), rule);
   for (const rule of lines.filter(s=>s.startsWith('disallow:'))) {

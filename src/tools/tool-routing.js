@@ -52,6 +52,7 @@ function limitsEntry(params) {
 export function toolEntry(search = '', landing) {
   const params = new URLSearchParams(search);
   if (landing === 'limits') return limitsEntry(params);
+  if (landing === 'cost') return { selected: 'entry', seed: null, search: '' };
   const view = params.get('view');
   const selected = Object.hasOwn(views, view) ? views[view] : 'paths';
   const index = publicIndexes.includes(params.get('index')) ? params.get('index') : null;

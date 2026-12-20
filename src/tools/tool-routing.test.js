@@ -19,6 +19,12 @@ test('legacy public tool links open their requested workspace and query scope',(
   assert.deepEqual(toolEntry('?view=query&kind=funds').seed,{mode:'quota',index:'all'});
   assert.deepEqual(toolEntry('?view=query&kind=etfs&index=sp500').seed,{mode:'premium',index:'sp500'});
 });
+
+test('the canonical cost tool defaults to entry costs and discards every URL input',()=>{
+  const expected = { selected: 'entry', seed: null, search: '' };
+  assert.deepEqual(toolEntry('', 'cost'), expected);
+  assert.deepEqual(toolEntry('?view=compare&index=nasdaq&amount=90000&premium=15', 'cost'), expected);
+});
 test('personal parameters and unknown choices never survive tool URLs',()=>{
   const parsed=toolEntry('?view=cost&amount=98765&premium=15&years=8');
   assert.equal(parsed.search,'?view=cost');assert.equal(parsed.seed,null);

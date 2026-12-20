@@ -3,12 +3,15 @@ import path from "node:path";
 import { INDEX_CONTENT } from "../etf/index-content.js";
 import { NEWS_CHANNELS } from "../crypto/news-channels.js";
 import { LEARN_HUB_ENTRIES, LEARN_HUB_MAIN_SITE } from "../learn/learning-hub.js";
-import { EARNINGS_SEO, MACRO_SEO } from "./seo-content.js";
+import { COST_TOOL_SEO, EARNINGS_SEO, MACRO_SEO } from "./seo-content.js";
+import { TOOLS } from "../tools/tool-definitions.js";
+import { TOOL_GUIDES } from "../tools/tool-guides.js";
 import { formatAsOf } from "./daily-snapshot.js";
 import { EARNINGS_SOURCE_URL, earningsUniverse, earningsWeekSummary, SESSION_LABELS } from "../../stocks-preview/earnings-calendar-model.js";
 import { OFFICIAL_EVENTS } from "../../stocks-preview/earnings-official-events.js";
 import { NAMES } from "../../stocks-preview/stock-content.js";
-import { defaultMacroWeek, filterMacroReleases, macroWeek, macroReleaseTime, macroTimestamp, releaseStatus, WEEK_OFFSETS } from "../../stocks-preview/macro-model.js";
+import { defaultMacroWeek, macroWeek, macroReleaseTime, macroTimestamp, releaseStatus, WEEK_OFFSETS } from "../../stocks-preview/macro-model.js";
+import { macroPrerenderRows } from "./market-lastmods.js";
 import { humanPoint } from "../../stocks-preview/macro-insights.js";
 import { dateKey } from "../../stocks-preview/stock-data-helpers.js";
 
@@ -79,10 +82,28 @@ export function platformFallback({ page, navHtml, assets, escape = escapeHtml, n
   if (pathName === "/indices") return indicesFallback(page, navHtml, assets, escape);
   if (pathName === "/etf/encyclopedia") return encyclopediaFallback(page, navHtml, assets, escape);
   if (pathName === "/learn") return learnFallback(page, navHtml, escape);
+  if (pathName === COST_TOOL_SEO.path) return costToolFallback(page, navHtml, escape);
   if (pathName === "/tools") {
-    return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section><div class="links"><a href="/today/qdii-limits">今日额度落地页</a><a href="/tools?view=cost">买入成本计算</a><a href="/etf?sort=premium&amp;direction=desc">场内溢价列表</a><a href="/tools?view=compare">打开交互工具台</a></div>`;
+    return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section><div class="links"><a href="/today/qdii-limits">今日额度落地页</a><a href="${COST_TOOL_SEO.path}">买入成本计算</a><a href="/etf?sort=premium&amp;direction=desc">场内溢价列表</a><a href="/tools?view=compare">打开交互工具台</a></div>`;
   }
   return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section>`;
+}
+
+function costToolFallback(page, navHtml, escape) {
+  const tool = TOOLS.find(item => item.id === "entry");
+  const { amount, subscribe, premium, commission, minimum } = tool.initial;
+  const sample = tool.calculate(tool.initial);
+  const money = value => Number(value).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " 元";
+  const questions = TOOL_GUIDES.entry.questions.map(([question, answer]) =>
+    `<section><h3>${escape(question)}</h3><p>${escape(answer)}</p></section>`).join("");
+  return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section>
+    <h2>相同预算的费用示例</h2>
+    <p>假设买入预算 ${money(amount)}，场外申购费率 ${escape(subscribe)}%，场内折溢价 ${escape(premium)}%，佣金率 ${escape(commission)}%，最低佣金 ${money(minimum)}。全部数值均为可调整的计算示例。</p>
+    <div class="grid"><div class="card"><small>场外申购费</small><b>${money(sample.fundCost)}</b><p>净值敞口 ${money(sample.fundExposure)}</p></div>
+    <div class="card"><small>场内佣金与溢价成本</small><b>${money(sample.etfCost)}</b><p>净值敞口 ${money(sample.etfExposure)}</p></div></div>
+    <h2>计算口径与说明</h2><p>${escape(tool.note)}</p>
+    <h2>场内外买入成本常见问题</h2>${questions}
+    <div class="links"><a href="/guide">比较纳指和标普500的购买路径</a><a href="/today/qdii-limits">查询 QDII 申购额度</a><a href="/etf?sort=premium&amp;direction=desc">查询场内 ETF 溢价</a><a href="/tools">全部工具</a></div>`;
 }
 
 function stocksFallback(page, navHtml, assets, escape, now) {
@@ -105,10 +126,7 @@ function macroFallback(page, navHtml, snapshot, escape, now) {
   const week = defaultMacroWeek(now, zone);
   const offset = WEEK_OFFSETS[week];
   const { from, to } = macroWeek(now, offset, zone);
-  const releases = (snapshot?.data?.releases || []).filter((item) =>
-    typeof item?.title === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.date) &&
-    (!item.at || Number.isFinite(Date.parse(item.at))));
-  const rows = filterMacroReleases(releases, { now, offset, zone, priority: "2" }).slice(0, 12);
+  const rows = macroPrerenderRows(snapshot, now);
   const schedule = rows.map((item) => {
     const official = item.confirmation === "confirmed" ? "已核验日程" : "日历估计";
     const actual = item.actual ? humanPoint(item.actual, item.metric) : releaseStatus(item, Number(now));

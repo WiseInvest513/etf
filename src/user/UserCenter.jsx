@@ -14,7 +14,7 @@ const NAV_ITEMS = [
 ];
 const SHORTCUTS = [
   { label: '查申购额度', description: '确认渠道、额度与数据日期', href: '/tools?view=query&kind=funds', icon: 'list' },
-  { label: '算买入成本', description: '拆开费率、佣金与溢价', href: '/tools?view=cost', icon: 'calculator' },
+  { label: '算买入成本', description: '拆开费率、佣金与溢价', href: '/tools/cost', icon: 'calculator' },
   { label: '看购买路径', description: '了解 ETF、美股与加密的购买方式', href: '/tools?view=paths', icon: 'route' },
 ];
 function Icon({ name, size = 20 }) {
@@ -92,7 +92,7 @@ function ComparePanel({ all, codes, onChange, onClose }) {
         {[['运行费率', 'fee_rate', '%'], ['基金规模', 'scale', ' 亿元'], ['近一年滚动收益', 'rolling_1y', '%'], ['跟踪误差', 'track_error', '%']].map(([label, key, suffix]) => <tr key={key}><th scope="row">{label}</th>{funds.map(fund => <td key={fund.code}><Metric fund={fund} field={key} suffix={suffix}/></td>)}</tr>)}
       </tbody></table></div>
       <p className="uc-note">以上为已载入的产品资料，各指标日期分别展示；空值表示暂无数据。不同策略不宜仅按收益比较，历史表现不代表未来结果。</p>
-      <a className="uc-inline-link" href="/tools?view=cost" onClick={onClose}>下一步：比较实际买入成本 <Arrow/></a>
+      <a className="uc-inline-link" href="/tools/cost" onClick={onClose}>下一步：比较实际买入成本 <Arrow/></a>
     </>}
   </>;
 }

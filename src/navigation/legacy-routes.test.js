@@ -29,7 +29,19 @@ test('index.html permanently redirects to the www home URL',()=>{
 });
 test('old calculator links discard financial assumptions instead of retaining them in the new URL',()=>{
   assert.equal(legacyDestination('/export'),'/tools?view=query&kind=funds');
-  assert.equal(legacyDestination('/chooser','?amount=5000&premium=15'),'/tools?view=cost');
+  assert.equal(legacyDestination('/chooser','?amount=5000&premium=15'),'/tools/cost');
+  assert.equal(legacyDestination('/tools/','?view=cost&amount=5000'),'/tools/cost');
+  assert.equal(legacyDestination('/tools','?view=entry'),'/tools/cost');
+  assert.equal(legacyDestination('/tools','?view=query&index=nasdaq'),null);
+  assert.equal(legacyDestination('/tools','?view=stocks'),null);
+  assert.equal(legacyDestination('/tools/cost'),null);
+  assert.equal(activeSection('/tools/cost'),'工具');
+  const config=JSON.parse(readFileSync(new URL('../../vercel.json',import.meta.url)));
+  assert.ok(config.rewrites.some(item=>item.source==='/tools/cost'&&item.destination==='/tools/cost/index.html'));
+  for(const view of ['cost','entry']){
+    assert.ok(config.redirects.some(item=>item.source==='/tools'&&item.destination==='/tools/cost'&&item.permanent&&
+      item.has?.some(rule=>rule.type==='query'&&rule.key==='view'&&rule.value===view)));
+  }
   assert.equal(legacyDestination('/today/qdii-limits'),null);
   assert.equal(legacyDestination('/lazy'),'/learn/etf');
 });

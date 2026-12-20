@@ -1,6 +1,6 @@
 // Shared UI contract: docs/ui-constraints.md. All pages reuse these two nav levels.
 import {legacyDestination} from '../navigation/legacy-routes.js';
-import {EARNINGS_SEO,MACRO_SEO,TODAY_PAGE_META} from '../seo/seo-content.js';
+import {COST_TOOL_SEO,EARNINGS_SEO,MACRO_SEO,TODAY_PAGE_META} from '../seo/seo-content.js';
 import {LEARNING_ROUTE_META} from '../learn/learning-route-meta.js';
 import {IPO_PAGE_META} from '../ipo/ipo-seo.js';
 export const PRIMARY_NAV=[['ETF','/indices'],['美股','/stocks'],['持仓','/hold'],['IPO','/ipo'],['Web3','/crypto'],['工具','/tools'],['学习','/learn']];
@@ -16,6 +16,7 @@ export const PLATFORM_PAGE_META=[
   {path:'/crypto',title:'加密快讯、人物动态与市场状态 - WiseTicks',heading:'加密快讯与行情',description:'跟踪加密新闻、CZ 与何一、马斯克推文和理财提醒；查看市值矩阵、恐惧与贪婪指数、清算数据及有依据的市场阶段观察。'},
   {path:'/learn',title:'ETF、美股、加密、期权与合约学习路线 - WiseTicks',heading:'ETF、美股、加密、期权与合约学习路线',description:'在 WiseTicks 学习 ETF、美股、加密资产、期权与合约，从基础概念读起，按章节做练习，并前往 Wise Invest 阅读进阶教程。'},
   {path:'/tools',title:'基金查询、产品对比与买入成本计算 - WiseTicks',heading:'投资工具',description:'查询跨分类基金申购额度，并排比较基金与ETF的公开资料，按示例参数计算申购费、佣金与溢价成本。数据保留原始日期，不预测收益。',robots:'noindex,follow'},
+  COST_TOOL_SEO,
   {path:'/stocks',title:'美股快讯、财报与公司研究 - WiseTicks',heading:'美股研究',description:'查看美股快讯、宏观日程、财报、赛道、公司档案与持续观察。行情和新闻保留来源与快照日期，区分官方确认、日历估计和研究底稿。'},
   EARNINGS_SEO,
   MACRO_SEO,
@@ -34,7 +35,7 @@ export const TOOL_LINKS=[
   {icon:'⚖️',tone:'blue',title:'比较基金与 ETF',description:'并排查看公开资料、费率与数据日期。',href:'/tools?view=compare'},
   {icon:'💰',tone:'teal',title:'跨分类查申购额度',description:'查询纳指、标普、主动基金并导出当前筛选。',href:'/today/qdii-limits'},
   {icon:'📊',tone:'amber',title:'按溢价查看场内 ETF',description:'在场内 ETF 列表直接排序，保留两侧日期。',href:'/etf?sort=premium&direction=desc'},
-  {icon:'🧮',tone:'blue',title:'买入成本计算',description:'按示例参数计算申购费、佣金和溢价。',href:'/tools?view=cost'},
+  {icon:'🧮',tone:'blue',title:'买入成本计算',description:'按示例参数计算申购费、佣金和溢价。',href:COST_TOOL_SEO.path},
 ];
 export const LEARNING_LINKS=[
   {icon:'🧺',tone:'blue',title:'ETF 与指数学习',description:'理解指数与基金、净值与溢价，再用站内工具对比产品和购买路径。',href:'/learn/etf',label:'开始 ETF 学习'},
@@ -57,7 +58,7 @@ export const FOOTER_NAV_GROUPS=[
     {label:'加密快讯',href:'/crypto'},
     {label:'加密行情',href:'/crypto?view=market'},
     {label:'产品对比',href:'/tools?view=compare',description:'比较基金与 ETF',separate:true},
-    {label:'买入成本计算',href:'/tools?view=cost'},
+    {label:'买入成本计算',href:COST_TOOL_SEO.path},
     {label:'学习中心',href:'/learn'},
   ]},
   {id:'wise',title:'我的生态',links:[
@@ -81,6 +82,6 @@ export function activeSection(path) {
   if(path==='/hold'||path.startsWith('/hold/'))return '持仓';
   if(path.startsWith('/stocks'))return '美股';
   if(path==='/ipo'||path.startsWith('/ipo/'))return 'IPO';
-  if(path==='/tools'||path==='/chooser'||path.startsWith('/today/'))return '工具';
+  if(path==='/tools'||path===COST_TOOL_SEO.path||path==='/chooser'||path.startsWith('/today/'))return '工具';
   return 'ETF';
 }

@@ -45,6 +45,50 @@ class CalendarTests(unittest.TestCase):
         self.assertEqual(result["coverage"][0]["events"], [])
         self.assertEqual(merge_days(result, old["coverage"], NOW.date()), result)
 
+    def test_material_revision_survives_unchanged_refreshes_and_failures(self):
+        second = "2026-12-06T01:00:00+00:00"
+        third = "2026-12-06T02:00:00+00:00"
+        fourth = "2026-12-06T03:00:00+00:00"
+        original = parse_day(DAY, source(), AT)
+        first = merge_days({}, [original], NOW.date())
+        self.assertEqual(first["coverage"][0]["materialUpdatedAt"], AT)
+
+        unchanged = parse_day(DAY, source(), second)
+        latest = merge_days(first, [unchanged], NOW.date())
+        self.assertEqual(latest["coverage"][0]["lastSuccessAt"], second)
+        self.assertEqual(latest["coverage"][0]["materialUpdatedAt"], AT)
+
+        changed = parse_day(DAY, source([{"symbol": "EXAMPLE", "name": "Test fixture", "time": "time-pre-market"}]), third)
+        latest = merge_days(latest, [changed], NOW.date())
+        self.assertEqual(latest["coverage"][0]["materialUpdatedAt"], third)
+        failed = {"date": DAY, "status": "unavailable", "checkedAt": fourth}
+        latest = merge_days(latest, [failed], NOW.date())
+        self.assertEqual(latest["coverage"][0]["materialUpdatedAt"], third)
+        self.assertEqual(public_snapshot(latest, NOW)["data"]["coverage"][0]["materialUpdatedAt"], third)
+
+    def test_legacy_revision_and_market_cap_only_changes(self):
+        second = "2026-12-06T01:00:00+00:00"
+        third = "2026-12-06T02:00:00+00:00"
+        rows = [{"symbol": "EXAMPLE", "name": "Example", "marketCap": "$100"},
+                {"symbol": "EXAMPLE2", "name": "Example 2", "marketCap": "$50"}]
+        legacy = {"coverage": [parse_day(DAY, source(rows), AT)]}
+        rows[0]["marketCap"] = "$110"
+        unchanged = parse_day(DAY, source(list(reversed(rows))), second)
+        latest = merge_days(legacy, [unchanged], NOW.date())
+        self.assertNotIn("materialUpdatedAt", latest["coverage"][0])
+
+        rows[1]["marketCap"] = "$120"
+        rank_changed = parse_day(DAY, source(rows), third)
+        latest = merge_days(latest, [rank_changed], NOW.date())
+        self.assertEqual(latest["coverage"][0]["materialUpdatedAt"], third)
+
+    def test_empty_success_records_material_change(self):
+        old = {"coverage": [parse_day(DAY, source(), AT)]}
+        empty = parse_day(DAY, source([]), "2026-12-06T01:00:00+00:00")
+        latest = merge_days(old, [empty], NOW.date())
+        self.assertEqual(latest["coverage"][0]["materialUpdatedAt"], empty["lastSuccessAt"])
+        self.assertEqual(latest["coverage"][0]["events"], [])
+
     def test_retention_and_staleness(self):
         old = {"coverage": [parse_day(DAY, source(), AT)]}
         self.assertEqual(public_snapshot(old, NOW)["status"], "available")

@@ -544,6 +544,9 @@
     <loc>https://www.wise-etf.com/learn</loc>
   </url>
   <url>
+    <loc>https://www.wise-etf.com/tools/cost</loc>
+  </url>
+  <url>
     <loc>https://www.wise-etf.com/stocks</loc>
   </url>
   <url>
@@ -551,6 +554,7 @@
   </url>
   <url>
     <loc>https://www.wise-etf.com/stocks/macro</loc>
+    <lastmod>2026-12-17T14:00:45+00:00</lastmod>
   </url>
   <url>
     <loc>https://www.wise-etf.com/learn/etf</loc>
@@ -567,7 +571,7 @@
   </url>
   <url>
     <loc>https://www.wise-etf.com/ipo</loc>
-    <lastmod>2026-12-19T06:35:27+00:00</lastmod>
+    <lastmod>2026-12-20T06:43:50+00:00</lastmod>
   </url>
   <url>
     <loc>https://www.wise-etf.com/ipo/us</loc>
@@ -575,15 +579,15 @@
   </url>
   <url>
     <loc>https://www.wise-etf.com/ipo/hk</loc>
-    <lastmod>2026-12-19T06:35:27+00:00</lastmod>
+    <lastmod>2026-12-19T17:45:15+00:00</lastmod>
   </url>
   <url>
     <loc>https://www.wise-etf.com/ipo/cn</loc>
-    <lastmod>2026-12-19T06:35:27+00:00</lastmod>
+    <lastmod>2026-12-20T06:43:50+00:00</lastmod>
   </url>
   <url>
     <loc>https://www.wise-etf.com/ipo/history</loc>
-    <lastmod>2026-12-19T06:35:27+00:00</lastmod>
+    <lastmod>2026-12-20T06:43:50+00:00</lastmod>
   </url>
   <url>
     <loc>https://www.wise-etf.com/ipo/us/sec-0001493152-26-057152</loc>
@@ -3283,7 +3287,7 @@
   </url>
   <url>
     <loc>https://www.wise-etf.com/ipo/hk/02597</loc>
-    <lastmod>2026-12-18T12:39:40+00:00</lastmod>
+    <lastmod>2026-12-19T17:45:15+00:00</lastmod>
   </url>
   <url>
     <loc>https://www.wise-etf.com/ipo/hk/01304</loc>
@@ -3367,7 +3371,7 @@
   </url>
   <url>
     <loc>https://www.wise-etf.com/ipo/hk/09881</loc>
-    <lastmod>2026-12-18T12:39:40+00:00</lastmod>
+    <lastmod>2026-12-19T17:45:15+00:00</lastmod>
   </url>
   <url>
     <loc>https://www.wise-etf.com/ipo/hk/02621</loc>
@@ -3695,7 +3699,7 @@
   </url>
   <url>
     <loc>https://www.wise-etf.com/ipo/cn/301707</loc>
-    <lastmod>2026-12-18T12:44:46+00:00</lastmod>
+    <lastmod>2026-12-20T06:43:50+00:00</lastmod>
   </url>
   <url>
     <loc>https://www.wise-etf.com/ipo/cn/603468</loc>

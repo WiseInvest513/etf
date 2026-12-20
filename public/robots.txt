@@ -2,6 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /api/
+Allow: /api/market/macro$
+Allow: /api/market/earnings-calendar$
+Allow: /api/market/earnings-results$
 Disallow: /login
 Disallow: /qdii
 

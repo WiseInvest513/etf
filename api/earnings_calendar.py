@@ -61,6 +61,20 @@ def parse_day(day, payload, checked_at):
             "lastSuccessAt": checked_at, "events": list(events.values())}
 
 
+def _calendar_content(events):
+    # Market-cap changes only affect which companies rank first. Keep the
+    # relative order, not every new market-cap quote or provider row ordering.
+    if not all(isinstance(event, dict) for event in events):
+        return events
+
+    def order(event):
+        cap = event.get("marketCap")
+        return (-(cap if isinstance(cap, (int, float)) else 0), str(event.get("symbol", "")))
+
+    return [{key: value for key, value in event.items() if key != "marketCap"}
+            for event in sorted(events, key=order)]
+
+
 def merge_days(previous, updates, today):
     """Replace a successful date, keep failed dates' last good rows, prune history."""
     first, last = today - timedelta(days=14), today + timedelta(days=55)
@@ -73,12 +87,20 @@ def merge_days(previous, updates, today):
         old = days.get(key, {})
         if old.get("checkedAt", "") > update.get("checkedAt", ""):
             continue
+        material_at = old.get("materialUpdatedAt")
         if update["status"] == "available":
             days[key] = deepcopy(update)
+            if not old.get("lastSuccessAt") or _calendar_content(old.get("events", [])) != _calendar_content(update["events"]):
+                material_at = update.get("lastSuccessAt")
         else:
             days[key] = {**old, **update, "events": old.get("events", []),
                          "lastSuccessAt": old.get("lastSuccessAt"),
                          "status": "stale" if old.get("lastSuccessAt") else "unavailable"}
+        if material_at:
+            days[key]["materialUpdatedAt"] = material_at
+        else:
+            # Historical snapshots may predate material-version tracking.
+            days[key].pop("materialUpdatedAt", None)
     return {"schemaVersion": 1, "timezone": "America/New_York", "provider": "Nasdaq",
             "coverage": sorted(days.values(), key=lambda d: d["date"])[:MAX_DAYS]}
 

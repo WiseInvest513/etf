@@ -16,7 +16,7 @@ export const FOOTER_NAV_ITEMS = [
   { id: "nasdaq", label: "纳指被动" }, { id: "sp500", label: "标普 500" },
   { id: "etf", label: "场内 ETF" }, { id: "active", label: "美股主动" },
   { id: "onchain", label: "链上美股" },
-  { id: "chooser", label: "买入成本", href: "/tools?view=cost" },
+  { id: "chooser", label: "买入成本", href: "/tools/cost" },
   { id: "today-limits", label: "今日额度", href: "/tools?view=query&kind=funds" },
   { id: "today-premium", label: "今日溢价", href: "/etf?sort=premium&direction=desc" },
   { id: "qdii", label: "QDII 估值", href: "/qdii" },

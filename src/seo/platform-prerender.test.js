@@ -5,7 +5,17 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { loadEarningsCalendarSnapshot } from "../../scripts/load-daily-snapshot.mjs";
 import { loadHubAssets, platformFallback } from "./platform-prerender.js";
-import { EARNINGS_SEO } from "./seo-content.js";
+import { COST_TOOL_SEO, EARNINGS_SEO } from "./seo-content.js";
+
+test("the cost landing explains the current calculator and follows the same default cost assumptions", () => {
+  const html = platformFallback({ page: COST_TOOL_SEO, navHtml: "" });
+  assert.match(html, /<h1>场内外买入成本<\/h1>/);
+  assert.match(html, /全部数值均为可调整的计算示例/);
+  assert.match(html, /9\.99 元/);
+  assert.match(html, /103\.96 元/);
+  assert.match(html, /href="\/guide"/);
+  assert.match(html, /href="\/today\/qdii-limits"/);
+});
 
 test("public earnings snapshot loading falls back when the provider is unavailable", async () => {
   const fetchSnapshot = async () => new Response("unavailable", { status: 503 });

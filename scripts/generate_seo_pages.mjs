@@ -13,10 +13,12 @@ import {
 import { productResearchFor } from "../src/product/product-research.js";
 import {
   CATEGORY_PAGE_META,
+  COST_TOOL_SEO,
   EARNINGS_SEO,
   GUIDE_SEO,
   HOME_SEO,
   MAIN_SITE_TUTORIALS,
+  MACRO_SEO,
   ONCHAIN_SEO,
   PRIVATE_SEO_PAGES,
   SITE_ORIGIN,
@@ -34,10 +36,12 @@ import { PLATFORM_PAGE_META } from "../src/platform/platform-model.js";
 import { HOME_LEARNING_SERIES, homeLearningHref } from "../src/platform/home-learning-links.js";
 import { LEGACY_ROUTES } from "../src/navigation/legacy-routes.js";
 import { loadHubAssets, platformFallback } from "../src/seo/platform-prerender.js";
+import { marketContentLastmods } from "../src/seo/market-lastmods.js";
 import { IPO_PAGE_META, getIpoDetailPages } from "../src/ipo/ipo-seo.js";
 import { ipoFallback, ipoStructuredData } from "../src/ipo/ipo-prerender.js";
 import { loadIpoSnapshots } from "./ipo-seo-data.mjs";
-import { EARNINGS_CALENDAR_API_PATH } from "../stocks-preview/earnings-calendar-model.js";
+import { EARNINGS_CALENDAR_API_PATH, EARNINGS_SOURCE_URL } from "../stocks-preview/earnings-calendar-model.js";
+import { STOCK_SNAPSHOT_SEED_ID } from "../src/data/stock-snapshot-seed.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -63,7 +67,8 @@ const [snapshot, earningsCalendar, macroCalendar] = await Promise.all([
 const dailyByCode = snapshotByCode(snapshot);
 const fundAsOf = formatAsOf(snapshot.funds.as_of);
 const etfAsOf = formatAsOf(snapshot.etfs.as_of);
-const buildDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }).format(new Date());
+const buildNow = new Date();
+const buildDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }).format(buildNow);
 
 
 const escapeHtml = (value) => String(value ?? "")
@@ -98,6 +103,12 @@ function replaceHead(html, { title, description, url, structured, marker, robots
 
 function withFallback(html, content) {
   return html.replace('<div id="root"></div>', `<div id="root">${content}</div>`);
+}
+
+function withStockSnapshot(html, seeds) {
+  if (!Object.keys(seeds).length) return html;
+  const script = `<script type="application/json" id="${STOCK_SNAPSHOT_SEED_ID}">${jsonForHtml(seeds)}</script>`;
+  return html.replace('<div id="root"></div>', () => `${script}\n<div id="root"></div>`);
 }
 
 const fallbackStyle = `<style>
@@ -324,7 +335,7 @@ const guideMethods = [
 {
   const url = `${origin}${GUIDE_SEO.path}`;
   const cards = guideMethods.map((item) => `<div class="card"><small>购买路径</small><b>${escapeHtml(item.title)}</b><p class="lead" style="margin:12px 0 0;font-size:14px">${escapeHtml(item.detail)}</p></div>`).join("");
-  const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">HOW TO BUY</span><h1>${escapeHtml(GUIDE_SEO.heading)}</h1><p class="lead">${escapeHtml(GUIDE_SEO.lead)}</p></section><section class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${cards}</section><p class="note">额度、溢价和产品状态以带日期的当日快照为准。选好路径后，再去今日工具页核对数字，或在工具台计算买入成本。</p><div class="links"><a href="/today/qdii-limits">查看今日额度</a><a href="/etf?sort=premium&amp;direction=desc">查看今日溢价</a><a href="/tools?view=cost">计算买入成本</a><a href="/onchain">比较链上美股</a></div>${tutorialLinks()}</main>`;
+  const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">HOW TO BUY</span><h1>${escapeHtml(GUIDE_SEO.heading)}</h1><p class="lead">${escapeHtml(GUIDE_SEO.lead)}</p></section><section class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${cards}</section><p class="note">额度、溢价和产品状态以带日期的当日快照为准。选好路径后，再去今日工具页核对数字，或在工具台计算买入成本。</p><div class="links"><a href="/today/qdii-limits">查看今日额度</a><a href="/etf?sort=premium&amp;direction=desc">查看今日溢价</a><a href="${COST_TOOL_SEO.path}">计算买入成本</a><a href="/onchain">比较链上美股</a></div>${tutorialLinks()}</main>`;
   let html = replaceHead(template, {
     title: GUIDE_SEO.title,
     description: GUIDE_SEO.description,
@@ -377,9 +388,9 @@ const guideMethods = [
     <p>参考溢价以各产品标注的价格和净值日期为准。</p>
     <div class="links">${etfRows || "<span>暂无可用溢价快照</span>"}<a href="/etf?sort=premium&amp;direction=desc">查看场内 ETF 溢价</a></div>
     <h2>宏观与财报日历</h2>
-    <div class="links"><a href="/stocks?view=macro">美国宏观日历</a><a href="${EARNINGS_SEO.path}">美股财报日历</a><a href="/stocks?view=events">统一事件日历</a></div>
+    <div class="links"><a href="${MACRO_SEO.path}">美国宏观日历</a><a href="${EARNINGS_SEO.path}">美股财报日历</a><a href="/stocks?view=events">统一事件日历</a></div>
     <h2>常用工具</h2>
-    <div class="links"><a href="/guide">购买路径</a><a href="/tools?view=compare">产品对比</a><a href="/tools?view=cost">买入成本</a><a href="/tools?view=dca">定投计算器</a><a href="/tools">全部工具</a></div>
+    <div class="links"><a href="/guide">购买路径</a><a href="/tools?view=compare">产品对比</a><a href="${COST_TOOL_SEO.path}">买入成本</a><a href="/tools?view=dca">定投计算器</a><a href="/tools">全部工具</a></div>
     <h2>最近更新</h2>
     <div class="links"><a href="${homeLearningHref("/articles")}">查看主站最近文章</a></div>
     <h2>猜你想要学习</h2>
@@ -398,12 +409,26 @@ const guideMethods = [
 }
 
 const hubAssets = { ...(await loadHubAssets(root, earningsCalendar)), macroCalendar };
+const coverage = hubAssets.calendar?.coverage || [];
+const earningsUpdatedAt = coverage.map(day => day.lastSuccessAt).filter(value =>
+  formatLastmod(value) && Date.parse(value) <= Number(buildNow)
+).sort((left, right) => Date.parse(right) - Date.parse(left))[0];
+const earningsSeed = earningsUpdatedAt ? {
+  status: 'stale',
+  data: { timezone: 'America/New_York', provider: 'Nasdaq', sourceUrl: EARNINGS_SOURCE_URL, coverage, updatedAt: earningsUpdatedAt },
+} : null;
 for (const page of PLATFORM_PAGE_META) {
   const url=`${origin}${page.path}`;
-  const fallback=`${fallbackStyle}<main class="seo-fallback">${platformFallback({ page, navHtml: siteNav(), assets: hubAssets, escape: escapeHtml })}</main>`;
-  const pageTemplate = page.path === EARNINGS_SEO.path
+  const fallback=`${fallbackStyle}<main class="seo-fallback">${platformFallback({ page, navHtml: siteNav(), assets: hubAssets, escape: escapeHtml, now: buildNow })}</main>`;
+  let pageTemplate = page.path === EARNINGS_SEO.path
     ? template.replace("</head>", `  <link rel="preload" href="${EARNINGS_CALENDAR_API_PATH}" as="fetch" crossorigin="anonymous" />\n</head>`)
     : template;
+  if (page.path === EARNINGS_SEO.path && earningsSeed) {
+    pageTemplate = withStockSnapshot(pageTemplate, { [EARNINGS_CALENDAR_API_PATH]: earningsSeed });
+  }
+  if (page.path === MACRO_SEO.path && macroCalendar?.status !== 'unavailable' && macroCalendar?.data?.releases?.length) {
+    pageTemplate = withStockSnapshot(pageTemplate, { '/api/market/macro': macroCalendar });
+  }
   const html = replaceHead(pageTemplate, {
     title: page.title, description: page.description, url, structured: websiteStructured(page.heading, page.description, url),
     marker: 'data-wiseticks-platform="true"', robots: page.robots,
@@ -546,7 +571,10 @@ for (const page of PRIVATE_SEO_PAGES) {
   await writeRoute("/404", html);
 }
 
-const { xml, entries } = buildSitemapXml({ catalog, ipoSnapshots, holdEntries: await holdSitemapEntries() });
+const { xml, entries } = buildSitemapXml({
+  catalog, ipoSnapshots, holdEntries: await holdSitemapEntries(),
+  contentLastmods: marketContentLastmods({ hubAssets, now: buildNow }),
+});
 await writeSitemap(xml, [path.join(root, "public/sitemap.xml"), path.join(dist, "sitemap.xml")]);
 
 console.log(`Generated ${catalog.products.length} product pages, ${categoryPages.length} category pages, ${todayPages.length} daily collection pages, ${LEARNING_PAGES.length + LEARN_INDEX_PAGES.length} learning pages, ${ipoPages.length} IPO pages, plus home/guide/onchain and ${PRIVATE_SEO_PAGES.length} noindex shells. Sitemap ${entries.length} URLs. Daily snapshot: ${snapshot.ok ? "ok" : snapshot.reason}.`);

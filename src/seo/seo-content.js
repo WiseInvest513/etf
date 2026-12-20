@@ -33,6 +33,13 @@ export const GUIDE_SEO = {
   lead: "同一指数通常有三条路可走。先分清账户、额度、溢价和确认规则，再查当日数字。",
 };
 
+export const COST_TOOL_SEO = {
+  path: "/tools/cost",
+  title: "纳指与标普500场内外买入成本计算｜申购费、佣金与溢价 - WiseTicks",
+  heading: "场内外买入成本",
+  description: "用相同预算比较纳指、标普500等场外基金的申购费与场内 ETF 的佣金和折溢价，按示例费率计算一次买入的成本及净值敞口。",
+};
+
 export const ONCHAIN_SEO = {
   path: "/onchain",
   title: "链上美股现货：和场外QDII、场内ETF怎么比 - WiseTicks",

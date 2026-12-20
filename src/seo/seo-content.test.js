@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   CATEGORY_PAGE_META,
+  COST_TOOL_SEO,
   EARNINGS_SEO,
   GUIDE_SEO,
   HOME_SEO,
@@ -38,6 +39,8 @@ test("earnings and fund limits share metadata between the build and navigation",
   assert.strictEqual(PLATFORM_ROUTE_META.find(page => page.path === EARNINGS_SEO.path), EARNINGS_SEO);
   assert.strictEqual(PLATFORM_ROUTE_META.find(page => page.path === TODAY_PAGE_META.limits.path), TODAY_PAGE_META.limits);
   assert.equal(PLATFORM_ROUTE_META.find(page => page.path === "/tools").robots, "noindex,follow");
+  assert.strictEqual(PLATFORM_ROUTE_META.find(page => page.path === COST_TOOL_SEO.path), COST_TOOL_SEO);
+  assert.ok(!COST_TOOL_SEO.robots?.includes("noindex"));
   assert.ok(!PLATFORM_ROUTE_META.some(page => ["/chooser", "/lazy"].includes(page.path)));
   assert.equal(TODAY_PAGE_META.premium, undefined);
   assert.ok(TODAY_FAQS.limits.some((item) => item.question.includes("限购10元")));

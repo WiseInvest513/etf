@@ -434,7 +434,7 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
           </section>
         )}
 
-        <a className="pm-learning-link" href="/tools?view=cost">计算申购费、佣金与溢价成本 →</a>
+        <a className="pm-learning-link" href="/tools/cost">计算申购费、佣金与溢价成本 →</a>
 
         {(view==='performance'||view==='trading')&&<section className={`pd-grid pm-legacy-grid pm-view-${view}`}>
           <div className="pd-panel pd-overview">
@@ -502,7 +502,7 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
 
         <footer className="pd-footer">
           <p>数据仅用于信息展示，不构成投资建议。申购额度、净值、场内价格和溢价率可能处于不同披露时点，交易前请以基金公告及销售渠道为准。</p>
-          <div className="pd-footer-links"><a href="/tools?view=cost">计算买入成本</a><a href={isEtf ? "/etf?sort=premium&direction=desc" : "/tools?view=query&kind=funds"}>查看完整清单</a><a href="/onchain">了解链上购买路径</a><a href="/">更多 WiseTicks 数据</a></div>
+          <div className="pd-footer-links"><a href="/tools/cost">计算买入成本</a><a href={isEtf ? "/etf?sort=premium&direction=desc" : "/tools?view=query&kind=funds"}>查看完整清单</a><a href="/onchain">了解链上购买路径</a><a href="/">更多 WiseTicks 数据</a></div>
         </footer>
       </main>
       {!embedded&&<Analytics />}

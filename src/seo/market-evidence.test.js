@@ -27,8 +27,12 @@ test('Only confirmed listing-day evidence counts, even with newer supplements',(
 
 test('Public catalogue cannot be disallowed or replaced by the front page',()=>{
   const base='https://www.wise-etf.com', urls=[base+'/ipo'];
-  const rules='User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nDisallow: /login\nDisallow: /qdii\nSitemap: '+base+'/sitemap.xml';
+  const rules='User-agent: *\nAllow: /\nDisallow: /api/\nAllow: /api/market/macro$\nAllow: /api/market/earnings-calendar$\nAllow: /api/market/earnings-results$\nDisallow: /admin\nDisallow: /login\nDisallow: /qdii\nSitemap: '+base+'/sitemap.xml';
   verifyPublicRules(rules,{rewrites:[]},base,urls);
   assert.throws(()=>verifyPublicRules(rules+'\nDisallow: /ipo',{rewrites:[]},base,urls));
   assert.throws(()=>verifyPublicRules(rules,{rewrites:[{source:'/:path*',destination:'/index.html'}]},base,urls));
+  assert.throws(()=>verifyPublicRules(rules+'\nAllow: /api/',{rewrites:[]},base,urls));
+  assert.throws(()=>verifyPublicRules(rules+'\nAllow: /api/cron/macro$',{rewrites:[]},base,urls));
+  assert.throws(()=>verifyPublicRules(rules.replace('earnings-calendar$','earnings-calendar'),{rewrites:[]},base,urls));
+  assert.throws(()=>verifyPublicRules(rules.replace('Allow: /api/market/macro$\n',''),{rewrites:[]},base,urls));
 });

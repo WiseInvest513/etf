@@ -6,7 +6,8 @@ import { Arrow, Emoji, Panel } from '../platform/PlatformUI.jsx';
 import { DirectoryWorkspace, DirectorySidebar } from '../platform/DirectoryWorkspace.jsx';
 import { usePublicSnapshot } from '../data/usePublicSnapshot.js';
 import { productRoute, subscriptionState } from '../product/product-detail-model.js';
-import { TODAY_FAQS, TODAY_PAGE_META } from '../seo/seo-content.js';
+import { COST_TOOL_SEO, TODAY_FAQS, TODAY_PAGE_META } from '../seo/seo-content.js';
+import { navigateWithinSite } from '../navigation/page-navigation.js';
 import catalog from '../../catalog/products.v1.json';
 import { TOOLS } from './tool-definitions.js';
 import { feeDifference, isCoreIndexProduct } from './tool-public-data.js';
@@ -204,9 +205,9 @@ const toolGroups = [
   { title: '费用与收益', tone: 'teal', tools: ['dca', 'fees', 'stocks', 'fx', 'crypto', 'yield'].map(id => toolsById.get(id)) },
 ];
 
-function ToolDirectory({ selected, onSelect, limitsPage }) {
+function ToolDirectory({ selected, onSelect, landingPage }) {
   return <DirectorySidebar className="pt-tool-directory" aria-label="投资工具目录">
-    {limitsPage ? <b className="pt-directory-title">投资工具</b> : <h1 className="pt-directory-title">投资工具</h1>}
+    {landingPage ? <b className="pt-directory-title">投资工具</b> : <h1 className="pt-directory-title">投资工具</h1>}
     <div className="pt-directory-groups">
       {toolGroups.map(group => <section className={`pt-directory-group wt-tone-${group.tone}`} key={group.title}>
         <h2>{group.title}</h2>
@@ -235,16 +236,23 @@ export default function PublicTools({ landing } = {}) {
     }
   },[entry.search,search]);
   const limitsPage=landing==='limits'?TODAY_PAGE_META.limits:null;
-  return <PublicToolsWorkspace key={`${landing || 'tools'}:${entry.search}`} entry={entry} limitsPage={limitsPage}/>;
+  const costPage=landing==='cost'?COST_TOOL_SEO:null;
+  return <PublicToolsWorkspace key={`${landing || 'tools'}:${entry.search}`} entry={entry} limitsPage={limitsPage} costPage={costPage}/>;
 }
 
-function PublicToolsWorkspace({entry, limitsPage}) {
+function PublicToolsWorkspace({entry, limitsPage, costPage}) {
   const [selected,setSelected]=useState(entry.selected),[visit,setVisit]=useState(0);
   const [seed,setSeed]=useState(entry.seed);
   const workspaceRef=useRef(null);
   const snapshot=usePublicSnapshot('/api/daily-board',{interval:300000});
   const selectTool = (id, initialValues = null, fromWorkspace = false) => {
     if (id === selected && initialValues === null) return;
+    if (costPage && id !== 'entry') {
+      trackToolOpen(id, fromWorkspace);
+      navigateWithinSite(id==='paths'?'/tools':`/tools?view=${id==='availability'?'query':id}`);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
     const workspace = workspaceRef.current;
     const offset = parseFloat(getComputedStyle(workspace).scrollMarginTop);
     const startAboveViewport = workspace.getBoundingClientRect().top < offset - 2;
@@ -282,14 +290,15 @@ function PublicToolsWorkspace({entry, limitsPage}) {
     return()=>{window.removeEventListener('pageshow',restore);window.removeEventListener('pagehide',leaving);};
   },[entry.selected,entry.seed]);
   const tool = toolsById.get(selected);
-  return <main className={`wt-main tl-page pt-page pt-task-page${limitsPage && selected === 'availability' ? ' pt-limits-landing' : ''}`}>
+  const landingPage=limitsPage||costPage;
+  return <main className={`wt-main tl-page pt-page pt-task-page${limitsPage && selected === 'availability' ? ' pt-limits-landing' : ''}${costPage ? ' pt-cost-landing' : ''}`}>
     {limitsPage && <div className="wt-page-heading"><div><h1>{limitsPage.heading}</h1><p>{limitsPage.description}</p></div></div>}
     <DirectoryWorkspace className="pt-workbench">
-      <ToolDirectory selected={selected} onSelect={selectTool} limitsPage={limitsPage}/>
+      <ToolDirectory selected={selected} onSelect={selectTool} landingPage={landingPage}/>
       <div className="pt-work-column">
         <div ref={workspaceRef} className="pt-workspace-anchor" tabIndex="-1" aria-label="当前工具">
           <Panel className={`pt-workspace pt-tool-${selected}`} tone="blue">
-            {tool?.calculate && <div className="pt-calculator-heading"><h2><Emoji>{tool.icon}</Emoji>{tool.title}</h2><p>{tool.description}</p></div>}
+            {tool?.calculate && <div className="pt-calculator-heading">{costPage ? <h1><Emoji>{tool.icon}</Emoji>{tool.title}</h1> : <h2><Emoji>{tool.icon}</Emoji>{tool.title}</h2>}<p>{tool.description}</p></div>}
             <div key={`${selected}-${visit}`}>{selected==='paths'?<PurchasePaths onTool={openRelatedTool} initialCategory={seed?.category}/>:selected==='compare'?<ProductCompare snapshot={snapshot} initialSelection={seed} onSelect={openRelatedTool}/>:selected==='availability'?<PublicQueries snapshot={snapshot} initialSelection={seed} limitsLanding={Boolean(limitsPage)} onCompare={compareProduct} onCost={()=>openRelatedTool('entry')}/>:<Calculator tool={tool} initialValues={seed}/>}</div>
           </Panel>
         </div>

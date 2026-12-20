@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { productRoute } from "../src/product/product-detail-model.js";
 import { productResearchFor } from "../src/product/product-research.js";
-import { CATEGORY_PAGE_META, EARNINGS_SEO, GUIDE_SEO, HOME_SEO, MACRO_SEO, MAIN_SITE_TUTORIALS, ONCHAIN_SEO, PRIVATE_SEO_PAGES, SITE_ORIGIN, TODAY_FAQS, TODAY_PAGE_META } from "../src/seo/seo-content.js";
+import { CATEGORY_PAGE_META, COST_TOOL_SEO, EARNINGS_SEO, GUIDE_SEO, HOME_SEO, MACRO_SEO, MAIN_SITE_TUTORIALS, ONCHAIN_SEO, PRIVATE_SEO_PAGES, SITE_ORIGIN, TODAY_FAQS, TODAY_PAGE_META } from "../src/seo/seo-content.js";
 import { LEARNING_PAGES } from "../src/learn/learning-seo.js";
 import { LEARNING_ARTICLES, articlePath } from "../src/learn/learning-content.js";
 import { FUTURES_LEARNING_META, OPTIONS_LEARNING_META, STOCKS_LEARNING_META } from "../src/learn/learning-route-meta.js";
@@ -21,6 +21,7 @@ import { IPO_PAGE_META, getIpoDetailPages, ipoSourceUrl } from "../src/ipo/ipo-s
 import { IPO_GUIDES, IPO_SERVICE_URL } from "../src/ipo/ipo-guides.js";
 import { ipoPageLastmod, loadIpoSnapshots } from "./ipo-seo-data.mjs";
 import { EARNINGS_CALENDAR_API_PATH } from "../stocks-preview/earnings-calendar-model.js";
+import { STOCK_SNAPSHOT_SEED_ID } from "../src/data/stock-snapshot-seed.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -62,6 +63,22 @@ for (const route of routes) {
   const earningsPreload = `<link rel="preload" href="${EARNINGS_CALENDAR_API_PATH}" as="fetch" crossorigin="anonymous" />`;
   if (html.includes(earningsPreload) !== (route === EARNINGS_SEO.path)) {
     throw new Error(`Unexpected earnings calendar preload: ${route}`);
+  }
+  const snapshotScript = html.match(new RegExp(`<script type="application/json" id="${STOCK_SNAPSHOT_SEED_ID}">([^<]+)</script>`));
+  if (snapshotScript) {
+    const expectedPath = route === EARNINGS_SEO.path ? EARNINGS_CALENDAR_API_PATH
+      : route === MACRO_SEO.path ? '/api/market/macro' : null;
+    const seeds = JSON.parse(snapshotScript[1]);
+    if (!expectedPath || Object.keys(seeds).join() !== expectedPath || snapshotScript.index > html.indexOf('<div id="root">')) {
+      throw new Error(`Unexpected or inaccessible stock snapshot seed: ${route}`);
+    }
+    const seed = seeds[expectedPath];
+    if (route === EARNINGS_SEO.path && (!formatLastmod(seed.data?.updatedAt) || !Array.isArray(seed.data?.coverage))) {
+      throw new Error("Earnings seed must contain dated calendar coverage");
+    }
+    if (route === MACRO_SEO.path && (seed.schema_version !== 2 || !seed.data?.releases?.length)) {
+      throw new Error("Macro seed must contain published release entries");
+    }
   }
 }
 
@@ -281,7 +298,7 @@ if (!homeFallback.includes("<h2>最近更新</h2>") || !homeFallback.includes("<
 }
 for (const href of [
   "/crypto", "/stocks", "/indices", "/today/qdii-limits", "/etf?sort=premium&amp;direction=desc",
-  "/stocks?view=macro", EARNINGS_SEO.path, "/stocks?view=events", "/tools?view=cost",
+  MACRO_SEO.path, EARNINGS_SEO.path, "/stocks?view=events", COST_TOOL_SEO.path,
   "/tools?view=dca", "/learn", "https://www.wise-invest.org/articles",
   "https://www.wise-invest.org/articles/series/nasdaq-investing",
   "https://www.wise-invest.org/articles/series/us-stock-zero-to-one",

@@ -15,20 +15,23 @@ const origin = SITE_ORIGIN;
 const corePaths = ["/", "/guide", "/nasdaq", "/sp500", "/etf", "/active", "/onchain", TODAY_PAGE_META.limits.path];
 const escapeXml = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
 
-export function buildSitemapXml({ catalog, ipoSnapshots = {}, holdEntries = [] }) {
-  // Report a page's editorial revision date only when the page explicitly records it.
+export function buildSitemapXml({ catalog, ipoSnapshots = {}, holdEntries = [], contentLastmods = {} }) {
+  // Report explicit editorial or data-content revisions. HOLD and IPO keep
+  // their own independent date sources.
   const pageEntry = (page) => ({ route: page.path, lastmod: formatLastmod(page.updatedAt) });
+  const contentEntry = (route, editorialDate = null) => ({
+    route,
+    lastmod: [formatLastmod(editorialDate), formatLastmod(contentLastmods[route])]
+      .filter(Boolean).sort((a, b) => Date.parse(b) - Date.parse(a))[0] ?? null,
+  });
   const entries = [
     ...holdEntries,
-    ...corePaths.map((route) => ({ route, lastmod: null })),
-    ...PLATFORM_PAGE_META.filter(page=>!page.robots?.includes('noindex')).map(pageEntry),
+    ...corePaths.map((route) => contentEntry(route)),
+    ...PLATFORM_PAGE_META.filter(page=>!page.robots?.includes('noindex')).map((page) => contentEntry(page.path, page.updatedAt)),
     ...LEARN_INDEX_PAGES.map(pageEntry),
     ...LEARNING_PAGES.filter((page) => !page.canonical).map(pageEntry),
     ...[...IPO_PAGE_META, ...getIpoDetailPages(ipoSnapshots)].map(page => ({ route: page.path, lastmod: formatLastmod(ipoPageLastmod(page, ipoSnapshots)) })),
-    ...catalog.products.map((product) => ({
-      route: `/${product.product_type === "etf" ? "etf" : "fund"}/${product.code}`,
-      lastmod: null,
-    })),
+    ...catalog.products.map((product) => contentEntry(`/${product.product_type === "etf" ? "etf" : "fund"}/${product.code}`)),
   ];
   const paths = new Set();
   for (const { route, lastmod } of entries) {

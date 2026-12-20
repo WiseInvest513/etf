@@ -7,7 +7,7 @@ import { legacyDestination } from "./navigation/legacy-routes.js";
 import { pageVisits, PAGE_NAVIGATION_EVENT } from "./navigation/page-navigation.js";
 import DeferredPage from "./platform/DeferredPage.jsx";
 import PlatformLayout from "./platform/PlatformLayout.jsx";
-import { EARNINGS_SEO, MACRO_SEO } from "./seo/seo-content.js";
+import { COST_TOOL_SEO, EARNINGS_SEO, MACRO_SEO } from "./seo/seo-content.js";
 import "./platform/wiseticks-v2.css";
 import "./platform/ui-tokens.css";
 import "./product/product-monitoring.css";
@@ -98,6 +98,7 @@ function AppRoutes({initialStocksPage}) {
   if(path==="/hold" || path.startsWith("/hold/"))return <DeferredPage><HoldPage key={visit}/></DeferredPage>;
   if(path==="/crypto")return <DeferredPage><CryptoPage/></DeferredPage>;
   if(path==="/tools")return <DeferredPage><ToolsPage key={visit}/></DeferredPage>;
+  if(path===COST_TOOL_SEO.path)return <DeferredPage><ToolsPage key={visit} landing="cost"/></DeferredPage>;
   if(path==="/today/qdii-limits")return <DeferredPage><ToolsPage key={visit} landing="limits"/></DeferredPage>;
   if(path==="/stocks" || path===EARNINGS_SEO.path || path===MACRO_SEO.path)return <DeferredPage><StockPage/></DeferredPage>;
   if(path==="/ipo" || path==="/ipo/history" || /^\/ipo\/(us|hk|cn)(?:\/[A-Za-z0-9][A-Za-z0-9._-]{0,127})?$/.test(path))return <DeferredPage><IPOPage key={path} path={path}/></DeferredPage>;
