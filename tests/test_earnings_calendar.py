@@ -1,5 +1,5 @@
 """The calendar must survive outages without inventing empty or confirmed days."""
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import json
 from pathlib import Path
 import tempfile
@@ -96,6 +96,67 @@ class CalendarTests(unittest.TestCase):
         self.assertEqual(public_snapshot(old, late)["data"]["coverage"][0]["status"], "stale")
         self.assertEqual(merge_days(old, [], date(2027, 1, 1))["coverage"], [])
         self.assertEqual(public_snapshot({"coverage": [{"date": DAY, "events": []}]}, NOW)["status"], "unavailable")
+
+    def test_temporary_backup_does_not_claim_an_original_success(self):
+        observed = "2026-12-08T00:00:00+00:00"
+        now = datetime(2026, 12, 8, 1, tzinfo=timezone.utc)
+        original = parse_day(DAY, source(), AT)
+        original.update(status="stale", checkedAt=observed, errorCode="TimeoutError")
+        backup_event = {**original["events"][0], "symbol": "BACKUP", "source": "Nasdaq relay",
+                        "url": "https://example.org/calendar"}
+        backup = {"coverage": [{"date": DAY, "status": "available", "checkedAt": observed,
+                   "lastSuccessAt": observed, "isFallback": True, "provider": "Nasdaq relay",
+                   "sourceUrl": "https://example.org/calendar", "events": [backup_event]}]}
+        result = public_snapshot({"coverage": [original]}, now, backup)
+        day = result["data"]["coverage"][0]
+        self.assertEqual(result["status"], "stale")
+        self.assertEqual(result["data"]["updatedAt"], AT)
+        self.assertEqual(result["data"]["fallbackDates"], [DAY])
+        self.assertEqual(day["lastSuccessAt"], AT)
+        self.assertEqual(day["checkedAt"], observed)
+        self.assertEqual(day["fallbackAsOf"], observed)
+        self.assertTrue(day["isFallback"])
+        self.assertEqual(day["events"], [backup_event])
+        self.assertEqual(original["events"][0]["symbol"], "EXAMPLE")
+
+        unavailable = public_snapshot({"coverage": []}, now, backup)
+        self.assertEqual(unavailable["status"], "unavailable")
+        self.assertIsNone(unavailable["data"]["updatedAt"])
+        self.assertIsNone(unavailable["data"]["coverage"][0]["lastSuccessAt"])
+        self.assertTrue(unavailable["data"]["coverage"][0]["isFallback"])
+
+        recovered_at = "2026-12-08T01:00:00+00:00"
+        recovered = parse_day(DAY, source([]), recovered_at)
+        for checked in (now, now + timedelta(days=2)):
+            fresh = public_snapshot({"coverage": [recovered]}, checked, backup)
+            self.assertNotIn("fallbackDates", fresh["data"])
+            self.assertEqual(fresh["data"]["coverage"][0]["events"], [])
+            self.assertEqual(fresh["data"]["updatedAt"], recovered_at)
+
+    def test_backup_file_is_applied_to_cloud_calendar_without_upstream_calls(self):
+        from api import earnings_calendar as calendar_module
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "backup.json"
+            backup_stamp = datetime.now(timezone.utc).isoformat()
+            today = datetime.now(timezone.utc).date().isoformat()
+            event = {"date": today, "symbol": "BACKUP", "confirmation": "estimated",
+                     "source": "Nasdaq relay", "url": "https://example.org/calendar"}
+            write_snapshot(path, {"schemaVersion": 1, "coverage": [
+                {"date": today, "status": "available", "lastSuccessAt": backup_stamp,
+                 "isFallback": True, "provider": "Nasdaq relay", "sourceUrl": "https://example.org/calendar",
+                 "events": [event]}]})
+            cloud = {"schemaVersion": 1, "coverage": [{"date": today, "status": "unavailable",
+                     "lastSuccessAt": None, "events": []}]}
+            app = FastAPI(); app.include_router(create_earnings_router(lambda key: cloud if key == "calendar" else None))
+            with patch.object(calendar_module, "BACKUP_PATH", path), patch("urllib.request.urlopen") as upstream:
+                response = TestClient(app).get("/api/market/earnings-calendar")
+                self.assertEqual(response.status_code, 200)
+                day = response.json()["data"]["coverage"][0]
+                self.assertEqual(day["events"], [event])
+                self.assertTrue(day["isFallback"])
+                self.assertIsNone(day["lastSuccessAt"])
+                upstream.assert_not_called()
+                self.assertEqual(cloud["coverage"][0]["events"], [])
 
     def test_snapshot_read_is_bounded_and_api_is_read_only_with_etag(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {earningsUniverse,filterCalendarEvents,calendarEvents,initialCalendarDate,mergeCoverage,periodHealth,posterDays,earningsWeekSummary,emptyCalendarDayMessage} from './earnings-calendar-model.js';
+import {earningsUniverse,filterCalendarEvents,calendarEvents,initialCalendarDate,mergeCoverage,applyCalendarBackup,periodHealth,posterDays,earningsWeekSummary,emptyCalendarDayMessage} from './earnings-calendar-model.js';
 
 test('the earnings focus roster uses the sector representatives and deduplicates cross-listed companies',()=>{
   const catalog={sectors:[
@@ -24,7 +24,7 @@ test('failure keeps archive; successful empty day removes obsolete events',()=>{
   const old={date:'2026-12-07',status:'stale',lastSuccessAt:'2026-12-05T00:00:00Z',events:[{symbol:'OLD'}]};
   assert.equal(mergeCoverage([old],[{date:old.date,events:[],status:'unavailable'}])[0].events.length,1);
   assert.equal(mergeCoverage([old],[{...old,events:[],status:'available'}])[0].events.length,0);
-  assert.deepEqual(periodHealth([old],['2026-12-07','2026-12-08']),{missing:1,stale:1,oldest:old.lastSuccessAt});
+  assert.deepEqual(periodHealth([old],['2026-12-07','2026-12-08']),{missing:1,stale:1,fallback:0,oldest:old.lastSuccessAt});
 });
 test('empty calendar columns distinguish verified empty snapshots, missing coverage and filtering',()=>{
   const available={status:'available',lastSuccessAt:'2026-12-21T00:00:00Z',events:[]};
@@ -64,5 +64,30 @@ test('earnings summary uses the New York week and exposes stale and missing snap
   const summary=earningsWeekSummary(snapshot,official,new Set(),new Date('2026-12-06T18:00:00Z'));
   assert.deepEqual(summary.days.map(day=>day.date),['2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11']);
   assert.deepEqual(summary.days.flatMap(day=>day.events.map(event=>[event.symbol,event.dataStatus])),[['STALE','stale'],['OFFICIAL','official']]);
-  assert.deepEqual(summary.health,{missing:3,stale:1,oldest:'2026-12-04T23:00:00Z'});
+  assert.deepEqual(summary.health,{missing:3,stale:1,fallback:0,oldest:'2026-12-04T23:00:00Z'});
+});
+
+
+test('fallback retains direct source metadata and yields to recovered Nasdaq observations',()=>{
+  const now=Date.parse('2026-12-20T12:00:00Z'), date='2026-12-23', friday='2026-12-25';
+  const observed='2026-12-20T11:00:00Z', checkedAt='2026-12-20T11:43:00Z';
+  const event={symbol:'EX',date,confirmation:'estimated'};
+  const backup={coverage:[{date,isFallback:true,lastSuccessAt:observed,events:[event]},
+    {date:friday,isFallback:true,lastSuccessAt:observed,note:'转引快照暂无安排',events:[]}]};
+  const failure={date,status:'unavailable',checkedAt,lastSuccessAt:null,errorCode:'TimeoutError',events:[]};
+  const merged=applyCalendarBackup([failure],backup,now);
+  assert.equal(merged[0].lastSuccessAt,null);
+  assert.equal(merged[0].status,'unavailable');
+  assert.equal(merged[0].checkedAt,checkedAt);
+  assert.equal(merged[0].fallbackAsOf,observed);
+  assert.equal(emptyCalendarDayMessage(merged[1]),'转引快照暂无安排');
+  assert.deepEqual(periodHealth(merged,[date,friday]),{missing:0,stale:0,fallback:2,oldest:observed});
+  assert.deepEqual(applyCalendarBackup(merged,backup,now),merged);
+  assert.equal(calendarEvents(merged)[0].checkedAt,observed);
+  assert.equal(calendarEvents(merged,[{...event,confirmation:'confirmed',eventType:'release'}])[0].isFallback,false);
+  assert.equal(mergeCoverage(merged,[failure],now)[0].events.length,1);
+  const recovered={...failure,lastSuccessAt:checkedAt,status:'available'};
+  assert.deepEqual(mergeCoverage(merged,[recovered],now)[0],recovered);
+  assert.deepEqual(applyCalendarBackup([],backup,Date.parse('2027-01-30T12:00:00Z')),[]);
+  assert.deepEqual(applyCalendarBackup([],backup,Date.parse('2026-12-20T10:00:00Z')),[]);
 });

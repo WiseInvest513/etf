@@ -5,7 +5,7 @@ import {EarningsCompanyMark} from './EarningsCompanyMark.jsx';
 import EarningsPosterPreview from './EarningsPosterPreview.jsx';
 import {NAMES} from './stock-content.js';
 import {EXTRA_NAMES,dateTime} from './stock-model.js';
-import {posterDays,periodHealth,SESSION_LABELS} from './earnings-calendar-model.js';
+import {calendarBackupSources,posterDays,periodHealth,SESSION_LABELS} from './earnings-calendar-model.js';
 import {EARNINGS_LOGO_ATTRIBUTION,getEarningsLogo} from './earnings-logo-sources.js';
 import {exportEarningsPoster} from './earnings-poster-image.js';
 
@@ -38,12 +38,14 @@ function PosterFocus({entries,holdings}){
   </section>;
 }
 
-function PosterDay({day,label,covered,holdings}){
+function PosterDay({day,label,coverage,holdings}){
+  const covered=Boolean(coverage?.lastSuccessAt||coverage?.isFallback);
   return <section>
     <header>
       <div className="sp-poster-day-label"><time dateTime={day.date}>{shortDate(day.date)}</time><b>{label}</b></div>
       {(covered||day.total>0)&&<span className="sp-poster-day-count">{day.total} 家</span>}
     </header>
+    {coverage?.isFallback&&<p className="sp-poster-more">备用日历</p>}
     <div className="sp-poster-day-sessions">{Object.entries(SESSION_LABELS).map(([session,label])=>{
       const rows=day.events.filter(e=>(e.session||'unknown')===session);
       if (session==='unknown'&&!rows.length) return null;
@@ -65,7 +67,7 @@ function PosterDay({day,label,covered,holdings}){
         })}</div>
       </div>;
     })}</div>
-    {!day.events.length&&<p className="sp-poster-empty">{covered?'暂无匹配日程':'日程尚未取得'}</p>}
+    {!day.events.length&&<p className="sp-poster-empty">{coverage?.isFallback&&day.total===0?coverage.fallbackNote||'转引快照暂无安排':covered?'暂无匹配日程':'日程尚未取得'}</p>}
     {day.total>day.events.length&&<p className="sp-poster-more">另有 {day.total-day.events.length} 家 · 站内查看</p>}
   </section>;
 }
@@ -75,6 +77,7 @@ export default function EarningsPoster({events,anchor,coverage,tracked,filtered,
   const [expanded,setExpanded]=useState(false);
   const days=posterDays(events,anchor,8,tracked),shown=days.reduce((n,d)=>n+d.events.length,0);
   const total=days.reduce((n,d)=>n+d.total,0),health=periodHealth(coverage,days.map(d=>d.date));
+  const backupSources=calendarBackupSources(coverage,days.map(day=>day.date));
   const included=days.flatMap(day=>day.events);
   const focus=included.filter(event=>tracked?.has(event.symbol));
   const showCredit=included.some(event=>getEarningsLogo(event.symbol,event.name)?.attribution);
@@ -119,7 +122,7 @@ export default function EarningsPoster({events,anchor,coverage,tracked,filtered,
         </header>
         <PosterFocus entries={focus} holdings={holdings}/>
         <div className="sp-poster-days"><div className="sp-poster-watermark" aria-hidden="true">WiseInvest</div>{days.map((day,i)=><PosterDay key={day.date} day={day} label={LABELS[i]}
-          covered={coverage.some(entry=>entry.date===day.date&&entry.lastSuccessAt)} holdings={holdings}/>)}</div>
+          coverage={coverage.find(entry=>entry.date===day.date)} holdings={holdings}/>)}</div>
         <footer className="sp-poster-footer">
           <div className="sp-poster-footer-main">
             <a href={`${SITE_ORIGIN}${EARNINGS_SEO.path}`} target="_blank" rel="noopener">{SITE} <Arrow external/></a>
@@ -127,7 +130,8 @@ export default function EarningsPoster({events,anchor,coverage,tracked,filtered,
             <span>● 官方确认 · ○ 日历估计</span>
           </div>
           <div className="sp-poster-footer-sources">
-            <p>Nasdaq / 公司 IR · {health.oldest?`快照 ${dateTime(health.oldest)} 北京`:'快照尚未更新'}{health.missing||health.stale?' · 部分日程缺失或待更新':''}</p>
+            <p>Nasdaq / 公司 IR · {health.oldest?`快照 ${dateTime(health.oldest)} 北京`:'快照尚未更新'}{health.missing||health.stale?' · 部分日程缺失或待更新':''}{health.fallback?` · ${health.fallback} 天使用备用日历`:''}</p>
+            {backupSources.length>0&&<p>备用日历来源：{backupSources.map(source=>source.provider).join('、')} · 日期及时间待公司确认</p>}
             {sources.length>0&&<p>ETF 重仓披露 · {sources.map(({ticker,source,asOf})=>`${ticker} ${source} ${asOf}`).join(' · ')}</p>}
             {showCredit&&<a className="sp-poster-logo-credit" href={EARNINGS_LOGO_ATTRIBUTION} target="_blank" rel="noopener">部分公司标识由 AllInvestView 提供</a>}
           </div>

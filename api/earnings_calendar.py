@@ -8,11 +8,13 @@ import os
 from pathlib import Path
 import re
 import tempfile
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Request, Response
 from api.earnings_results import create_results_router
 
 DEFAULT_PATH = Path(__file__).parent / "data" / "earnings-calendar.json"
+BACKUP_PATH = Path(__file__).parent / "data" / "earnings-calendar-backup.json"
 MAX_BYTES = 2_000_000
 MAX_DAYS = 70
 STALE_HOURS = 36
@@ -151,7 +153,51 @@ def write_snapshot(path, value):
             os.unlink(temp_path)
 
 
-def public_snapshot(snapshot, now=None):
+def _observed_time(value):
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return parsed if parsed.tzinfo is not None else None
+    except (AttributeError, TypeError, ValueError):
+        return None
+
+
+def _backup_coverage(coverage, backup, now):
+    """Use a dated, estimated secondary snapshot only in the public view.
+
+    The original success and attempt timestamps belong to Nasdaq. The backup
+    never changes Redis or takes precedence over fresh/younger original data.
+    """
+    by_date = {day["date"]: day for day in coverage}
+    today = now.astimezone(ZoneInfo("America/New_York")).date()
+    first = (today - timedelta(days=14)).isoformat()
+    last = (today + timedelta(days=55)).isoformat()
+    for row in (backup or {}).get("coverage", []):
+        day = row["date"]
+        observed = _observed_time(row.get("lastSuccessAt"))
+        if (row.get("isFallback") is not True or row.get("status") != "available"
+                or not observed or observed > now + timedelta(minutes=5)
+                or not first <= day <= last or not row.get("provider") or not row.get("sourceUrl")):
+            continue
+        if not all(isinstance(event, dict) and event.get("date") == day
+                   and event.get("confirmation") == "estimated" and event.get("symbol")
+                   and event.get("source") and event.get("url") for event in row["events"]):
+            continue
+        primary = by_date.get(day, {"date": day, "status": "unavailable", "checkedAt": None,
+                                    "lastSuccessAt": None, "events": []})
+        primary_observed = _observed_time(primary.get("lastSuccessAt"))
+        if primary_observed and (primary.get("status") == "available" or primary_observed >= observed):
+            continue
+        by_date[day] = {**primary, "events": deepcopy(row["events"]), "isFallback": True,
+                        "fallbackAsOf": row["lastSuccessAt"], "provider": row["provider"],
+                        "sourceUrl": row["sourceUrl"]}
+        if row.get("note"):
+            by_date[day]["fallbackNote"] = row["note"]
+        if row.get("evidenceUrl"):
+            by_date[day]["fallbackEvidenceUrl"] = row["evidenceUrl"]
+    return sorted(by_date.values(), key=lambda day: day["date"])[:MAX_DAYS]
+
+
+def public_snapshot(snapshot, now=None, backup=None):
     now = now or datetime.now(timezone.utc)
     coverage = deepcopy(snapshot.get("coverage", []))
     for day in coverage:
@@ -163,10 +209,16 @@ def public_snapshot(snapshot, now=None):
             day["status"] = "unavailable"
     successful = [d for d in coverage if d.get("lastSuccessAt")]
     status = "available" if any(day["status"] == "available" for day in successful) else "stale" if successful else "unavailable"
-    return {"status": status, "data": {
-        "timezone": "America/New_York", "provider": "Nasdaq", "coverage": coverage,
-        "sourceUrl": "https://www.nasdaq.com/market-activity/earnings",
-        "updatedAt": max((d["lastSuccessAt"] for d in successful), default=None)}}
+    if backup:
+        coverage = _backup_coverage(coverage, backup, now)
+    fallback_days = [day for day in coverage if day.get("isFallback")]
+    data = {"timezone": "America/New_York", "provider": "Nasdaq", "coverage": coverage,
+            "sourceUrl": "https://www.nasdaq.com/market-activity/earnings",
+            "updatedAt": max((d["lastSuccessAt"] for d in successful), default=None)}
+    if fallback_days:
+        data["fallbackUpdatedAt"] = max(day["fallbackAsOf"] for day in fallback_days)
+        data["fallbackDates"] = [day["date"] for day in fallback_days]
+    return {"status": status, "data": data}
 
 
 @lru_cache(maxsize=2)
@@ -187,7 +239,11 @@ def create_earnings_router(read_cloud=None):
                 snapshot = _cached_file(str(path), path.stat().st_mtime_ns)
             except OSError:
                 snapshot = {"coverage": []}
-        body = json.dumps(public_snapshot(snapshot), ensure_ascii=False, separators=(",", ":"))
+        try:
+            backup = _cached_file(str(BACKUP_PATH), BACKUP_PATH.stat().st_mtime_ns)
+        except OSError:
+            backup = None
+        body = json.dumps(public_snapshot(snapshot, backup=backup), ensure_ascii=False, separators=(",", ":"))
         etag = '"' + hashlib.sha256(body.encode()).hexdigest()[:24] + '"'
         headers = {"Cache-Control": "public, max-age=300", "ETag": etag}
         if request.headers.get("if-none-match") == etag:

@@ -18,7 +18,7 @@ export default function EarningsResearch({events,days,health,calendarLoading,cal
       return <button key={item.key} aria-pressed={key===item.key} onClick={()=>setKey(item.key)}><span><b>{item.name}</b><small>{item.ticker} · 已披露重仓样本</small></span><strong>{state.data?`${matched.count} 家`:'—'}<small>本期有日程</small></strong></button>;
     })}</div>
     <div className="sp-earnings-research-layout"><Panel className="sp-index-earnings" title={`${index.ticker} 持仓里的财报日程`} action={<a className="wt-text-button" href={encyclopediaHref(key)+'#holdings'}>查看持仓<Arrow/></a>}>
-      <p className="sp-note" role="status">{calendarLoading?'读取财报日程…':`本期 ${days[0]} — ${days.at(-1)} · ${health.missing} 个工作日未取得日程 · ${health.stale} 个工作日待更新`}{calendarError?' · 暂用已有日程快照':''}</p>
+      <p className="sp-note" role="status">{calendarLoading?'读取财报日程…':`本期 ${days[0]} — ${days.at(-1)} · ${health.missing} 个工作日未取得日程 · ${health.stale} 个工作日待更新${health.fallback?` · ${health.fallback} 天使用备用日历`:''}`}{calendarError?' · 暂用已有日程快照':''}</p>
       {resource.loading?<p className="sp-note">读取与 ETF 百科共用的持仓快照…</p>:!portfolio?<Note>参考 ETF 持仓暂未取得，无法判断关联。财报日历仍可单独使用。</Note>:<>
         <div className="sp-index-coverage"><span>已披露 <b>{matches.coverage}</b> 项 · 匹配 <b>{matches.count}</b> 家</span><span>匹配持仓占 ETF 净值 <b>{matches.weight===null?'—':`${matches.weight.toFixed(2)}%`}</b></span></div>
         <p className="sp-note">持仓日期 {portfolio.as_of} · {portfolio.source}{resource.error||resource.meta?.status==='stale'?' · 使用历史快照，待更新':''}。仅检索本期全部已收录日程，不受周历重点筛选影响。</p>

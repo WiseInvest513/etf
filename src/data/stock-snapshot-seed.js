@@ -1,4 +1,5 @@
 import {addDays,dateKey} from '../../stocks-preview/stock-data-helpers.js';
+import {calendarCoverageTime,mergeFallbackDay} from '../../stocks-preview/earnings-calendar-model.js';
 
 export const STOCK_SNAPSHOT_SEED_ID = 'wiseticks-stock-public-snapshots';
 
@@ -19,8 +20,8 @@ function lastGoodTime(row) {
   return row?.status === 'available' || row?.status === 'stale' ? timestamp(row.lastSuccessAt) : NaN;
 }
 
-function latestObservedTime(rows) {
-  const times = rows.map(lastGoodTime).filter(Number.isFinite);
+function latestObservedTime(rows, timeFor = lastGoodTime) {
+  const times = rows.map(timeFor).filter(Number.isFinite);
   return times.length ? Math.max(...times) : NaN;
 }
 
@@ -37,7 +38,7 @@ function observedTime(path, snapshot) {
   }
   if (path === CALENDAR && Array.isArray(data?.coverage)) {
     const validDays = data.coverage.every(day => typeof day?.date === 'string' && Array.isArray(day.events));
-    if (validDays) return latestObservedTime(data.coverage);
+    if (validDays) return latestObservedTime(data.coverage, calendarCoverageTime);
   }
   if (path === RESULTS && Array.isArray(data?.companies)) {
     const validCompanies = data.companies.every(company => typeof company?.symbol === 'string' && Array.isArray(company.reports));
@@ -46,8 +47,9 @@ function observedTime(path, snapshot) {
   return NaN;
 }
 
-function staleRows(rows, hours, now) {
+function staleRows(rows, hours, now, isCalendar = false) {
   return rows.map(row => {
+    if (isCalendar && row.isFallback) return row;
     const at = lastGoodTime(row);
     const age = now - at;
     if (!Number.isFinite(at)) return { ...row, status: 'unavailable' };
@@ -67,9 +69,10 @@ function refreshSnapshotAge(path, snapshot, now) {
     return snapshot;
   }
   const field = path === CALENDAR ? 'coverage' : 'companies';
-  const rows = staleRows(snapshot.data[field], path === CALENDAR ? 36 : 48, now);
+  const rows = staleRows(snapshot.data[field], path === CALENDAR ? 36 : 48, now, path === CALENDAR);
   const availableRows = path === RESULTS ? rows.filter(company => company.reports.length) : rows;
-  const status = availableRows.some(row => row.status === 'available') ? 'available' : 'stale';
+  const status = availableRows.some(row => row.status === 'available') ? 'available' :
+    path === CALENDAR && !availableRows.some(row => Number.isFinite(timestamp(row.lastSuccessAt))) ? 'unavailable' : 'stale';
   return { ...snapshot, status, data: { ...snapshot.data, [field]: rows } };
 }
 
@@ -79,6 +82,11 @@ function mergeCalendarSnapshot(previous, incoming, now) {
   const coverage = incoming.data.coverage.map(day => {
     const prior = previousDays.get(day.date);
     previousDays.delete(day.date);
+    if (prior?.isFallback || day.isFallback) {
+      const resolved = mergeFallbackDay(prior, day, now);
+      if (resolved !== day) retained = true;
+      return resolved;
+    }
     const before = lastGoodTime(prior);
     const after = lastGoodTime(day);
     if (!Number.isFinite(before) || after > before) return day;
@@ -100,17 +108,20 @@ function mergeCalendarSnapshot(previous, incoming, now) {
   const first = addDays(marketDay, -14);
   const last = addDays(marketDay, 55);
   for (const day of previousDays.values()) {
-    if (day.date >= first && day.date <= last && Number.isFinite(lastGoodTime(day))) {
+    if (day.date >= first && day.date <= last && Number.isFinite(calendarCoverageTime(day))) {
       retained = true;
-      coverage.push({ ...day, status: 'stale' });
+      coverage.push(day.isFallback ? day : { ...day, status: 'stale' });
     }
   }
   if (!retained) return { value: incoming, error: null };
   coverage.sort((a,b) => a.date.localeCompare(b.date));
   // Use the actual timestamp supplied with the newest successful date.
-  const latestTime = latestObservedTime(coverage);
-  const updatedAt = coverage.find(day => lastGoodTime(day) === latestTime)?.lastSuccessAt;
-  const snapshot = { ...incoming, data: { ...incoming.data, coverage, updatedAt } };
+  const latestTime = latestObservedTime(coverage, day => timestamp(day.lastSuccessAt));
+  const updatedAt = coverage.find(day => timestamp(day.lastSuccessAt) === latestTime)?.lastSuccessAt ?? null;
+  const fallbackDays = coverage.filter(day => day.isFallback);
+  const fallbackUpdatedAt = fallbackDays.map(day=>day.fallbackAsOf).filter(Boolean).sort().at(-1) ?? null;
+  const snapshot = { ...incoming, data: { ...incoming.data, coverage, updatedAt,
+    ...(fallbackDays.length || 'fallbackDates' in incoming.data ? { fallbackDates: fallbackDays.map(day=>day.date), fallbackUpdatedAt } : {}) } };
   return { value: refreshSnapshotAge(CALENDAR, snapshot, now), error: '快照待更新' };
 }
 
@@ -131,11 +142,11 @@ export function settlePublicSnapshot(path, previous, value, error = null, now = 
   // routes, an empty/older response must not erase a valid observed snapshot.
   const previousTime = observedTime(path, previous);
   const nextTime = observedTime(path, value);
+  if (!error && path === CALENDAR && Number.isFinite(previousTime) && Number.isFinite(nextTime)) {
+    return mergeCalendarSnapshot(previous,value,now);
+  }
   if (error || (Number.isFinite(previousTime) && (!Number.isFinite(nextTime) || nextTime < previousTime))) {
     return { value: refreshSnapshotAge(path, previous, now), error: error || '快照待更新' };
-  }
-  if (path === CALENDAR && Number.isFinite(previousTime) && Number.isFinite(nextTime)) {
-    return mergeCalendarSnapshot(previous,value,now);
   }
   return { value, error: null };
 }

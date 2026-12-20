@@ -95,3 +95,18 @@ test('a later macro collection check does not supersede newer material contents'
   const newer={...recentCheck,updated_at:recentCheck.last_checked_at};
   assert.deepEqual(settlePublicSnapshot(macroPath,macro,newer,null,now),{value:newer,error:null});
 });
+
+
+test('fallback observations preserve unavailable primary state and yield to an actual empty result',()=>{
+  const backupAt='2026-12-17T12:00:00Z';
+  const row={date:day,status:'unavailable',lastSuccessAt:null,isFallback:true,fallbackAsOf:backupAt,events:[{symbol:'MU',date:day}]};
+  const fallback={status:'unavailable',data:{updatedAt:null,coverage:[row],fallbackDates:[day],fallbackUpdatedAt:backupAt}};
+  const seed=readStockSnapshotSeed(calendarPath,doc(JSON.stringify({[calendarPath]:fallback})),now);
+  assert.deepEqual(seed,fallback);
+  const stale={status:'stale',data:{updatedAt:'2026-12-15T12:00:00Z',coverage:[{date:day,status:'stale',lastSuccessAt:'2026-12-15T12:00:00Z',events:[]}]}};
+  const retained=settlePublicSnapshot(calendarPath,seed,stale,null,now).value;
+  assert.equal(retained.data.coverage[0].isFallback,true);
+  assert.equal(retained.data.updatedAt,stale.data.updatedAt);
+  const recovered={status:'available',data:{updatedAt:backupAt,coverage:[{date:day,status:'available',lastSuccessAt:backupAt,events:[]}]}};
+  assert.deepEqual(settlePublicSnapshot(calendarPath,retained,recovered,null,now),{value:recovered,error:null});
+});

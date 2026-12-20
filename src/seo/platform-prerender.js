@@ -7,7 +7,7 @@ import { COST_TOOL_SEO, EARNINGS_SEO, MACRO_SEO } from "./seo-content.js";
 import { TOOLS } from "../tools/tool-definitions.js";
 import { TOOL_GUIDES } from "../tools/tool-guides.js";
 import { formatAsOf } from "./daily-snapshot.js";
-import { EARNINGS_SOURCE_URL, earningsUniverse, earningsWeekSummary, SESSION_LABELS } from "../../stocks-preview/earnings-calendar-model.js";
+import { applyCalendarBackup, calendarBackupSources, EARNINGS_SOURCE_URL, earningsUniverse, earningsWeekSummary, mergeFallbackDay, SESSION_LABELS } from "../../stocks-preview/earnings-calendar-model.js";
 import { OFFICIAL_EVENTS } from "../../stocks-preview/earnings-official-events.js";
 import { NAMES } from "../../stocks-preview/stock-content.js";
 import { STOCK_COMPANY_PAGES, companyFallback, getStockCompanyPage, stockCompanyPageFromPath } from "../../stocks-preview/company-seo.js";
@@ -56,6 +56,10 @@ function mergeEarningsSummaries(archive, published) {
     const observed = Date.parse(day.lastSuccessAt);
     const prior = coverage.get(day.date);
     const archivedAt = Date.parse(prior?.lastSuccessAt);
+    if (prior?.isFallback || day.isFallback) {
+      coverage.set(day.date, mergeFallbackDay(prior, day));
+      continue;
+    }
     // Failed data must not conceal a retained, known-good day's schedule.
     if (Number.isFinite(archivedAt) && (!Number.isFinite(observed) || observed < archivedAt)) continue;
     coverage.set(day.date, day);
@@ -64,15 +68,18 @@ function mergeEarningsSummaries(archive, published) {
 }
 
 export async function loadHubAssets(root, publishedCalendar = null) {
-  const [holdings, history, calendar, news, taxonomy] = await Promise.all([
+  const [holdings, history, calendar, backup, news, taxonomy] = await Promise.all([
     readJson(root, "api/index_reference_snapshot.json"),
     readJson(root, "api/index_history_snapshot.json"),
     readJson(root, "api/data/earnings-calendar.json"),
+    readJson(root, "api/data/earnings-calendar-backup.json"),
     readJson(root, "stocks-preview/data/news.json"),
     readJson(root, "stocks-preview/taxonomy.json"),
   ]);
   const tracked = Array.isArray(taxonomy?.sectors) ? earningsUniverse(taxonomy) : new Set();
-  return { holdings, history, calendar: mergeEarningsSummaries(calendar, publishedCalendar), news, tracked };
+  const merged = mergeEarningsSummaries(calendar, publishedCalendar);
+  const coverage = applyCalendarBackup(merged?.coverage || [], backup);
+  return { holdings, history, calendar: coverage.length ? { schemaVersion: 1, coverage } : merged, news, tracked };
 }
 
 export function platformFallback({ page, navHtml, assets, escape = escapeHtml, now = new Date() }) {
@@ -167,13 +174,13 @@ function earningsSummary(assets, escape, now) {
   const end = days.at(-1).date;
   const snapshot = dateKey(health.oldest, "Asia/Shanghai");
   const list = days.map(({ date, events, total, coverage }) => {
-    const status = !coverage?.lastSuccessAt ? "批量快照尚未收录" : coverage.status === "stale" ? "快照待更新" : `${total} 家已收录`;
+    const status = coverage?.isFallback ? `${total} 家已收录 · 备用日历` : !coverage?.lastSuccessAt ? "批量快照尚未收录" : coverage.status === "stale" ? "快照待更新" : `${total} 家已收录`;
     const items = events.map(event => {
       const period = event.eventType === "call" ? "电话会议" : SESSION_LABELS[event.session] || SESSION_LABELS.unknown;
       const confirmation = event.confirmation === "confirmed" ? "公司官方确认" : "日历估计";
       const source = event.source ? ` · ${escape(event.source)}` : "";
       const eventSource = typeof event.url === "string" && event.url.startsWith("https://") ? `<a href="${escape(event.url)}">原始来源</a>` : "";
-      const stale = event.dataStatus === "stale" ? " · 快照待更新" : "";
+      const stale = event.isFallback ? " · 备用日历" : event.dataStatus === "stale" ? " · 快照待更新" : "";
       const companyName = NAMES[event.symbol] || event.name;
       const name = companyName && companyName !== event.symbol ? ` ${escape(companyName)}` : "";
       const detail = getStockCompanyPage(event.symbol);
@@ -181,10 +188,12 @@ function earningsSummary(assets, escape, now) {
       const companyLink = detail ? `<a href="${escape(detail.path)}">${label}</a>` : label;
       return `<li><b>${companyLink}</b> · ${escape(period)} · ${confirmation}${stale}${source} ${eventSource}</li>`;
     }).join("");
-    const rows = items ? `<ul>${items}</ul>` : `<p>${coverage?.lastSuccessAt ? "已取得快照，未收录公司" : "暂无可核对日程"}</p>`;
+    const rows = items ? `<ul>${items}</ul>` : `<p>${coverage?.isFallback ? escape(coverage.fallbackNote || "转引快照暂无安排") : coverage?.lastSuccessAt ? "已取得快照，未收录公司" : "暂无可核对日程"}</p>`;
     return `<section data-earnings-date="${date}"><h3><time datetime="${date}">${date}</time> · ${status}</h3>${rows}</section>`;
   }).join("");
-  return `<section data-stock-earnings-summary="true" data-earnings-week-start="${start}" data-earnings-week-end="${end}"><h2>本期财报安排</h2><p>美东日期 ${start} 至 ${end}。每天展示部分已收录公司，估计日程可能调整。</p>${snapshot ? `<p>本期批量快照最早核对于 ${snapshot}（北京时间）。</p>` : ""}${list}<p>日程来源：<a href="${EARNINGS_SOURCE_URL}">Nasdaq 财报日历</a>及公司投资者关系公告。</p></section>`;
+  const backupSources = calendarBackupSources(days.map(day=>day.coverage).filter(Boolean),days.map(day=>day.date));
+  const backupNote = health.fallback ? `<p>${health.fallback} 天使用备用日历（Nasdaq 日历转引，日期与时段以公司公告为准）。${backupSources.map(source=>` <a href="${escape(source.url)}">${escape(source.provider)}</a>`).join("、")}</p>` : "";
+  return `<section data-stock-earnings-summary="true" data-earnings-week-start="${start}" data-earnings-week-end="${end}"><h2>本期财报安排</h2><p>美东日期 ${start} 至 ${end}。每天展示部分已收录公司，估计日程可能调整。</p>${snapshot ? `<p>本期批量快照最早核对于 ${snapshot}（北京时间）。</p>` : ""}${backupNote}${list}<p>日程来源：<a href="${EARNINGS_SOURCE_URL}">Nasdaq 财报日历</a>及公司投资者关系公告。</p></section>`;
 }
 
 function cryptoFallback(page, navHtml, escape) {
