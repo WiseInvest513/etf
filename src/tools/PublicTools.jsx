@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
 import { toolEntry, subscribeToolLocation, toolSearch } from './tool-routing.js';
+import { trackToolOpen } from './tool-events.js';
 import { Arrow, Emoji, Panel } from '../platform/PlatformUI.jsx';
 import { DirectoryWorkspace, DirectorySidebar } from '../platform/DirectoryWorkspace.jsx';
 import { usePublicSnapshot } from '../data/usePublicSnapshot.js';
@@ -259,6 +260,7 @@ function PublicToolsWorkspace({entry, limitsPage}) {
     } else {
       changeTool();
     }
+    if (id !== selected) trackToolOpen(id, fromWorkspace);
   };
   const openRelatedTool = (id, initialValues) => selectTool(id, initialValues, true);
   const compareProduct=row=>{

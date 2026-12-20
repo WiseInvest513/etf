@@ -8,6 +8,7 @@ import catalog from '../../catalog/products.v1.json';
 import { quotaView, premiumView, isCoreIndexProduct } from './tool-public-data.js';
 import { querySnapshotState, sortQueryRows } from './query-table-model.js';
 import { querySnapshotCsv } from './query-export.js';
+import { trackQueryAction } from './tool-events.js';
 
 const identities = new Map(catalog.products.map(row => [row.code, row]));
 const date = value => value ? String(value).slice(0,10) : '日期待确认';
@@ -119,13 +120,20 @@ export default function PublicQueries({snapshot,onCompare,onCost,initialSelectio
   const rows=sortQueryRows(scoped.filter(row=>matchesStatus(row,status)),sort.key,sort.direction);
   const columns=COLUMNS[mode].filter(col=>!hidden[mode].includes(col.key));
   const tableWidth=columns.reduce((sum,col)=>sum+col.width,0);
-  const changeMode=value=>{setMode(value);setStatus('all');if(value==='premium'&&index==='us_active')setIndex('all');setSort({key:value==='premium'?'premium':'subscription_status',direction:value==='premium'?'desc':'asc'});};
+  const changeMode=value=>{
+    setMode(value);
+    setStatus('all');
+    if(value==='premium'&&index==='us_active')setIndex('all');
+    setSort({key:value==='premium'?'premium':'subscription_status',direction:value==='premium'?'desc':'asc'});
+    if(value!==mode)trackQueryAction('change',value);
+  };
   const sortColumn=key=>setSort(previous=>({key,direction:previous.key===key&&previous.direction==='asc'?'desc':'asc'}));
   const clearFilters=()=>{setSearch('');setStatus('all');setIndex('all');};
   const download=()=>{
     const url=URL.createObjectURL(new Blob([querySnapshotCsv(rows,mode)],{type:'text/csv;charset=utf-8;'}));
     const anchor=document.createElement('a');anchor.href=url;anchor.download=`${mode==='quota'?'基金额度':'ETF折溢价'}-${date(section?.as_of)}.csv`;anchor.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
+    trackQueryAction('download',mode);
   };
   const queryActions = <>
     <button className="wt-text-button" type="button" onClick={download} disabled={!rows.length}>导出 CSV</button>
