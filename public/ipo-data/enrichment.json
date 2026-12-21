@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T07:29:41+00:00",
+  "updatedAt": "2026-12-21T21:46:26+00:00",
   "markets": {
     "us": {
       "stats": {
@@ -13,7 +13,7 @@
         "checked": 12,
         "matched": 12,
         "errors": 0,
-        "lastSuccessAt": "2026-12-21T07:29:41+00:00",
+        "lastSuccessAt": "2026-12-21T21:46:26+00:00",
         "status": "partial"
       },
       "records": {
@@ -13912,60 +13912,60 @@
           "attempts": 1
         },
         "1358667-116293": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-23",
+          "attempts": 1
         },
         "1367787-117007": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-23",
+          "attempts": 1
         },
         "1366150-116888": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-23",
+          "attempts": 1
         },
         "1366186-116901": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-23",
+          "attempts": 1
         },
         "1364157-116752": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-23",
+          "attempts": 1
         },
         "1352897-116781": {
           "next": "2026-12-20",
           "attempts": 1
         },
         "1361392-116512": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-23",
+          "attempts": 1
         },
         "1367575-116985": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-23",
+          "attempts": 1
         },
         "1365062-116823": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-23",
+          "attempts": 1
         },
         "1358272-116241": {
           "next": "2026-12-20",
           "attempts": 1
         },
         "1361556-116521": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-23",
+          "attempts": 1
         },
         "1365964-116866": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-23",
+          "attempts": 1
         },
         "1353693-115759": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-23",
+          "attempts": 1
         },
         "1353274-115726": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-23",
+          "attempts": 1
         },
         "1362521-116609": {
           "next": "2026-12-19",
@@ -14525,13 +14525,35 @@
         "day5": 237,
         "day30": 225,
         "day90": 205,
-        "checked": 2,
-        "matched": 2,
+        "checked": 7,
+        "matched": 6,
         "errors": 0,
-        "lastSuccessAt": "2026-12-21T07:29:41+00:00",
+        "lastSuccessAt": "2026-12-21T21:46:26+00:00",
         "status": "partial"
       },
       "records": {
+        "06800": {
+          "id": "06800",
+          "symbol": "06800",
+          "name": "Rayson HI-TECH(SZ) Co., Ltd. - H Shares",
+          "price": 218.0,
+          "currency": "HKD",
+          "listingDate": "2026-12-18",
+          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
+          "firstDayClose": 313.0,
+          "firstDayGain": 43.577982,
+          "firstDayAsOf": "2026-12-18",
+          "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261218e.htm",
+          "milestones": {
+            "1": {
+              "date": "2026-12-18",
+              "close": 313.0,
+              "gain": 43.577982,
+              "sourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261218e.htm"
+            }
+          },
+          "updatedAt": "2026-12-21T07:29:41+00:00"
+        },
         "07682": {
           "id": "07682",
           "symbol": "07682",
@@ -23791,38 +23813,20 @@
             }
           },
           "updatedAt": "2026-12-18T12:39:40+00:00"
-        },
-        "06800": {
-          "id": "06800",
-          "symbol": "06800",
-          "name": "Rayson HI-TECH(SZ) Co., Ltd. - H Shares",
-          "price": 218.0,
-          "currency": "HKD",
-          "listingDate": "2026-12-18",
-          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
-          "firstDayClose": 313.0,
-          "firstDayGain": 43.577982,
-          "firstDayAsOf": "2026-12-18",
-          "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261218e.htm",
-          "milestones": {
-            "1": {
-              "date": "2026-12-18",
-              "close": 313.0,
-              "gain": 43.577982,
-              "sourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261218e.htm"
-            }
-          },
-          "updatedAt": "2026-12-21T07:29:41+00:00"
         }
       },
       "retry": {
+        "06800": {
+          "next": "2026-12-23",
+          "attempts": 0
+        },
         "07682": {
           "next": "2026-12-23",
           "attempts": 1
         },
         "02437": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2026-12-26",
+          "attempts": 2
         },
         "00977": {
           "next": "2027-01-07",
@@ -23909,8 +23913,8 @@
           "attempts": 1
         },
         "06727": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2026-12-26",
+          "attempts": 2
         },
         "03231": {
           "next": "2026-12-25",
@@ -23933,16 +23937,16 @@
           "attempts": 2
         },
         "03223": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2026-12-26",
+          "attempts": 2
         },
         "02649": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2026-12-26",
+          "attempts": 2
         },
         "09609": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2026-12-26",
+          "attempts": 2
         },
         "00638": {
           "next": "2026-12-24",
@@ -23973,16 +23977,12 @@
           "attempts": 2
         },
         "02530": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2026-12-26",
+          "attempts": 2
         },
         "02613": {
-          "next": "2026-12-22",
-          "attempts": 1
-        },
-        "06800": {
-          "next": "2026-12-23",
-          "attempts": 0
+          "next": "2026-12-26",
+          "attempts": 2
         }
       }
     },
@@ -23994,11 +23994,11 @@
         "day5": 503,
         "day30": 496,
         "day90": 452,
-        "checked": 1,
-        "matched": 1,
-        "errors": 0,
-        "lastSuccessAt": "2026-12-21T07:29:41+00:00",
-        "status": "ok"
+        "checked": 4,
+        "matched": 3,
+        "errors": 1,
+        "lastSuccessAt": "2026-12-21T21:46:26+00:00",
+        "status": "partial"
       },
       "records": {
         "920097": {
@@ -43890,8 +43890,8 @@
           "attempts": 0
         },
         "920025": {
-          "next": "2026-12-22",
-          "attempts": 0
+          "next": "2026-12-24",
+          "attempts": 1
         },
         "301686": {
           "next": "2026-12-23",
@@ -43938,16 +43938,16 @@
           "attempts": 2
         },
         "920289": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2026-12-26",
+          "attempts": 2
         },
         "920071": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2026-12-26",
+          "attempts": 2
         },
         "301688": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2026-12-26",
+          "attempts": 2
         },
         "601123": {
           "next": "2026-12-22",
