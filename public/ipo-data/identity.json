@@ -1,8 +1,41 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T17:53:56+00:00",
+  "updatedAt": "2026-12-21T07:30:09+00:00",
   "records": {
     "hk": {
+      "06800": {
+        "symbol": "06800",
+        "nameHant": "晶存科技",
+        "nameZh": "晶存科技",
+        "nameEn": "Rayson HI-TECH(SZ) Co., Ltd. - H Shares",
+        "fullNameHant": "深圳市晶存科技股份有限公司 - H 股",
+        "fullNameZh": "深圳市晶存科技股份有限公司 - H 股",
+        "aliases": [
+          "06800",
+          "6800",
+          "06800.HK",
+          "晶存科技",
+          "RAYSON",
+          "深圳市晶存科技股份有限公司 - H 股",
+          "深圳市晶存科技股份有限公司",
+          "Rayson HI-TECH(SZ) Co., Ltd. - H Shares",
+          "Rayson HI-TECH(SZ) Co., Ltd."
+        ],
+        "listingDate": "2026-12-18",
+        "isin": "CNE1000082R2",
+        "identitySourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Chi.xlsx",
+        "identityAsOf": "2026-12-21",
+        "shortNameSourceUrl": "https://www.hkex.com.hk/chi/services/trading/securities/securitieslists/ListOfSecurities_c.xlsx",
+        "englishNameSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
+        "englishShortNameSourceUrl": "https://www.hkex.com.hk/eng/services/trading/securities/securitieslists/ListOfSecurities.xlsx",
+        "industry": "半导体",
+        "profileSource": "东方财富港股 F10",
+        "profileSourceUrl": "https://emweb.eastmoney.com/PC_HKF10/pages/home/index.html?code=06800&color=w&type=web",
+        "profileAsOf": "2026-12-21",
+        "industrySourceUrl": "https://emweb.eastmoney.com/PC_HKF10/pages/home/index.html?code=06800&color=w&type=web",
+        "industryAsOf": "2026-12-21",
+        "updatedAt": "2026-12-21T07:30:09+00:00"
+      },
       "07682": {
         "symbol": "07682",
         "nameHant": "保濟元和ＴＣＭ",
