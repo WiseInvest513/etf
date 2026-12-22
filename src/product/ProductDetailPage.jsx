@@ -1,6 +1,5 @@
 import WiseWordmark from "../platform/WiseWordmark.jsx";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
-import { Analytics } from "@vercel/analytics/react";
 import catalog from "../../catalog/products.v1.json";
 import {
   agencyChannel,
@@ -505,7 +504,6 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
           <div className="pd-footer-links"><a href="/tools/cost">计算买入成本</a><a href={isEtf ? "/etf?sort=premium&direction=desc" : "/tools?view=query&kind=funds"}>查看完整清单</a><a href="/onchain">了解链上购买路径</a><a href="/">更多 WiseTicks 数据</a></div>
         </footer>
       </main>
-      {!embedded&&<Analytics />}
     </div>
   );
 }

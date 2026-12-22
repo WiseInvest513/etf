@@ -474,6 +474,7 @@ IPO 公司标识由 `src/ipo/ipo-logos.js` 按市场和发行 ID 维护，无可
 
 本项目所有页面统一通过 `http://localhost:5555` 预览与验证。已有服务可用时复用；端口占用时先确认进程，不自动另开5173/5174等端口。前端请求 API 使用同源 `/api` 代理。
 工具与学习使用 `src/tools/PublicTools.jsx`、`src/learn/LearningDirectory.jsx` 作为开发与正式构建的共同入口，标准地址为 `/tools`、`/learn`；原型入口仅转发共同实现，不再通过 Vite serve 插件替换页面。工具兼容 `view=cost/query/compare`，查询接受公开的 `kind=funds/etfs`、`index=nasdaq/sp500`，个人计算参数不从网址恢复。源码整合不表示已部署线上。
+Vercel Analytics 在 `src/main.jsx` 挂载一次，页面和预览组件不重复挂载。A7s 在 `index.html` 只加载一份带流量质量检测的隐私脚本。统计改动须检查直接进入美股与工具、站内切换、返回和刷新，验证时拦截上报。
 公共入口只加载导航与当前页面。工具、学习正文和 Recharts 按入口或图表需要加载，保留图表原尺寸和交互；首屏加载等待期间保持导航可用。首页与 ETF 总览的页面主标题供读屏读取，沿用既有视觉布局。
 至少查看 1512/1717px 桌面与 390px 手机；必要时检查 1024px。
 核对导航、正文居中、方框一致、表格单行、内外滚动、键盘焦点和核心交互。

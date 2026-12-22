@@ -1,15 +1,25 @@
 import "./wise-popup-bootstrap.js";
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Analytics } from '@vercel/analytics/react'
 import './index.css'
 import SiteApp from './SiteApp.jsx'
 import { normalizePagePath } from './navigation/page-navigation.js'
 import { EARNINGS_SEO } from './seo/seo-content.js'
 
+// The tracker stays mounted across public route changes. Skip account and authorization URLs.
+function publicAnalytics(event) {
+  const { pathname, searchParams } = new URL(event.url)
+  if (/^\/(?:admin|login|account|oauth|api)(?:\/|$)/i.test(pathname)) return null
+  if (searchParams.has('access_token') || (searchParams.has('code') && searchParams.has('state'))) return null
+  return event
+}
+
 function mount(InitialStocksPage) {
   createRoot(document.getElementById('root')).render(
     <StrictMode>
       <SiteApp initialStocksPage={InitialStocksPage} />
+      <Analytics beforeSend={publicAnalytics} />
     </StrictMode>,
   )
 }

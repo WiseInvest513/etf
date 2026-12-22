@@ -3,7 +3,6 @@ import CompareModal from './etf/ProductCompareDialog.jsx';
 import { lazy, Suspense, useState, useEffect, useMemo, useRef, useCallback, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import DeferredChart from "./etf/DeferredChart.jsx";
-import { Analytics } from "@vercel/analytics/react";
 import { useAuth } from "./auth/AuthProvider.jsx";
 import { currentReturnTo } from "./auth/auth-client.js";
 import { withMainSiteAttribution } from "./auth/main-site-attribution.js";
@@ -2884,7 +2883,6 @@ export default function MainApp({ localAuthBypass }) {
   };
 
   return (
-    <>
     <div style={{minHeight:"100vh",background:C.bg,color:C.text,fontFamily:"'SF Pro Display',-apple-system,BlinkMacSystemFont,sans-serif",overflowX:"hidden"}}>
       {showDisclaimer&&<DisclaimerModal onClose={dismissDisclaimer}/>}
       {showBriefing&&!showDisclaimer&&!mobileMenuOpen&&(
@@ -3498,7 +3496,5 @@ export default function MainApp({ localAuthBypass }) {
         }
       `}</style>
     </div>
-    <Analytics />
-    </>
   );
 }
