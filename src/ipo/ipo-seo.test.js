@@ -23,11 +23,14 @@ test('a source-backed offering keeps its detail as subscription and listing expe
   const snapshots = { hk: { market: 'hk', records: [hkOffer] } };
   assert.equal(getIpoDetailPages(snapshots, afterDeadline)[0].path, '/ipo/hk/09875');
   assert.equal(ipoRecordStatus('hk', hkOffer, afterListing), 'unconfirmed');
-  assert.equal(ipoStatusLabel('hk', hkOffer, afterListing), '状态待确认');
+  assert.equal(ipoStatusLabel('hk', hkOffer, afterListing), '申购已截止，上市待确认');
   assert.equal(ipoDetailPath('hk', hkOffer, afterListing), '/ipo/hk/09875');
-  assert.equal(getIpoDetailPages(snapshots, afterListing).length, 1);
-  assert.equal(ipoDetailPath('hk', { ...hkOffer, sourceKind: 'aggregated' }, afterListing), null);
-  assert.equal(ipoDetailPath('hk', { ...hkOffer, applyDate: null, applyEndDate: null }, afterListing), null);
+  const [expired] = getIpoDetailPages(snapshots, afterListing);
+  assert.equal(expired.path, '/ipo/hk/09875');
+  assert.equal(expired.title.match(/申购.*?截止/g)?.length, 1);
+  assert.match(expired.description, /申购已截止，上市待确认/);
+  assert.equal(ipoDetailPath('hk', { ...hkOffer, sourceKind: 'aggregated' }, afterListing), '/ipo/hk/09875');
+  assert.equal(ipoDetailPath('hk', { ...hkOffer, applyDate: null, applyEndDate: null }, afterListing), '/ipo/hk/09875');
 });
 
 test('placeholder ticker values cannot create indexable IPO pages', () => {
@@ -79,4 +82,39 @@ test('historical fallback uses the same inclusive flat and dated HK first-day sa
   assert.match(html,/首日样本 2 只，1 只上涨、1 只平盘、0 只破发/);
   assert.match(html,/打新胜率 50.00%/);
   assert.doesNotMatch(html,/234%/);
+});
+
+test('dated IPOs remain addressable through expiry, incomplete follow-up and confirmed listing', () => {
+  const future = new Date('2040-02-01T12:00:00Z');
+  for (const [market, symbol] of [['cn','301698'],['cn','920316'],['hk','09875'],['us','ABC']]) {
+    const id = market === 'us' ? 'deal-abc' : symbol;
+    const record = { id, symbol, name:'测试发行人', status:'upcoming', source:'测试快照',
+      sourceUrl:'https://example.test/issue', sourceKind:'aggregated', sharesOffered:1000,
+      ...(market === 'us' ? {expectedDate:'2026-12-24',expectedDateKind:'pricing'} :
+        {applyDate:'2026-12-22',applyEndDate:'2026-12-23'}) };
+    const path = '/ipo/'+market+'/'+id;
+    for (const item of [record, {...record, status:'unconfirmed'}, {...record, status:'listed',listingDate:'2027-01-03'}]) {
+      const snapshots = { [market]:{market,status:'stale',records:[item]} };
+      const [page] = getIpoDetailPages(snapshots,future);
+      assert.equal(page.path,path);
+      if(item.status!=='listed'){
+        assert.match(page.description,/待确认/);
+        assert.doesNotMatch(page.title,/已确认上市|首日上涨/);
+      } else assert.match(page.description,/首个交易日 2027-01-03/);
+    }
+    for(const invalid of [{sourceUrl:'javascript:void(0)'},{sharesOffered:null},{applyDate:null,applyEndDate:null,expectedDate:null}]) {
+      assert.equal(ipoDetailPath(market,{...record,...invalid}),null);
+    }
+  }
+});
+
+test('a partial import cannot remove past URLs from the published sitemap', async () => {
+  const { assertIpoContinuity } = await import('../../scripts/generate_sitemap.mjs');
+  const urls = ['/ipo/cn/301698','/ipo/us/a-123','/ipo/hk/09875'].map(path =>
+    '<url><loc>https://www.wise-etf.com' + path + '</loc></url>');
+  const old = urls.join('') + '<loc>https://www.wise-etf.com/other</loc>';
+  assert.doesNotThrow(() => assertIpoContinuity(old,urls.join('')));
+  for (const url of urls) {
+    assert.throws(() => assertIpoContinuity(old,old.replace(url,'')), /IPO 详情页缺失 1 个/);
+  }
 });

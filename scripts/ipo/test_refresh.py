@@ -7,6 +7,21 @@ import refresh
 
 
 class SnapshotTests(TestCase):
+    def test_older_issuance_survives_missing_rows_and_sparse_refresh(self):
+        old = dict(id="example-1", symbol="ABC", name="Example", currency="USD",
+                   expectedDate="2026-12-22", status="upcoming", priceLow=12,
+                   source="Calendar", sourceUrl="https://example.org/old")
+        for incoming in ([], [dict(old, priceLow=None)], [dict(old, symbol=None)],
+                         [dict(old, symbol="TBD")], [dict(old, sourceUrl="https://")]):
+            warnings = []
+            row, = refresh.merge_records([old], incoming, "2026-12-23", warnings)
+            self.assertEqual(row, dict(old, status="unconfirmed"))
+            self.assertEqual(bool(warnings), bool(incoming))
+        confirmed = dict(old, listingDate="2026-12-24", status="listed", price=13)
+        row, = refresh.merge_records([old], [confirmed], "2026-12-25")
+        self.assertEqual(row["status"], "listed")
+        self.assertEqual(row["price"], 13)
+
     def test_aged_plan_is_not_a_listing(self):
         expected = {"expectedDate": "2026-10-01", "status": "upcoming"}
         self.assertEqual(refresh.status_for(expected, "2026-12-18"), "unconfirmed")

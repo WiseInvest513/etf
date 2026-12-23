@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 import argparse
 import io
 import json
@@ -563,6 +563,28 @@ CN_PRESERVED_FIELDS = (
 )
 
 
+def has_issuance_evidence(row):
+    """A partial calendar refresh must not erase a previously documented issuance."""
+    dates = ("expectedDate", "applyDate", "applyEndDate", "pricingDate", "expectedPricingDate",
+             "filingDate", "prospectusDate", "listingDate")
+    terms = ("price", "priceLow", "priceHigh", "sharesOffered", "offerAmount", "lotSize", "minApplicationShares")
+    results = day(row.get("listingDate")) and (
+        any(number(row.get(key)) is not None for key in ("firstDayGain", "subscriptionMultiple", "ballotRate"))
+        or ((number(row.get("latestPrice")) or 0) > 0 and day(row.get("latestPriceAsOf")))
+    )
+    symbol = str(row.get("symbol") or "").strip().upper()
+    patterns = {"CNY": r"(?!000000)[0-9]{6}", "HKD": r"(?!00000)[0-9]{5}", "USD": r"[A-Z][A-Z0-9.'-]{0,14}"}
+    if not re.fullmatch(patterns.get(row.get("currency"), r"(?!)"), symbol) or symbol in {
+        "TBD", "TBA", "UNKNOWN", "PENDING", "NONE", "NULL", "N.A.", "NAN"
+    }:
+        return False
+    url = urlsplit(row.get("sourceUrl") or "")
+    return (bool(clean(row.get("name")) and row.get("source") and url.scheme in {"http", "https"}
+                 and url.hostname and not url.username and not url.password)
+            and any(day(row.get(key)) for key in dates)
+            and (any((number(row.get(key)) or 0) > 0 for key in terms) or bool(results)))
+
+
 def merge_records(prior, incoming, today, warnings=None):
     # Do not infer listing from pricing or from an expired expected date.
     warnings = warnings if warnings is not None else []
@@ -613,6 +635,11 @@ def merge_records(prior, incoming, today, warnings=None):
                 for field in ("latestPrice", "latestPriceAsOf", "latestPriceSourceUrl"):
                     if field in old:
                         row[field] = old[field]
+        # Keep the coherent, dated disclosure instead of mixing offers or presenting
+        # superseded estimates as confirmed terms. The previous status was aged above.
+        if old and has_issuance_evidence(old) and not has_issuance_evidence(row):
+            warnings.append(f"发行资料 {row['id']} 缺少关键字段，保留上次完整记录")
+            continue
         same_fields = {key: value for key, value in row.items() if key not in {"retrievedAt", "updatedAt"}}
         old_fields = {key: value for key, value in old.items() if key not in {"retrievedAt", "updatedAt"}}
         merged[row["id"]] = dict(row)

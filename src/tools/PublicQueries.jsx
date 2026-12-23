@@ -8,6 +8,7 @@ import catalog from '../../catalog/products.v1.json';
 import { quotaView, premiumView, isCoreIndexProduct } from './tool-public-data.js';
 import { querySnapshotState, sortQueryRows } from './query-table-model.js';
 import { querySnapshotCsv } from './query-export.js';
+import { announcementFor, matchesProduct, quotaHistory } from './quota-history.js';
 import { trackQueryAction } from './tool-events.js';
 
 const identities = new Map(catalog.products.map(row => [row.code, row]));
@@ -37,6 +38,43 @@ function Change({value,asOf}) {
   return <span className={`pt-query-change ${value>0?'is-up':value<0?'is-down':''}`} title={`数据日期：${date(asOf)}`}>{pct(value)}</span>;
 }
 
+function Announcement({code}) {
+  const link = announcementFor(code);
+  return link && <a href={link.href} aria-label={code + ' ' + link.label} title={link.label}
+    target="_blank" rel="noopener noreferrer">查公告 ↗</a>;
+}
+
+function QuotaChanges({history, index, search, onToggle}) {
+  const [resumed, setResumed] = useState(false);
+  const changes = quotaHistory(history, identities, index, search);
+  const restored = changes.filter(change => change.kind === 'resume');
+  const visible = resumed ? restored : changes;
+  const row = ({row, date, from, to, kind}) => (
+    <li key={row.code + date + kind}>
+      <time dateTime={date}>{date}</time>
+      <a href={productRoute(row)}>{row.code} · {row.name}</a>
+      <span>{kind === 'resume' && <b>恢复申购</b>} {from} → {to}</span>
+      <Announcement code={row.code}/>
+    </li>
+  );
+  return <details className="pt-method pt-quota-history" onToggle={onToggle}>
+    <summary>近期额度变化与恢复申购{changes.length > 0 && <span> · 最近记录 {changes[0].date}</span>}</summary>
+    {history?.status === 'error' ? <p role="status">历史记录读取失败，收起再展开可重试。</p>
+      : !history || history.status === 'loading' ? <p role="status">正在读取代销记录…</p>
+      : history.status === 'empty' || !history.events?.length ? <p role="status">暂无代销历史存档，暂时无法判断哪些基金恢复了申购。</p>
+      : <>
+        <div className="pt-history-tabs">
+          <button type="button" aria-pressed={!resumed} onClick={()=>setResumed(false)}>全部变化 {changes.length}</button>
+          <button type="button" aria-pressed={resumed} onClick={()=>setResumed(true)}>恢复申购 {restored.length}</button>
+        </div>
+        <p>按上方指数和搜索词筛选。日期为代销平台记录日，实际生效日和适用渠道请查公告。</p>
+        {visible.length ? <ul>{visible.slice(0,3).map(row)}</ul> : <p role="status">当前范围暂无{resumed ? '恢复申购' : '额度变化'}记录。</p>}
+        {visible.length > 3 && <details key={index+search+resumed}><summary>查看其余 {visible.length-3} 条记录</summary>
+          <ul>{visible.slice(3).map(row)}</ul></details>}
+      </>}
+  </details>;
+}
+
 function QueryCell({column,row,mode,onCompare}) {
   const quota=quotaView(row),premium=premiumView(row);
   const key=column.key;
@@ -50,7 +88,7 @@ function QueryCell({column,row,mode,onCompare}) {
   if(key==='day_change')return <Change value={row.day_change} asOf={row.day_change_as_of||row.nav_date}/>;
   if(key==='market_change_pct')return <Change value={row.market_change_pct??row.change_pct} asOf={row.quote_as_of}/>;
   if(key==='track_error')return <span className={row.track_error>2?'pt-query-warm':'pt-query-muted'} title={`误差披露日期：${date(row.track_error_as_of)}`}>{Number.isFinite(row.track_error)?`${row.track_error}%`:'—'}</span>;
-  if(key==='daily_limit')return <span className={quota.value==='暂停申购'?'pt-query-muted':''}>{quota.value}</span>;
+  if(key==='daily_limit')return <><span className={quota.value==='暂停申购'?'pt-query-muted':''}>{quota.value}</span><small><Announcement code={row.code}/></small></>;
   if(key==='subscription_status'){
     const state=querySnapshotState(row,'quota');
     const label={open:'开放',limited:'限额',suspended:'暂停',unknown:'待确认'}[state];
@@ -105,16 +143,15 @@ export default function PublicQueries({snapshot,onCompare,onCost,initialSelectio
     try {
       const response=await fetch('/api/subscription_history',{signal:controller.signal});
       if(!response.ok)throw new Error('history');
-      setHistory(await response.json());
+      const payload=await response.json();
+      if(!Array.isArray(payload?.events)||!Array.isArray(payload?.series))throw new Error('history');
+      setHistory(payload);
     } catch {setHistory({status:'error'});}
     finally {clearTimeout(timer);historyRequest.current=null;}
   };
   const section=snapshot.meta?.[mode==='quota'?'funds':'etfs'];
   const scoped=(section?.data||[]).map(row=>({...identities.get(row.code),...row,product_type:mode==='quota'?'fund':'etf'}))
-    .filter(row=>{
-      const matchesIndex=index==='us_active'?row.categories?.includes(index):index==='all'||isCoreIndexProduct(row,index);
-      return matchesIndex&&`${row.code} ${row.name}`.toLowerCase().includes(search.trim().toLowerCase());
-    });
+    .filter(row=>matchesProduct(row,index,search));
   const matchesStatus=(row,key)=>key==='all'||(key==='stale'?row.subscription_snapshot_status==='stale':querySnapshotState(row,mode)===key);
   const statuses=limitsLanding&&mode==='quota'?[...STATES.quota,['stale','历史']]:STATES[mode];
   const rows=sortQueryRows(scoped.filter(row=>matchesStatus(row,status)),sort.key,sort.direction);
@@ -155,6 +192,7 @@ export default function PublicQueries({snapshot,onCompare,onCost,initialSelectio
     </div>
     <div className="pt-query-controls"><FundListToolbar onSettings={compact?undefined:()=>setSettings(true)} viewAction={mobileLanding&&<MarketTableViewButton compact={compact} onClick={()=>setShowFullTable(full=>!full)}/>} search={<div className="pt-query-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input className="wt-input" aria-label="搜索名称或代码" placeholder="搜索基金名称或代码…" autoComplete="off" value={search} onChange={event=>setSearch(event.target.value)}/></div>} status={<div className="pt-query-filters" role="group" aria-label={mode==='quota'?'快照申购状态':'快照折溢价'}>{statuses.map(([key,label])=><button key={key} type="button" aria-pressed={status===key} onClick={()=>setStatus(key)}>{label}<span>{key==='all'?scoped.length:scoped.filter(row=>matchesStatus(row,key)).length}</span></button>)}</div>}/></div>
     <p className="pt-query-notice" role="status">{snapshot.error?'公开数据暂时无法刷新，已有数据保留原日期。':snapshot.loading?'正在读取公开快照…':section?.status==='stale'?`历史快照（${date(section.as_of)}）仅供对照，不代表当前申购状态或实时交易溢价。`:mode==='quota'?'代销平台展示口径，实际额度以购买渠道为准。':'价格与净值可能不同日，请结合各自日期查看。'}</p>
+    {mode==='quota' && <QuotaChanges history={history} index={index} search={search} onToggle={loadHistory}/>}
     {compact ? <MobileMarketTable rows={rows} hrefFor={productRoute} nameLabel={mode==='quota'?'基金':'ETF'} metricLabel={mode==='quota'?'代销额度':'参考折溢价'} metricKey={mode==='quota'?'daily_limit':'premium'} sortKey={sort.key} sortDirection={sort.direction} onSort={sortColumn} renderReading={row=><QueryReading row={row} mode={mode}/>}/> :
     <div className="wt-data-table pt-query-scroll" role="region" tabIndex="0" aria-label={mode==='quota'?'公开申购额度表，可横向滚动':'公开折溢价表，可横向滚动'}>
       <table className={`pt-query-table is-${mode}`} style={{minWidth:tableWidth}}>

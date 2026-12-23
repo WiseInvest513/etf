@@ -89,7 +89,7 @@ function useIpoData(market) {
 
 function Status({ record }) {
   const status = recordStatus(record);
-  const label = record.legacyDateUnverified && status==='priced' ? '定价记录' : status === 'upcoming' && record.status === 'subscription' ? ipoStatusLabel(record.market, record) : IPO_STATUS[status];
+  const label = record.legacyDateUnverified && status==='priced' ? '定价记录' : status === 'upcoming' || status === 'unconfirmed' ? ipoStatusLabel(record.market, record) : IPO_STATUS[status];
   return <span className={`ipo-status is-${status}`}>{label}</span>;
 }
 

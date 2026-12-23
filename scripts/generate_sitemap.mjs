@@ -51,7 +51,25 @@ export function buildSitemapXml({ catalog, ipoSnapshots = {}, holdEntries = [], 
   return { xml, entries };
 }
 
+// Check all destinations before overwriting any of them. An incomplete import must not
+// silently unpublish historical IPO links on either the prebuild or postbuild pass.
+export function assertIpoContinuity(previous, next) {
+  const routes = xml => new Set(Array.from(xml.matchAll(
+    /<loc>https?:\/\/[^/]+(\/ipo\/(?:cn|hk|us)\/[a-zA-Z0-9._-]+)\/?<\/loc>/g
+  ), match => match[1]));
+  const current = routes(next);
+  const missing = [...routes(previous)].filter(route => !current.has(route));
+  if (missing.length) throw Error('IPO 详情页缺失 ' + missing.length + ' 个，请检查发行快照：' + missing.slice(0,5).join(', '));
+}
+
 export async function writeSitemap(xml, destinations) {
+  for (const destination of destinations) {
+    const previous = await readFile(destination, 'utf8').catch(error => {
+      if (error.code === 'ENOENT') return '';
+      throw error;
+    });
+    assertIpoContinuity(previous, xml);
+  }
   for (const destination of destinations) {
     await mkdir(path.dirname(destination), { recursive: true });
     await writeFile(destination, xml, "utf8");

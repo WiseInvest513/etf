@@ -60,6 +60,9 @@ export function ipoRecordStatus(market, record, now = new Date()) {
 export function ipoStatusLabel(market, record, now = new Date()) {
   const status = ipoRecordStatus(market, record, now);
   if (status === 'priced' && record.legacyDateUnverified) return '定价分类记录（实际日期待核实）';
+  if (status === 'unconfirmed' && ipoDate(record.applyEndDate) && ipoDate(record.applyEndDate) < DATE_FORMATTERS[market].format(now)) {
+    return '申购已截止，上市待确认';
+  }
   if (status === 'upcoming') {
     const today = DATE_FORMATTERS[market].format(now);
     const endDate = ipoDate(record.applyEndDate);
@@ -82,26 +85,24 @@ function knownIpoSymbol(market, value) {
   return /^[A-Z][A-Z0-9.'-]{0,14}$/.test(symbol) && !['TBD', 'TBA', 'UNKNOWN', 'PENDING', 'NONE', 'NULL', 'N.A.', 'NAN'].includes(symbol);
 }
 
-export function isIndexableIpoRecord(market, record, now = new Date()) {
+export function isIndexableIpoRecord(market, record) {
   if (!IPO_SEO_MARKETS.includes(market) || !record || typeof record.id !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/.test(record.id)) return false;
   if (typeof record.name !== 'string' || !record.name.trim() || !knownIpoSymbol(market, record.symbol)) return false;
   if (!record.source || !ipoSourceUrl(record.sourceUrl)) return false;
-  const status = ipoRecordStatus(market, record, now);
-  const usefulTerms = [record.price, record.priceLow, record.priceHigh, record.sharesOffered, record.offerAmount, record.lotSize, record.minApplicationShares].some(value => ipoNumber(value) > 0);
-  // Retain source-backed offering facts even when a published expected date has passed.
-  if (status === 'unconfirmed') {
-    const sourceDate = [record.applyDate, record.applyEndDate, record.filingDate, record.prospectusDate].some(ipoDate);
-    return record.sourceKind === 'official' && sourceDate && usefulTerms;
-  }
-  const hasDatedSchedule = status === 'listed' ? Boolean(ipoDate(record.listingDate))
-    : [record.expectedDate, record.applyDate, record.listingDate, record.pricingDate, record.applyEndDate, record.expectedPricingDate, record.filingDate, record.prospectusDate].some(ipoDate);
-  const usefulResults = status === 'listed' && [record.firstDayGain, record.subscriptionMultiple, record.ballotRate].some(value => ipoNumber(value) !== null);
-  const datedPrice = status === 'listed' && ipoNumber(record.latestPrice) > 0 && ipoDate(record.latestPriceAsOf);
-  return hasDatedSchedule && Boolean(usefulTerms || usefulResults || datedPrice);
+  // A permanent route describes the issuance. Only the display status depends on today's date.
+  const dated = [record.expectedDate, record.applyDate, record.applyEndDate, record.pricingDate,
+    record.expectedPricingDate, record.filingDate, record.prospectusDate, record.listingDate].some(ipoDate);
+  const terms = [record.price, record.priceLow, record.priceHigh, record.sharesOffered,
+    record.offerAmount, record.lotSize, record.minApplicationShares].some(value => ipoNumber(value) > 0);
+  const results = ipoDate(record.listingDate) && (
+    [record.firstDayGain, record.subscriptionMultiple, record.ballotRate].some(value => ipoNumber(value) !== null)
+    || (ipoNumber(record.latestPrice) > 0 && ipoDate(record.latestPriceAsOf))
+  );
+  return dated && Boolean(terms || results);
 }
 
-export function ipoDetailPath(market, record, now = new Date()) {
-  return isIndexableIpoRecord(market, record, now) ? `/ipo/${market}/${record.id}` : null;
+export function ipoDetailPath(market, record) {
+  return isIndexableIpoRecord(market, record) ? `/ipo/${market}/${record.id}` : null;
 }
 
 export function listIpoSnapshots(snapshots = {}) {
@@ -124,7 +125,8 @@ function ipoRecordMeta(market, record, now) {
   ].find(([value]) => ipoDate(value));
   const date = schedule ? `${schedule[1]} ${ipoDate(schedule[0])}` : '';
   const marketName = ipoMarketLabel(market);
-  const listed = ipoRecordStatus(market, record, now)==='listed';
+  const status = ipoRecordStatus(market, record, now);
+  const listed = status === 'listed';
   const code = record.currency || {hk:'HKD',us:'USD',cn:'CNY'}[market];
   const fmt = n => n.toLocaleString('zh-CN',{maximumFractionDigits:3});
   const low = record.price || record.priceLow, high = record.price || record.priceHigh;
@@ -133,26 +135,31 @@ function ipoRecordMeta(market, record, now) {
   const first = listed && (market!=='hk' || (record.firstDayAsOf===record.listingDate && ipoSourceUrl(record.firstDaySourceUrl))) ? ipoNumber(record.firstDayGain) : null;
   const result = first===null ? '' : '首日'+(first>0 ? '上涨' : first<0 ? '下跌' : '平盘')+(first===0?'':Math.abs(first).toFixed(2)+'%');
   const terms = record.symbol==='PS' && record.securityNote ? ['PS 随 PSUS 获配，无独立发行价'] : [];
+  const pending = status === 'unconfirmed' ? ipoStatusLabel(market, record, now) : '';
+  const closed = pending && ipoDate(record.applyEndDate) && record.applyEndDate < today;
+  if (pending) terms.push(closed ? record.applyEndDate + ' 申购已截止，上市待确认' : pending);
   if (price) terms.push((record.price?'发行价 ':market==='us' ? '拟发行价 ' : '招股价 ')+price+(unit==='SPAC 单位'?' / SPAC 单位':''));
   if (market==='us' && record.sharesOffered>0) {
     terms.push('发行 '+fmt(record.sharesOffered)+' '+unit);
     const estimate = record.price * record.sharesOffered;
     if (estimate>0) terms.push('估算发行规模 USD '+(estimate>=1e8 ? fmt(estimate/1e8)+' 亿' : fmt(estimate/1e4)+' 万'));
   }
-  if (!listed && record.applyEndDate) terms.push('申购截止 '+record.applyEndDate);
+  if (!listed && !closed && record.applyEndDate) terms.push('申购截止 '+record.applyEndDate);
   if (market==='hk' && !listed && record.minApplicationShares && high) {
     terms.push('最低申请 '+fmt(record.minApplicationShares)+' 股，按'+(low===high?'招股价':'上限价')+'计算本金 '+code+' '+fmt(record.minApplicationShares*high)+'（未含费用）');
   }
   if (market==='cn' && ipoNumber(record.ballotRate)!==null) terms.push('网上中签率 '+record.ballotRate.toFixed(4)+'%');
   if (listed) terms.push('首个交易日 '+record.listingDate,result);
   else {
-    if (date) terms.push(date);
-    if (market==='us') terms.push('实际上市日待核实');
+    if (date && !(closed && record.applyDate === record.applyEndDate && date.startsWith('申购开始'))) terms.push(date);
+    if (market==='us' && !closed) terms.push('实际上市日待核实');
   }
   const summary = (terms.filter(Boolean).join('，') || ipoStatusLabel(market,record,now))+'。';
   const description = record.name+'（'+record.symbol+'）'+marketName+' IPO，'+summary;
   const highlight = listed ? [price && '发行价 '+price,result || date] :
-    [price && (record.price?'发行价 ':'招股价 ')+price, record.applyEndDate ? '申购截止 '+record.applyEndDate : date];
+    [price && (record.price?'发行价 ':market==='us'?'拟发行价 ':'招股价 ')+price,
+      closed ? record.applyEndDate + ' 申购截止，上市待确认' : record.applyEndDate ? '申购截止 '+record.applyEndDate : date];
+  if (pending && !closed) highlight.unshift(pending);
   const title = record.name+'（'+record.symbol+'）'+marketName+' IPO '+highlight.filter(Boolean).join('、')+' - WiseTicks';
   return { path, heading, title, description, summary, market, record };
 }
