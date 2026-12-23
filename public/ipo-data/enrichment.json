@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T19:58:35+00:00",
+  "updatedAt": "2026-12-23T07:28:53+00:00",
   "markets": {
     "us": {
       "stats": {
@@ -9,11 +9,11 @@
         "firstDay": 357,
         "day5": 355,
         "day30": 354,
-        "day90": 246,
+        "day90": 247,
         "checked": 12,
         "matched": 12,
         "errors": 0,
-        "lastSuccessAt": "2026-12-22T19:58:35+00:00",
+        "lastSuccessAt": "2026-12-23T07:28:53+00:00",
         "status": "partial"
       },
       "records": {
@@ -11587,9 +11587,15 @@
               "close": 10.12,
               "gain": 1.2,
               "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/SPEGU?range=2y&interval=1d&events=splits"
+            },
+            "90": {
+              "date": "2026-12-18",
+              "close": 10.58,
+              "gain": 5.8,
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/SPEGU?range=2y&interval=1d&events=splits"
             }
           },
-          "updatedAt": "2026-12-18T12:39:40+00:00"
+          "updatedAt": "2026-12-23T07:28:53+00:00"
         },
         "1328681-113332": {
           "id": "1328681-113332",
@@ -14176,8 +14182,8 @@
           "attempts": 1
         },
         "1346387-115041": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-25",
+          "attempts": 1
         },
         "1300986-110635": {
           "next": "2026-12-20",
@@ -14208,16 +14214,16 @@
           "attempts": 1
         },
         "1348322-115261": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-25",
+          "attempts": 1
         },
         "1321716-112627": {
           "next": "2026-12-20",
           "attempts": 1
         },
         "1346599-115057": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-25",
+          "attempts": 1
         },
         "1348407-115268": {
           "next": "2026-12-20",
@@ -14240,12 +14246,12 @@
           "attempts": 1
         },
         "1346860-115097": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-25",
+          "attempts": 1
         },
         "1341117-114508": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-25",
+          "attempts": 1
         },
         "1330722-113496": {
           "next": "2026-12-20",
@@ -14308,16 +14314,16 @@
           "attempts": 1
         },
         "1336966-114129": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-25",
+          "attempts": 1
         },
         "1338770-114299": {
           "next": "2026-12-20",
           "attempts": 1
         },
         "1335484-113986": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-25",
+          "attempts": 1
         },
         "808233-114605": {
           "next": "2026-12-20",
@@ -14352,16 +14358,12 @@
           "attempts": 1
         },
         "1324913-112960": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-25",
+          "attempts": 1
         },
         "1340437-114444": {
-          "next": "2026-12-19",
-          "attempts": 0
-        },
-        "1322033-112669": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-25",
+          "attempts": 1
         },
         "1314975-112049": {
           "next": "2026-12-20",
@@ -14384,8 +14386,8 @@
           "attempts": 1
         },
         "1320694-112547": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-25",
+          "attempts": 1
         },
         "1338409-114268": {
           "next": "2026-12-20",
@@ -14428,8 +14430,8 @@
           "attempts": 1
         },
         "1317250-112258": {
-          "next": "2026-12-19",
-          "attempts": 0
+          "next": "2026-12-25",
+          "attempts": 1
         },
         "1307761-113622": {
           "next": "2026-12-20",
@@ -14525,8 +14527,8 @@
         "day5": 237,
         "day30": 225,
         "day90": 205,
-        "checked": 3,
-        "matched": 2,
+        "checked": 0,
+        "matched": 0,
         "errors": 0,
         "lastSuccessAt": "2026-12-22T19:58:35+00:00",
         "status": "partial"
@@ -23990,12 +23992,12 @@
       "stats": {
         "eligible": 505,
         "listed": 505,
-        "firstDay": 504,
+        "firstDay": 505,
         "day5": 503,
         "day30": 496,
         "day90": 454,
-        "checked": 7,
-        "matched": 7,
+        "checked": 0,
+        "matched": 0,
         "errors": 0,
         "lastSuccessAt": "2026-12-22T19:58:35+00:00",
         "status": "partial"
