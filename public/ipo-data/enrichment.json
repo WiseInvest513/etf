@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T19:39:54+00:00",
+  "updatedAt": "2026-12-24T07:35:11+00:00",
   "markets": {
     "us": {
       "stats": {
@@ -11,7 +11,7 @@
         "day30": 354,
         "day90": 247,
         "checked": 12,
-        "matched": 3,
+        "matched": 0,
         "errors": 0,
         "lastSuccessAt": "2026-12-23T19:39:54+00:00",
         "status": "partial"
@@ -13814,28 +13814,28 @@
           "attempts": 1
         },
         "1356572-116063": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1348894-115324": {
           "next": "2026-12-22",
           "attempts": 1
         },
         "1381260-117656": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1350978-115538": {
           "next": "2026-12-22",
           "attempts": 1
         },
         "1320825-112554": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1367589-116986": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1340481-114452": {
           "next": "2026-12-22",
@@ -13878,12 +13878,12 @@
           "attempts": 1
         },
         "1208407-116929": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1372005-117345": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1368854-117083": {
           "next": "2026-12-23",
@@ -13906,12 +13906,12 @@
           "attempts": 1
         },
         "1370848-117254": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1361366-116508": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1348766-115309": {
           "next": "2026-12-23",
@@ -13938,8 +13938,8 @@
           "attempts": 1
         },
         "1352897-116781": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1361392-116512": {
           "next": "2026-12-23",
@@ -13954,8 +13954,8 @@
           "attempts": 1
         },
         "1358272-116241": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1361556-116521": {
           "next": "2026-12-23",
@@ -13982,8 +13982,8 @@
           "attempts": 1
         },
         "1350857-115528": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1356721-116092": {
           "next": "2026-12-24",
@@ -13994,8 +13994,8 @@
           "attempts": 1
         },
         "1363953-116712": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1364401-116769": {
           "next": "2026-12-20",
@@ -14527,8 +14527,8 @@
         "day5": 244,
         "day30": 232,
         "day90": 212,
-        "checked": 8,
-        "matched": 8,
+        "checked": 0,
+        "matched": 0,
         "errors": 0,
         "lastSuccessAt": "2026-12-23T19:39:54+00:00",
         "status": "ok"
@@ -21148,6 +21148,46 @@
           },
           "updatedAt": "2026-12-18T12:39:40+00:00"
         },
+        "00638": {
+          "id": "00638",
+          "symbol": "00638",
+          "name": "Fibocom Wireless Inc. - H shares",
+          "price": 21.5,
+          "currency": "HKD",
+          "listingDate": "2025-10-22",
+          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2025_Eng.xlsx",
+          "firstDayClose": 18.98,
+          "firstDayGain": -11.72093,
+          "firstDayAsOf": "2025-10-22",
+          "firstDaySourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk00638,day,2025-10-12,2026-04-20,185,",
+          "milestones": {
+            "1": {
+              "date": "2025-10-22",
+              "close": 18.98,
+              "gain": -11.72093,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk00638,day,2025-10-12,2026-04-20,185,"
+            },
+            "5": {
+              "date": "2025-10-28",
+              "close": 19.06,
+              "gain": -11.348837,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk00638,day,2025-10-12,2026-04-20,185,"
+            },
+            "30": {
+              "date": "2025-12-03",
+              "close": 17.56,
+              "gain": -18.325581,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk00638,day,2025-10-12,2026-04-20,185,"
+            },
+            "90": {
+              "date": "2026-03-05",
+              "close": 13.2,
+              "gain": -38.604651,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk00638,day,2025-10-12,2026-04-20,185,"
+            }
+          },
+          "updatedAt": "2026-12-23T19:39:54+00:00"
+        },
         "06687": {
           "id": "06687",
           "symbol": "06687",
@@ -21188,6 +21228,86 @@
           },
           "updatedAt": "2026-12-18T12:39:40+00:00"
         },
+        "02637": {
+          "id": "02637",
+          "symbol": "02637",
+          "name": "Fujian Haixi Pharmaceuticals Co., Ltd. - H shares",
+          "price": 86.4,
+          "currency": "HKD",
+          "listingDate": "2025-10-20",
+          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2025_Eng.xlsx",
+          "firstDayClose": 104.2,
+          "firstDayGain": 20.601852,
+          "firstDayAsOf": "2025-10-20",
+          "firstDaySourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02637,day,2025-10-10,2026-04-18,185,",
+          "milestones": {
+            "1": {
+              "date": "2025-10-20",
+              "close": 104.2,
+              "gain": 20.601852,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02637,day,2025-10-10,2026-04-18,185,"
+            },
+            "5": {
+              "date": "2025-10-24",
+              "close": 109.5,
+              "gain": 26.736111,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02637,day,2025-10-10,2026-04-18,185,"
+            },
+            "30": {
+              "date": "2025-12-01",
+              "close": 128.0,
+              "gain": 48.148148,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02637,day,2025-10-10,2026-04-18,185,"
+            },
+            "90": {
+              "date": "2026-03-03",
+              "close": 145.0,
+              "gain": 67.824074,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02637,day,2025-10-10,2026-04-18,185,"
+            }
+          },
+          "updatedAt": "2026-12-23T19:39:54+00:00"
+        },
+        "02670": {
+          "id": "02670",
+          "symbol": "02670",
+          "name": "Beijing Yunji Technology Co., Ltd. - H shares",
+          "price": 95.6,
+          "currency": "HKD",
+          "listingDate": "2025-10-16",
+          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2025_Eng.xlsx",
+          "firstDayClose": 120.5,
+          "firstDayGain": 26.046025,
+          "firstDayAsOf": "2025-10-16",
+          "firstDaySourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02670,day,2025-10-06,2026-04-14,185,",
+          "milestones": {
+            "1": {
+              "date": "2025-10-16",
+              "close": 120.5,
+              "gain": 26.046025,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02670,day,2025-10-06,2026-04-14,185,"
+            },
+            "5": {
+              "date": "2025-10-22",
+              "close": 121.1,
+              "gain": 26.67364,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02670,day,2025-10-06,2026-04-14,185,"
+            },
+            "30": {
+              "date": "2025-11-27",
+              "close": 127.8,
+              "gain": 33.682008,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02670,day,2025-10-06,2026-04-14,185,"
+            },
+            "90": {
+              "date": "2026-02-27",
+              "close": 124.7,
+              "gain": 30.439331,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02670,day,2025-10-06,2026-04-14,185,"
+            }
+          },
+          "updatedAt": "2026-12-23T19:39:54+00:00"
+        },
         "02575": {
           "id": "02575",
           "symbol": "02575",
@@ -21227,6 +21347,46 @@
             }
           },
           "updatedAt": "2026-12-18T12:39:40+00:00"
+        },
+        "02650": {
+          "id": "02650",
+          "symbol": "02650",
+          "name": "Shanghai Zhida Technology Development Co., Ltd. - H shares",
+          "price": 66.92,
+          "currency": "HKD",
+          "listingDate": "2025-10-10",
+          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2025_Eng.xlsx",
+          "firstDayClose": 195.5,
+          "firstDayGain": 192.139868,
+          "firstDayAsOf": "2025-10-10",
+          "firstDaySourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02650,day,2025-09-30,2026-04-08,185,",
+          "milestones": {
+            "1": {
+              "date": "2025-10-10",
+              "close": 195.5,
+              "gain": 192.139868,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02650,day,2025-09-30,2026-04-08,185,"
+            },
+            "5": {
+              "date": "2025-10-16",
+              "close": 187.3,
+              "gain": 179.886432,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02650,day,2025-09-30,2026-04-08,185,"
+            },
+            "30": {
+              "date": "2025-11-21",
+              "close": 179.5,
+              "gain": 168.230723,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02650,day,2025-09-30,2026-04-08,185,"
+            },
+            "90": {
+              "date": "2026-02-23",
+              "close": 247.4,
+              "gain": 269.695158,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02650,day,2025-09-30,2026-04-08,185,"
+            }
+          },
+          "updatedAt": "2026-12-23T19:39:54+00:00"
         },
         "08549": {
           "id": "08549",
@@ -21587,6 +21747,46 @@
             }
           },
           "updatedAt": "2026-12-18T12:39:40+00:00"
+        },
+        "02525": {
+          "id": "02525",
+          "symbol": "02525",
+          "name": "Hesai Group - W",
+          "price": 212.8,
+          "currency": "HKD",
+          "listingDate": "2025-09-16",
+          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2025_Eng.xlsx",
+          "firstDayClose": 234.0,
+          "firstDayGain": 9.962406,
+          "firstDayAsOf": "2025-09-16",
+          "firstDaySourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02525,day,2025-09-06,2026-03-15,185,",
+          "milestones": {
+            "1": {
+              "date": "2025-09-16",
+              "close": 234.0,
+              "gain": 9.962406,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02525,day,2025-09-06,2026-03-15,185,"
+            },
+            "5": {
+              "date": "2025-09-22",
+              "close": 231.0,
+              "gain": 8.552632,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02525,day,2025-09-06,2026-03-15,185,"
+            },
+            "30": {
+              "date": "2025-10-30",
+              "close": 183.0,
+              "gain": -14.003759,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02525,day,2025-09-06,2026-03-15,185,"
+            },
+            "90": {
+              "date": "2026-01-27",
+              "close": 206.8,
+              "gain": -2.819549,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02525,day,2025-09-06,2026-03-15,185,"
+            }
+          },
+          "updatedAt": "2026-12-23T19:39:54+00:00"
         },
         "02543": {
           "id": "02543",
@@ -22068,6 +22268,46 @@
           },
           "updatedAt": "2026-12-18T12:39:40+00:00"
         },
+        "02651": {
+          "id": "02651",
+          "symbol": "02651",
+          "name": "Wuhan Dazhong Dental Medical Co., Ltd. - H shares",
+          "price": 20.0,
+          "currency": "HKD",
+          "listingDate": "2025-07-09",
+          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2025_Eng.xlsx",
+          "firstDayClose": 20.7,
+          "firstDayGain": 3.5,
+          "firstDayAsOf": "2025-07-09",
+          "firstDaySourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02651,day,2025-06-29,2026-01-05,185,",
+          "milestones": {
+            "1": {
+              "date": "2025-07-09",
+              "close": 20.7,
+              "gain": 3.5,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02651,day,2025-06-29,2026-01-05,185,"
+            },
+            "5": {
+              "date": "2025-07-15",
+              "close": 17.36,
+              "gain": -13.2,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02651,day,2025-06-29,2026-01-05,185,"
+            },
+            "30": {
+              "date": "2025-08-19",
+              "close": 15.83,
+              "gain": -20.85,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02651,day,2025-06-29,2026-01-05,185,"
+            },
+            "90": {
+              "date": "2025-11-14",
+              "close": 11.0,
+              "gain": -45.0,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02651,day,2025-06-29,2026-01-05,185,"
+            }
+          },
+          "updatedAt": "2026-12-23T19:39:54+00:00"
+        },
         "01828": {
           "id": "01828",
           "symbol": "01828",
@@ -22467,6 +22707,46 @@
             }
           },
           "updatedAt": "2026-12-18T12:39:40+00:00"
+        },
+        "02619": {
+          "id": "02619",
+          "symbol": "02619",
+          "name": "X.J. Electrics (Hu Bei) Co., Ltd - H Shares",
+          "price": 2.86,
+          "currency": "HKD",
+          "listingDate": "2025-06-25",
+          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2025_Eng.xlsx",
+          "firstDayClose": 2.52,
+          "firstDayGain": -11.888112,
+          "firstDayAsOf": "2025-06-25",
+          "firstDaySourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02619,day,2025-06-15,2025-12-22,185,",
+          "milestones": {
+            "1": {
+              "date": "2025-06-25",
+              "close": 2.52,
+              "gain": -11.888112,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02619,day,2025-06-15,2025-12-22,185,"
+            },
+            "5": {
+              "date": "2025-07-02",
+              "close": 2.43,
+              "gain": -15.034965,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02619,day,2025-06-15,2025-12-22,185,"
+            },
+            "30": {
+              "date": "2025-08-06",
+              "close": 2.38,
+              "gain": -16.783217,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02619,day,2025-06-15,2025-12-22,185,"
+            },
+            "90": {
+              "date": "2025-11-03",
+              "close": 1.93,
+              "gain": -32.517483,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02619,day,2025-06-15,2025-12-22,185,"
+            }
+          },
+          "updatedAt": "2026-12-23T19:39:54+00:00"
         },
         "02609": {
           "id": "02609",
@@ -23815,286 +24095,6 @@
             }
           },
           "updatedAt": "2026-12-18T12:39:40+00:00"
-        },
-        "00638": {
-          "id": "00638",
-          "symbol": "00638",
-          "name": "Fibocom Wireless Inc. - H shares",
-          "price": 21.5,
-          "currency": "HKD",
-          "listingDate": "2025-10-22",
-          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2025_Eng.xlsx",
-          "firstDayClose": 18.98,
-          "firstDayGain": -11.72093,
-          "firstDayAsOf": "2025-10-22",
-          "firstDaySourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk00638,day,2025-10-12,2026-04-20,185,",
-          "milestones": {
-            "1": {
-              "date": "2025-10-22",
-              "close": 18.98,
-              "gain": -11.72093,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk00638,day,2025-10-12,2026-04-20,185,"
-            },
-            "5": {
-              "date": "2025-10-28",
-              "close": 19.06,
-              "gain": -11.348837,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk00638,day,2025-10-12,2026-04-20,185,"
-            },
-            "30": {
-              "date": "2025-12-03",
-              "close": 17.56,
-              "gain": -18.325581,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk00638,day,2025-10-12,2026-04-20,185,"
-            },
-            "90": {
-              "date": "2026-03-05",
-              "close": 13.2,
-              "gain": -38.604651,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk00638,day,2025-10-12,2026-04-20,185,"
-            }
-          },
-          "updatedAt": "2026-12-23T19:39:54+00:00"
-        },
-        "02637": {
-          "id": "02637",
-          "symbol": "02637",
-          "name": "Fujian Haixi Pharmaceuticals Co., Ltd. - H shares",
-          "price": 86.4,
-          "currency": "HKD",
-          "listingDate": "2025-10-20",
-          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2025_Eng.xlsx",
-          "firstDayClose": 104.2,
-          "firstDayGain": 20.601852,
-          "firstDayAsOf": "2025-10-20",
-          "firstDaySourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02637,day,2025-10-10,2026-04-18,185,",
-          "milestones": {
-            "1": {
-              "date": "2025-10-20",
-              "close": 104.2,
-              "gain": 20.601852,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02637,day,2025-10-10,2026-04-18,185,"
-            },
-            "5": {
-              "date": "2025-10-24",
-              "close": 109.5,
-              "gain": 26.736111,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02637,day,2025-10-10,2026-04-18,185,"
-            },
-            "30": {
-              "date": "2025-12-01",
-              "close": 128.0,
-              "gain": 48.148148,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02637,day,2025-10-10,2026-04-18,185,"
-            },
-            "90": {
-              "date": "2026-03-03",
-              "close": 145.0,
-              "gain": 67.824074,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02637,day,2025-10-10,2026-04-18,185,"
-            }
-          },
-          "updatedAt": "2026-12-23T19:39:54+00:00"
-        },
-        "02670": {
-          "id": "02670",
-          "symbol": "02670",
-          "name": "Beijing Yunji Technology Co., Ltd. - H shares",
-          "price": 95.6,
-          "currency": "HKD",
-          "listingDate": "2025-10-16",
-          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2025_Eng.xlsx",
-          "firstDayClose": 120.5,
-          "firstDayGain": 26.046025,
-          "firstDayAsOf": "2025-10-16",
-          "firstDaySourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02670,day,2025-10-06,2026-04-14,185,",
-          "milestones": {
-            "1": {
-              "date": "2025-10-16",
-              "close": 120.5,
-              "gain": 26.046025,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02670,day,2025-10-06,2026-04-14,185,"
-            },
-            "5": {
-              "date": "2025-10-22",
-              "close": 121.1,
-              "gain": 26.67364,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02670,day,2025-10-06,2026-04-14,185,"
-            },
-            "30": {
-              "date": "2025-11-27",
-              "close": 127.8,
-              "gain": 33.682008,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02670,day,2025-10-06,2026-04-14,185,"
-            },
-            "90": {
-              "date": "2026-02-27",
-              "close": 124.7,
-              "gain": 30.439331,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02670,day,2025-10-06,2026-04-14,185,"
-            }
-          },
-          "updatedAt": "2026-12-23T19:39:54+00:00"
-        },
-        "02650": {
-          "id": "02650",
-          "symbol": "02650",
-          "name": "Shanghai Zhida Technology Development Co., Ltd. - H shares",
-          "price": 66.92,
-          "currency": "HKD",
-          "listingDate": "2025-10-10",
-          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2025_Eng.xlsx",
-          "firstDayClose": 195.5,
-          "firstDayGain": 192.139868,
-          "firstDayAsOf": "2025-10-10",
-          "firstDaySourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02650,day,2025-09-30,2026-04-08,185,",
-          "milestones": {
-            "1": {
-              "date": "2025-10-10",
-              "close": 195.5,
-              "gain": 192.139868,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02650,day,2025-09-30,2026-04-08,185,"
-            },
-            "5": {
-              "date": "2025-10-16",
-              "close": 187.3,
-              "gain": 179.886432,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02650,day,2025-09-30,2026-04-08,185,"
-            },
-            "30": {
-              "date": "2025-11-21",
-              "close": 179.5,
-              "gain": 168.230723,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02650,day,2025-09-30,2026-04-08,185,"
-            },
-            "90": {
-              "date": "2026-02-23",
-              "close": 247.4,
-              "gain": 269.695158,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02650,day,2025-09-30,2026-04-08,185,"
-            }
-          },
-          "updatedAt": "2026-12-23T19:39:54+00:00"
-        },
-        "02525": {
-          "id": "02525",
-          "symbol": "02525",
-          "name": "Hesai Group - W",
-          "price": 212.8,
-          "currency": "HKD",
-          "listingDate": "2025-09-16",
-          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2025_Eng.xlsx",
-          "firstDayClose": 234.0,
-          "firstDayGain": 9.962406,
-          "firstDayAsOf": "2025-09-16",
-          "firstDaySourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02525,day,2025-09-06,2026-03-15,185,",
-          "milestones": {
-            "1": {
-              "date": "2025-09-16",
-              "close": 234.0,
-              "gain": 9.962406,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02525,day,2025-09-06,2026-03-15,185,"
-            },
-            "5": {
-              "date": "2025-09-22",
-              "close": 231.0,
-              "gain": 8.552632,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02525,day,2025-09-06,2026-03-15,185,"
-            },
-            "30": {
-              "date": "2025-10-30",
-              "close": 183.0,
-              "gain": -14.003759,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02525,day,2025-09-06,2026-03-15,185,"
-            },
-            "90": {
-              "date": "2026-01-27",
-              "close": 206.8,
-              "gain": -2.819549,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02525,day,2025-09-06,2026-03-15,185,"
-            }
-          },
-          "updatedAt": "2026-12-23T19:39:54+00:00"
-        },
-        "02651": {
-          "id": "02651",
-          "symbol": "02651",
-          "name": "Wuhan Dazhong Dental Medical Co., Ltd. - H shares",
-          "price": 20.0,
-          "currency": "HKD",
-          "listingDate": "2025-07-09",
-          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2025_Eng.xlsx",
-          "firstDayClose": 20.7,
-          "firstDayGain": 3.5,
-          "firstDayAsOf": "2025-07-09",
-          "firstDaySourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02651,day,2025-06-29,2026-01-05,185,",
-          "milestones": {
-            "1": {
-              "date": "2025-07-09",
-              "close": 20.7,
-              "gain": 3.5,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02651,day,2025-06-29,2026-01-05,185,"
-            },
-            "5": {
-              "date": "2025-07-15",
-              "close": 17.36,
-              "gain": -13.2,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02651,day,2025-06-29,2026-01-05,185,"
-            },
-            "30": {
-              "date": "2025-08-19",
-              "close": 15.83,
-              "gain": -20.85,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02651,day,2025-06-29,2026-01-05,185,"
-            },
-            "90": {
-              "date": "2025-11-14",
-              "close": 11.0,
-              "gain": -45.0,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02651,day,2025-06-29,2026-01-05,185,"
-            }
-          },
-          "updatedAt": "2026-12-23T19:39:54+00:00"
-        },
-        "02619": {
-          "id": "02619",
-          "symbol": "02619",
-          "name": "X.J. Electrics (Hu Bei) Co., Ltd - H Shares",
-          "price": 2.86,
-          "currency": "HKD",
-          "listingDate": "2025-06-25",
-          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2025_Eng.xlsx",
-          "firstDayClose": 2.52,
-          "firstDayGain": -11.888112,
-          "firstDayAsOf": "2025-06-25",
-          "firstDaySourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02619,day,2025-06-15,2025-12-22,185,",
-          "milestones": {
-            "1": {
-              "date": "2025-06-25",
-              "close": 2.52,
-              "gain": -11.888112,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02619,day,2025-06-15,2025-12-22,185,"
-            },
-            "5": {
-              "date": "2025-07-02",
-              "close": 2.43,
-              "gain": -15.034965,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02619,day,2025-06-15,2025-12-22,185,"
-            },
-            "30": {
-              "date": "2025-08-06",
-              "close": 2.38,
-              "gain": -16.783217,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02619,day,2025-06-15,2025-12-22,185,"
-            },
-            "90": {
-              "date": "2025-11-03",
-              "close": 1.93,
-              "gain": -32.517483,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02619,day,2025-06-15,2025-12-22,185,"
-            }
-          },
-          "updatedAt": "2026-12-23T19:39:54+00:00"
         }
       },
       "retry": {
@@ -24248,13 +24248,35 @@
         "day5": 503,
         "day30": 496,
         "day90": 454,
-        "checked": 2,
-        "matched": 2,
+        "checked": 0,
+        "matched": 0,
         "errors": 0,
         "lastSuccessAt": "2026-12-23T19:39:54+00:00",
         "status": "ok"
       },
       "records": {
+        "301639": {
+          "id": "301639",
+          "symbol": "301639",
+          "name": "优邦科技",
+          "price": 28.08,
+          "currency": "CNY",
+          "listingDate": "2026-12-23",
+          "listingSourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
+          "firstDayClose": 82.82,
+          "firstDayGain": 194.94302,
+          "firstDayAsOf": "2026-12-23",
+          "firstDaySourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz301639&scale=240&ma=no&datalen=1050",
+          "milestones": {
+            "1": {
+              "date": "2026-12-23",
+              "close": 82.82,
+              "gain": 194.94302,
+              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz301639&scale=240&ma=no&datalen=1050"
+            }
+          },
+          "updatedAt": "2026-12-23T19:39:54+00:00"
+        },
         "920097": {
           "id": "920097",
           "symbol": "920097",
@@ -44060,31 +44082,13 @@
             }
           },
           "updatedAt": "2026-12-18T12:39:40+00:00"
-        },
-        "301639": {
-          "id": "301639",
-          "symbol": "301639",
-          "name": "优邦科技",
-          "price": 28.08,
-          "currency": "CNY",
-          "listingDate": "2026-12-23",
-          "listingSourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-          "firstDayClose": 82.82,
-          "firstDayGain": 194.94302,
-          "firstDayAsOf": "2026-12-23",
-          "firstDaySourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz301639&scale=240&ma=no&datalen=1050",
-          "milestones": {
-            "1": {
-              "date": "2026-12-23",
-              "close": 82.82,
-              "gain": 194.94302,
-              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz301639&scale=240&ma=no&datalen=1050"
-            }
-          },
-          "updatedAt": "2026-12-23T19:39:54+00:00"
         }
       },
       "retry": {
+        "301639": {
+          "next": "2026-12-28",
+          "attempts": 0
+        },
         "920097": {
           "next": "2026-12-25",
           "attempts": 1
@@ -44284,10 +44288,6 @@
         "301717": {
           "next": "2026-12-26",
           "attempts": 2
-        },
-        "301639": {
-          "next": "2026-12-28",
-          "attempts": 0
         }
       }
     }
