@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T07:35:11+00:00",
+  "updatedAt": "2026-12-24T19:37:25+00:00",
   "markets": {
     "us": {
       "stats": {
@@ -13998,12 +13998,12 @@
           "attempts": 2
         },
         "1364401-116769": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1358793-116302": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1359603-116376": {
           "next": "2026-12-24",
@@ -14018,12 +14018,12 @@
           "attempts": 1
         },
         "1344340-114788": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1352943-115705": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1347468-115183": {
           "next": "2026-12-24",
@@ -14034,12 +14034,12 @@
           "attempts": 1
         },
         "1358162-116234": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1349426-115383": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1357769-116201": {
           "next": "2026-12-24",
@@ -14058,32 +14058,32 @@
           "attempts": 1
         },
         "1054194-115411": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1361331-116494": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1285721-109050": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1350026-115449": {
           "next": "2026-12-24",
           "attempts": 1
         },
         "1352881-115697": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1352110-115636": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1350904-115536": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-28",
+          "attempts": 2
         },
         "1346044-115013": {
           "next": "2026-12-20",
@@ -14525,12 +14525,12 @@
         "listed": 247,
         "firstDay": 247,
         "day5": 244,
-        "day30": 232,
+        "day30": 238,
         "day90": 212,
-        "checked": 0,
-        "matched": 0,
+        "checked": 12,
+        "matched": 11,
         "errors": 0,
-        "lastSuccessAt": "2026-12-23T19:39:54+00:00",
+        "lastSuccessAt": "2026-12-24T19:37:25+00:00",
         "status": "ok"
       },
       "records": {
@@ -14763,10 +14763,16 @@
               "date": "2026-11-19",
               "close": 25.28,
               "gain": 1.526104,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk06935,day,2026-11-03,2026-12-17,185,"
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk06935,day,2026-11-03,2026-12-24,185,"
+            },
+            "30": {
+              "date": "2026-12-24",
+              "close": 33.78,
+              "gain": 35.662651,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk06935,day,2026-11-03,2026-12-24,185,"
             }
           },
-          "updatedAt": "2026-12-18T12:39:40+00:00"
+          "updatedAt": "2026-12-24T19:37:25+00:00"
         },
         "02065": {
           "id": "02065",
@@ -14791,10 +14797,16 @@
               "date": "2026-11-18",
               "close": 12.7,
               "gain": 28.282828,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02065,day,2026-11-02,2026-12-17,185,"
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02065,day,2026-11-02,2026-12-24,185,"
+            },
+            "30": {
+              "date": "2026-12-23",
+              "close": 35.0,
+              "gain": 253.535354,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02065,day,2026-11-02,2026-12-24,185,"
             }
           },
-          "updatedAt": "2026-12-18T12:39:40+00:00"
+          "updatedAt": "2026-12-24T19:37:25+00:00"
         },
         "02681": {
           "id": "02681",
@@ -14819,10 +14831,16 @@
               "date": "2026-11-18",
               "close": 70.0,
               "gain": -3.885761,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02681,day,2026-11-02,2026-12-17,185,"
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02681,day,2026-11-02,2026-12-24,185,"
+            },
+            "30": {
+              "date": "2026-12-23",
+              "close": 79.6,
+              "gain": 9.29562,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02681,day,2026-11-02,2026-12-24,185,"
             }
           },
-          "updatedAt": "2026-12-18T12:39:40+00:00"
+          "updatedAt": "2026-12-24T19:37:25+00:00"
         },
         "02206": {
           "id": "02206",
@@ -14847,10 +14865,16 @@
               "date": "2026-11-17",
               "close": 81.7,
               "gain": 103.233831,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02206,day,2026-11-01,2026-12-17,185,"
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02206,day,2026-11-01,2026-12-24,185,"
+            },
+            "30": {
+              "date": "2026-12-22",
+              "close": 63.45,
+              "gain": 57.835821,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02206,day,2026-11-01,2026-12-24,185,"
             }
           },
-          "updatedAt": "2026-12-18T12:39:40+00:00"
+          "updatedAt": "2026-12-24T19:37:25+00:00"
         },
         "07672": {
           "id": "07672",
@@ -14875,10 +14899,16 @@
               "date": "2026-11-16",
               "close": 12.96,
               "gain": 45.945946,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk07672,day,2026-10-31,2026-12-17,185,"
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk07672,day,2026-10-31,2026-12-24,185,"
+            },
+            "30": {
+              "date": "2026-12-21",
+              "close": 17.96,
+              "gain": 102.252252,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk07672,day,2026-10-31,2026-12-24,185,"
             }
           },
-          "updatedAt": "2026-12-18T12:39:40+00:00"
+          "updatedAt": "2026-12-24T19:37:25+00:00"
         },
         "09917": {
           "id": "09917",
@@ -14903,10 +14933,16 @@
               "date": "2026-11-16",
               "close": 219.0,
               "gain": -5.194805,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk09917,day,2026-10-31,2026-12-17,185,"
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk09917,day,2026-10-31,2026-12-24,185,"
+            },
+            "30": {
+              "date": "2026-12-21",
+              "close": 206.4,
+              "gain": -10.649351,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk09917,day,2026-10-31,2026-12-24,185,"
             }
           },
-          "updatedAt": "2026-12-18T12:39:40+00:00"
+          "updatedAt": "2026-12-24T19:37:25+00:00"
         },
         "09621": {
           "id": "09621",
@@ -24099,8 +24135,8 @@
       },
       "retry": {
         "06800": {
-          "next": "2026-12-25",
-          "attempts": 1
+          "next": "2026-12-29",
+          "attempts": 2
         },
         "07682": {
           "next": "2026-12-27",
@@ -24131,28 +24167,28 @@
           "attempts": 1
         },
         "06935": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-02-11",
+          "attempts": 0
         },
         "02065": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-02-10",
+          "attempts": 0
         },
         "02681": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-02-10",
+          "attempts": 0
         },
         "02206": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-02-09",
+          "attempts": 0
         },
         "07672": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-02-08",
+          "attempts": 0
         },
         "09917": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-02-08",
+          "attempts": 0
         },
         "09621": {
           "next": "2027-02-07",
@@ -24199,24 +24235,24 @@
           "attempts": 2
         },
         "03231": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-01-02",
+          "attempts": 3
         },
         "09976": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-01-02",
+          "attempts": 3
         },
         "02041": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-01-02",
+          "attempts": 3
         },
         "09615": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-01-02",
+          "attempts": 3
         },
         "00625": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-01-02",
+          "attempts": 3
         },
         "03223": {
           "next": "2026-12-26",
@@ -24242,17 +24278,17 @@
     },
     "cn": {
       "stats": {
-        "eligible": 505,
-        "listed": 505,
+        "eligible": 506,
+        "listed": 506,
         "firstDay": 505,
-        "day5": 503,
-        "day30": 496,
+        "day5": 504,
+        "day30": 497,
         "day90": 454,
-        "checked": 0,
-        "matched": 0,
+        "checked": 12,
+        "matched": 12,
         "errors": 0,
-        "lastSuccessAt": "2026-12-23T19:39:54+00:00",
-        "status": "ok"
+        "lastSuccessAt": "2026-12-24T19:37:25+00:00",
+        "status": "partial"
       },
       "records": {
         "301639": {
@@ -24295,9 +24331,15 @@
               "close": 16.49,
               "gain": 22.238695,
               "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=bj920097&scale=240&ma=no&datalen=1050"
+            },
+            "5": {
+              "date": "2026-12-24",
+              "close": 14.06,
+              "gain": 4.225352,
+              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=bj920097&scale=240&ma=no&datalen=1050"
             }
           },
-          "updatedAt": "2026-12-19T06:35:27+00:00"
+          "updatedAt": "2026-12-24T19:37:25+00:00"
         },
         "920113": {
           "id": "920113",
@@ -24478,22 +24520,28 @@
           "firstDayClose": 129.2,
           "firstDayGain": 184.769672,
           "firstDayAsOf": "2026-11-10",
-          "firstDaySourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh688827,day,2026-10-31,2026-12-17,185,",
+          "firstDaySourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh688827&scale=240&ma=no&datalen=1050",
           "milestones": {
             "1": {
               "date": "2026-11-10",
               "close": 129.2,
               "gain": 184.769672,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh688827,day,2026-10-31,2026-12-17,185,"
+              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh688827&scale=240&ma=no&datalen=1050"
             },
             "5": {
               "date": "2026-11-16",
               "close": 90.3,
               "gain": 99.030196,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh688827,day,2026-10-31,2026-12-17,185,"
+              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh688827&scale=240&ma=no&datalen=1050"
+            },
+            "30": {
+              "date": "2026-12-21",
+              "close": 100.8,
+              "gain": 122.173242,
+              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh688827&scale=240&ma=no&datalen=1050"
             }
           },
-          "updatedAt": "2026-12-18T12:39:40+00:00"
+          "updatedAt": "2026-12-24T19:37:25+00:00"
         },
         "920085": {
           "id": "920085",
@@ -44090,8 +44138,8 @@
           "attempts": 0
         },
         "920097": {
-          "next": "2026-12-25",
-          "attempts": 1
+          "next": "2027-01-17",
+          "attempts": 0
         },
         "920113": {
           "next": "2027-01-10",
@@ -44110,16 +44158,16 @@
           "attempts": 0
         },
         "920067": {
-          "next": "2026-12-25",
-          "attempts": 1
+          "next": "2026-12-29",
+          "attempts": 2
         },
         "920309": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-01-02",
+          "attempts": 3
         },
         "688827": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-02-08",
+          "attempts": 0
         },
         "920085": {
           "next": "2027-02-04",
@@ -44178,8 +44226,8 @@
           "attempts": 0
         },
         "920201": {
-          "next": "2026-12-25",
-          "attempts": 1
+          "next": "2026-12-29",
+          "attempts": 2
         },
         "920025": {
           "next": "2026-12-28",
@@ -44194,32 +44242,32 @@
           "attempts": 2
         },
         "601091": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-01-02",
+          "attempts": 3
         },
         "688837": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-01-02",
+          "attempts": 3
         },
         "920298": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-01-02",
+          "attempts": 3
         },
         "688801": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-01-02",
+          "attempts": 3
         },
         "301689": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-01-02",
+          "attempts": 3
         },
         "920268": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-01-02",
+          "attempts": 3
         },
         "301699": {
-          "next": "2026-12-25",
-          "attempts": 2
+          "next": "2027-01-02",
+          "attempts": 3
         },
         "603448": {
           "next": "2026-12-25",
