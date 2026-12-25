@@ -3,7 +3,7 @@
   "source": "Nasdaq IPO Calendar / SEC EDGAR",
   "sourceUrl": "https://www.nasdaq.com/market-activity/ipos",
   "updatedAt": "2026-07-29T16:32:36.551Z",
-  "attemptedAt": "2026-12-24T19:36:45+00:00",
+  "attemptedAt": "2026-12-25T07:47:24+00:00",
   "status": "stale",
   "records": [
     {
@@ -10432,6 +10432,6 @@
       "updatedAt": "2026-12-18T06:31:18+00:00"
     }
   ],
-  "warning": "Nasdaq 2026-11 连接失败；Nasdaq 2026-12 连接失败；Nasdaq 2027-01 连接失败；SEC 最终招股说明书补充定价记录，未确认上市或完整未来日历",
+  "warning": "US IPO 数据暂未取得可核验数据",
   "partialUpdatedAt": "2026-12-24T19:36:45+00:00"
 }
