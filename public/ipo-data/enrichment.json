@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T07:48:03+00:00",
+  "updatedAt": "2026-12-25T19:24:07+00:00",
   "markets": {
     "us": {
       "stats": {
@@ -14174,64 +14174,64 @@
           "attempts": 1
         },
         "1343167-114669": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-29",
+          "attempts": 2
         },
         "1345509-114959": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-29",
+          "attempts": 2
         },
         "1346387-115041": {
           "next": "2026-12-25",
           "attempts": 1
         },
         "1300986-110635": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-29",
+          "attempts": 2
         },
         "1335244-113974": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-29",
+          "attempts": 2
         },
         "1343638-114724": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-29",
+          "attempts": 2
         },
         "1224905-114478": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-29",
+          "attempts": 2
         },
         "1328412-113303": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-29",
+          "attempts": 2
         },
         "1345507-114957": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-29",
+          "attempts": 2
         },
         "1347082-115114": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-29",
+          "attempts": 2
         },
         "1348322-115261": {
           "next": "2026-12-25",
           "attempts": 1
         },
         "1321716-112627": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-29",
+          "attempts": 2
         },
         "1346599-115057": {
           "next": "2026-12-25",
           "attempts": 1
         },
         "1348407-115268": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-29",
+          "attempts": 2
         },
         "1314360-111986": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-29",
+          "attempts": 2
         },
         "1304878-111039": {
           "next": "2026-12-20",
@@ -14524,13 +14524,13 @@
         "eligible": 247,
         "listed": 247,
         "firstDay": 247,
-        "day5": 244,
+        "day5": 245,
         "day30": 238,
         "day90": 212,
-        "checked": 0,
-        "matched": 0,
+        "checked": 8,
+        "matched": 4,
         "errors": 0,
-        "lastSuccessAt": "2026-12-24T19:37:25+00:00",
+        "lastSuccessAt": "2026-12-25T19:24:07+00:00",
         "status": "ok"
       },
       "records": {
@@ -14596,9 +14596,15 @@
               "close": 11.0,
               "gain": 0.0,
               "sourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261215e.htm"
+            },
+            "5": {
+              "date": "2026-12-21",
+              "close": 10.39,
+              "gain": -5.545455,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02437,day,2026-12-05,2026-12-25,185,"
             }
           },
-          "updatedAt": "2026-12-18T12:39:40+00:00"
+          "updatedAt": "2026-12-25T19:24:07+00:00"
         },
         "00977": {
           "id": "00977",
@@ -24143,8 +24149,8 @@
           "attempts": 2
         },
         "02437": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-14",
+          "attempts": 0
         },
         "00977": {
           "next": "2027-01-07",
@@ -24163,8 +24169,8 @@
           "attempts": 0
         },
         "09941": {
-          "next": "2026-12-26",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "06935": {
           "next": "2027-02-11",
@@ -24231,8 +24237,8 @@
           "attempts": 2
         },
         "06727": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-03",
+          "attempts": 3
         },
         "03231": {
           "next": "2027-01-02",
@@ -24255,24 +24261,24 @@
           "attempts": 3
         },
         "03223": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-03",
+          "attempts": 3
         },
         "02649": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-03",
+          "attempts": 3
         },
         "09609": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-03",
+          "attempts": 3
         },
         "02530": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-03",
+          "attempts": 3
         },
         "02613": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-03",
+          "attempts": 3
         }
       }
     },
@@ -24284,11 +24290,11 @@
         "day5": 504,
         "day30": 497,
         "day90": 454,
-        "checked": 2,
-        "matched": 1,
-        "errors": 1,
-        "lastSuccessAt": "2026-12-25T07:48:03+00:00",
-        "status": "partial"
+        "checked": 12,
+        "matched": 12,
+        "errors": 0,
+        "lastSuccessAt": "2026-12-25T19:24:07+00:00",
+        "status": "ok"
       },
       "records": {
         "301639": {
@@ -44130,6 +44136,28 @@
             }
           },
           "updatedAt": "2026-12-18T12:39:40+00:00"
+        },
+        "688815": {
+          "id": "688815",
+          "symbol": "688815",
+          "name": "羲禾科技",
+          "price": 88.7,
+          "currency": "CNY",
+          "listingDate": "2026-12-25",
+          "listingSourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
+          "firstDayClose": 263.5,
+          "firstDayGain": 197.068771,
+          "firstDayAsOf": "2026-12-25",
+          "firstDaySourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh688815&scale=240&ma=no&datalen=1050",
+          "milestones": {
+            "1": {
+              "date": "2026-12-25",
+              "close": 263.5,
+              "gain": 197.068771,
+              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh688815&scale=240&ma=no&datalen=1050"
+            }
+          },
+          "updatedAt": "2026-12-25T19:24:07+00:00"
         }
       },
       "retry": {
@@ -44278,48 +44306,48 @@
           "attempts": 3
         },
         "920289": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-03",
+          "attempts": 3
         },
         "920071": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-03",
+          "attempts": 3
         },
         "301688": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-03",
+          "attempts": 3
         },
         "601123": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-03",
+          "attempts": 3
         },
         "301697": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-03",
+          "attempts": 3
         },
         "920288": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-03",
+          "attempts": 3
         },
         "688835": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-03",
+          "attempts": 3
         },
         "920093": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-03",
+          "attempts": 3
         },
         "301655": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-03",
+          "attempts": 3
         },
         "920059": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-03",
+          "attempts": 3
         },
         "688836": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-03",
+          "attempts": 3
         },
         "688826": {
           "next": "2026-12-26",
@@ -44336,6 +44364,10 @@
         "301717": {
           "next": "2026-12-26",
           "attempts": 2
+        },
+        "688815": {
+          "next": "2026-12-30",
+          "attempts": 0
         }
       }
     }
