@@ -2225,7 +2225,8 @@ def _build_funds(category: str) -> tuple:
     if len(fresh_subscription_rows) >= 3 and all(
         row.get("subscription_status") == "suspended" for row in fresh_subscription_rows
     ):
-        logger.error(f"[{category}] rejected implausible all-suspended subscription batch")
+        logger.error("[%s] rejected all-suspended subscription batch: %s/%s", category,
+                     len(fresh_subscription_rows), len(codes))
         for row in fresh_subscription_rows:
             row.update({
                 "buy_status": "unknown",
@@ -2361,6 +2362,10 @@ def _build_funds(category: str) -> tuple:
         key=lambda row: row.get("rolling_1y"),
         reverse=True,
     )
+    logger.info("[%s] agency fresh=%s/%s nav_only=%s missing=%s", category,
+                sum(row.get("subscription_status_status") == "fresh" for row in results), len(codes),
+                sum(row.get("source") == "eastmoney_pingzhongdata" for row in live_map.values()),
+                len(codes) - len(live_map))
     source = "live" if results and all(row.get("data_status") == "fresh" for row in results) else (
         "partial" if success_rate > 0 else "none"
     )
@@ -3103,6 +3108,11 @@ def get_funds(category: str, response: Response):
                 # 4. 带明确状态的参考快照
                 results = [attach_subscription_channels({**row, "data_status": "reference"}) for row in static]
                 source  = "reference"
+
+        # This is the existing guarded provider recovery, not a cache read.
+        # Keep the daily observation even if the partial hot key expires.
+        if source in {"live", "partial"}:
+            _persist_subscription_history(results, recovery=True)
     finally:
         if refresh_lock is not None:
             refresh_lock.release()
@@ -3602,28 +3612,121 @@ def _load_subscription_history(code: str, prefer_memory: bool = True) -> tuple[l
     return [], "empty"
 
 
-def _persist_subscription_history(rows: list) -> dict:
-    """Append fresh weekday agency snapshots. Does not invent past points."""
-    written = 0
-    skipped = 0
+# A scheduled writer and a recovery can finish in different instances.
+# Check the exact versions read and update the pair atomically per fund.
+_HISTORY_CAS = """
+if (redis.call('GET', KEYS[1]) or '') ~= ARGV[1] or
+   (redis.call('GET', KEYS[2]) or '') ~= ARGV[2] then return 0 end
+redis.call('SET', KEYS[2], ARGV[3])
+redis.call('SET', KEYS[1], ARGV[3], 'EX', ARGV[4])
+return 1
+"""
+
+
+def _archive_points(points: dict, recovery: bool, stats: dict) -> None:
+    # MGET must distinguish an absent key from a failed read. The general
+    # cache fallback conflates those cases and cannot be used for appends.
+    client = _get_redis()
+    if not client:
+        raise RuntimeError("archive store unavailable")
+    # Limit MGET response size and split long histories before the pipeline
+    # becomes a multi-megabyte request. Never truncate a series to fit.
+    keys = list(points)
+    for start in range(0, len(keys), 16):
+        _archive_batch(client, keys[start:start+16], points, recovery, stats)
+
+
+def _archive_batch(client, pending, points, recovery, stats):
+    for _ in range(2):
+        if not pending:
+            break
+        pairs = [(_storage_key(key), _storage_key(LKG_PREFIX + key)) for key in pending]
+        raw = client.mget(*(name for pair in pairs for name in pair))
+        if len(raw) != len(pending) * 2:
+            raise ValueError("incomplete archive read")
+        pipe = client.pipeline()
+        writing, conflicts = [], []
+        size = 0
+
+        def flush():
+            if not writing:
+                return
+            results = pipe.exec()
+            if len(results) != len(writing):
+                raise ValueError("incomplete archive write")
+            stats["written"] += results.count(1)
+            # Only retry a concurrent change, never a failed or ambiguous write.
+            conflicts.extend(key for key, result in zip(writing, results) if result == 0)
+            writing.clear()
+
+        for i, key in enumerate(pending):
+            hot, saved = raw[i*2:i*2+2]
+            try:
+                copies = [json.loads(v) if v is not None else [] for v in (hot, saved)]
+                if any(not isinstance(v, list) or len(read_subscription_history(v)) != len(v)
+                       for v in copies):
+                    raise ValueError("invalid archive")
+            except (TypeError, ValueError):
+                logger.warning("[sub_hist] invalid archive for %s; preserved", key)
+                continue
+            # A permanent copy takes precedence if a legacy two-step write failed.
+            existing = append_subscription_history(*copies)
+            point = points[key]
+            # Recovery may fill a missing day, never replace the scheduled
+            # observation. Repair a missing or divergent copy from the union.
+            present = any(item["date"] == point["date"] and item["channel"] == "agency"
+                          for item in existing)
+            updated = existing if recovery and present else append_subscription_history(existing, [point])
+            if updated == copies[0] == copies[1]:
+                stats["unchanged"] += 1
+                continue
+            args = [hot or "", saved or "", json.dumps(updated, ensure_ascii=False),
+                    str(CACHE_TTL["subscription_history"])]
+            length = len(json.dumps([_HISTORY_CAS, pairs[i], args]).encode()) + 64
+            if size + length > 512 * 1024:
+                flush()
+                size = 0
+            pipe.eval(_HISTORY_CAS, keys=list(pairs[i]), args=args)
+            writing.append(key)
+            size += length
+        flush()
+        pending = conflicts
+
+
+def _persist_subscription_history(rows: list, *, recovery: bool = False) -> dict:
+    stats = {"written": 0, "unchanged": 0, "skipped": 0, "failed": 0, "ok": True}
+    now = _china_now()
+    today = now.date().isoformat()
+    if not _is_fund_subscription_window(now):
+        stats["skipped"] = len(rows or [])
+        return stats
+    points = {}
     for row in rows or []:
-        if not isinstance(row, dict) or not row.get("code"):
+        code = row.get("code") if isinstance(row, dict) else None
+        if (not code or not _board_subscription_valid(row, today)
+                or row.get("subscription_as_of") != today
+                or row.get("subscription_snapshot_source") == "lkg"
+                or row.get("subscription_source", "eastmoney_basic") != "eastmoney_basic"
+                or row.get("subscription_snapshot_status", "fresh") != "fresh"
+                or row.get("source") not in {"eastmoney_basic", "eastmoney_basic+pingzhongdata"}):
+            stats["skipped"] += 1
             continue
         point = observation_from_agency_row(row)
-        if not point:
-            skipped += 1
+        if not point or (point["status"] == "limited" and not point["daily_limit_cny"]):
+            stats["skipped"] += 1
             continue
-        code = str(row["code"])
-        existing, _source = _load_subscription_history(code, prefer_memory=False)
-        updated = append_subscription_history(existing, [point])
-        if updated == existing and existing:
-            # Same-day point already stored with identical fields.
-            continue
-        if _publish_cache(_subscription_history_key(code), updated, CACHE_TTL["subscription_history"]):
-            written += 1
-        else:
-            logger.warning(f"[sub_hist] failed to persist {code}")
-    return {"written": written, "skipped": skipped}
+        points[_subscription_history_key(str(code))] = point
+    if points:
+        try:
+            _archive_points(points, recovery, stats)
+        except Exception as exc:
+            # History availability must not interrupt the normal quote publication.
+            logger.warning("[sub_hist] storage error: %s", type(exc).__name__)
+        stats["failed"] = len(points) - stats["written"] - stats["unchanged"]
+        stats["ok"] = not stats["failed"]
+    logger.log(logging.INFO if stats["ok"] else logging.WARNING,
+               "[sub_hist] day=%s recovery=%s stats=%s", today, recovery, stats)
+    return stats
 
 
 def _subscription_history_payload(code: str, points: list, source: str) -> dict:
@@ -3663,8 +3766,8 @@ def _refresh_fund_category(category: str) -> dict:
         raise HTTPException(status_code=404, detail=f"Unknown fund category: {category}")
     started = time.monotonic()
     data, source = _build_funds(category)
-    history = _persist_subscription_history(data)
     published = _store_snapshot(f"funds_{category}", data, source, CACHE_TTL["funds"])
+    history = _persist_subscription_history(data)
     result = {
         "category": category,
         "count": len(data),

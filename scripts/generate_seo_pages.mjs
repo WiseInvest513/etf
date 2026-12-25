@@ -307,7 +307,7 @@ for (const page of todayPages) {
   const links = page.products.map(productSnapshotLink).join("");
   const faq = page.faqs.map((item) => `<article><h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p></article>`).join("");
   const eyebrow = asOf ? `DAILY DATA · ${asOf}` : "DAILY DATA";
-  const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">${escapeHtml(eyebrow)}</span><h1>${escapeHtml(page.heading)}</h1><p class="lead">${escapeHtml(page.lead)}</p></section><p class="note">每项额度以标注日期和销售渠道为准。上一期数据标为历史快照，缺失时显示“待确认”。</p><div class="links">${links}</div><h2>常见问题</h2><section class="faq">${faq}</section>${tutorialLinks()}</main>`;
+  const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">${escapeHtml(eyebrow)}</span><h1>${escapeHtml(page.heading)}</h1><p class="lead">${escapeHtml(page.lead)}</p></section><p class="note">${page.kind === 'limits' ? '以下为预生成的历史快照。加载后请按各基金的代销日期核对当日更新，缺失时显示“待确认”。' : '每项额度以标注日期和销售渠道为准。上一期数据标为历史快照，缺失时显示“待确认”。'}</p><div class="links">${links}</div><h2>常见问题</h2><section class="faq">${faq}</section>${tutorialLinks()}</main>`;
   let html = replaceHead(template, {
     title: page.title,
     description: page.description,

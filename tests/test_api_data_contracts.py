@@ -1633,21 +1633,23 @@ class SubscriptionHistoryRouteTests(unittest.TestCase):
         ]
         published = {}
 
-        def publish(key, data, ttl):
-            published[key] = data
-            return True
+        store = Mock()
+        store.mget.return_value = [None, None]
+        store.pipeline.return_value.exec.return_value = [1]
 
         with (
+            patch.object(api, "_china_now", return_value=datetime(2026, 11, 10, 10, tzinfo=timezone(timedelta(hours=8)))),
+            patch.object(api, "_get_redis", return_value=store),
             patch.object(api, "STATIC_FUNDS", {"nasdaq_passive": rows}),
             patch.object(api, "_build_funds", return_value=(rows, "live")),
             patch.object(api, "_store_snapshot", return_value=True),
             patch.object(api, "_publish_live_projection", return_value={"status": "fresh"}),
-            patch.object(api, "_mem_get", return_value=None),
-            patch.object(api, "_cache_get", return_value=None),
-            patch.object(api, "_lkg_get", return_value=None),
-            patch.object(api, "_publish_cache", side_effect=publish),
         ):
             result = api._refresh_fund_category("nasdaq_passive")
+
+        for invocation in store.pipeline.return_value.eval.call_args_list:
+            key = invocation.kwargs["keys"][0].removeprefix(api.DATA_CACHE_NAMESPACE)
+            published[key] = api.json.loads(invocation.kwargs["args"][2])
 
         self.assertEqual(result["subscription_history"]["written"], 1)
         self.assertIn("sub_hist_000834", published)

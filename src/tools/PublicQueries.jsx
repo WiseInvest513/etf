@@ -9,7 +9,7 @@ import catalog from '../../catalog/products.v1.json';
 import { quotaView, premiumView, isCoreIndexProduct } from './tool-public-data.js';
 import { querySnapshotState, sortQueryRows } from './query-table-model.js';
 import { querySnapshotCsv } from './query-export.js';
-import { announcementFor, matchesProduct, quotaHistory } from './quota-history.js';
+import { announcementFor, matchesProduct, quotaHistory, quotaRows, pendingQuotaChanges, chinaDay } from './quota-history.js';
 import { trackQueryAction } from './tool-events.js';
 
 const identities = new Map(catalog.products.map(row => [row.code, row]));
@@ -47,12 +47,13 @@ function Announcement({code}) {
 
 const changeTypes = {all:'全部变化',resume:'恢复申购',pause:'暂停申购',raise:'提高额度',lower:'降低额度',limit_change:'其他调整'};
 
-function QuotaChanges({history, index, search, onToggle, expanded}) {
+function QuotaChanges({history, index, search, onToggle, expanded, currentRows, today}) {
   const [filter, setFilter] = useState('all');
   const [period, setPeriod] = useState(0);
   const panel = useRef(null);
   useEffect(()=>{ if (expanded) panel.current.open = true; },[expanded]);
   const changes = quotaHistory(history, identities, index, search);
+  const pending = pendingQuotaChanges(history, currentRows, today);
   const end = Date.parse(history?.as_of || changes[0]?.date);
   const within = period && Number.isFinite(end) ? changes.filter(c => {
     const age = (end - Date.parse(c.date))/86400000;
@@ -68,11 +69,21 @@ function QuotaChanges({history, index, search, onToggle, expanded}) {
     </li>
   );
   return <details className="pt-method pt-quota-history" ref={panel} onToggle={onToggle}>
-    <summary>近期额度变化与恢复申购、暂停申购{changes.length > 0 && <span> · 最近记录 {changes[0].date}</span>}</summary>
+    <summary>近期额度变化与恢复申购、暂停申购{changes.length > 0 && <span> · 存档变化 {changes[0].date}</span>}</summary>
     {history?.status === 'error' ? <p role="status">历史记录读取失败，收起再展开可重试。</p>
       : !history || history.status === 'loading' ? <p role="status">正在读取代销记录…</p>
-      : history.status === 'empty' || !history.events?.length ? <p role="status">暂无代销历史存档，暂时无法判断哪些基金恢复了申购。</p>
+      : history.status === 'empty' || (!history.events?.length && !history.series?.length) ? <p role="status">暂无代销历史存档，暂时无法判断哪些基金恢复了申购。</p>
       : <>
+        {history.failed && <p role="status">本次存档更新失败，保留上次记录。重新展开可重试。</p>}
+        {history.rechecking && <p role="status">正在核对代销存档…</p>}
+        {!history.failed && !history.rechecking && currentRows.length>0 && <section aria-label="当日临时对照">
+          <strong>{today} · {pending.recorded===currentRows.length ? '当日已完整存档' : '当日临时对照'}</strong>
+          <p>当日已存档 {pending.recorded} 只。{pending.recorded===currentRows.length ? '变化见下方存档。' : pending.compared
+            ? `其余有 ${pending.compared} 只可与 ${pending.previous} 同渠道存档比较，发现 ${pending.changes.length} 条变化。仅供核对，生效情况请查公告。`
+            : '暂无可比的未归档记录，不能据此判断当日有无变化。'}</p>
+          {pending.changes.length>0 && <ul>{pending.changes.map(row)}</ul>}
+        </section>}
+        <strong>已存档变化</strong>
         <div className="pt-history-tabs" role="group" aria-label="代销变化类型">
           {Object.entries(changeTypes).map(([key,label])=>
             <button type="button" key={key} aria-pressed={filter===key} onClick={()=>setFilter(key)}>
@@ -150,24 +161,54 @@ export default function PublicQueries({snapshot,onCompare,onCost,initialSelectio
   const [settings,setSettings]=useState(false);
   const [history,setHistory]=useState(null);
   const historyRequest=useRef(null);
-  useEffect(()=>()=>historyRequest.current?.abort(),[]);
-  const loadHistory=async event=>{
-    if(!event.currentTarget.open||historyRequest.current||history?.series)return;
-    const controller=new AbortController();historyRequest.current=controller;setHistory({status:'loading'});
+  const openPanels=useRef(new Set());
+  const today=chinaDay();
+  const readHistory=async()=>{
+    if(historyRequest.current)return;
+    const controller=new AbortController();historyRequest.current=controller;
+    setHistory(previous=>previous?.series?{...previous,rechecking:true}:{status:'loading'});
     const timer=setTimeout(()=>controller.abort(),15000);
     try {
-      const response=await fetch('/api/subscription_history',{signal:controller.signal});
+      const response=await fetch('/api/subscription_history',{signal:controller.signal,cache:'no-store'});
       if(!response.ok)throw new Error('history');
       const payload=await response.json();
       if(!Array.isArray(payload?.events)||!Array.isArray(payload?.series))throw new Error('history');
-      setHistory(payload);
-    } catch {setHistory({status:'error'});}
-    finally {clearTimeout(timer);historyRequest.current=null;}
+      if(!controller.signal.aborted)setHistory(payload);
+    } catch {
+      setHistory(previous=>previous?.series?{...previous,rechecking:false,failed:true}:{status:'error'});
+    } finally {clearTimeout(timer);historyRequest.current=null;}
   };
+  const loadHistory=event=>{
+    const panel=event.currentTarget;
+    if(!panel.open){openPanels.current.delete(panel);return;}
+    openPanels.current.add(panel);
+    if(!history?.series || history.failed || history.as_of!==today)readHistory();
+  };
+  useEffect(()=>()=>historyRequest.current?.abort(),[]);
+  useEffect(()=>{
+    if(!limitsLanding)return;
+    const resume=()=>{
+      if(!document.hidden && [...openPanels.current].some(p=>p.isConnected && p.open))readHistory();
+    };
+    resume();
+    document.addEventListener('visibilitychange',resume);
+    return ()=>document.removeEventListener('visibilitychange',resume);
+  },[limitsLanding,today]);
   const section=snapshot.meta?.[mode==='quota'?'funds':'etfs'];
-  const scoped=(section?.data||[]).map(row=>({...identities.get(row.code),...row,product_type:mode==='quota'?'fund':'etf'}))
+  const data=mode==='quota'?quotaRows(snapshot.meta,today,Boolean(snapshot.error)):section?.data||[];
+  const scoped=data.map(row=>({...identities.get(row.code),...row,product_type:mode==='quota'?'fund':'etf'}))
     .filter(row=>matchesProduct(row,index,search));
-  const matchesStatus=(row,key)=>key==='all'||(key==='stale'?row.subscription_snapshot_status==='stale':querySnapshotState(row,mode)===key);
+  const currentCount=scoped.filter(row=>quotaView(row).fresh).length;
+  const [lastObserved,setLastObserved]=useState('');
+  useEffect(()=>{
+    if (limitsLanding && mode==='quota' && currentCount && snapshot.meta?.generated_at) {
+      setLastObserved(snapshot.meta.generated_at.slice(0,16).replace('T',' '));
+    }
+  },[limitsLanding,mode,currentCount,snapshot.meta?.generated_at]);
+  const onlyHistory=limitsLanding && mode==='quota' && data.length>0 &&
+    data.every(row=>row.subscription_snapshot_status==='stale');
+  const matchesStatus=(row,key)=>key==='all'||(limitsLanding && mode==='quota' && row.subscription_snapshot_status==='stale'
+    ? key==='stale' : querySnapshotState(row,mode)===key);
   const statuses=limitsLanding&&mode==='quota'?[...STATES.quota,['stale','历史']]:STATES[mode];
   const rows=sortQueryRows(scoped.filter(row=>matchesStatus(row,status)),sort.key,sort.direction);
   const keyFor = (q, scope, state) => JSON.stringify([q.trim(), scope, state]);
@@ -200,7 +241,7 @@ export default function PublicQueries({snapshot,onCompare,onCost,initialSelectio
   return <>
     <div className="pt-query-top">
     <header className="pt-query-heading">
-      <div className="pt-query-title"><h2>{mode==='quota'?'基金申购额度':'场内 ETF 折溢价'}</h2><span>{rows.length} 只</span><small>{section?.status==='stale'?'历史快照':'数据截至'} · {date(section?.as_of)}</small></div>
+      <div className="pt-query-title"><h2>{mode==='quota'?'基金申购额度':'场内 ETF 折溢价'}</h2><span>{rows.length} 只</span><small>{mode==='quota' && data.length ? `${today} · 当日更新 ${currentCount}/${scoped.length} 只` : `${section?.status==='stale'?'历史快照':'数据截至'} · ${date(section?.as_of)}`}</small></div>
       {mobileLanding
         ? <details className="pt-query-more"><summary>操作</summary><div className="pt-query-heading-actions">{queryActions}</div></details>
         : <div className="pt-query-heading-actions">{queryActions}</div>}
@@ -223,8 +264,10 @@ export default function PublicQueries({snapshot,onCompare,onCost,initialSelectio
       setStatus(key);
       recordResult('filter', keyFor(search, index, key));
     }}>{label}<span>{key==='all'?scoped.length:scoped.filter(row=>matchesStatus(row,key)).length}</span></button>)}</div>}/></div>
-    <p className="pt-query-notice" role="status">{snapshot.error?'公开数据暂时无法刷新，已有数据保留原日期。':snapshot.loading?'正在读取公开快照…':section?.status==='stale'?`历史快照（${date(section.as_of)}）仅供对照，不代表当前申购状态或实时交易溢价。`:mode==='quota'?'代销平台展示口径，实际额度以购买渠道为准。':'价格与净值可能不同日，请结合各自日期查看。'}</p>
-    {mode==='quota' && <QuotaChanges expanded={initialSelection?.changes} history={history} index={index} search={search} onToggle={loadHistory}/>}
+    <p className="pt-query-notice" role="status">{snapshot.error?'公开数据暂时无法刷新，已有数据保留原日期。':onlyHistory
+      ? `目前仅有历史快照（${date(section.as_of)}）。${lastObserved?'上次读取到当日数据：'+lastObserved+'。':''}当前额度待核实。`
+      :snapshot.loading?'正在读取公开快照…':section?.status==='stale'?`历史快照（${date(section.as_of)}）仅供对照，不代表当前申购状态或实时交易溢价。`:mode==='quota'?'代销平台快照，历史数据保留原日期，实际额度请核对购买渠道。':'价格与净值可能不同日，请结合各自日期查看。'}</p>
+    {mode==='quota' && <QuotaChanges currentRows={scoped} today={today} expanded={initialSelection?.changes} history={history} index={index} search={search} onToggle={loadHistory}/>}
     {compact ? <MobileMarketTable rows={rows} hrefFor={productRoute} nameLabel={mode==='quota'?'基金':'ETF'} metricLabel={mode==='quota'?'代销额度':'参考折溢价'} metricKey={mode==='quota'?'daily_limit':'premium'} sortKey={sort.key} sortDirection={sort.direction} onSort={sortColumn} renderReading={row=><QueryReading row={row} mode={mode}/>}/> :
     <div className="wt-data-table pt-query-scroll" role="region" tabIndex="0" aria-label={mode==='quota'?'公开申购额度表，可横向滚动':'公开折溢价表，可横向滚动'}>
       <table className={`pt-query-table is-${mode}`} style={{minWidth:tableWidth}}>

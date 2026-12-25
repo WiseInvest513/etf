@@ -4,6 +4,7 @@ import { toolEntry, subscribeToolLocation, toolSearch } from './tool-routing.js'
 import { trackToolOpen } from './tool-events.js';
 import { Arrow, Emoji, Panel } from '../platform/PlatformUI.jsx';
 import { DirectoryWorkspace, DirectorySidebar } from '../platform/DirectoryWorkspace.jsx';
+import { retryOldQuotas } from './quota-history.js';
 import { usePublicSnapshot } from '../data/usePublicSnapshot.js';
 import { productRoute, subscriptionState } from '../product/product-detail-model.js';
 import { COST_TOOL_SEO, TODAY_FAQS, TODAY_PAGE_META } from '../seo/seo-content.js';
@@ -244,7 +245,7 @@ function PublicToolsWorkspace({entry, limitsPage, costPage}) {
   const [selected,setSelected]=useState(entry.selected),[visit,setVisit]=useState(0);
   const [seed,setSeed]=useState(entry.seed);
   const workspaceRef=useRef(null);
-  const snapshot=usePublicSnapshot('/api/daily-board',{interval:300000});
+  const snapshot=usePublicSnapshot('/api/daily-board',{interval:300000,revalidate:Boolean(limitsPage),retryOnce:limitsPage?retryOldQuotas:undefined});
   const selectTool = (id, initialValues = null, fromWorkspace = false) => {
     if (id === selected && initialValues === null) return;
     if (costPage && id !== 'entry') {

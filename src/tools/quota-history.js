@@ -55,3 +55,59 @@ export function quotaHistory(payload, identities, index, search) {
   }
   return changes.sort((a,b) => b.date.localeCompare(a.date) || a.row.code.localeCompare(b.row.code));
 }
+
+export const chinaDay = () => new Date(Date.now()+8*3600000).toISOString().slice(0,10);
+
+export function retryOldQuotas(board, today = chinaDay()) {
+  const day=new Date(today).getUTCDay();
+  return day>=1 && day<=5 && !quotaRows(board,today).some(row=>row.subscription_snapshot_status==='fresh');
+}
+
+// A response may contain yesterday's saved rows alongside today's observations.
+// Never promote those fallback fields on the strength of the board header.
+export function quotaRows(board, today, failed = false) {
+  const data = board?.funds?.data;
+  if (!Array.isArray(data)) return [];
+  return data.map(row => {
+    if (row.subscription_snapshot_status !== 'fresh') return row;
+    if (!failed && board.expected?.fund_subscription_date === today &&
+        row.subscription_as_of === today && row.subscription_snapshot_source !== 'lkg' &&
+        board.funds.source?.[row.daily_board_category] !== 'lkg' &&
+        row.subscription_status_status === 'fresh') return row;
+    return {...row,subscription_snapshot_status:row.subscription_as_of?'stale':'unavailable'};
+  });
+}
+
+// The live read is an observation only. Never extend the archive or infer
+// a transition across a missing business day, an unknown amount or a channel change.
+export function pendingQuotaChanges(history, rows, today) {
+  const day = new Date(today);
+  const changes = [];
+  let compared = 0, recorded = 0;
+  if (!Number.isFinite(day.valueOf()) || ![1,2,3,4,5].includes(day.getUTCDay())) return {changes,compared,recorded};
+  day.setUTCDate(day.getUTCDate() - (day.getUTCDay() === 1 ? 3 : 1));
+  const previous = day.toISOString().slice(0,10);
+  const valid = point => ['open','limited','suspended'].includes(point.status) &&
+    (point.status !== 'limited' || (Number.isFinite(point.daily_limit_cny) && point.daily_limit_cny>0));
+  for (const row of rows) {
+    const data = history?.data?.[row.code]?.data;
+    if (!Array.isArray(data)) continue;
+    const points = data.filter(point=>point?.channel==='agency');
+    if (points.some(point=>point.date===today && valid(point))) { recorded++; continue; }
+    const current = row.subscription_channels?.agency;
+    const prior = points.find(point=>point.date===previous);
+    if (!prior || !valid(prior) || !prior.source || current?.source!==prior.source ||
+        row.subscription_caliber!=='eastmoney_agency' || row.subscription_snapshot_status!=='fresh' ||
+        current.channel!=='agency' || current.snapshot_status!=='fresh' || current.as_of!==today ||
+        row.subscription_as_of!==today || current.status!==row.subscription_status || !valid(current)) continue;
+    compared++;
+    if (current.status===prior.status &&
+        (current.status!=='limited'||prior.daily_limit_cny===current.daily_limit_cny)) continue;
+    const kind=prior.status==='suspended'?'resume':current.status==='suspended'?'pause':'limit_change';
+    const direction=kind!=='limit_change' || prior.status!=='limited' || current.status!=='limited'
+      ? kind : current.daily_limit_cny>prior.daily_limit_cny?'raise':'lower';
+    const label = point=>describe(point.status,point.status==='limited'?point.daily_limit_cny+'元':null);
+    changes.push({row,date:today,kind,direction,from:label(prior),to:label(current)});
+  }
+  return {changes,compared,recorded,previous};
+}
