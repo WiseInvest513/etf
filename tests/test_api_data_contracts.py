@@ -252,6 +252,53 @@ class DailyBoardContractTests(unittest.TestCase):
         self.assertEqual(payload["funds"]["status"], "fresh")
         self.assertEqual(payload["etfs"]["status"], "fresh")
 
+    def test_partial_hot_purchase_fields_do_not_hide_dated_agency_history(self):
+        old = {"code": "F1", "subscription_status": "limited", "daily_limit": "50元",
+               "daily_limit_cny": 50, "subscription_as_of": "2026-12-24",
+               "subscription_status_status": "fresh", "nav": 1}
+        missing = {"code": "F1", "subscription_status": "unknown", "nav": 2,
+                   "subscription_status_status": "unavailable", "daily_limit_cny": 999}
+        current = {**old, "code": "F2", "subscription_as_of": "2026-12-25"}
+        data = {"funds_nasdaq_passive": [missing, current],
+                "lkg:funds_nasdaq_passive": [{**old, "code": "F2"}, old],
+                "funds_sp500_passive": [current], "funds_us_active": [current],
+                "etfs": [{"code": "E1"}]}
+        now = datetime(2026, 12, 25, 12, tzinfo=api._CHINA_TZ)
+        with (
+            patch.object(api, "_cache_mget", side_effect=lambda keys: {k:data[k] for k in keys}) as reads,
+            patch.object(api, "_china_now", return_value=now),
+            patch.object(api, "_build_funds", side_effect=AssertionError("no provider")),
+            patch.object(api, "_cache_set", side_effect=AssertionError("no writes")),
+            patch.object(api, "_lkg_set", side_effect=AssertionError("no writes")),
+        ):
+            funds = api.get_daily_board(Response())["funds"]
+        self.assertEqual(reads.call_count, 2)
+        reads.assert_called_with(["lkg:funds_nasdaq_passive"])
+        first, second = funds["data"][:2]
+        self.assertEqual(first["nav"], 2)
+        self.assertEqual(first["subscription_snapshot_source"], "lkg")
+        self.assertEqual(first["subscription_snapshot_status"], "stale")
+        agency = first["subscription_channels"]["agency"]
+        self.assertEqual((agency["as_of"], agency["daily_limit_cny"], agency["snapshot_status"]),
+                         ("2026-12-24", 50, "stale"))
+        self.assertEqual(second["subscription_snapshot_status"], "fresh")
+        self.assertEqual(funds["status"], "partial")
+        self.assertEqual(missing["daily_limit_cny"], 999)
+        self.assertEqual(old["subscription_status_status"], "fresh")
+
+    def test_board_rejects_invalid_dates_reference_and_wrong_share_classes(self):
+        hot = [{"code": "F1", "subscription_status": "unknown", "daily_limit_cny": 999}]
+        old = {"code":"F1", "subscription_status":"open", "subscription_as_of":"2026-12-24"}
+        for override in ({"subscription_as_of": "2026-12-19"}, {"subscription_as_of": "bad"},
+                         {"subscription_as_of": "2026-12-28"}, {"code":"F2"},
+                         {"subscription_status_status":"unavailable"}, {"data_status":"reference"},
+                         {"subscription_caliber":"direct"}):
+            rows, _ = api._daily_board_fund_rows("nasdaq_passive", "2026-12-25", hot, "cache", [{**old, **override}])
+            self.assertEqual(rows[0]["subscription_snapshot_status"], "unavailable")
+            self.assertIsNone(rows[0]["daily_limit_cny"])
+        rows, _ = api._daily_board_fund_rows("nasdaq_passive", "2026-12-24", hot, "cache", [old])
+        self.assertEqual(rows[0]["subscription_snapshot_status"], "stale")
+
     def test_board_never_shows_weekend_pause_as_actionable(self):
         fund = {
             "code": "F1",

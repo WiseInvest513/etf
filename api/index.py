@@ -2805,11 +2805,30 @@ def _daily_board_status(rows: list, field: str) -> str:
     return "stale"
 
 
+def _board_subscription_valid(row: dict, today: str) -> bool:
+    """A dated agency observation, never a reference value from the catalog."""
+    stamp = row.get("subscription_as_of")
+    if not isinstance(stamp, str) or len(stamp) != 10:
+        return False
+    try:
+        observed = date.fromisoformat(stamp)
+    except ValueError:
+        return False
+    return (
+        observed.isoformat() == stamp and stamp <= today and observed.weekday() < 5
+        and row.get("subscription_status") in {"open", "limited", "suspended"}
+        and row.get("subscription_status_status") not in {"unknown", "unavailable"}
+        and row.get("subscription_caliber") in {None, "eastmoney_agency"}
+        and row.get("data_status") != "reference"
+    )
+
+
 def _daily_board_fund_rows(
     category: str,
     today: str,
     cached: Optional[list] = None,
     snapshot_source: Optional[str] = None,
+    prior: Optional[list] = None,
 ) -> tuple[list, str]:
     """Read one fund category without invoking providers or writing caches."""
     source = snapshot_source or "catalog"
@@ -2817,46 +2836,31 @@ def _daily_board_fund_rows(
         cached = STATIC_FUNDS.get(category, [])
         source = "catalog"
 
+    history = {item["code"]: item for item in prior or []
+               if isinstance(item, dict) and item.get("code") and _board_subscription_valid(item, today)}
     rows = []
     for original in cached or []:
         row = {**original, "daily_board_category": category}
-        as_of = row.get("subscription_as_of")
-        try:
-            observed = date.fromisoformat(as_of) if isinstance(as_of, str) else None
-        except ValueError:
-            observed = None
-        if observed is not None and observed.weekday() >= 5:
-            row.update({
-                "daily_limit": None,
-                "daily_limit_cny": None,
-                "buy_status": "unknown",
-                "subscription_status": "unknown",
-                "subscription_as_of": None,
-                "subscription_status_status": "unavailable",
-            })
-            as_of = None
-        has_status = row.get("subscription_status") in {"open", "limited", "suspended"}
-        is_fresh = (
-            source != "catalog"
-            and row.get("subscription_status_status") == "fresh"
-            and as_of == today
-            and has_status
-        )
-        has_historical = has_status and bool(as_of)
-        row["subscription_snapshot_status"] = (
-            "fresh" if is_fresh else "stale" if has_historical else "unavailable"
-        )
-        if source == "catalog":
-            # The catalog contains migration-era dynamic fields for auditing only.
-            row.update({
-                "daily_limit": None,
-                "buy_status": "unknown",
-                "subscription_status": "unknown",
-                "subscription_as_of": None,
-                "subscription_status_status": "unavailable",
-            })
-        elif not is_fresh:
-            row["subscription_status_status"] = "stale" if has_historical else "unavailable"
+        valid = source != "catalog" and _board_subscription_valid(row, today)
+        if not valid:
+            # A partial refresh can update NAV while suppressing purchase data.
+            # Copy only the atomic agency fields. Never promote a fallback to fresh.
+            old = history.get(row.get("code")) if source == "cache" else None
+            if old:
+                for field in ("buy_status", "subscription_status", "daily_limit",
+                              "daily_limit_cny", "subscription_as_of"):
+                    row[field] = old.get(field)
+                row["subscription_snapshot_source"] = "lkg"
+                state = "stale"
+            else:
+                row.update(daily_limit=None, daily_limit_cny=None, buy_status="unknown",
+                           subscription_status="unknown", subscription_as_of=None)
+                state = "unavailable"
+        else:
+            state = "fresh" if (row.get("subscription_status_status") == "fresh"
+                                and row["subscription_as_of"] == today) else "stale"
+        row["subscription_snapshot_status"] = state
+        row["subscription_status_status"] = state
         attach_subscription_channels(row)
         rows.append(row)
     return rows, source
@@ -2923,7 +2927,10 @@ def get_daily_board(response: Response):
         "etfs",
     ]
     hot = _cache_mget(snapshot_keys)
-    missing = [key for key in snapshot_keys if not hot.get(key)]
+    # Reuse the existing batched fallback read for incomplete fund snapshots.
+    missing = [key for key in snapshot_keys if not hot.get(key) or (
+        key.startswith("funds_") and any(not _board_subscription_valid(row, today) for row in hot[key])
+    )]
     lkg = _cache_mget([f"{LKG_PREFIX}{key}" for key in missing]) if missing else {}
 
     def snapshot_for(key: str) -> tuple[Optional[list], str]:
@@ -2938,7 +2945,8 @@ def get_daily_board(response: Response):
     fund_sections = {}
     for category in ("nasdaq_passive", "sp500_passive", "us_active"):
         cached, source = snapshot_for(f"funds_{category}")
-        rows, source = _daily_board_fund_rows(category, today, cached, source)
+        prior = lkg.get(f"{LKG_PREFIX}funds_{category}") if source == "cache" else None
+        rows, source = _daily_board_fund_rows(category, today, cached, source, prior)
         rows = _product_metadata.enrich(rows)
         fund_rows.extend(rows)
         fund_sources[category] = source
