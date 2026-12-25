@@ -26,3 +26,11 @@ test('disclosures use the matching product, avoiding unrelated dated reports and
   assert.match(announcementFor('000834').href,/jjgg_000834\.html$/);
   assert.equal(announcementFor('../bad'),null);
 });
+
+test('directions use comparable units and retain ambiguous transitions separately', () => {
+  const events = [['1000元','1万元'],['10元','5元'],['未公布','10元'],['1万元','10000元']].map(([from_daily_limit,daily_limit],i)=>({
+    ...event,from_status:'limited',kind:'limit_change',date:'2026-12-'+(14+i),from_daily_limit,daily_limit,
+  }));
+  events.push({...event,from_status:'open',status:'suspended',kind:'pause'});
+  assert.deepEqual(quotaHistory({events},products,'all','').map(c=>c.direction),['pause','limit_change','limit_change','lower','raise']);
+});

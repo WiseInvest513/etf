@@ -1,0 +1,25 @@
+.pm-premium-ranks {
+  color: var(--wt-ui-text);
+  background: var(--wt-ui-surface);
+  border-left: 3px solid var(--wt-ui-accent);
+  margin: 0 0 10px;
+  padding: 2px 12px;
+  font-size: 14px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+.pm-premium-ranks details + details { border-top: 1px solid var(--wt-ui-border); }
+.pm-premium-ranks summary { cursor: pointer; padding: 6px 0; }
+.pm-premium-ranks summary > * { display: inline-block; margin-right: 8px; }
+.pm-premium-ranks small { font-size: 13px; }
+.pm-premium-ranks b { color: #975000; }
+.pm-premium-ranks em, .pm-premium-ranks a { color: #2757ac; font-style: normal; text-decoration: underline; text-underline-offset: 3px; }
+.pm-premium-ranks ol { margin: 2px 0 8px; padding-left: 24px; list-style: decimal; }
+.pm-premium-ranks li { padding: 2px 0; }
+@media(max-width: 640px) {
+  .pm-premium-ranks summary { display: flex; flex-wrap: wrap; column-gap: 8px; align-items: baseline; }
+  .pm-premium-ranks summary > * { margin-right: 0; }
+  .pm-premium-ranks em { order: -1; }
+  .pm-premium-ranks strong { order: -2; }
+  .pm-premium-ranks small { width: 100%; }
+}

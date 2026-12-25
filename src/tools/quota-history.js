@@ -23,6 +23,19 @@ function describe(state, amount) {
   return null;
 }
 
+// Only classify amounts expressed unambiguously in yuan on both sides.
+export function quotaDirection(event) {
+  if (event.kind !== 'limit_change') return event.kind;
+  if (event.from_status !== 'limited' || event.status !== 'limited') return event.kind;
+  const amount = raw => {
+    const match = String(raw || '').trim().match(/^([0-9]+(?:\.[0-9]+)?)\s*(万?)元$/);
+    return match ? Number(match[1]) * (match[2] ? 10000 : 1) : NaN;
+  };
+  const a = amount(event.from_daily_limit), b = amount(event.daily_limit);
+  if (!(a > 0 && b > 0 && Number.isFinite(a+b)) || a === b) return event.kind;
+  return b > a ? 'raise' : 'lower';
+}
+
 // Dates are observation dates from the same sales channel. A first observation is not a reopening.
 export function quotaHistory(payload, identities, index, search) {
   const events = historyEventsFromPayload({events:Array.isArray(payload?.events) ? payload.events.filter(Boolean) : []}, {channel:'agency', includeRecorded:false});
@@ -38,7 +51,7 @@ export function quotaHistory(payload, identities, index, search) {
     if (!from || !to || from === to) continue;
     const expected = before === 'suspended' ? 'resume' : status === 'suspended' ? 'pause' : 'limit_change';
     if (kind !== expected) continue;
-    changes.push({row, date, kind, from, to});
+    changes.push({row, date, kind, from, to, direction:quotaDirection(item)});
   }
   return changes.sort((a,b) => b.date.localeCompare(a.date) || a.row.code.localeCompare(b.row.code));
 }

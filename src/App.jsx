@@ -1,4 +1,5 @@
 import { matchesProductText } from './product/product-search.js';
+import PremiumRanks from './product/PremiumRanks.jsx';
 import { isCoreIndexProduct } from './tools/tool-public-data.js';
 import { useQueryResult } from './tools/useQueryResult.js';
 import WiseWordmark from "./platform/WiseWordmark.jsx";
@@ -3329,6 +3330,7 @@ export default function MainApp({ localAuthBypass }) {
               </div>
             } onSettings={compactEtfTable?undefined:()=>setColumnSettings(true)} viewAction={isMobileEtfList&&<MarketTableViewButton compact={compactEtfTable} onClick={()=>setShowFullEtfTable(full=>!full)}/>}/>
             {datasets.etfs.status===DATASET_STATE.LOADING?<SkeletonTable rows={8} cols={compactEtfTable?2:8}/>:<>
+              <PremiumRanks rows={etfResults} hrefFor={productHref} historical={datasets.etfs.status===DATASET_STATE.STALE}/>
               {compactEtfTable
                 ? <MobileMarketTable rows={sortData(etfResults,"etf")} hrefFor={productHref} nameLabel="ETF" metricLabel="参考折溢价" metricKey="premium" sortKey={sortKey} sortDirection={sortDir} onSort={handleSort} renderReading={row=><EtfPremiumReading row={row}/>}/>
                 : <DataTable columns={etfColsF} data={sortData(etfResults,"etf")} sortKey={sortKey} sortDir={sortDir} onSort={handleSort}/>}

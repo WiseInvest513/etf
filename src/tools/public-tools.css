@@ -398,7 +398,8 @@
 .pt-history-tabs button[aria-pressed=true] { background: #e9f0ff; color: #244aa0; font-weight: 600; }
 .pt-quota-history ul { list-style: none; padding: 0; margin: 6px 0; }
 .pt-quota-history li { display: grid; align-items: center; grid-template-columns: 90px minmax(0,1fr) minmax(0,1fr) auto; gap: 4px 14px; padding: 9px 0; line-height: 1.55; border-top: 1px solid var(--wt-ui-border); }
-.pt-quota-history b { color: #10744a; }
+.pt-quota-history strong { color: var(--wt-ui-text); }
+.pt-history-tabs select { border: 1px solid var(--wt-ui-border); padding: 4px 8px; border-radius: 8px; color: inherit; background: var(--wt-ui-surface); }
 .pt-quota-history li a, .pt-query-table td small a { color: #3158ac; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) {
  .pt-quota-history li { grid-template-columns: minmax(0,1fr) auto; }
