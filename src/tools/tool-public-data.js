@@ -30,5 +30,5 @@ export function premiumView(row) {
   const crossDate = Boolean(quoteDate && navDate && String(quoteDate).slice(0, 10) !== String(navDate).slice(0, 10));
   if (!Number.isFinite(row.premium) || row.premium_snapshot_status === 'unavailable') return { value: null, label: '待确认', quoteDate, navDate, crossDate };
   const historical = row.premium_snapshot_status !== 'fresh' || row.premium_alignment === 'misaligned' || row.premium_status === 'misaligned' || !quoteDate || !navDate;
-  return { value: row.premium, label: historical ? '历史参考' : crossDate ? '跨日对照' : '价格 / 净值对照', quoteDate, navDate, crossDate };
+  return { value: row.premium, fresh: !historical, label: historical ? '历史参考' : crossDate ? '跨日对照' : '价格 / 净值对照', quoteDate, navDate, crossDate };
 }

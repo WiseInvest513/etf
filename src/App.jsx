@@ -1,3 +1,6 @@
+import { matchesProductText } from './product/product-search.js';
+import { isCoreIndexProduct } from './tools/tool-public-data.js';
+import { useQueryResult } from './tools/useQueryResult.js';
 import WiseWordmark from "./platform/WiseWordmark.jsx";
 import CompareModal from './etf/ProductCompareDialog.jsx';
 import { lazy, Suspense, useState, useEffect, useMemo, useRef, useCallback, useSyncExternalStore } from "react";
@@ -2437,6 +2440,7 @@ export default function MainApp({ localAuthBypass }) {
   const [activeTab,setActiveTab]=useState(getInitialTab);
   const [sortKey,setSortKey]=useState(()=>window.location.pathname==='/etf'&&new URLSearchParams(window.location.search).get('sort')==='premium'?'premium':null);
   const [sortDir,setSortDir]=useState(()=>new URLSearchParams(window.location.search).get('direction')==='asc'?'asc':'desc');
+  const [etfIndex,setEtfIndex]=useState('all');
   const [search,setSearch]=useState(()=>new URLSearchParams(window.location.search).get('q')||'');
   const [statusFilter,setStatusFilter]=useState("all");
   const [qualityFilters,setQualityFilters]=useState([]);
@@ -2552,6 +2556,7 @@ export default function MainApp({ localAuthBypass }) {
     const onPop=()=>{
       const path=window.location.pathname.replace(/^\//,"").replace(/\/+$/,"");
       const valid=["guide","nasdaq","sp500","etf","active","watchlist","onchain"];
+      setEtfIndex('all');
       setActiveTab(valid.includes(path)?path:"overview");
       const query=new URLSearchParams(window.location.search);
       setSortKey(path==='etf'&&query.get('sort')==='premium'?'premium':null);setSortDir(query.get('direction')==='asc'?'asc':'desc');setSearch(query.get('q')||'');setStatusFilter("all");setQualityFilters([]);
@@ -2687,6 +2692,7 @@ export default function MainApp({ localAuthBypass }) {
       login(id === "overview" ? "/" : `/${id}`);
       return;
     }
+    setEtfIndex('all');
     setActiveTab(id);
     setSortKey(null);setSearch("");setStatusFilter("all");setQualityFilters([]);
     navigateWithinSite(id === "overview" ? "/" : `/${id}`);
@@ -2762,6 +2768,15 @@ export default function MainApp({ localAuthBypass }) {
   const sp500M  = withRisk(sp500);
   const activeM = withRisk(active);
   const etfsM   = withRisk(etfs);
+  const etfResults = activeTab === 'etf' ? etfsM.filter(row =>
+    (etfIndex === 'all' || isCoreIndexProduct(row, etfIndex)) && matchesProductText(row, search)) : [];
+  const etfSelection = (index, text) => JSON.stringify([index, text.trim()]);
+  const recordEtfResult = useQueryResult('etf', 'premium', etfSelection(etfIndex, search),
+    datasets.etfs.status === DATASET_STATE.FRESH && etfResults.some(row => {
+      const view = etfPremiumView(row);
+      const status = view.source === 'iopv' ? row.iopv_premium_status : row.premium_status;
+      return status === 'fresh' && view.available && view.quoteAsOf && view.referenceAsOf && view.alignment !== 'misaligned';
+    }));
 
   const totalFunds=nasdaqM.length+sp500M.length+activeM.length+etfsM.length;
   const openFunds=[...nasdaqM,...sp500M,...activeM].filter(f=>normalizeSubscriptionStatus(f).canSubscribe).length;
@@ -3298,14 +3313,26 @@ export default function MainApp({ localAuthBypass }) {
         {/* ════ ETF ════ */}
         {activeTab==="etf"&&(
           <Reveal>
-            <FundListHeader title="场内 ETF 对比" kind="etf" count={filterData(etfsM,false).length} timestamp={datasets.etfs.asOf} market={{...sentiment,fx:{rate:usdcny}}} onFavorites={()=>openUserCenter('favorites')} onCompare={()=>setShowCompare(true)} compareCount={compareList.length}/>
+            <FundListHeader title="场内 ETF 对比" kind="etf" count={etfResults.length} timestamp={datasets.etfs.asOf} market={{...sentiment,fx:{rate:usdcny}}} onFavorites={()=>openUserCenter('favorites')} onCompare={()=>setShowCompare(true)} compareCount={compareList.length}/>
             <DataStatusBanner dataset={datasets.etfs} label="场内ETF"/>
-            <FundListToolbar search={<SearchBar value={search} onChange={setSearch} color={C.accent}/>} onSettings={compactEtfTable?undefined:()=>setColumnSettings(true)} viewAction={isMobileEtfList&&<MarketTableViewButton compact={compactEtfTable} onClick={()=>setShowFullEtfTable(full=>!full)}/>}/>
+            <FundListToolbar search={<SearchBar value={search} onChange={text=>{
+              setSearch(text);
+              recordEtfResult('search', text.trim() && etfSelection(etfIndex, text));
+            }} color={C.accent}/>} status={
+              <div className="pm-status-filters etf-index-filter" role="group" aria-label="跟踪指数">
+                {[['all','全部'],['nasdaq','纳指 100'],['sp500','标普 500']].map(([id,label])=>
+                  <button type="button" key={id} aria-pressed={etfIndex===id} onClick={()=>{
+                    if (id === etfIndex) return;
+                    setEtfIndex(id);
+                    recordEtfResult('filter', etfSelection(id, search));
+                  }}>{label}</button>)}
+              </div>
+            } onSettings={compactEtfTable?undefined:()=>setColumnSettings(true)} viewAction={isMobileEtfList&&<MarketTableViewButton compact={compactEtfTable} onClick={()=>setShowFullEtfTable(full=>!full)}/>}/>
             {datasets.etfs.status===DATASET_STATE.LOADING?<SkeletonTable rows={8} cols={compactEtfTable?2:8}/>:<>
               {compactEtfTable
-                ? <MobileMarketTable rows={sortData(filterData(etfsM,false),"etf")} hrefFor={productHref} nameLabel="ETF" metricLabel="参考折溢价" metricKey="premium" sortKey={sortKey} sortDirection={sortDir} onSort={handleSort} renderReading={row=><EtfPremiumReading row={row}/>}/>
-                : <DataTable columns={etfColsF} data={sortData(filterData(etfsM,false),"etf")} sortKey={sortKey} sortDir={sortDir} onSort={handleSort}/>}
-              {filterData(etfsM,false).length===0&&<EmptyResult query={search}/>}
+                ? <MobileMarketTable rows={sortData(etfResults,"etf")} hrefFor={productHref} nameLabel="ETF" metricLabel="参考折溢价" metricKey="premium" sortKey={sortKey} sortDirection={sortDir} onSort={handleSort} renderReading={row=><EtfPremiumReading row={row}/>}/>
+                : <DataTable columns={etfColsF} data={sortData(etfResults,"etf")} sortKey={sortKey} sortDir={sortDir} onSort={handleSort}/>}
+              {etfResults.length===0&&<EmptyResult query={search}/>}
             </>}
             <Card style={{marginTop:24,padding:"24px 26px"}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:4}}>

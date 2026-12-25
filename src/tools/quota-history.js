@@ -1,3 +1,4 @@
+import { matchesProductText } from '../product/product-search.js';
 import { historyEventsFromPayload } from '../data/subscription-history.js';
 import { PRODUCT_DISCLOSURE_LINKS } from '../product/product-disclosure-links.js';
 import { isCoreIndexProduct } from './tool-public-data.js';
@@ -12,7 +13,7 @@ export function announcementFor(code) {
 export function matchesProduct(row, index, search) {
   const matchesIndex = index === 'us_active' ? row.categories?.includes(index)
     : index === 'all' || isCoreIndexProduct(row, index);
-  return matchesIndex && (row.code + ' ' + row.name).toLowerCase().includes(search.trim().toLowerCase());
+  return matchesIndex && matchesProductText(row, search);
 }
 
 function describe(state, amount) {

@@ -27,3 +27,10 @@ export function trackQueryAction(action, mode) {
   if (action === 'change') track('query_mode_changed', { mode });
   if (action === 'download') track('query_csv_requested', { mode });
 }
+
+export function trackQueryResult(source, mode, action) {
+  if (source !== 'tools' && source !== 'etf') return;
+  if (mode !== 'premium' && (source !== 'tools' || mode !== 'quota')) return;
+  if (action !== 'search' && action !== 'filter') return;
+  track('query_success', { source, mode, action });
+}

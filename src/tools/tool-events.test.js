@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { trackQueryAction, trackToolOpen } from './tool-events.js';
+import { trackQueryResult, trackQueryAction, trackToolOpen } from './tool-events.js';
 
-test('tool analytics only accepts the five approved actions and fixed categories', t => {
+test('tool analytics restricts open, mode and export actions and fixed categories', t => {
   const calls = [];
   globalThis.window = { a7s: (...args) => calls.push(args) };
   t.after(() => { delete globalThis.window; });
@@ -30,4 +30,20 @@ test('a missing or throwing tracker cannot interrupt tool actions', t => {
   assert.doesNotThrow(() => trackToolOpen('entry', false));
   window.a7s = () => { throw new Error('blocked'); };
   assert.doesNotThrow(() => trackQueryAction('download', 'premium'));
+});
+
+test('successful queries send only fixed source, mode and action values', t => {
+  const calls = [];
+  globalThis.window = { a7s: (...args) => calls.push(args) };
+  t.after(() => { delete globalThis.window; });
+  trackQueryResult('tools', 'quota', 'search');
+  trackQueryResult('etf', 'premium', 'filter');
+  trackQueryResult('etf', 'quota', 'search');
+  trackQueryResult('tools', 'premium', '513300');
+  trackQueryResult('tools', 'bad', 'filter');
+  trackQueryResult('/etf', 'premium', 'filter');
+  assert.deepEqual(calls, [
+    ['query_success', {source:'tools', mode:'quota', action:'search'}],
+    ['query_success', {source:'etf', mode:'premium', action:'filter'}],
+  ]);
 });

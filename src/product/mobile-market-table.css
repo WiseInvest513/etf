@@ -113,7 +113,17 @@
   margin-inline-start: auto;
   white-space: nowrap;
 }
+.etf-index-filter {
+  display: flex;
+}
+.etf-index-filter button {
+  border-radius: 20px;
+  cursor: pointer;
+}
 @media (max-width: 760px) {
+  .pm-list-toolbar:has(.wm-table-toggle) .pm-list-status:has(.etf-index-filter) {
+    order: 1;
+  }
   .pm-list-toolbar:has(.wm-table-toggle) .pm-list-search {
     flex: 1 1 100px;
     min-width: 0;
