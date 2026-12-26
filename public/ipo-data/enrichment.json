@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T19:24:07+00:00",
+  "updatedAt": "2026-12-26T07:28:50+00:00",
   "markets": {
     "us": {
       "stats": {
@@ -14234,16 +14234,16 @@
           "attempts": 2
         },
         "1304878-111039": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1341126-114513": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1334698-113902": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1346860-115097": {
           "next": "2026-12-25",
@@ -14254,40 +14254,40 @@
           "attempts": 1
         },
         "1330722-113496": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1280697-113320": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1341933-114566": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1320232-112519": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1307983-114031": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1344596-114826": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1330721-113495": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1313450-113817": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1337668-114201": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1339462-114354": {
           "next": "2026-12-20",
@@ -14527,8 +14527,8 @@
         "day5": 245,
         "day30": 238,
         "day90": 212,
-        "checked": 8,
-        "matched": 4,
+        "checked": 0,
+        "matched": 0,
         "errors": 0,
         "lastSuccessAt": "2026-12-25T19:24:07+00:00",
         "status": "ok"
@@ -24289,14 +24289,36 @@
         "firstDay": 506,
         "day5": 504,
         "day30": 497,
-        "day90": 454,
-        "checked": 12,
-        "matched": 12,
+        "day90": 456,
+        "checked": 4,
+        "matched": 4,
         "errors": 0,
-        "lastSuccessAt": "2026-12-25T19:24:07+00:00",
+        "lastSuccessAt": "2026-12-26T07:28:50+00:00",
         "status": "ok"
       },
       "records": {
+        "688815": {
+          "id": "688815",
+          "symbol": "688815",
+          "name": "羲禾科技",
+          "price": 88.7,
+          "currency": "CNY",
+          "listingDate": "2026-12-25",
+          "listingSourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
+          "firstDayClose": 263.5,
+          "firstDayGain": 197.068771,
+          "firstDayAsOf": "2026-12-25",
+          "firstDaySourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh688815&scale=240&ma=no&datalen=1050",
+          "milestones": {
+            "1": {
+              "date": "2026-12-25",
+              "close": 263.5,
+              "gain": 197.068771,
+              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh688815&scale=240&ma=no&datalen=1050"
+            }
+          },
+          "updatedAt": "2026-12-25T19:24:07+00:00"
+        },
         "301639": {
           "id": "301639",
           "symbol": "301639",
@@ -25939,9 +25961,15 @@
               "close": 36.43,
               "gain": 93.160127,
               "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=bj920138&scale=240&ma=no&datalen=1050"
+            },
+            "90": {
+              "date": "2026-12-23",
+              "close": 25.28,
+              "gain": 34.040297,
+              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=bj920138&scale=240&ma=no&datalen=1050"
             }
           },
-          "updatedAt": "2026-12-18T12:39:40+00:00"
+          "updatedAt": "2026-12-26T07:28:50+00:00"
         },
         "688828": {
           "id": "688828",
@@ -25994,28 +26022,34 @@
           "firstDayClose": 503.0,
           "firstDayGain": 662.236703,
           "firstDayAsOf": "2026-08-11",
-          "firstDaySourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz301717,day,2026-08-01,2026-12-17,185,",
+          "firstDaySourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz301717&scale=240&ma=no&datalen=1050",
           "milestones": {
             "1": {
               "date": "2026-08-11",
               "close": 503.0,
               "gain": 662.236703,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz301717,day,2026-08-01,2026-12-17,185,"
+              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz301717&scale=240&ma=no&datalen=1050"
             },
             "5": {
               "date": "2026-08-17",
               "close": 520.0,
               "gain": 687.998182,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz301717,day,2026-08-01,2026-12-17,185,"
+              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz301717&scale=240&ma=no&datalen=1050"
             },
             "30": {
               "date": "2026-09-21",
               "close": 360.28,
               "gain": 445.961509,
-              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz301717,day,2026-08-01,2026-12-17,185,"
+              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz301717&scale=240&ma=no&datalen=1050"
+            },
+            "90": {
+              "date": "2026-12-22",
+              "close": 230.5,
+              "gain": 249.295348,
+              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz301717&scale=240&ma=no&datalen=1050"
             }
           },
-          "updatedAt": "2026-12-18T12:39:40+00:00"
+          "updatedAt": "2026-12-26T07:28:50+00:00"
         },
         "920165": {
           "id": "920165",
@@ -44136,31 +44170,13 @@
             }
           },
           "updatedAt": "2026-12-18T12:39:40+00:00"
-        },
-        "688815": {
-          "id": "688815",
-          "symbol": "688815",
-          "name": "羲禾科技",
-          "price": 88.7,
-          "currency": "CNY",
-          "listingDate": "2026-12-25",
-          "listingSourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-          "firstDayClose": 263.5,
-          "firstDayGain": 197.068771,
-          "firstDayAsOf": "2026-12-25",
-          "firstDaySourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh688815&scale=240&ma=no&datalen=1050",
-          "milestones": {
-            "1": {
-              "date": "2026-12-25",
-              "close": 263.5,
-              "gain": 197.068771,
-              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh688815&scale=240&ma=no&datalen=1050"
-            }
-          },
-          "updatedAt": "2026-12-25T19:24:07+00:00"
         }
       },
       "retry": {
+        "688815": {
+          "next": "2026-12-30",
+          "attempts": 0
+        },
         "301639": {
           "next": "2026-12-28",
           "attempts": 0
@@ -44350,24 +44366,12 @@
           "attempts": 3
         },
         "688826": {
-          "next": "2026-12-26",
-          "attempts": 2
+          "next": "2027-01-03",
+          "attempts": 3
         },
         "920107": {
-          "next": "2026-12-26",
-          "attempts": 2
-        },
-        "920138": {
-          "next": "2026-12-26",
-          "attempts": 2
-        },
-        "301717": {
-          "next": "2026-12-26",
-          "attempts": 2
-        },
-        "688815": {
-          "next": "2026-12-30",
-          "attempts": 0
+          "next": "2027-01-03",
+          "attempts": 3
         }
       }
     }
