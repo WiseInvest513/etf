@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T07:28:50+00:00",
+  "updatedAt": "2026-12-26T18:16:05+00:00",
   "markets": {
     "us": {
       "stats": {
@@ -14290,60 +14290,60 @@
           "attempts": 2
         },
         "1339462-114354": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1312006-111750": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1338224-114249": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1315349-113381": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "858219-111869": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1330374-113451": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1336966-114129": {
           "next": "2026-12-25",
           "attempts": 1
         },
         "1338770-114299": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1335484-113986": {
           "next": "2026-12-25",
           "attempts": 1
         },
         "808233-114605": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1335513-113988": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1333324-113764": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1336466-114073": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1207484-113762": {
-          "next": "2026-12-20",
-          "attempts": 1
+          "next": "2026-12-30",
+          "attempts": 2
         },
         "1305951-111167": {
           "next": "2026-12-20",
@@ -14524,13 +14524,13 @@
         "eligible": 247,
         "listed": 247,
         "firstDay": 247,
-        "day5": 245,
+        "day5": 246,
         "day30": 238,
         "day90": 212,
-        "checked": 0,
-        "matched": 0,
+        "checked": 2,
+        "matched": 2,
         "errors": 0,
-        "lastSuccessAt": "2026-12-25T19:24:07+00:00",
+        "lastSuccessAt": "2026-12-26T18:16:05+00:00",
         "status": "ok"
       },
       "records": {
@@ -14574,9 +14574,15 @@
               "close": 1.235,
               "gain": -6.439394,
               "sourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261216e.htm"
+            },
+            "5": {
+              "date": "2026-12-22",
+              "close": 1.155,
+              "gain": -12.5,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk07682,day,2026-12-06,2026-12-26,185,"
             }
           },
-          "updatedAt": "2026-12-18T12:39:40+00:00"
+          "updatedAt": "2026-12-26T18:16:05+00:00"
         },
         "02437": {
           "id": "02437",
@@ -24145,8 +24151,8 @@
           "attempts": 2
         },
         "07682": {
-          "next": "2026-12-27",
-          "attempts": 2
+          "next": "2027-01-15",
+          "attempts": 0
         },
         "02437": {
           "next": "2027-01-14",
@@ -24233,8 +24239,8 @@
           "attempts": 0
         },
         "09856": {
-          "next": "2026-12-27",
-          "attempts": 2
+          "next": "2027-01-04",
+          "attempts": 3
         },
         "06727": {
           "next": "2027-01-03",
@@ -24290,10 +24296,10 @@
         "day5": 504,
         "day30": 497,
         "day90": 456,
-        "checked": 4,
-        "matched": 4,
+        "checked": 2,
+        "matched": 2,
         "errors": 0,
-        "lastSuccessAt": "2026-12-26T07:28:50+00:00",
+        "lastSuccessAt": "2026-12-26T18:16:05+00:00",
         "status": "ok"
       },
       "records": {
@@ -44278,12 +44284,12 @@
           "attempts": 2
         },
         "301686": {
-          "next": "2026-12-27",
-          "attempts": 2
+          "next": "2027-01-04",
+          "attempts": 3
         },
         "920229": {
-          "next": "2026-12-27",
-          "attempts": 2
+          "next": "2027-01-04",
+          "attempts": 3
         },
         "601091": {
           "next": "2027-01-02",
