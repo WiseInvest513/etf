@@ -81,6 +81,7 @@ from api.wise_etf import (
     classify_qdii_market_session,
     compute_fund_valuation,
     currency_for_symbol,
+    format_purchase_limit,
     fx_pair_for_currency,
     normalize_purchase,
     normalize_yahoo_quote,
@@ -2920,6 +2921,63 @@ def _daily_board_etf_rows(
     return rows, source
 
 
+def _board_agency_archive(groups: dict, today: str) -> dict:
+    """Use a complete previous-weekday agency archive only if all fund caches expired."""
+    target = date.fromisoformat(today) - timedelta(days=1)
+    while target.weekday() >= 5:
+        target -= timedelta(days=1)
+    day = target.isoformat()
+    keys = {}
+    for category, (rows, source) in groups.items():
+        if source != "lkg" or not rows:
+            return {}
+        expected = {item["code"] for item in STATIC_FUNDS[category]}
+        if len(rows) != len(expected):
+            return {}
+        for row in rows:
+            code = row.get("code")
+            if (code not in expected or code in keys
+                    or not _board_subscription_valid(row, today)
+                    or row["subscription_as_of"] >= day
+                    or row.get("subscription_source") not in (None, "eastmoney_basic")):
+                return {}
+            keys[code] = LKG_PREFIX + _subscription_history_key(code)
+
+    # Archive writes keep a durable copy with each hot key. Bound each read
+    # as in _archive_points, and discard the entire overlay if a batch fails.
+    overlay = {}
+    codes = list(keys)
+    for start in range(0, len(codes), 16):
+        batch = codes[start:start + 16]
+        records = _cache_mget([keys[code] for code in batch])
+        for code in batch:
+            history = records.get(keys[code])
+            if not isinstance(history, list):
+                return {}
+            candidates = [p for p in history if isinstance(p, dict)
+                          and p.get("date") == day and p.get("channel") == "agency"]
+            if len(candidates) != 1 or candidates[0].get("code", code) != code:
+                return {}
+            try:
+                points = read_subscription_history(candidates)
+            except (TypeError, ValueError, OverflowError):
+                return {}
+            if not points or points[0]["source"] != "eastmoney_basic":
+                return {}
+            point = points[0]
+            if point["status"] == "limited" and point["daily_limit_cny"] is None:
+                return {}
+            if point["daily_limit"] != format_purchase_limit(point["status"], point["daily_limit_cny"]):
+                return {}
+            overlay[code] = dict(
+                subscription_snapshot_source="agency_archive", subscription_as_of=day,
+                subscription_status=point["status"], subscription_status_status="stale",
+                buy_status="suspended" if point["status"] == "suspended" else "open",
+                daily_limit=point["daily_limit"], daily_limit_cny=point["daily_limit_cny"],
+            )
+    return overlay
+
+
 @app.get("/api/daily-board")
 def get_daily_board(response: Response):
     """Public read-only board. It never calls providers or mutates Redis."""
@@ -2948,8 +3006,12 @@ def get_daily_board(response: Response):
     fund_rows = []
     fund_sources = {}
     fund_sections = {}
-    for category in ("nasdaq_passive", "sp500_passive", "us_active"):
-        cached, source = snapshot_for(f"funds_{category}")
+    groups = {category: snapshot_for(f"funds_{category}")
+              for category in ("nasdaq_passive", "sp500_passive", "us_active")}
+    archive = _board_agency_archive(groups, today)
+    for category, (cached, source) in groups.items():
+        if archive:
+            cached = [{**row, **archive[row["code"]]} for row in cached]
         prior = lkg.get(f"{LKG_PREFIX}funds_{category}") if source == "cache" else None
         rows, source = _daily_board_fund_rows(category, today, cached, source, prior)
         rows = _product_metadata.enrich(rows)

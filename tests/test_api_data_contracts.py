@@ -181,6 +181,70 @@ class FundSubscriptionWindowTests(unittest.TestCase):
 
 
 class DailyBoardContractTests(unittest.TestCase):
+    def test_weekend_board_can_show_a_newer_complete_agency_archive_as_history(self):
+        cats = ("nasdaq_passive", "sp500_passive", "us_active")
+        catalog = {cat: [{"code": str(n)}] for n, cat in enumerate(cats)}
+        rows = [{"code": str(n), "subscription_as_of": "2026-12-24",
+                 "subscription_status": "suspended", "daily_limit": "暂停申购",
+                 "subscription_status_status": "stale", "nav": 3} for n in range(3)]
+        point = {"date": "2026-12-25", "channel": "agency", "status": "limited",
+                 "source": "eastmoney_basic", "daily_limit_cny": 50, "daily_limit": "50元"}
+        cache = {"lkg:funds_" + cat: [rows[n]] for n, cat in enumerate(cats)}
+        cache.update({"lkg:sub_hist_" + row["code"]: [point] for row in rows})
+        cache["etfs"] = [{"code": "ETF"}]
+        now = datetime(2026, 12, 27, 10, tzinfo=api._CHINA_TZ)
+        with (
+            patch.object(api, "STATIC_FUNDS", catalog),
+            patch.object(api, "_china_now", return_value=now),
+            patch.object(api, "_cache_mget", side_effect=lambda ks: {k:cache[k] for k in ks if k in cache}),
+            patch.object(api, "_get_redis", side_effect=AssertionError("unexpected storage operation")),
+            patch.object(api, "_build_funds", side_effect=AssertionError("provider forbidden")),
+        ):
+            funds = api.get_daily_board(Response())["funds"]
+            self.assertEqual((funds["status"], funds["as_of"]), ("stale", "2026-12-25"))
+            for row in funds["data"]:
+                self.assertEqual((row["nav"], row["buy_status"]), (3, "open"))
+                self.assertEqual(row["subscription_snapshot_source"], "agency_archive")
+                agency = row["subscription_channels"]["agency"]
+                self.assertEqual((agency["daily_limit_cny"], agency["as_of"], agency["snapshot_status"]),
+                                 (50, "2026-12-25", "stale"))
+            self.assertEqual(rows[0]["subscription_as_of"], "2026-12-24")
+            for bad in ([], [point, point], [{"corrupt": True}], "malformed",
+                        [{**point, "status": []}], [{**point, "daily_limit": "暂停申购"}],
+                        [{**point, "channel": "direct"}], [{**point, "source": "other"}],
+                        [{**point, "code": "0"}], [{**point, "daily_limit_cny": None}],
+                        [{**point, "date": "2026-12-26"}], [{**point, "date": "2026-12-28"}]):
+                with self.subTest(bad=bad):
+                    cache["lkg:sub_hist_2"] = bad
+                    self.assertEqual(api.get_daily_board(Response())["funds"]["as_of"], "2026-12-24")
+            cache["lkg:sub_hist_2"] = [point]
+            rows[0]["subscription_as_of"] = "2026-12-25"
+            with patch.object(api, "_cache_mget", side_effect=AssertionError("unneeded archive read")):
+                groups = {cat: ([rows[n]], "lkg") for n, cat in enumerate(cats)}
+                self.assertEqual(api._board_agency_archive(groups, "2026-12-27"), {})
+
+    def test_board_archive_bounded_reads_and_incomplete_batch_discarded(self):
+        rows = [{"code": str(n), "subscription_as_of": "2026-12-24",
+                 "subscription_status": "limited"} for n in range(57)]
+        groups = {"test": (rows, "lkg")}
+        point = {"date": "2026-12-25", "channel": "agency", "status": "suspended",
+                 "source": "eastmoney_basic", "daily_limit": "暂停申购"}
+
+        with patch.object(api, "STATIC_FUNDS", {"test": rows}):
+            for fail_at in (1, 4, None):
+                def read(keys):
+                    if reads.call_count == fail_at:
+                        return {}  # _cache_mget contract on Redis failure
+                    return {key: [point] for key in keys}
+
+                with patch.object(api, "_cache_mget", side_effect=read) as reads:
+                    result = api._board_agency_archive(groups, "2026-12-27")
+                    self.assertEqual(len(result), 0 if fail_at else 57)
+                    self.assertEqual(reads.call_count, fail_at or 4)
+                    self.assertTrue(all(len(c.args[0]) <= 16 for c in reads.call_args_list))
+            with patch.object(api, "_cache_mget", side_effect=AssertionError("no archive on hot path")):
+                self.assertEqual(api._board_agency_archive({"test": (rows, "cache")}, "2026-12-27"), {})
+
     def test_board_is_read_only_and_marks_old_dynamic_values_stale(self):
         old_fund = {
             "code": "F1",
