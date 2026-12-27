@@ -7,7 +7,10 @@ import unittest
 from unittest.mock import patch
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
-from api.earnings_calendar import parse_day, merge_days, public_snapshot, read_snapshot, write_snapshot, create_earnings_router
+from api.earnings_calendar import (
+    MissingCalendarRows, create_earnings_router, merge_days, parse_day, public_snapshot,
+    read_snapshot, valid_snapshot, with_bundled_days, write_snapshot,
+)
 from scripts.refresh_earnings_calendar import due, refresh
 
 AT = "2026-12-06T00:00:00+00:00"
@@ -44,6 +47,94 @@ class CalendarTests(unittest.TestCase):
         result = merge_days(old, [empty], NOW.date())
         self.assertEqual(result["coverage"][0]["events"], [])
         self.assertEqual(merge_days(result, old["coverage"], NOW.date()), result)
+
+    def test_null_rows_message_or_invalid_scope_never_confirm_an_empty_day(self):
+        day = "2027-01-01"
+        at = "2026-12-27T05:27:40+00:00"
+        payload = {"data": {"asOf": "Fri, Jan 1, 2027", "headers": None, "rows": None},
+                   "message": None, "status": {"rCode": 200, "bCodeMessage": None, "developerMessage": None}}
+        with self.assertRaises(MissingCalendarRows):
+            parse_day(day, payload, at)
+        missing = {"date": day, "status": "unavailable", "checkedAt": at, "errorCode": "MissingCalendarRows"}
+        now = datetime.fromisoformat(at)
+        view = public_snapshot(merge_days({}, [missing], now.date()), now)
+        row = view["data"]["coverage"][0]
+        self.assertEqual((view["status"], row["marketHoliday"]), ("unavailable", "元旦休市"))
+        self.assertIsNone(row["lastSuccessAt"])
+        self.assertNotIn("failureCount", row)
+        for bad in [source([{}]), source([None]), source() | {"message": "unavailable"},
+                    source([]) | {"status": {"rCode": 200, "bCodeMessage": ["error"]}},
+                    source([]) | {"data": {"asOf": "Wed, Dec 9, 2026", "rows": []}},
+                    source([{"name": "A", "symbol": "one"}, {"name": "B", "symbol": "ONE"}])]:
+            with self.assertRaises(ValueError):
+                parse_day(DAY, bad, AT)
+        self.assertEqual(parse_day(day, {**payload, "data": {**payload["data"], "rows": []}}, at)["events"], [])
+
+    def test_newer_bundled_observation_survives_failure_without_mutating_cloud(self):
+        old = parse_day(DAY, source([]), "2026-12-05T00:00:00Z")
+        fresh = parse_day(DAY, source(), AT)
+        failure = {"date": DAY, "status": "unavailable", "errorCode": "TimeoutError",
+                   "checkedAt": "2026-12-06T02:00:00+00:00"}
+        cloud = merge_days({"coverage": [old]}, [failure], NOW.date())
+        bundle = {"coverage": [fresh]}
+        view = with_bundled_days(cloud, bundle, NOW)
+        self.assertTrue(view["coverage"][0]["isBundled"])
+        self.assertEqual(view["coverage"][0]["status"], "available")
+        now = datetime.fromisoformat(failure["checkedAt"])
+        [saved] = with_bundled_days(cloud, bundle, now)["coverage"]
+        self.assertEqual((saved["status"], saved["lastSuccessAt"], saved["checkedAt"]),
+                         ("stale", AT, failure["checkedAt"]))
+        self.assertEqual(saved["events"], fresh["events"])
+        self.assertEqual(cloud["coverage"][0]["events"], [])
+        self.assertNotIn("isBundled", fresh)
+        empty = parse_day(DAY, source([]), "2026-12-06T03:00:00+00:00")
+        future = with_bundled_days({"coverage": [fresh]}, {"coverage": [empty]}, now)
+        self.assertEqual(future["coverage"], [fresh])
+        recovered = with_bundled_days({"coverage": [empty]}, bundle, datetime.fromisoformat(empty["checkedAt"]))
+        self.assertEqual(recovered["coverage"], [empty])
+        empty_relay = {**empty, "isFallback": True, "provider": "relay", "sourceUrl": "https://example.org"}
+        view = public_snapshot({"coverage": [saved]}, datetime.fromisoformat(empty["checkedAt"]),
+                               {"coverage": [empty_relay]})
+        self.assertEqual(view["data"]["coverage"][0]["events"], fresh["events"])
+        self.assertNotIn("fallbackDates", view["data"])
+
+    def test_same_instant_offsets_and_corrupt_files_do_not_regress_observations(self):
+        original = parse_day(DAY, source(), "2026-12-06T08:00:00+08:00")
+        newer = parse_day(DAY, source([]), "2026-12-06T01:00:00Z")
+        updated = merge_days({"coverage": [original]}, [newer], NOW.date())
+        self.assertEqual(updated["coverage"][0]["events"], [])
+        self.assertEqual(merge_days(updated, [original], NOW.date()), updated)
+        self.assertFalse(valid_snapshot({"schemaVersion": 1, "coverage": [original, original]}))
+        self.assertFalse(valid_snapshot({"schemaVersion": 1, "coverage": [{**original, "events": [None]}]}))
+
+    def test_read_route_uses_more_recent_bundled_data_and_keeps_cloud_time_separate(self):
+        today = date(2026, 12, 8)
+        now = datetime(2026, 12, 8, 13, tzinfo=timezone.utc)
+        old = parse_day(DAY, source([]), AT)
+        new = parse_day(DAY, source(), "2026-12-08T12:00:00Z")
+        cloud = merge_days({}, [old], today)
+        app = FastAPI()
+        app.include_router(create_earnings_router(lambda section: cloud))
+        with tempfile.TemporaryDirectory() as directory, patch("urllib.request.urlopen") as upstream, \
+                patch("api.earnings_calendar.datetime", wraps=datetime) as clock, \
+                patch("api.earnings_calendar.snapshot_path", return_value=Path(directory)/"calendar.json"):
+            clock.now.return_value = now
+            write_snapshot(Path(directory)/"calendar.json", merge_days({}, [new], today))
+            client = TestClient(app)
+            response = client.get("/api/market/earnings-calendar")
+            data = response.json()["data"]
+            self.assertEqual(data["bundledDates"], [DAY])
+            self.assertEqual(data["cloudUpdatedAt"], AT)
+            self.assertEqual(data["updatedAt"], new["lastSuccessAt"])
+            self.assertEqual(data["coverage"][0]["events"], new["events"])
+            headers = {"If-None-Match": response.headers["etag"]}
+            self.assertEqual(client.get("/api/market/earnings-calendar", headers=headers).status_code, 304)
+            cloud["coverage"] = [parse_day(DAY, source([]), now.isoformat())]
+            refreshed = client.get("/api/market/earnings-calendar", headers=headers)
+            self.assertEqual(refreshed.status_code, 200)
+            self.assertEqual(refreshed.json()["data"]["coverage"][0]["events"], [])
+            self.assertNotIn("bundledDates", refreshed.json()["data"])
+            upstream.assert_not_called()
 
     def test_material_revision_survives_unchanged_refreshes_and_failures(self):
         second = "2026-12-06T01:00:00+00:00"
@@ -148,7 +239,8 @@ class CalendarTests(unittest.TestCase):
             cloud = {"schemaVersion": 1, "coverage": [{"date": today, "status": "unavailable",
                      "lastSuccessAt": None, "events": []}]}
             app = FastAPI(); app.include_router(create_earnings_router(lambda key: cloud if key == "calendar" else None))
-            with patch.object(calendar_module, "BACKUP_PATH", path), patch("urllib.request.urlopen") as upstream:
+            with patch.object(calendar_module, "BACKUP_PATH", path), patch("urllib.request.urlopen") as upstream, \
+                    patch.object(calendar_module, "snapshot_path", return_value=Path(directory) / "absent.json"):
                 response = TestClient(app).get("/api/market/earnings-calendar")
                 self.assertEqual(response.status_code, 200)
                 day = response.json()["data"]["coverage"][0]

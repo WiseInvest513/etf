@@ -24,7 +24,7 @@ test('failure keeps archive; successful empty day removes obsolete events',()=>{
   const old={date:'2026-12-07',status:'stale',lastSuccessAt:'2026-12-05T00:00:00Z',events:[{symbol:'OLD'}]};
   assert.equal(mergeCoverage([old],[{date:old.date,events:[],status:'unavailable'}])[0].events.length,1);
   assert.equal(mergeCoverage([old],[{...old,events:[],status:'available'}])[0].events.length,0);
-  assert.deepEqual(periodHealth([old],['2026-12-07','2026-12-08']),{missing:1,stale:1,fallback:0,oldest:old.lastSuccessAt});
+  assert.deepEqual(periodHealth([old],['2026-12-07','2026-12-08']),{missing:1,stale:1,fallback:0,bundled:0,oldest:old.lastSuccessAt});
 });
 test('empty calendar columns distinguish verified empty snapshots, missing coverage and filtering',()=>{
   const available={status:'available',lastSuccessAt:'2026-12-21T00:00:00Z',events:[]};
@@ -64,7 +64,7 @@ test('earnings summary uses the New York week and exposes stale and missing snap
   const summary=earningsWeekSummary(snapshot,official,new Set(),new Date('2026-12-06T18:00:00Z'));
   assert.deepEqual(summary.days.map(day=>day.date),['2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11']);
   assert.deepEqual(summary.days.flatMap(day=>day.events.map(event=>[event.symbol,event.dataStatus])),[['STALE','stale'],['OFFICIAL','official']]);
-  assert.deepEqual(summary.health,{missing:3,stale:1,fallback:0,oldest:'2026-12-04T23:00:00Z'});
+  assert.deepEqual(summary.health,{missing:3,stale:1,fallback:0,bundled:0,oldest:'2026-12-04T23:00:00Z'});
 });
 
 
@@ -81,7 +81,7 @@ test('fallback retains direct source metadata and yields to recovered Nasdaq obs
   assert.equal(merged[0].checkedAt,checkedAt);
   assert.equal(merged[0].fallbackAsOf,observed);
   assert.equal(emptyCalendarDayMessage(merged[1]),'转引快照暂无安排');
-  assert.deepEqual(periodHealth(merged,[date,friday]),{missing:0,stale:0,fallback:2,oldest:observed});
+  assert.deepEqual(periodHealth(merged,[date,friday]),{missing:0,stale:0,fallback:2,bundled:0,oldest:observed});
   assert.deepEqual(applyCalendarBackup(merged,backup,now),merged);
   assert.equal(calendarEvents(merged)[0].checkedAt,observed);
   assert.equal(calendarEvents(merged,[{...event,confirmation:'confirmed',eventType:'release'}])[0].isFallback,false);
@@ -90,4 +90,32 @@ test('fallback retains direct source metadata and yields to recovered Nasdaq obs
   assert.deepEqual(mergeCoverage(merged,[recovered],now)[0],recovered);
   assert.deepEqual(applyCalendarBackup([],backup,Date.parse('2027-01-30T12:00:00Z')),[]);
   assert.deepEqual(applyCalendarBackup([],backup,Date.parse('2026-12-20T10:00:00Z')),[]);
+});
+
+test('the latest verified direct date survives older cloud data and a blank relay, then yields to a newer empty list',()=>{
+  const date='2026-12-29',at='2026-12-27T05:27:28Z',later='2026-12-27T08:15:00Z';
+  const event={date,symbol:'EX',session:'unknown'};
+  const saved={date,status:'available',checkedAt:at,lastSuccessAt:at,isBundled:true,events:[event]};
+  const old={date,status:'stale',lastSuccessAt:'2026-12-16T20:15:00Z',events:[]};
+  const now=Date.parse(later);
+  assert.deepEqual(mergeCoverage([saved],[old],now),[saved]);
+  const [failed]=mergeCoverage([saved],[{...old,checkedAt:later,errorCode:'TimeoutError'}],now);
+  assert.equal(failed.status,'stale');
+  assert.equal(failed.checkedAt,later);
+  assert.equal(failed.lastSuccessAt,at);
+  assert.equal(periodHealth([failed],[date]).bundled,1);
+  const relay={...old,isFallback:true,status:'available',lastSuccessAt:later};
+  assert.deepEqual(applyCalendarBackup([failed],{coverage:[relay]},now),[failed]);
+  const good={date,status:'available',lastSuccessAt:later,checkedAt:later,events:[]};
+  assert.deepEqual(mergeCoverage([failed],[good],now),[good]);
+  assert.equal(emptyCalendarDayMessage(good),'来源日历暂无财报安排');
+});
+
+test('a missing list on New Year’s Day does not confirm an empty day',()=>{
+  const missing={date:'2027-01-01',status:'unavailable',lastSuccessAt:null,events:[],errorCode:'MissingCalendarRows'};
+  assert.match(emptyCalendarDayMessage(missing),/未提供名单/);
+  const holiday={...missing,marketHoliday:'元旦休市'};
+  assert.equal(emptyCalendarDayMessage(holiday),'元旦休市 · 财报日程未确认');
+  assert.equal(periodHealth([holiday],[holiday.date]).missing,1);
+  assert.equal(emptyCalendarDayMessage(holiday,{hasUnfilteredEvents:true}),'当前筛选无匹配公司');
 });

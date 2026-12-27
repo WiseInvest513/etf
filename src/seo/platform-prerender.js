@@ -7,7 +7,7 @@ import { COST_TOOL_SEO, EARNINGS_SEO, MACRO_SEO } from "./seo-content.js";
 import { TOOLS } from "../tools/tool-definitions.js";
 import { TOOL_GUIDES } from "../tools/tool-guides.js";
 import { formatAsOf } from "./daily-snapshot.js";
-import { applyCalendarBackup, calendarBackupSources, EARNINGS_SOURCE_URL, earningsUniverse, earningsWeekSummary, mergeFallbackDay, SESSION_LABELS } from "../../stocks-preview/earnings-calendar-model.js";
+import { applyCalendarBackup, calendarBackupSources, EARNINGS_SOURCE_URL, earningsUniverse, earningsWeekSummary, emptyCalendarDayMessage, mergeCoverage, SESSION_LABELS } from "../../stocks-preview/earnings-calendar-model.js";
 import { OFFICIAL_EVENTS } from "../../stocks-preview/earnings-official-events.js";
 import { NAMES } from "../../stocks-preview/stock-content.js";
 import { STOCK_COMPANY_PAGES, companyFallback, getStockCompanyPage, stockCompanyPageFromPath } from "../../stocks-preview/company-seo.js";
@@ -50,21 +50,8 @@ function cumulativeReturn(rows) {
 
 function mergeEarningsSummaries(archive, published) {
   if (!published?.coverage?.length) return archive;
-  const coverage = new Map((archive?.coverage || []).map((day) => [day.date, day]));
-  for (const day of published.coverage) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(day?.date) || !Array.isArray(day.events)) continue;
-    const observed = Date.parse(day.lastSuccessAt);
-    const prior = coverage.get(day.date);
-    const archivedAt = Date.parse(prior?.lastSuccessAt);
-    if (prior?.isFallback || day.isFallback) {
-      coverage.set(day.date, mergeFallbackDay(prior, day));
-      continue;
-    }
-    // Failed data must not conceal a retained, known-good day's schedule.
-    if (Number.isFinite(archivedAt) && (!Number.isFinite(observed) || observed < archivedAt)) continue;
-    coverage.set(day.date, day);
-  }
-  return { schemaVersion: 1, coverage: [...coverage.values()] };
+  const days = published.coverage.filter(day => /^\d{4}-\d{2}-\d{2}$/.test(day?.date) && Array.isArray(day.events));
+  return { schemaVersion: 1, coverage: mergeCoverage(archive?.coverage || [], days) };
 }
 
 export async function loadHubAssets(root, publishedCalendar = null) {
@@ -188,8 +175,8 @@ function earningsSummary(assets, escape, now) {
       const companyLink = detail ? `<a href="${escape(detail.path)}">${label}</a>` : label;
       return `<li><b>${companyLink}</b> · ${escape(period)} · ${confirmation}${stale}${source} ${eventSource}</li>`;
     }).join("");
-    const rows = items ? `<ul>${items}</ul>` : `<p>${coverage?.isFallback ? escape(coverage.fallbackNote || "转引快照暂无安排") : coverage?.lastSuccessAt ? "已取得快照，未收录公司" : "暂无可核对日程"}</p>`;
-    return `<section data-earnings-date="${date}"><h3><time datetime="${date}">${date}</time> · ${status}</h3>${rows}</section>`;
+    const rows = items ? `<ul>${items}</ul>` : `<p>${escape(emptyCalendarDayMessage(coverage))}</p>`;
+    return `<section data-earnings-date="${date}"><h3><time datetime="${date}">${date}</time> · ${status}${coverage?.isBundled ? " · Nasdaq 存档" : ""}</h3>${rows}</section>`;
   }).join("");
   const backupSources = calendarBackupSources(days.map(day=>day.coverage).filter(Boolean),days.map(day=>day.date));
   const backupNote = health.fallback ? `<p>${health.fallback} 天使用备用日历（Nasdaq 日历转引，日期与时段以公司公告为准）。${backupSources.map(source=>` <a href="${escape(source.url)}">${escape(source.provider)}</a>`).join("、")}</p>` : "";

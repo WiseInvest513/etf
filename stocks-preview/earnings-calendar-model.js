@@ -36,7 +36,8 @@ export function mergeFallbackDay(prior,incoming,now=Date.now()){
   const primary=incoming.isFallback?prior:incoming;
   const primaryTime=Date.parse(primary.lastSuccessAt);
   const backupTime=calendarCoverageTime(backup);
-  if(!Number.isFinite(backupTime)||directAvailable(primary,now)||primaryTime>=backupTime)return primary;
+  if(!Number.isFinite(backupTime)||directAvailable(primary,now)||primaryTime>=backupTime||
+    (primary.events?.length&&!backup.events?.length))return primary;
   const archivedTime=Date.parse(backup.lastSuccessAt);
   const latestPrimary=Number.isFinite(primaryTime)&&(!Number.isFinite(archivedTime)||primaryTime>=archivedTime)?primary.lastSuccessAt:backup.lastSuccessAt;
   const newerCheck=Date.parse(primary.checkedAt)>=Date.parse(backup.checkedAt)||!backup.checkedAt;
@@ -48,15 +49,20 @@ export function mergeCoverage(archive,incoming,now=Date.now()){
   for(const day of incoming){
     const old=days.get(day.date);
     // A failed refresh must not erase a previously successful archive; an empty success must.
-    const merged=old?.isFallback||day.isFallback?mergeFallbackDay(old,day,now):
-      !day.lastSuccessAt&&old?.lastSuccessAt?{...old,status:'stale',checkedAt:day.checkedAt,errorCode:day.errorCode}:day;
+    let merged=day;
+    if(old?.isFallback||day.isFallback)merged=mergeFallbackDay(old,day,now);
+    else if(old&&(!Number.isFinite(Date.parse(day.lastSuccessAt))||Date.parse(old.lastSuccessAt)>Date.parse(day.lastSuccessAt))){
+      const later=Date.parse(day.checkedAt)>Date.parse(old.checkedAt||old.lastSuccessAt);
+      if(old.lastSuccessAt)merged=later?{...old,status:'stale',checkedAt:day.checkedAt,errorCode:day.errorCode}:old;
+      else if(Date.parse(old.checkedAt)>Date.parse(day.checkedAt))merged=old;
+    }
     days.set(day.date,merged);
   }
   return [...days.values()].sort((a,b)=>a.date.localeCompare(b.date));
 }
 export function applyCalendarBackup(coverage,backup,now=Date.now()){
   const marketDay=dateKey(now),first=addDays(marketDay,-14),last=addDays(marketDay,55);
-  const supplemental=(backup?.coverage||[]).filter(day=>day.isFallback&&Array.isArray(day.events)&&day.date>=first&&day.date<=last&&Number.isFinite(Date.parse(day.lastSuccessAt))&&Date.parse(day.lastSuccessAt)<=Number(now)+300_000)
+  const supplemental=(backup?.coverage||[]).filter(day=>day.isFallback&&(!day.status||day.status==='available')&&Array.isArray(day.events)&&day.date>=first&&day.date<=last&&Number.isFinite(Date.parse(day.lastSuccessAt))&&Date.parse(day.lastSuccessAt)<=Number(now)+300_000)
     .map(day=>({...day,fallbackAsOf:day.lastSuccessAt,lastSuccessAt:null,status:'unavailable',checkedAt:null,fallbackNote:day.note,fallbackEvidenceUrl:day.evidenceUrl}));
   return supplemental.length?mergeCoverage(coverage,supplemental,now):coverage;
 }
@@ -96,7 +102,8 @@ export function periodHealth(coverage,days){
   return {missing:selected.filter(d=>!d?.isFallback&&!d?.lastSuccessAt).length,
     stale:selected.filter(d=>!d?.isFallback&&d?.lastSuccessAt&&d.status!=='available').length,
     fallback:selected.filter(d=>d?.isFallback).length,
-    oldest:observations.sort()[0]||null};
+    bundled:selected.filter(d=>d?.isBundled&&!d.isFallback&&d.lastSuccessAt).length,
+    oldest:observations.sort((a,b)=>Date.parse(a)-Date.parse(b))[0]||null};
 }
 export function emptyCalendarDayMessage(day,{hasUnfilteredEvents=false,loading=false,readError=false}={}){
   if(hasUnfilteredEvents)return '当前筛选无匹配公司';
@@ -105,6 +112,8 @@ export function emptyCalendarDayMessage(day,{hasUnfilteredEvents=false,loading=f
     if(day.status==='available')return '来源日历暂无财报安排';
     return day.errorCode==='TimeoutError'?'旧快照未收录 · 来源超时':'旧快照未收录 · 待更新';
   }
+  if(day?.marketHoliday)return `${day.marketHoliday} · 财报日程未确认`;
+  if(day?.errorCode==='MissingCalendarRows')return 'Nasdaq 未提供名单 · 日程未确认';
   if(day?.errorCode==='TimeoutError')return '日程未取得 · 来源超时';
   if(day?.errorCode)return '日程未取得 · 采集失败';
   if(loading)return '正在读取日程…';

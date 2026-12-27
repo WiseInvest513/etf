@@ -1,9 +1,14 @@
 """Bounded earnings collection and atomic publication to the existing Redis store."""
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from functools import partial
+from http.client import HTTPException
 import json
 from pathlib import Path
 import secrets
+import time
+import urllib.error
 import urllib.request
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
@@ -18,6 +23,11 @@ MAX_CALENDAR_DAYS = 6
 MAX_RESULT_COMPANIES = 10
 WORKERS = 4
 TIMEOUT = 6
+# Three calendar checks leave one result check within the old outage batch
+# of four. Under sustained failure spend the same 24 socket-seconds on 2+1.
+CALENDAR_WORKERS = 3
+RECOVERY_TIMEOUT = 9
+PROVIDER_BUDGET = 30
 LARGE_CAP = 10_000_000_000
 COMMIT = """
 if redis.call('get', KEYS[1]) ~= ARGV[1] then return 0 end
@@ -30,19 +40,19 @@ return 0
 """
 
 
-def _fetch(path, limit):
+def _fetch(path, limit, timeout=TIMEOUT):
     request = urllib.request.Request(f"https://api.nasdaq.com/{path}", headers={
         "User-Agent": "Mozilla/5.0", "Accept": "application/json", "Referer": "https://www.nasdaq.com/",
     })
-    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+    with urllib.request.urlopen(request, timeout=timeout) as response:
         raw = response.read(limit + 1)
     if len(raw) > limit:
         raise ValueError("response_too_large")
     return json.loads(raw)
 
 
-def fetch_day(day):
-    return _fetch(f"api/calendar/earnings?date={quote(day, safe='')}", earnings_calendar.MAX_BYTES)
+def fetch_day(day, *, timeout=TIMEOUT):
+    return _fetch(f"api/calendar/earnings?date={quote(day, safe='')}", earnings_calendar.MAX_BYTES, timeout)
 
 
 def fetch_company(symbol):
@@ -67,12 +77,12 @@ def _age_hours(value, now):
 
 
 def calendar_due(day, previous, now):
+    normal = 6 if abs((day - now.astimezone(NY).date()).days) <= 7 else 24
     if previous.get("status") != "available":
-        hours = 1
-    elif abs((day - now.astimezone(NY).date()).days) <= 7:
-        hours = 6
+        failures = max(1, min(previous.get("failureCount", 1), 6))
+        hours = min(normal, 2 ** (failures - 1))
     else:
-        hours = 24
+        hours = normal
     return _age_hours(previous, now) >= hours
 
 
@@ -84,6 +94,17 @@ def result_due(company, now, expected=None):
     else:
         hours = 24
     return _age_hours(company, now) >= hours
+
+
+def _recovering(calendar, now):
+    # Existing snapshots already carry failures, so this also works immediately
+    # after a release, without a new Redis key or a separate retry job.
+    attempts = sorted((row for row in calendar.get("coverage", []) if row.get("checkedAt")),
+                      key=lambda row: _age_hours(row, now))
+    return len(attempts) >= 3 and all(
+        row.get("status") != "available" and row.get("errorCode") not in (None, "MissingCalendarRows")
+        for row in attempts[:3]
+    )
 
 
 def _calendar_targets(calendar, now):
@@ -111,8 +132,13 @@ def _calendar_targets(calendar, now):
                 priority = 2
             else:
                 priority = 3
-            candidates.append((priority, old.get("checkedAt") or "", abs(offset), key))
-    return [key for _, _, _, key in sorted(candidates)[:MAX_CALENDAR_DAYS]]
+            candidates.append((priority, -_age_hours(old, now), abs(offset), key))
+    candidates.sort()
+    if len(candidates) > 1 and _recovering(calendar, now):
+        # Do not let the same incomplete week starve every following week.
+        oldest = min(candidates[1:], key=lambda entry: entry[1:])
+        return [candidates[0][-1], oldest[-1]]
+    return [key for _, _, _, key in candidates[:MAX_CALENDAR_DAYS]]
 
 
 def _expected_releases(calendar, now, symbols):
@@ -154,25 +180,38 @@ def _result_targets(calendar, results, now):
     return [symbol for _, symbol in [*priority, *remainder, *upcoming[6:6 + remaining]]]
 
 
-def _collect(targets, key, fetch, parse, checked_at):
+def failure_code(error):
+    if isinstance(error, urllib.error.HTTPError):
+        return f"HTTP_{error.code}"
+    if isinstance(getattr(error, "reason", None), TimeoutError):
+        return "TimeoutError"
+    return type(error).__name__
+
+
+def _collect(targets, key, fetch, parse, checked_at, *, deadline, workers=WORKERS, timeout=TIMEOUT):
     def collect(identifier):
         try:
             return parse(identifier, fetch(identifier), checked_at)
-        except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
+        except (OSError, HTTPException, ValueError, TypeError, KeyError, AttributeError, OverflowError) as error:
             return {key: identifier, "status": "unavailable", "checkedAt": checked_at,
-                    "errorCode": type(error).__name__}
+                    "errorCode": failure_code(error)}
 
     updates = []
     failures = 0
-    with ThreadPoolExecutor(max_workers=WORKERS) as worker:
-        for offset in range(0, len(targets), WORKERS):
-            batch = list(worker.map(collect, targets[offset:offset + WORKERS]))
+    with ThreadPoolExecutor(max_workers=workers) as worker:
+        for offset in range(0, len(targets), workers):
+            if time.monotonic() + timeout > deadline:
+                break
+            batch = list(worker.map(collect, targets[offset:offset + workers]))
             for entry in batch:
                 failures = failures + 1 if entry["status"] != "available" else 0
             updates.extend(batch)
-            if failures >= 3:
+            if failures >= 3 or any(row.get("errorCode") in DENIED for row in batch):
                 break
     return updates
+
+
+DENIED = {"HTTP_401", "HTTP_403", "HTTP_429"}
 
 
 def read_cloud_snapshot(read, section):
@@ -215,7 +254,13 @@ def run_cloud_tick(redis, now=None):
         else:
             raise ValueError("Invalid persisted earnings snapshot")
 
-        days = _collect(_calendar_targets(calendar, now), "date", fetch_day, earnings_calendar.parse_day, checked_at)
+        deadline = time.monotonic() + PROVIDER_BUDGET
+        recovering = _recovering(calendar, now)
+        days = _collect(_calendar_targets(calendar, now), "date",
+                        partial(fetch_day, timeout=RECOVERY_TIMEOUT) if recovering else fetch_day,
+                        earnings_calendar.parse_day, checked_at, deadline=deadline,
+                        workers=1 if recovering else CALENDAR_WORKERS,
+                        timeout=RECOVERY_TIMEOUT if recovering else TIMEOUT)
         calendar = earnings_calendar.merge_days(calendar, days, local_date)
         previous = {row["symbol"]: row for row in results.get("companies", [])}
 
@@ -225,9 +270,13 @@ def run_cloud_tick(redis, now=None):
                 raise ValueError("Previously reported earnings temporarily empty")
             return parsed
 
-        # Both endpoints use Nasdaq. Avoid a second batch during a sustained provider outage.
-        symbols = [] if len(days) >= 3 and all(day["status"] != "available" for day in days) else _result_targets(calendar, results, now)
-        companies = _collect(symbols, "symbol", fetch_company, verified_company, checked_at)
+        # Calendar timeouts do not establish that the earnings-surprise endpoint
+        # is down too. Reserve one due company, but respect provider denials.
+        denied = any(row.get("errorCode") in DENIED for row in days)
+        symbols = [] if denied else _result_targets(calendar, results, now)
+        if recovering or (days and all(row["status"] != "available" for row in days)):
+            symbols = symbols[:1]
+        companies = _collect(symbols, "symbol", fetch_company, verified_company, checked_at, deadline=deadline)
         attempted = days + companies
         if not attempted:
             return {"status": "idle", "provider_requests": 0}
@@ -236,6 +285,9 @@ def run_cloud_tick(redis, now=None):
         failures = sum(row["status"] != "available" for row in attempted)
         return {"status": "degraded" if failures == len(attempted) else "partial" if failures else "updated",
                 "calendar_attempts": len(days), "results_attempts": len(companies),
+                "calendar_errors": dict(Counter(entry["errorCode"] for entry in days if "errorCode" in entry)),
+                "results_errors": dict(Counter(entry["errorCode"] for entry in companies if "errorCode" in entry)),
+                "recovery": recovering,
                 "failed": failures, "provider_requests": len(attempted)}
     finally:
         try:

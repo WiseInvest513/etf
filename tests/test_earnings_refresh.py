@@ -1,7 +1,9 @@
 from datetime import date, datetime, timedelta, timezone
+from http.client import IncompleteRead
 import json
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError, URLError
 
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
@@ -9,7 +11,8 @@ from fastapi.testclient import TestClient
 from api.earnings_calendar import create_earnings_router, parse_day
 from api.earnings_results import parse_company
 from api.earnings_refresh import (
-    LOCK_KEY, SNAPSHOT_KEY, _calendar_targets, _result_targets, read_cloud_snapshot, run_cloud_tick,
+    LOCK_KEY, SNAPSHOT_KEY, RECOVERY_TIMEOUT, TIMEOUT, _calendar_targets,
+    _result_targets, calendar_due, read_cloud_snapshot, run_cloud_tick,
 )
 
 
@@ -148,22 +151,107 @@ class EarningsRefreshTests(unittest.TestCase):
 
     def test_outage_keeps_verified_calendar_and_new_missing_days_work_on_read(self):
         with patch("api.earnings_refresh.fetch_day", side_effect=TimeoutError), \
-             patch("api.earnings_refresh.fetch_company") as fetch:
+             patch("api.earnings_refresh.fetch_company", side_effect=TimeoutError) as fetch:
             result = run_cloud_tick(self.redis, NOW)
-            fetch.assert_not_called()
+            fetch.assert_called_once_with(SYMBOL)
         self.assertEqual(result["status"], "degraded")
-        self.assertEqual(result["calendar_attempts"], 4)
+        self.assertEqual(result["calendar_attempts"], 3)
+        self.assertEqual(result["provider_requests"], 4)
         stored = self.redis.snapshot()
         day = next(row for row in stored["calendar"]["coverage"] if row["date"] == DAY)
         self.assertEqual(day["status"], "stale")
         self.assertEqual(day["lastSuccessAt"], self.old_day["lastSuccessAt"])
-        self.assertEqual(stored["results"], self.record["results"])
+        saved = stored["results"]["companies"][0]
+        self.assertEqual(saved["reports"], self.old_results["reports"])
+        self.assertEqual(saved["lastSuccessAt"], self.old_results["lastSuccessAt"])
         app = FastAPI()
         app.include_router(create_earnings_router(stored.get))
-        response = TestClient(app).get("/api/market/earnings-calendar")
+        with patch("api.earnings_calendar.datetime", wraps=datetime) as clock, \
+             patch("api.earnings_calendar._local_file", return_value={"coverage": []}):
+            clock.now.return_value = NOW
+            response = TestClient(app).get("/api/market/earnings-calendar")
         self.assertEqual(response.status_code, 200)
         self.assertTrue(any(row["status"] == "unavailable" and row["lastSuccessAt"] is None
                             for row in response.json()["data"]["coverage"]))
+
+    def test_calendar_outage_does_not_starve_results_and_recovery_restores_normal_batch(self):
+        with patch("api.earnings_refresh.fetch_day", side_effect=URLError(TimeoutError("timeout"))), \
+             patch("api.earnings_refresh.fetch_company", return_value=results_payload(SYMBOL, [report("12/8/2026")])):
+            first = run_cloud_tick(self.redis, NOW)
+        self.assertEqual((first["status"], first["calendar_errors"]), ("partial", {"TimeoutError": 3}))
+        self.assertEqual(first["provider_requests"], 4)
+        self.assertEqual(self.redis.snapshot()["results"]["companies"][0]["reports"][0]["released"], DAY)
+        with patch("api.earnings_refresh.fetch_day", side_effect=lambda key, **kw: calendar_payload(key)) as fetch, \
+             patch("api.earnings_refresh.fetch_company", side_effect=IncompleteRead(b"partial")):
+            second = run_cloud_tick(self.redis, NOW+timedelta(hours=1))
+            self.assertTrue(second["recovery"])
+            self.assertEqual(second["results_errors"], {"IncompleteRead": 1})
+            self.assertEqual(second["provider_requests"], 3)
+            self.assertTrue(all(call.kwargs["timeout"] == RECOVERY_TIMEOUT for call in fetch.call_args_list))
+            self.assertLessEqual(2 * RECOVERY_TIMEOUT + TIMEOUT, 4 * TIMEOUT)
+            third = run_cloud_tick(self.redis, NOW+timedelta(hours=2))
+            self.assertFalse(third["recovery"])
+            self.assertEqual(third["calendar_attempts"], 6)
+            self.assertLessEqual(third["provider_requests"], 16)
+
+    def test_sustained_outage_rotates_dates_across_the_new_year_without_immediate_retries(self):
+        start = datetime(2026, 12, 27, 5, 15, tzinfo=timezone.utc)
+        attempts = {}
+        with patch("api.earnings_refresh.fetch_day", side_effect=TimeoutError) as fetch, \
+             patch("api.earnings_refresh.fetch_company", side_effect=TimeoutError):
+            for hour in range(36):
+                now = start + timedelta(hours=hour)
+                fetch.reset_mock()
+                tick = run_cloud_tick(self.redis, now)
+                self.assertLessEqual(tick["provider_requests"], 3 if hour else 4)
+                self.assertEqual(tick["results_attempts"], 1)
+                for call in fetch.call_args_list:
+                    key = call.args[0]
+                    self.assertLess(date.fromisoformat(key).weekday(), 5)
+                    self.assertNotIn(key, attempts.get(hour, []))
+                    attempts.setdefault(hour, []).append(key)
+        visited = {day for batch in attempts.values() for day in batch}
+        self.assertTrue({"2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01",
+                         "2027-01-08", "2027-01-15", "2027-01-29"} <= visited)
+        self.assertEqual(self.redis.commit_count, 36)
+
+    def test_backoff_is_bounded_and_success_resets_the_counter(self):
+        day = date.fromisoformat(DAY)
+        for failures, wait in [(1, 1), (2, 2), (3, 4), (4, 6), (6, 6)]:
+            failed = {"status": "stale", "checkedAt": NOW.isoformat(), "failureCount": failures}
+            self.assertFalse(calendar_due(day, failed, NOW+timedelta(hours=wait, seconds=-1)))
+            self.assertTrue(calendar_due(day, failed, NOW+timedelta(hours=wait)))
+        self.assertFalse(calendar_due(day+timedelta(days=30), failed, NOW+timedelta(hours=23)))
+        self.assertTrue(calendar_due(day+timedelta(days=30), failed, NOW+timedelta(hours=24)))
+        with patch("api.earnings_refresh.fetch_day", side_effect=TimeoutError), \
+             patch("api.earnings_refresh._result_targets", return_value=[]):
+            run_cloud_tick(self.redis, NOW)
+        with patch("api.earnings_refresh.fetch_day", side_effect=lambda key, **kw: calendar_payload(key)), \
+             patch("api.earnings_refresh._result_targets", return_value=[]):
+            run_cloud_tick(self.redis, NOW+timedelta(hours=1))
+        saved = next(d for d in self.redis.snapshot()["calendar"]["coverage"] if d["date"] == DAY)
+        self.assertEqual(saved["status"], "available")
+        self.assertNotIn("failureCount", saved)
+
+    def test_provider_denial_is_not_retried_or_used_as_a_reason_to_query_another_endpoint(self):
+        for status in [401, 403, 429]:
+            error = HTTPError("https://api.nasdaq.com/", status, "denied", None, None)
+            with patch("api.earnings_refresh.fetch_day", side_effect=error), \
+                 patch("api.earnings_refresh.fetch_company") as fetch:
+                result = run_cloud_tick(FakeRedis(self.record), NOW)
+            self.assertEqual(result["calendar_errors"], {f"HTTP_{status}": 3})
+            self.assertEqual(result["provider_requests"], 3)
+            fetch.assert_not_called()
+
+    def test_no_new_batch_after_budget_deadline_and_no_fake_attempts(self):
+        with patch("api.earnings_refresh.time") as clock, \
+             patch("api.earnings_refresh.fetch_day", side_effect=calendar_payload), \
+             patch("api.earnings_refresh.fetch_company") as fetch:
+            clock.monotonic.side_effect = [10, 10, 39, 40]
+            result = run_cloud_tick(self.redis, NOW)
+        fetch.assert_not_called()
+        self.assertEqual(result["provider_requests"], 3)
+        self.assertEqual(len(self.redis.snapshot()["calendar"]["coverage"]), 3)
 
     def test_empty_reply_cannot_erase_last_report(self):
         with patch("api.earnings_refresh._calendar_targets", return_value=[]), \

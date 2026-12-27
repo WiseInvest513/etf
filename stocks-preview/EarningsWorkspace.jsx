@@ -91,6 +91,13 @@ export default function EarningsWorkspace({openCompany}){
  const days=useMemo(()=>monthView?monthDates(anchor):weekDates(anchor),[anchor,monthView]);
  const backupSources=calendarBackupSources(calendar.coverage,days);
  const health=periodHealth(calendar.coverage,days.filter(d=>![0,6].includes(new Date(`${d}T12:00:00Z`).getUTCDay())));
+ const coverageNote=[
+   health.missing>0&&`${health.missing} 天日程未取得`,
+   health.stale>0&&`${health.stale} 天日程待更新`,
+   health.bundled>0&&`${health.bundled} 天使用 Nasdaq 存档`,
+   health.fallback>0&&`${health.fallback} 天使用备用日历`,
+   calendar.error&&'暂用已有快照',
+ ].filter(Boolean).join(' · ');
  const period=useMemo(()=>{
    const dates=new Set(days);
    return calendar.events.filter(event=>dates.has(event.date));
@@ -128,7 +135,13 @@ export default function EarningsWorkspace({openCompany}){
       <select aria-label="财报赛道" value={sector} onChange={e=>setSector(e.target.value)}><option value="all">全部赛道</option>{catalog.sectors.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}</select>
       <select aria-label="详情时区" value={timezone} onChange={e=>setTimezone(e.target.value)}><option value="Asia/Shanghai">详情：北京时间</option><option value="America/New_York">详情：美东时间</option></select>
     </div>
-    <div className="sp-earnings-status" role="status"><span>{search&&`搜索匹配 ${dayList.length} 家 · `}日历预览 <b>{visibleMarks.length}</b> 家 · 赛道重点 {focusCount} 家 · 本期已收录 {period.length} 家<span className="sp-earnings-updated">{calendar.loading?'读取日程…':health.oldest?`快照 ${dateTime(health.oldest)} 北京`:'批量日程尚未更新'}</span>{!calendar.loading&&(health.missing>0||health.stale>0||calendar.error||health.fallback>0)&&<em>{health.missing>0?`${health.missing} 天日程未取得`:''}{health.stale>0?` · ${health.stale} 天日程待更新`:''}{health.fallback>0?` · ${health.fallback} 天使用备用日历` : ''}{calendar.error?' · 暂用已有快照':''}</em>}</span><div><button className="wt-text-button" onClick={calendar.refresh} disabled={calendar.loading}>刷新快照</button>{mode==='周历'&&<button className="wt-button" disabled={!dayList.length} onClick={()=>setShowPoster(true)}>导出周历图片<Arrow/></button>}</div></div>
+    <div className="sp-earnings-status" role="status">
+      <span>本期已收录 <b>{period.length}</b> 家 · {search&&`搜索匹配 ${dayList.length} 家 · `}预览 {visibleMarks.length} 家 · 赛道重点 {focusCount} 家
+        <span className="sp-earnings-updated">{calendar.loading?'读取日程…':health.oldest?`最早快照 ${dateTime(health.oldest)} 北京`:'批量日程尚未更新'}</span>
+        {!calendar.loading&&coverageNote&&<em>{coverageNote}</em>}
+      </span>
+      <div><button className="wt-text-button" onClick={calendar.refresh} disabled={calendar.loading}>刷新快照</button>{mode==='周历'&&<button className="wt-button" disabled={!dayList.length} onClick={()=>setShowPoster(true)}>导出周历图片<Arrow/></button>}</div>
+    </div>
    </>}
   </div>}
   {view==='财报复盘'?<DeferredPage compact><EarningsResults openCompany={openCompany}/></DeferredPage>:view==='指数关联'?
@@ -153,7 +166,7 @@ export default function EarningsWorkspace({openCompany}){
       </section>;
     })}
    </div>}
-  {view==='发布安排'&&!dayList.length&&<Note>暂无匹配日程。可调整筛选或日期。</Note>}
+  {view==='发布安排'&&period.length>0&&!dayList.length&&<Note>暂无匹配日程。可调整筛选或日期。</Note>}
   {view==='发布安排'&&<div className="sp-calendar-legend"><span><i className="is-confirmed"/>公司官方确认</span><span><i/>日历估计，可能调整</span><span><a href="/stocks?view=sectors">赛道重点名单</a></span></div>}
   {view==='发布安排'&&<EarningsLogoCredit events={visibleMarks}/>}
   {view==='发布安排'&&OFFICIAL_EVENTS.some(e=>e.date>=today&&TRACKED.has(e.symbol))&&<Panel title="已确认的公司电话会议" tone="purple"><div className="sp-upcoming-events">{OFFICIAL_EVENTS.filter(e=>e.date>=today&&TRACKED.has(e.symbol)).map(e=><button key={e.symbol} onClick={()=>openEvent(e.symbol,'earnings',{...e,eventType:'call'})}><CompanyMark symbol={e.symbol}/><span><b>{e.symbol} {companyName(e.symbol)}</b><small>{dateTime(e.callAt,timezone)} {timezone==='Asia/Shanghai'?'北京':'美东'} · 电话会议 · 官方确认</small><CalendarEtfs holdings={etfHoldings.get(e.symbol)}/><EarningsCountdown event={{...e,eventType:'call'}} showTarget/></span><Arrow/></button>)}</div></Panel>}

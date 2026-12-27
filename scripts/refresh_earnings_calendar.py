@@ -10,7 +10,7 @@ No API key or paid subscription is configured. Public redistribution rights and
 production availability must be verified separately before deployment.
 
 --watch is an opt-in foreground local worker (not an installed cron). Checks hourly;
-successful near dates refresh every 6h, far dates daily, failures retry after 1h.
+successful near dates refresh every 6h, far dates daily, failures back off from 1h.
 The rolling request window is the previous week plus five weeks by default;
 retention is bounded to 14 days back / 55 days ahead, at most 2 MB in one file.
 No database or quotes/QDII files are written. A failed request never clears a
@@ -26,18 +26,19 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from api.earnings_calendar import merge_days, parse_day, read_snapshot, snapshot_path, timestamp, write_snapshot
-from api.earnings_refresh import calendar_due as due, fetch_day
+from api.earnings_refresh import DENIED, _calendar_targets, calendar_due as due, failure_code, fetch_day
 
 
-def refresh(path, start=None, count=42, force=False):
+def refresh(path, start=None, count=42, force=False, *, rolling=False):
     now = datetime.now(timezone.utc)
     today = now.astimezone(ZoneInfo("America/New_York")).date()
     start = start or today - timedelta(days=7)
     old = read_snapshot(path)
     indexed = {d["date"]: d for d in old.get("coverage", [])}
     updates, failures = [], 0
-    for offset in range(count):
-        day = start + timedelta(days=offset)
+    targets = ([date.fromisoformat(key) for key in _calendar_targets(old, now)] if rolling else
+               [start + timedelta(days=offset) for offset in range(count)])
+    for day in targets:
         if day.weekday() >= 5 or (not force and not due(day, indexed.get(day.isoformat(), {}), now)):
             continue
         checked = timestamp()
@@ -47,10 +48,13 @@ def refresh(path, start=None, count=42, force=False):
             print(f'{day}: {len(value["events"])} events', flush=True)
         except Exception as exc:
             value = {"date": day.isoformat(), "status": "unavailable", "checkedAt": checked,
-                     "errorCode": type(exc).__name__}
+                     "errorCode": failure_code(exc)}
             failures += 1
             print(f"{day}: unavailable ({type(exc).__name__}); retained last success", flush=True)
         updates.append(value)
+        if value.get("errorCode") in DENIED:
+            print("Provider declined the request; stopped without retry.", flush=True)
+            break
         if failures >= 3:
             print("Stopped after 3 consecutive failures; no immediate retries.", flush=True)
             break
@@ -88,7 +92,7 @@ def main():
             print("Earnings refresh already running.")
             return 0
         while True:
-            success, attempts = refresh(args.output, args.start, args.days, args.force)
+            success, attempts = refresh(args.output, args.start, args.days, args.force, rolling=args.watch)
             if not args.watch:
                 return 0 if success == attempts else 1
             time.sleep(3600)

@@ -5,7 +5,7 @@ import {EarningsCompanyMark} from './EarningsCompanyMark.jsx';
 import EarningsPosterPreview from './EarningsPosterPreview.jsx';
 import {NAMES} from './stock-content.js';
 import {EXTRA_NAMES,dateTime} from './stock-model.js';
-import {calendarBackupSources,posterDays,periodHealth,SESSION_LABELS} from './earnings-calendar-model.js';
+import {calendarBackupSources,emptyCalendarDayMessage,posterDays,periodHealth,SESSION_LABELS} from './earnings-calendar-model.js';
 import {EARNINGS_LOGO_ATTRIBUTION,getEarningsLogo} from './earnings-logo-sources.js';
 import {exportEarningsPoster} from './earnings-poster-image.js';
 
@@ -67,7 +67,7 @@ function PosterDay({day,label,coverage,holdings}){
         })}</div>
       </div>;
     })}</div>
-    {!day.events.length&&<p className="sp-poster-empty">{coverage?.isFallback&&day.total===0?coverage.fallbackNote||'转引快照暂无安排':covered?'暂无匹配日程':'日程尚未取得'}</p>}
+    {!day.events.length&&<p className="sp-poster-empty">{emptyCalendarDayMessage(coverage,{hasUnfilteredEvents:Boolean(coverage?.events?.length)})}</p>}
     {day.total>day.events.length&&<p className="sp-poster-more">另有 {day.total-day.events.length} 家 · 站内查看</p>}
   </section>;
 }
@@ -152,7 +152,7 @@ export default function EarningsPoster({events,anchor,coverage,tracked,filtered,
             <span>● 官方确认 · ○ 日历估计</span>
           </div>
           <div className="sp-poster-footer-sources">
-            <p>Nasdaq / 公司 IR · {health.oldest?`快照 ${dateTime(health.oldest)} 北京`:'快照尚未更新'}{health.missing||health.stale?' · 部分日程缺失或待更新':''}{health.fallback?` · ${health.fallback} 天使用备用日历`:''}</p>
+            <p>Nasdaq / 公司 IR · {health.oldest?`最早快照 ${dateTime(health.oldest)} 北京`:'快照尚未更新'}{health.missing||health.stale?' · 部分日程缺失或待更新':''}{health.bundled?` · ${health.bundled} 天使用存档`:''}{health.fallback?` · ${health.fallback} 天使用备用日历`:''}</p>
             {backupSources.length>0&&<p>备用日历来源：{backupSources.map(source=>source.provider).join('、')} · 日期及时间待公司确认</p>}
             {sources.length>0&&<p>ETF 重仓披露 · {sources.map(({ticker,source,asOf})=>`${ticker} ${source} ${asOf}`).join(' · ')}</p>}
             {showCredit&&<a className="sp-poster-logo-credit" href={EARNINGS_LOGO_ATTRIBUTION} target="_blank" rel="noopener">部分公司标识由 AllInvestView 提供</a>}

@@ -4,6 +4,7 @@ from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -12,12 +13,17 @@ from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Request, Response
 from api.earnings_results import create_results_router
+from api.us_market_session import day_note
 
 DEFAULT_PATH = Path(__file__).parent / "data" / "earnings-calendar.json"
 BACKUP_PATH = Path(__file__).parent / "data" / "earnings-calendar-backup.json"
 MAX_BYTES = 2_000_000
 MAX_DAYS = 70
 STALE_HOURS = 36
+
+
+class MissingCalendarRows(ValueError):
+    """The requested date was echoed, but no list was supplied (not rows=[])."""
 
 
 def snapshot_path():
@@ -32,30 +38,38 @@ def parse_day(day, payload, checked_at):
     """Reject ambiguous/malformed responses rather than erasing a good day."""
     date.fromisoformat(day)
     data = payload.get("data") if isinstance(payload, dict) else None
-    code = (payload.get("status") or {}).get("rCode") if isinstance(payload, dict) else None
-    if code != 200 or not isinstance(data, dict) or not isinstance(data.get("rows"), list):
+    status = payload.get("status") if isinstance(payload, dict) else None
+    if (not isinstance(status, dict) or status.get("rCode") != 200 or not isinstance(data, dict)
+            or payload.get("message") or status.get("bCodeMessage") or status.get("developerMessage")):
         raise ValueError("provider_unavailable")
     try:
         provider_day = datetime.strptime(data["asOf"], "%a, %b %d, %Y").date().isoformat()
     except (KeyError, ValueError, TypeError) as exc:
         raise ValueError("invalid_provider_date") from exc
-    if provider_day != day or len(data["rows"]) > 1500:
+    if provider_day != day:
+        raise ValueError("invalid_provider_scope")
+    if "rows" in data and data["rows"] is None:
+        raise MissingCalendarRows("missing_calendar_rows")
+    if not isinstance(data.get("rows"), list) or len(data["rows"]) > 1500:
         raise ValueError("invalid_provider_scope")
     events = {}
     for row in data["rows"]:
         if not isinstance(row, dict):
             raise ValueError("invalid_company_row")
-        symbol = str(row.get("symbol") or "").strip().upper()
-        name = str(row.get("name") or "").strip()
-        if not re.fullmatch(r"[A-Z0-9][A-Z0-9.^/-]{0,14}", symbol) or not name:
+        if not isinstance(row.get("symbol"), str) or not isinstance(row.get("name"), str):
+            raise ValueError("invalid_company_row")
+        symbol = row["symbol"].strip().upper()
+        name = row["name"].strip()
+        if not re.fullmatch(r"[A-Z0-9][A-Z0-9.^/-]{0,14}", symbol) or not name or symbol in events:
             raise ValueError("invalid_company_row")
         cap = re.sub(r"[$,]", "", str(row.get("marketCap") or ""))
+        amount = float(cap) if re.fullmatch(r"\d+(\.\d+)?", cap) else None
         events[symbol] = {
             "symbol": symbol, "name": name[:200], "date": day,
             "session": {"time-pre-market": "before", "time-after-hours": "after"}.get(row.get("time"), "unknown"),
             "confirmation": "estimated", "eventType": "release",
             "fiscalPeriod": str(row.get("fiscalQuarterEnding") or "")[:40],
-            "marketCap": float(cap) if re.fullmatch(r"\d+(\.\d+)?", cap) else None,
+            "marketCap": amount if amount is not None and math.isfinite(amount) else None,
             "source": "Nasdaq 财报日历",
             "url": f"https://www.nasdaq.com/market-activity/earnings?date={day}",
         }
@@ -87,7 +101,9 @@ def merge_days(previous, updates, today):
         if not first.isoformat() <= key <= last.isoformat():
             continue
         old = days.get(key, {})
-        if old.get("checkedAt", "") > update.get("checkedAt", ""):
+        old_check = _observed_time(old.get("checkedAt")) or _observed_time(old.get("lastSuccessAt"))
+        check = _observed_time(update.get("checkedAt"))
+        if not check or (old_check and old_check > check):
             continue
         material_at = old.get("materialUpdatedAt")
         if update["status"] == "available":
@@ -96,6 +112,7 @@ def merge_days(previous, updates, today):
                 material_at = update.get("lastSuccessAt")
         else:
             days[key] = {**old, **update, "events": old.get("events", []),
+                         "failureCount": min(6, old.get("failureCount", 0) + 1),
                          "lastSuccessAt": old.get("lastSuccessAt"),
                          "status": "stale" if old.get("lastSuccessAt") else "unavailable"}
         if material_at:
@@ -113,12 +130,22 @@ def valid_snapshot(value):
             return False
         if len(value["coverage"]) > MAX_DAYS:
             return False
+        seen = set()
         for day in value["coverage"]:
             date.fromisoformat(day["date"])
-            if not isinstance(day.get("events"), list) or len(day["events"]) > 1500:
+            if (day["date"] in seen or not isinstance(day.get("events"), list) or len(day["events"]) > 1500
+                    or not isinstance(day.get("failureCount", 0), int)):
                 return False
+            seen.add(day["date"])
+            for event in day["events"]:
+                if (not isinstance(event, dict) or event.get("date") != day["date"]
+                        or not isinstance(event.get("symbol"), str) or not event["symbol"]):
+                    return False
+                cap = event.get("marketCap")
+                if cap is not None and (not isinstance(cap, (float, int)) or not math.isfinite(cap)):
+                    return False
         return True
-    except (ValueError, AttributeError, KeyError, TypeError):
+    except (ValueError, AttributeError, KeyError, TypeError, OverflowError):
         return False
 
 
@@ -161,6 +188,38 @@ def _observed_time(value):
         return None
 
 
+def with_bundled_days(cloud, bundled, now):
+    """Read-only reconciliation of direct Nasdaq observations. Never seed a job
+    with a public fallback or let a more recent failure replace a successful date.
+    """
+    days = {row["date"]: row for row in cloud.get("coverage", [])}
+    today = now.astimezone(ZoneInfo("America/New_York")).date()
+    first = (today - timedelta(days=14)).isoformat()
+    last = (today + timedelta(days=55)).isoformat()
+    for row in bundled.get("coverage", []):
+        key = row["date"]
+        if not first <= key <= last or row.get("isFallback"):
+            continue
+        current = days.get(key, {})
+        observed = _observed_time(row.get("lastSuccessAt"))
+        prior = _observed_time(current.get("lastSuccessAt"))
+        checked = _observed_time(current.get("checkedAt"))
+        if not observed:
+            # An observation without a list can only explain a previously unknown date.
+            attempt = _observed_time(row.get("checkedAt"))
+            if not prior and not row["events"] and attempt and attempt <= now and (not checked or attempt > checked):
+                days[key] = row
+            continue
+        if (row.get("status") not in ("available", "stale") or observed > now + timedelta(minutes=5)
+                or (prior and observed <= prior <= now + timedelta(minutes=5))):
+            continue
+        selected = {**row, "isBundled": True}
+        if checked and (_observed_time(row.get("checkedAt")) or observed) < checked <= now + timedelta(minutes=5):
+            selected.update(status="stale", checkedAt=current["checkedAt"], errorCode=current.get("errorCode"))
+        days[key] = selected
+    return {"coverage": [days[key] for key in sorted(days) if first <= key <= last]}
+
+
 def _backup_coverage(coverage, backup, now):
     """Use a dated, estimated secondary snapshot only in the public view.
 
@@ -185,11 +244,13 @@ def _backup_coverage(coverage, backup, now):
         primary = by_date.get(day, {"date": day, "status": "unavailable", "checkedAt": None,
                                     "lastSuccessAt": None, "events": []})
         primary_observed = _observed_time(primary.get("lastSuccessAt"))
-        if primary_observed and (primary.get("status") == "available" or primary_observed >= observed):
+        if primary_observed and (primary.get("status") == "available" or primary_observed >= observed
+                                 or (primary["events"] and not row["events"])):
             continue
         by_date[day] = {**primary, "events": deepcopy(row["events"]), "isFallback": True,
                         "fallbackAsOf": row["lastSuccessAt"], "provider": row["provider"],
                         "sourceUrl": row["sourceUrl"]}
+        by_date[day].pop("isBundled", None)
         if row.get("note"):
             by_date[day]["fallbackNote"] = row["note"]
         if row.get("evidenceUrl"):
@@ -201,12 +262,15 @@ def public_snapshot(snapshot, now=None, backup=None):
     now = now or datetime.now(timezone.utc)
     coverage = deepcopy(snapshot.get("coverage", []))
     for day in coverage:
-        try:
-            age = (now - datetime.fromisoformat(day["lastSuccessAt"].replace("Z", "+00:00"))).total_seconds()
-            if age < -300 or age > STALE_HOURS * 3600:
-                day["status"] = "stale"
-        except (AttributeError, KeyError, ValueError, TypeError):
-            day["status"] = "unavailable"
+        day.pop("failureCount", None)
+        note = day_note(date.fromisoformat(day["date"]))
+        if note.endswith("休市"):
+            day["marketHoliday"] = note
+        observed = _observed_time(day.get("lastSuccessAt"))
+        if not observed or observed > now + timedelta(minutes=5):
+            day.update(status="unavailable", lastSuccessAt=None, events=[])
+        elif now - observed > timedelta(hours=STALE_HOURS):
+            day["status"] = "stale"
     successful = [d for d in coverage if d.get("lastSuccessAt")]
     status = "available" if any(day["status"] == "available" for day in successful) else "stale" if successful else "unavailable"
     if backup:
@@ -214,10 +278,13 @@ def public_snapshot(snapshot, now=None, backup=None):
     fallback_days = [day for day in coverage if day.get("isFallback")]
     data = {"timezone": "America/New_York", "provider": "Nasdaq", "coverage": coverage,
             "sourceUrl": "https://www.nasdaq.com/market-activity/earnings",
-            "updatedAt": max((d["lastSuccessAt"] for d in successful), default=None)}
+            "updatedAt": max((d["lastSuccessAt"] for d in successful), key=_observed_time, default=None)}
     if fallback_days:
         data["fallbackUpdatedAt"] = max(day["fallbackAsOf"] for day in fallback_days)
         data["fallbackDates"] = [day["date"] for day in fallback_days]
+    bundled_dates = [day["date"] for day in coverage if day.get("isBundled") and day.get("lastSuccessAt")]
+    if bundled_dates:
+        data["bundledDates"] = bundled_dates
     return {"status": status, "data": data}
 
 
@@ -226,24 +293,32 @@ def _cached_file(path, modified_ns):
     return read_snapshot(path)
 
 
+def _local_file(path):
+    try:
+        return _cached_file(str(path), path.stat().st_mtime_ns)
+    except OSError:
+        return {"coverage": []}
+
+
 def create_earnings_router(read_cloud=None):
     router = APIRouter()
     router.include_router(create_results_router(read_cloud))
 
     @router.get("/api/market/earnings-calendar")
     def earnings_calendar(request: Request):
-        snapshot = read_cloud("calendar") if read_cloud else None
-        if not valid_snapshot(snapshot):
-            path = snapshot_path()
-            try:
-                snapshot = _cached_file(str(path), path.stat().st_mtime_ns)
-            except OSError:
-                snapshot = {"coverage": []}
-        try:
-            backup = _cached_file(str(BACKUP_PATH), BACKUP_PATH.stat().st_mtime_ns)
-        except OSError:
-            backup = None
-        body = json.dumps(public_snapshot(snapshot, backup=backup), ensure_ascii=False, separators=(",", ":"))
+        now = datetime.now(timezone.utc)
+        cloud = read_cloud("calendar") if read_cloud else None
+        local = _local_file(snapshot_path())
+        valid_cloud = valid_snapshot(cloud)
+        snapshot = with_bundled_days(cloud, local, now) if valid_cloud else local
+        output = public_snapshot(snapshot, now, _local_file(BACKUP_PATH))
+        if valid_cloud:
+            observations = [day["lastSuccessAt"] for day in cloud["coverage"]
+                            if not day.get("isBundled") and not day.get("isFallback")
+                            and _observed_time(day.get("lastSuccessAt"))
+                            and _observed_time(day["lastSuccessAt"]) <= now + timedelta(minutes=5)]
+            output["data"]["cloudUpdatedAt"] = max(observations, key=_observed_time, default=None)
+        body = json.dumps(output, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
         etag = '"' + hashlib.sha256(body.encode()).hexdigest()[:24] + '"'
         headers = {"Cache-Control": "public, max-age=300", "ETag": etag}
         if request.headers.get("if-none-match") == etag:
