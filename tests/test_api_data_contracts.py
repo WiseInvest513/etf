@@ -298,6 +298,37 @@ class DailyBoardContractTests(unittest.TestCase):
             self.assertEqual(old["subscription_as_of"], "2026-12-24")
             self.assertEqual(missing["subscription_status"], "unknown")
 
+    def test_weekday_archive_without_fresh_rows_covers_all_cache_rotations(self):
+        cats = ("nasdaq_passive", "sp500_passive", "us_active")
+        today = "2026-12-28"
+        old = {"subscription_as_of": "2026-12-24", "subscription_status": "suspended",
+               "subscription_source": "eastmoney_basic", "subscription_status_status": "stale"}
+        catalog = {cat: [{**old, "code": str(n)}] for n, cat in enumerate(cats)}
+        point = {"channel": "agency", "status": "limited", "daily_limit": "500元",
+                 "daily_limit_cny": 500, "source": "eastmoney_basic"}
+        friday = {**point, "date": "2026-12-25"}
+        with (
+            patch.object(api, "STATIC_FUNDS", catalog),
+            patch.object(api, "_china_now", return_value=datetime(2026, 12, 28, 11, tzinfo=api._CHINA_TZ)),
+            patch.object(api, "_get_redis", side_effect=AssertionError("unexpected storage operation")),
+        ):
+            for mask in range(8):
+                cache = {("lkg:" if mask & (1 << n) else "") + "funds_" + cat: catalog[cat]
+                         for n, cat in enumerate(cats)}
+                cache.update({"lkg:sub_hist_" + str(n): [friday, {**point, "date": today}]
+                              for n in range(3)})
+                with self.subTest(mask=mask), patch.object(
+                    api, "_cache_mget", side_effect=lambda ks: {k: cache[k] for k in ks if k in cache}
+                ) as reads:
+                    result = api.get_daily_board(Response())["funds"]
+                    self.assertEqual(reads.call_count, 3)
+                    self.assertEqual(result["status"], "stale")
+                    for row in result["data"]:
+                        self.assertEqual(row["subscription_snapshot_source"], "agency_archive")
+                        agency = row["subscription_channels"]["agency"]
+                        self.assertEqual((agency["as_of"], agency["daily_limit_cny"], agency["snapshot_status"]),
+                                         (today, 500, "stale"))
+
     def test_mixed_archive_keeps_missing_batch_unchanged_and_skips_hot_and_weekend(self):
         today = "2026-12-28"
         base = {"subscription_source": "eastmoney_basic", "subscription_as_of": "2026-12-24",

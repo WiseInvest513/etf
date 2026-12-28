@@ -3002,15 +3002,14 @@ def _board_agency_archive(groups: dict, today: str) -> dict:
 
 
 def _mixed_board_archive(groups: dict, lkg: dict, today: str) -> dict:
-    """Read only outdated agency fallbacks in a partial weekday board."""
+    """Read outdated same-source agency rows across all weekday cache rotations."""
     if date.fromisoformat(today).weekday() >= 5:
         return {}
     previous = _previous_board_weekday(today)
     stale = {}
-    has_current = False
     seen = set()
     for category, (rows, source) in groups.items():
-        if source != "cache" or not rows:
+        if source not in ("cache", "lkg") or not rows:
             continue
         expected = {item["code"] for item in STATIC_FUNDS[category]}
         prior = {row["code"]: row for row in lkg.get(f"{LKG_PREFIX}funds_{category}") or []
@@ -3029,11 +3028,6 @@ def _mixed_board_archive(groups: dict, lkg: dict, today: str) -> dict:
                 day = max(day, saved["subscription_as_of"])
             if day < today:
                 stale[code] = day
-            elif base is row and row["subscription_as_of"] == today and row.get("subscription_status_status") == "fresh":
-                has_current = True
-    if not has_current or not stale:
-        return {}
-
     # A single archive gap leaves that fund unchanged, never a neighbour's data.
     overlay = {}
     codes = list(stale)
@@ -3086,7 +3080,9 @@ def get_daily_board(response: Response):
     fund_sections = {}
     groups = {category: snapshot_for(f"funds_{category}")
               for category in ("nasdaq_passive", "sp500_passive", "us_active")}
-    archive = _board_agency_archive(groups, today) or _mixed_board_archive(groups, lkg, today)
+    # Do not let a complete Friday archive mask Monday records when all hot keys expire.
+    archive = (_board_agency_archive(groups, today) if date.fromisoformat(today).weekday() >= 5
+               else _mixed_board_archive(groups, lkg, today))
     for category, (cached, source) in groups.items():
         if archive and cached and source != "catalog":
             cached = [{**row, **archive[row["code"]]} if row.get("code") in archive else row
