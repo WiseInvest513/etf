@@ -2848,10 +2848,12 @@ def _daily_board_fund_rows(
     for original in cached or []:
         row = {**original, "daily_board_category": category}
         valid = source != "catalog" and _board_subscription_valid(row, today)
-        if not valid:
+        old = history.get(row.get("code")) if source == "cache" else None
+        newer_prior = (valid and old and old["subscription_as_of"] > row["subscription_as_of"]
+                       and row.get("subscription_source") == old.get("subscription_source") == "eastmoney_basic")
+        if not valid or newer_prior:
             # A partial refresh can update NAV while suppressing purchase data.
             # Copy only the atomic agency fields. Never promote a fallback to fresh.
-            old = history.get(row.get("code")) if source == "cache" else None
             if old:
                 for field in ("buy_status", "subscription_status", "daily_limit",
                               "daily_limit_cny", "subscription_as_of"):
@@ -2921,12 +2923,53 @@ def _daily_board_etf_rows(
     return rows, source
 
 
-def _board_agency_archive(groups: dict, today: str) -> dict:
-    """Use a complete previous-weekday agency archive only if all fund caches expired."""
+def _previous_board_weekday(today: str) -> str:
     target = date.fromisoformat(today) - timedelta(days=1)
     while target.weekday() >= 5:
         target -= timedelta(days=1)
-    day = target.isoformat()
+    return target.isoformat()
+
+
+def _board_archive_point(history, code: str, day: str) -> dict:
+    """Validate one dated observation. Keep its source, amount and state atomic."""
+    if not isinstance(history, list):
+        return {}
+    candidates = [p for p in history if isinstance(p, dict)
+                  and p.get("date") == day and p.get("channel") == "agency"]
+    if len(candidates) != 1:
+        return {}
+    raw = candidates[0]
+    if (raw.get("code", code) != code or raw.get("source") != "eastmoney_basic"
+            or raw.get("full_date", day) != day or raw.get("observed_at", day) != day):
+        return {}
+    amount = raw.get("daily_limit_cny")
+    if raw.get("status") == "limited":
+        if type(amount) not in (float, int) or amount <= 0:
+            return {}
+    elif amount is not None:
+        return {}
+    try:
+        points = read_subscription_history(candidates)
+    except (TypeError, ValueError, OverflowError):
+        return {}
+    if not points:
+        return {}
+    point = points[0]
+    if point["status"] == "limited" and point["daily_limit_cny"] is None:
+        return {}
+    if point["daily_limit"] != format_purchase_limit(point["status"], point["daily_limit_cny"]):
+        return {}
+    return dict(
+        subscription_snapshot_source="agency_archive", subscription_as_of=day,
+        subscription_status=point["status"], subscription_status_status="stale",
+        buy_status="suspended" if point["status"] == "suspended" else "open",
+        daily_limit=point["daily_limit"], daily_limit_cny=point["daily_limit_cny"],
+    )
+
+
+def _board_agency_archive(groups: dict, today: str) -> dict:
+    """Use a complete previous-weekday agency archive only if all fund caches expired."""
+    day = _previous_board_weekday(today)
     keys = {}
     for category, (rows, source) in groups.items():
         if source != "lkg" or not rows:
@@ -2951,30 +2994,62 @@ def _board_agency_archive(groups: dict, today: str) -> dict:
         batch = codes[start:start + 16]
         records = _cache_mget([keys[code] for code in batch])
         for code in batch:
-            history = records.get(keys[code])
+            point = _board_archive_point(records.get(keys[code]), code, day)
+            if not point:
+                return {}
+            overlay[code] = point
+    return overlay
+
+
+def _mixed_board_archive(groups: dict, lkg: dict, today: str) -> dict:
+    """Read only outdated agency fallbacks in a partial weekday board."""
+    if date.fromisoformat(today).weekday() >= 5:
+        return {}
+    previous = _previous_board_weekday(today)
+    stale = {}
+    has_current = False
+    seen = set()
+    for category, (rows, source) in groups.items():
+        if source != "cache" or not rows:
+            continue
+        expected = {item["code"] for item in STATIC_FUNDS[category]}
+        prior = {row["code"]: row for row in lkg.get(f"{LKG_PREFIX}funds_{category}") or []
+                 if isinstance(row, dict) and row.get("code") and _board_subscription_valid(row, today)}
+        for row in rows:
+            code = row.get("code")
+            if code not in expected or code in seen:
+                return {}
+            seen.add(code)
+            base = row if _board_subscription_valid(row, today) else prior.get(code)
+            if not base or base.get("subscription_source") != "eastmoney_basic":
+                continue
+            day = base["subscription_as_of"]
+            saved = prior.get(code)
+            if saved and saved.get("subscription_source") == "eastmoney_basic":
+                day = max(day, saved["subscription_as_of"])
+            if day < today:
+                stale[code] = day
+            elif base is row and row["subscription_as_of"] == today and row.get("subscription_status_status") == "fresh":
+                has_current = True
+    if not has_current or not stale:
+        return {}
+
+    # A single archive gap leaves that fund unchanged, never a neighbour's data.
+    overlay = {}
+    codes = list(stale)
+    for start in range(0, len(codes), 16):
+        keys = {code: LKG_PREFIX + _subscription_history_key(code) for code in codes[start:start + 16]}
+        records = _cache_mget(list(keys.values()))
+        for code, key in keys.items():
+            history = records.get(key)
             if not isinstance(history, list):
-                return {}
-            candidates = [p for p in history if isinstance(p, dict)
-                          and p.get("date") == day and p.get("channel") == "agency"]
-            if len(candidates) != 1 or candidates[0].get("code", code) != code:
-                return {}
-            try:
-                points = read_subscription_history(candidates)
-            except (TypeError, ValueError, OverflowError):
-                return {}
-            if not points or points[0]["source"] != "eastmoney_basic":
-                return {}
-            point = points[0]
-            if point["status"] == "limited" and point["daily_limit_cny"] is None:
-                return {}
-            if point["daily_limit"] != format_purchase_limit(point["status"], point["daily_limit_cny"]):
-                return {}
-            overlay[code] = dict(
-                subscription_snapshot_source="agency_archive", subscription_as_of=day,
-                subscription_status=point["status"], subscription_status_status="stale",
-                buy_status="suspended" if point["status"] == "suspended" else "open",
-                daily_limit=point["daily_limit"], daily_limit_cny=point["daily_limit_cny"],
-            )
+                continue
+            day = today if any(isinstance(p, dict) and p.get("date") == today
+                               and p.get("channel") == "agency" for p in history) else previous
+            if day > stale[code]:
+                point = _board_archive_point(history, code, day)
+                if point:
+                    overlay[code] = point
     return overlay
 
 
@@ -2992,7 +3067,10 @@ def get_daily_board(response: Response):
     hot = _cache_mget(snapshot_keys)
     # Reuse the existing batched fallback read for incomplete fund snapshots.
     missing = [key for key in snapshot_keys if not hot.get(key) or (
-        key.startswith("funds_") and any(not _board_subscription_valid(row, today) for row in hot[key])
+        key.startswith("funds_") and any(
+            not _board_subscription_valid(row, today) or
+            (row["subscription_as_of"] < today and row.get("subscription_source") == "eastmoney_basic")
+            for row in hot[key])
     )]
     lkg = _cache_mget([f"{LKG_PREFIX}{key}" for key in missing]) if missing else {}
 
@@ -3008,10 +3086,11 @@ def get_daily_board(response: Response):
     fund_sections = {}
     groups = {category: snapshot_for(f"funds_{category}")
               for category in ("nasdaq_passive", "sp500_passive", "us_active")}
-    archive = _board_agency_archive(groups, today)
+    archive = _board_agency_archive(groups, today) or _mixed_board_archive(groups, lkg, today)
     for category, (cached, source) in groups.items():
-        if archive:
-            cached = [{**row, **archive[row["code"]]} for row in cached]
+        if archive and cached and source != "catalog":
+            cached = [{**row, **archive[row["code"]]} if row.get("code") in archive else row
+                      for row in cached]
         prior = lkg.get(f"{LKG_PREFIX}funds_{category}") if source == "cache" else None
         rows, source = _daily_board_fund_rows(category, today, cached, source, prior)
         rows = _product_metadata.enrich(rows)

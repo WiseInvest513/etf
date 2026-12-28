@@ -245,6 +245,78 @@ class DailyBoardContractTests(unittest.TestCase):
             with patch.object(api, "_cache_mget", side_effect=AssertionError("no archive on hot path")):
                 self.assertEqual(api._board_agency_archive({"test": (rows, "cache")}, "2026-12-27"), {})
 
+    def test_weekday_partial_board_uses_only_newer_same_fund_archive_without_promotion(self):
+        today = "2026-12-28"
+        cats = ("nasdaq_passive", "sp500_passive", "us_active")
+        fresh = {"code": "000001", "subscription_as_of": today, "subscription_source": "eastmoney_basic",
+                 "subscription_status": "suspended", "subscription_status_status": "fresh",
+                 "daily_limit": "暂停申购", "daily_limit_cny": None}
+        missing = {**fresh, "code": "012920", "subscription_status": "unknown", "nav": 3}
+        old = {**fresh, "code": "012920", "subscription_as_of": "2026-12-24", "nav": 1}
+        prior = {**old, "code": "000003"}
+        point = {"date": today, "source": "eastmoney_basic", "channel": "agency",
+                 "status": "limited", "daily_limit": "10000元", "daily_limit_cny": 10000}
+        friday = {**point, "date": "2026-12-25"}
+        catalog = {cat: [row] for cat, row in zip(cats, [fresh, missing, prior])}
+        cache = {"funds_" + cat: rows for cat, rows in catalog.items()}
+        cache.update({"lkg:funds_sp500_passive": [old], "etfs": [{"code": "ETF"}],
+                      "lkg:sub_hist_012920": [friday, point], "lkg:sub_hist_000003": [friday]})
+        with (
+            patch.object(api, "STATIC_FUNDS", catalog),
+            patch.object(api, "_china_now", return_value=datetime(2026, 12, 28, 11, tzinfo=api._CHINA_TZ)),
+            patch.object(api, "_cache_mget", side_effect=lambda ks: {k:cache[k] for k in ks if k in cache}) as reads,
+            patch.object(api, "_get_redis", side_effect=AssertionError("unexpected storage operation")),
+        ):
+            result = api.get_daily_board(Response())["funds"]
+            first, second, third = result["data"]
+            self.assertEqual(reads.call_args_list[-1].args[0], ["lkg:sub_hist_012920", "lkg:sub_hist_000003"])
+            self.assertEqual(result["status"], "partial")
+            self.assertEqual(first["subscription_snapshot_status"], "fresh")
+            self.assertEqual(first["subscription_status"], "suspended")
+            self.assertEqual(second["nav"], 3)
+            for row, stamp in ((second, today), (third, friday["date"])):
+                self.assertEqual(row["subscription_snapshot_status"], "stale")
+                self.assertEqual(row["subscription_status_status"], "stale")
+                self.assertEqual(row["subscription_snapshot_source"], "agency_archive")
+                agency = row["subscription_channels"]["agency"]
+                self.assertEqual((agency["as_of"], agency["daily_limit_cny"], agency["snapshot_status"]),
+                                 (stamp, 10000, "stale"))
+
+            # A newer saved copy wins over a valid but older hot snapshot and archive.
+            cache["lkg:funds_us_active"] = [{**prior, "subscription_as_of": today}]
+            for invalid in ([], [point, point], [{**point, "code": "000003"}],
+                            [{**point, "channel": "direct"}], [{**point, "source": "other"}],
+                            [{**point, "daily_limit_cny": 500}], [{**point, "observed_at": friday["date"]}],
+                            [{**point, "date": "2026-12-29"}], [{**point, "date": "2026-12-24"}]):
+                with self.subTest(invalid=invalid):
+                    cache["lkg:sub_hist_012920"] = invalid
+                    _, fallback, newer = api.get_daily_board(Response())["funds"]["data"]
+                    self.assertEqual(fallback["subscription_as_of"], "2026-12-24")
+                    self.assertEqual(newer["subscription_as_of"], today)
+                    self.assertEqual(newer["subscription_snapshot_status"], "stale")
+                    self.assertEqual(newer["subscription_status"], "suspended")
+            self.assertEqual(old["subscription_as_of"], "2026-12-24")
+            self.assertEqual(missing["subscription_status"], "unknown")
+
+    def test_mixed_archive_keeps_missing_batch_unchanged_and_skips_hot_and_weekend(self):
+        today = "2026-12-28"
+        base = {"subscription_source": "eastmoney_basic", "subscription_as_of": "2026-12-24",
+                "subscription_status": "suspended", "subscription_status_status": "stale"}
+        fresh = {**base, "code": "hot", "subscription_as_of": today, "subscription_status_status": "fresh"}
+        rows = [fresh] + [{**base, "code": str(n)} for n in range(29)]
+        groups = {"test": (rows, "cache")}
+        point = {"date": today, "channel": "agency", "status": "limited",
+                 "daily_limit": "100元", "daily_limit_cny": 100, "source": "eastmoney_basic"}
+        with patch.object(api, "STATIC_FUNDS", {"test": rows}):
+            with patch.object(api, "_cache_mget", side_effect=[{}, {"lkg:sub_hist_28": [point]}]) as reads:
+                overlay = api._mixed_board_archive(groups, {}, today)
+                self.assertEqual(list(overlay), ["28"])
+                self.assertEqual([len(c.args[0]) for c in reads.call_args_list], [16, 13])
+                self.assertFalse(any("lkg:sub_hist_hot" in c.args[0] for c in reads.call_args_list))
+            with patch.object(api, "_cache_mget", side_effect=AssertionError("unexpected mixed archive read")):
+                self.assertEqual(api._mixed_board_archive(groups, {}, "2026-12-27"), {})
+                self.assertEqual(api._mixed_board_archive({"test": ([fresh], "cache")}, {}, today), {})
+
     def test_board_is_read_only_and_marks_old_dynamic_values_stale(self):
         old_fund = {
             "code": "F1",
