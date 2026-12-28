@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from functools import partial
 from http.client import HTTPException
 import json
+import logging
 from pathlib import Path
 import secrets
 import time
@@ -44,8 +45,15 @@ def _fetch(path, limit, timeout=TIMEOUT):
     request = urllib.request.Request(f"https://api.nasdaq.com/{path}", headers={
         "User-Agent": "Mozilla/5.0", "Accept": "application/json", "Referer": "https://www.nasdaq.com/",
     })
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        raw = response.read(limit + 1)
+    stage = "open"
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            stage = "read"
+            raw = response.read(limit + 1)
+    except (OSError, HTTPException) as error:
+        logging.getLogger(__name__).warning("[earnings] endpoint=%s phase=%s error=%s",
+            "calendar" if path.startswith("api/calendar/") else "results", stage, failure_code(error))
+        raise
     if len(raw) > limit:
         raise ValueError("response_too_large")
     return json.loads(raw)

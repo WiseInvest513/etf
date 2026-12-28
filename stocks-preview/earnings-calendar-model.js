@@ -36,7 +36,11 @@ export function mergeFallbackDay(prior,incoming,now=Date.now()){
   const primary=incoming.isFallback?prior:incoming;
   const primaryTime=Date.parse(primary.lastSuccessAt);
   const backupTime=calendarCoverageTime(backup);
-  if(!Number.isFinite(backupTime)||directAvailable(primary,now)||primaryTime>=backupTime||
+  // An HTML seed can still be young even when the cloud endpoint failed.
+  // Only a newer validated Nasdaq standby may supersede that bundled seed.
+  const newerStandby=primary.isBundled&&backup.isStandby&&backupTime>primaryTime&&
+    backupTime<=Number(now)+300_000&&Number(now)-backupTime<=36*60*60*1000;
+  if(!Number.isFinite(backupTime)||(directAvailable(primary,now)&&!newerStandby)||primaryTime>=backupTime||
     (primary.events?.length&&!backup.events?.length))return primary;
   const archivedTime=Date.parse(backup.lastSuccessAt);
   const latestPrimary=Number.isFinite(primaryTime)&&(!Number.isFinite(archivedTime)||primaryTime>=archivedTime)?primary.lastSuccessAt:backup.lastSuccessAt;

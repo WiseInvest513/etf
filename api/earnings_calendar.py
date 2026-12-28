@@ -300,9 +300,10 @@ def _local_file(path):
         return {"coverage": []}
 
 
-def create_earnings_router(read_cloud=None):
+def create_earnings_router(read_cloud=None, read_standby=None):
+    from api import earnings_standby
     router = APIRouter()
-    router.include_router(create_results_router(read_cloud))
+    router.include_router(create_results_router(read_cloud, read_standby))
 
     @router.get("/api/market/earnings-calendar")
     def earnings_calendar(request: Request):
@@ -318,6 +319,8 @@ def create_earnings_router(read_cloud=None):
                             and _observed_time(day.get("lastSuccessAt"))
                             and _observed_time(day["lastSuccessAt"]) <= now + timedelta(minutes=5)]
             output["data"]["cloudUpdatedAt"] = max(observations, key=_observed_time, default=None)
+        standby = earnings_standby.read("calendar", now, read_standby)
+        earnings_standby.overlay(output, "calendar", standby, now)
         body = json.dumps(output, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
         etag = '"' + hashlib.sha256(body.encode()).hexdigest()[:24] + '"'
         headers = {"Cache-Control": "public, max-age=300", "ETag": etag}

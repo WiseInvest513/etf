@@ -2705,6 +2705,7 @@ app.include_router(create_chart_router(market_charts))
 app.include_router(create_session_router())
 app.include_router(create_earnings_router(
     read_cloud=lambda section: read_cloud_snapshot(_cache_get, section) if is_production() else None,
+    read_standby=_cache_get if is_production() and os.getenv("WISE_EARNINGS_STANDBY_READ") == "1" else None,
 ))
 macro_data = MacroData(read=_cache_get, local_path=None if is_production() else
     os.environ.get("WISEETF_MACRO_LOCAL_FILE", os.path.join(os.path.dirname(__file__), "..", "_work", "local-macro-snapshot.json")))

@@ -110,3 +110,22 @@ test('fallback observations preserve unavailable primary state and yield to an a
   const recovered={status:'available',data:{updatedAt:backupAt,coverage:[{date:day,status:'available',lastSuccessAt:backupAt,events:[]}]}};
   assert.deepEqual(settlePublicSnapshot(calendarPath,retained,recovered,null,now),{value:recovered,error:null});
 });
+
+test('a recent HTML bundle yields to a newer direct Nasdaq standby, live primary still wins',()=>{
+  const seed=structuredClone(calendar);
+  const old=seed.data.coverage[0];
+  old.isBundled=true;
+  const at='2026-12-17T11:58:00Z';
+  const backup={date:day,status:'stale',isFallback:true,isStandby:true,fallbackAsOf:at,
+    checkedAt:at,events:[{symbol:'LEU',date:day}]};
+  const incoming={status:'stale',data:{coverage:[backup]}};
+  const merged=()=>settlePublicSnapshot(calendarPath,seed,incoming,null,now).value.data.coverage[0];
+  assert.equal(merged().events[0].symbol,'LEU');
+  assert.equal(merged().fallbackAsOf,at);
+  assert.equal(merged().lastSuccessAt,observed);
+  backup.isStandby=false;
+  assert.deepEqual(merged(),old);
+  backup.isStandby=true;
+  old.isBundled=false;
+  assert.deepEqual(merged(),old);
+});

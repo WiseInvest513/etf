@@ -125,7 +125,8 @@ def _cached(path, mtime):
     return read_snapshot(path)
 
 
-def create_results_router(read_cloud=None):
+def create_results_router(read_cloud=None, read_standby=None):
+    from api import earnings_standby
     router = APIRouter()
 
     @router.get("/api/market/earnings-results")
@@ -137,7 +138,11 @@ def create_results_router(read_cloud=None):
                 value = _cached(str(path), path.stat().st_mtime_ns)
             except OSError:
                 value = {"companies": []}
-        body = json.dumps(public_snapshot(value), ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        now = datetime.now(timezone.utc)
+        output = public_snapshot(value, now)
+        standby = earnings_standby.read("results", now, read_standby)
+        earnings_standby.overlay(output, "results", standby, now)
+        body = json.dumps(output, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
         etag = '"' + hashlib.sha256(body.encode()).hexdigest()[:24] + '"'
         headers = {"Cache-Control": "public, max-age=900", "ETag": etag}
         return Response(content=None if request.headers.get("if-none-match") == etag else body,
