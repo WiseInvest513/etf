@@ -1,9 +1,10 @@
+import { BudgetGap } from './PremiumInsights.jsx';
 import { premiumRanks } from './premium-ranks.js';
 import './premium-ranks.css';
 
 const pct = value => value.toFixed(2) + '%';
 
-export default function PremiumRanks({rows,hrefFor,historical}) {
+export default function PremiumRanks({rows,hrefFor,historical,onHistory,onCompare,compareList}) {
   const groups = premiumRanks(rows,historical);
   if (!rows.length) return null;
   return <section className="pm-premium-ranks" aria-label="同指数折溢价排行">
@@ -19,7 +20,23 @@ export default function PremiumRanks({rows,hrefFor,historical}) {
           <small>价格 {quote} · {source==='iopv'?'IOPV':'净值'} {ref}</small>{' '}
           <em>折溢价排行</em>
         </summary>
-        <ol>{items.map(({row,value})=><li key={row.code}><a href={hrefFor(row)}>{row.code} {row.name}</a> · {pct(value)}</li>)}</ol>
+        <p className="wt-premium-note">以本组最低折溢价率为基准。总支出 1 万元的参考价差 = 1 万元 × 折溢价率 ÷（1 + 折溢价率），不含手续费。{quote!==ref && '价格与参考值跨日，'}仅供对照，非实时。</p>
+        <ol>{items.map(({row,value})=>{
+          const selected = compareList.some(item=>item.code===row.code);
+          const full = compareList.length >= 4 && !selected;
+          return <li key={row.code}><div className="wt-rank-row">
+            <a href={hrefFor(row)}>{row.code} {row.name}</a>
+            <strong>{pct(value)}</strong>
+            <span>{value===low.value?'组内最低':'高 '+(value-low.value).toFixed(2)+' 个百分点'}</span>
+            <span><BudgetGap value={value}/></span>
+            <div>
+              <button type="button" className="pm-button" onClick={event=>onHistory(row.code,event)}>看历史</button>
+              <button type="button" className="pm-button" disabled={full} aria-pressed={selected} onClick={()=>onCompare(row)}>
+                {selected?'取消对比':full?'对比已满':'加入对比'}
+              </button>
+            </div>
+          </div></li>;
+        })}</ol>
       </details>)}
   </section>;
 }

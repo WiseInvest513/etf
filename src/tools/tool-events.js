@@ -34,3 +34,20 @@ export function trackQueryResult(source, mode, action) {
   if (action !== 'search' && action !== 'filter') return;
   track('query_success', { source, mode, action });
 }
+
+const etfEvents = new Set([
+  'etf_market_view', 'etf_rank_open', 'etf_rank_detail', 'etf_list_detail',
+  'etf_search', 'etf_filter', 'etf_no_match', 'etf_result_fresh',
+  'etf_result_history', 'etf_unavailable', 'etf_sort', 'etf_history_view',
+  'etf_compare_add',
+]);
+
+// Only history uses a fixed source label. Never forward event objects or user input.
+export function trackEtf(name, source) {
+  if (!etfEvents.has(name)) return;
+  if (name === 'etf_history_view') {
+    if (['rank','list','detail'].includes(source)) track(name,{source});
+    return;
+  }
+  track(name, {});
+}

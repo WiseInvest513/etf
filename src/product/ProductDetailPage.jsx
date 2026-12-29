@@ -1,3 +1,5 @@
+import { ClosingReading, PeerReading } from './PremiumInsights.jsx';
+import { trackEtf } from '../tools/tool-events.js';
 import WiseWordmark from "../platform/WiseWordmark.jsx";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import catalog from "../../catalog/products.v1.json";
@@ -17,7 +19,7 @@ import { productSeoTitle, SITE_ORIGIN } from "../seo/seo-content.js";
 import { productBreadcrumb, productCategoryPath } from "../seo/product-breadcrumb.js";
 import { productEvidence } from "../seo/product-evidence.js";
 import { beijingTime } from "../crypto/crypto-model.js";
-import { etfPremiumView, premiumHistoryView } from "../data/model.js";
+import { etfPremiumView } from "../data/model.js";
 import { emptyHistoryCopy, historyEventsFromPayload, splitHistoryChannels } from "../data/subscription-history.js";
 import {useMonitoringSnapshots} from './useMonitoringSnapshots.js';
 import {useRiskSnapshots,drawdownTitle} from './useRiskSnapshots.js';
@@ -203,6 +205,12 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
     [product],
   );
   const isEtf = product?.product_type === "etf";
+  const selectView = (next, event) => {
+    if (event.isTrusted && isEtf && !embedded && next === 'performance' && view !== next) {
+      trackEtf('etf_history_view','detail');
+    }
+    setView(next);
+  };
   const research = useMemo(() => embedded ? null : productResearchFor(product, catalog.products), [embedded, product]);
   useEffect(() => {
     if (!research || window.location.hash !== "#product-research") return;
@@ -323,12 +331,6 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
   const limitSplit = splitHistoryChannels(limitHistory.payload);
   const agencyEvents = historyEventsFromPayload(limitHistory.payload, { channel: "agency" });
   const premiumView = isEtf ? etfPremiumView(row, { warningAt: 1.5, dangerAt: 3 }) : null;
-  const historyView = isEtf ? premiumHistoryView(premiumHistory.points, {
-    currentPremium: premiumView?.value,
-    canAlert: Boolean(premiumView?.canAlert && premiumView?.alignment === "aligned"),
-    usable: premiumHistory.source !== "reference" && premiumHistory.status !== "empty" && premiumHistory.status !== "error",
-    unusableReason: premiumHistory.source === "reference" ? "reference_snapshot" : null,
-  }) : null;
   const decision = isEtf
     ? !premiumView.available
       ? { tone: "neutral", title: "溢价暂不可用", text: "先核对场内价格与基金净值日期，再决定是否交易。" }
@@ -386,7 +388,7 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
           {research && <a className="pd-research-shortcut" href="#product-research">查看产品解读 ↓</a>}
         </section>
 
-        <div className="pm-tabs" role="tablist" aria-label="产品详情栏目">{[['monitor','📈','持仓与行情'],['assets','🥧','资产与资料'],['performance','📊','表现与历史'],['trading','💳','申购与交易']].map(([key,icon,label])=><button key={key} id={`pm-tab-${embedded?'preview':'page'}-${code}-${key}`} role="tab" tabIndex={view===key?0:-1} aria-controls={`pm-panel-${embedded?'preview':'page'}-${code}`} aria-selected={view===key} onClick={event=>{setView(key);const dialog=event.currentTarget.closest('dialog');if(dialog)dialog.scrollTop=0;}} onKeyDown={event=>{const keys=['monitor','assets','performance','trading'];const index=keys.indexOf(view);const next=event.key==='ArrowRight'?(index+1)%4:event.key==='ArrowLeft'?(index+3)%4:event.key==='Home'?0:event.key==='End'?3:null;if(next!==null){event.preventDefault();setView(keys[next]);event.currentTarget.parentElement.children[next].focus({preventScroll:true});const dialog=event.currentTarget.closest('dialog');if(dialog)dialog.scrollTop=0;}}}><span aria-hidden="true">{icon}</span>{label}</button>)}</div>
+        <div className="pm-tabs" role="tablist" aria-label="产品详情栏目">{[['monitor','📈','持仓与行情'],['assets','🥧','资产与资料'],['performance','📊','表现与历史'],['trading','💳','申购与交易']].map(([key,icon,label])=><button key={key} id={`pm-tab-${embedded?'preview':'page'}-${code}-${key}`} role="tab" tabIndex={view===key?0:-1} aria-controls={`pm-panel-${embedded?'preview':'page'}-${code}`} aria-selected={view===key} onClick={event=>{selectView(key,event);const dialog=event.currentTarget.closest('dialog');if(dialog)dialog.scrollTop=0;}} onKeyDown={event=>{const keys=['monitor','assets','performance','trading'];const index=keys.indexOf(view);const next=event.key==='ArrowRight'?(index+1)%4:event.key==='ArrowLeft'?(index+3)%4:event.key==='Home'?0:event.key==='End'?3:null;if(next!==null){event.preventDefault();selectView(keys[next],event);event.currentTarget.parentElement.children[next].focus({preventScroll:true});const dialog=event.currentTarget.closest('dialog');if(dialog)dialog.scrollTop=0;}}}><span aria-hidden="true">{icon}</span>{label}</button>)}</div>
         <div className="pm-tab-content" role="tabpanel" id={`pm-panel-${embedded?'preview':'page'}-${code}`} aria-labelledby={`pm-tab-${embedded?'preview':'page'}-${code}-${view}`}>
           {view==='monitor'&&<HoldingsPanel model={holdings} estimate={estimate} resource={monitoring} row={row}/>}
           {view==='assets'&&<AssetPanel product={product} row={row} model={holdings} related={related}/>}
@@ -428,11 +430,12 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
             ) : premiumHistory.status === "error" ? (
               <p className="pd-history-copy">历史溢价暂时读不到，本次先不判断分位。</p>
             ) : (
-              <p className="pd-history-copy">{historyView.caption}</p>
+              <ClosingReading points={premiumHistory.points} meta={premiumHistory}/>
             )}
           </section>
         )}
 
+        {view==='performance' && isEtf && <PeerReading rows={liveRows} code={code} status={dataset.status}/>}
         <a className="pm-learning-link" href="/tools/cost">计算申购费、佣金与溢价成本 →</a>
 
         {(view==='performance'||view==='trading')&&<section className={`pd-grid pm-legacy-grid pm-view-${view}`}>

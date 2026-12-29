@@ -1,3 +1,7 @@
+import { ClosingReading } from './product/PremiumInsights.jsx';
+import { trackEtf } from './tools/tool-events.js';
+import { etfOutcome, premiumQuality } from './product/etf-activity.js';
+import { useEtfActivity } from './product/useEtfActivity.js';
 import { matchesProductText } from './product/product-search.js';
 import PremiumRanks from './product/PremiumRanks.jsx';
 import { isCoreIndexProduct } from './tools/tool-public-data.js';
@@ -43,7 +47,6 @@ import {
   fundPurchaseAvailabilityRank,
   premiumDisplayModel,
   etfPremiumView,
-  premiumHistoryView,
   shouldRequireAuth,
 } from "./data/model.js";
 
@@ -1127,7 +1130,7 @@ function PremiumBadge({value, status, alignment, row}) {
   const bg    = danger?C.redBg:mid?C.orangeBg:discount?`${C.cyan}14`:muted?C.borderLight:C.greenBg;
   const label = danger?"极高":mid?"注意":discount?"折价":model.kind==="par"?"平价":muted?model.label:"正常";
   return (
-    <span title={model.dateNote||undefined} style={{display:"inline-flex",alignItems:"center",gap:4,padding:"3px 10px",borderRadius:20,fontSize:12,fontWeight:700,background:bg,color,border:`1px solid ${color}30`,animation:danger?"premiumAlert 1.8s ease infinite":"none"}}>
+    <span data-etf-reading={row && premiumQuality(row) ? 'valid' : undefined} title={model.dateNote||undefined} style={{display:"inline-flex",alignItems:"center",gap:4,padding:"3px 10px",borderRadius:20,fontSize:12,fontWeight:700,background:bg,color,border:`1px solid ${color}30`,animation:danger?"premiumAlert 1.8s ease infinite":"none"}}>
       {formatPercent(model.value,{digits:2,showPlus:model.value>0})} <span style={{fontSize:10,opacity:0.8}}>{label}</span>
     </span>
   );
@@ -1199,7 +1202,7 @@ function EtfPremiumReading({ row }) {
   const value = view.available && view.kind !== 'unavailable' ? formatPercent(view.value, { digits: 2, showPlus: true }) : '—';
   const tone = view.kind === 'premium' ? 'caution' : view.kind === 'discount' ? 'positive' : undefined;
   const referenceLabel = view.source === 'iopv' ? 'IOPV' : '净值';
-  return <MarketTableReading value={value} label={view.label} tone={tone} dates={[[ '价格', view.quoteAsOf ], [ referenceLabel, view.referenceAsOf ]]}/>;
+  return <MarketTableReading validEtf={Boolean(premiumQuality(row))} value={value} label={view.label} tone={tone} dates={[[ '价格', view.quoteAsOf ], [ referenceLabel, view.referenceAsOf ]]}/>;
 }
 
 // ─── Data Table ───────────────────────────────────────────────────────────────
@@ -1213,7 +1216,7 @@ function DataTable({columns,data,sortKey,sortDir,onSort}) {
         <thead>
           <tr>
             {columns.map((col)=>(
-              <th key={col.key} data-column={col.key} aria-label={col.label} title={col.label} tabIndex={col.sortable!==false?0:undefined} aria-sort={sortKey===col.key?(sortDir==="asc"?"ascending":"descending"):undefined} onKeyDown={e=>{if(col.sortable!==false&&(e.key==="Enter"||e.key===" ")){e.preventDefault();onSort?.(col.key);}}} onClick={()=>col.sortable!==false&&onSort?.(col.key)}
+              <th key={col.key} data-column={col.key} aria-label={col.label} title={col.label} tabIndex={col.sortable!==false?0:undefined} aria-sort={sortKey===col.key?(sortDir==="asc"?"ascending":"descending"):undefined} onKeyDown={e=>{if(col.sortable!==false&&(e.key==="Enter"||e.key===" ")){e.preventDefault();onSort?.(col.key,e);}}} onClick={e=>col.sortable!==false&&onSort?.(col.key,e)}
                 style={{padding:"10px 10px",textAlign:col.align||"left",color:sortKey===col.key?C.accent:C.textDim,fontWeight:600,fontSize:11,letterSpacing:0.6,textTransform:"uppercase",whiteSpace:"nowrap",borderBottom:`1px solid ${C.border}`,background:"#fafafa",cursor:col.sortable!==false?"pointer":"default",userSelect:"none",position:"sticky",top:0,zIndex:1,transition:"color 0.15s"}}>
                 <span style={{display:"inline-flex",alignItems:"center",gap:4}}>
                   {compactLabels[col.key]||col.label}
@@ -1253,7 +1256,7 @@ function TableRow({row,columns,i}) {
 
 // ─── Tip Box ──────────────────────────────────────────────────────────────────
 // ─── Search Bar ───────────────────────────────────────────────────────────────
-function SearchBar({value, onChange, color=C.accent}) {
+function SearchBar({value, onChange, onCompositionEnd, color=C.accent}) {
   const [focused, setFocused] = useState(false);
   return (
     <div style={{marginBottom:16,position:"relative"}}>
@@ -1264,7 +1267,8 @@ function SearchBar({value, onChange, color=C.accent}) {
       </div>
       <input
         value={value}
-        onChange={e=>onChange(e.target.value)}
+        onChange={e=>onChange(e.target.value,e)}
+        onCompositionEnd={onCompositionEnd}
         onFocus={()=>setFocused(true)}
         onBlur={()=>setFocused(false)}
         placeholder="搜索基金名称或代码..."
@@ -2446,6 +2450,15 @@ export default function MainApp({ localAuthBypass }) {
   const [statusFilter,setStatusFilter]=useState("all");
   const [qualityFilters,setQualityFilters]=useState([]);
   const [selETF,setSelETF]=useState("513100");
+  const lastHistoryChoice = useRef(null);
+  useEffect(() => { lastHistoryChoice.current = null; }, [activeTab]);
+  const chooseHistory = (code, source, event) => {
+    if (event.isTrusted && lastHistoryChoice.current !== code) {
+      lastHistoryChoice.current = code;
+      trackEtf('etf_history_view', source);
+    }
+    setSelETF(code);
+  };
   const [,setScrolled]=useState(false);
   const [showBackToTop,setShowBackToTop]=useState(false);
   const [mobileMenuOpen,setMobileMenuOpen]=useState(false);
@@ -2669,7 +2682,8 @@ export default function MainApp({ localAuthBypass }) {
     return()=>controller.abort();
   },[]);
 
-  const handleSort = k => {
+  const handleSort = (k, event) => {
+    if (activeTab === 'etf' && event?.isTrusted) trackEtf('etf_sort');
     if(sortKey===k) setSortDir(d=>d==="asc"?"desc":"asc");
     else{setSortKey(k);setSortDir(["subscription_status","fee_rate","track_error"].includes(k)?"asc":"desc");}
   };
@@ -2719,14 +2733,6 @@ export default function MainApp({ localAuthBypass }) {
     }).finally(()=>{if(!controller.signal.aborted)setPremHistLoading(false);});
     return()=>controller.abort();
   },[selETF,showsPremiumHistory,startupReady]);
-  const selectedEtfPremium = etfPremiumView((etfs || []).find((item) => item.code === selETF) || {}, { warningAt: 1, dangerAt: 3 });
-  const premHistView = premiumHistoryView(premHist, {
-    currentPremium: selectedEtfPremium.value,
-    canAlert: selectedEtfPremium.canAlert,
-    usable: premHistMeta.source !== "reference" && premHistMeta.status !== "empty" && premHistMeta.status !== "error",
-    unusableReason: premHistMeta.source === "reference" ? "reference_snapshot" : null,
-  });
-
   const toggleQualityFilter = id => {
     setQualityFilters(prev=>prev.includes(id)?prev.filter(item=>item!==id):[...prev,id]);
   };
@@ -2772,12 +2778,11 @@ export default function MainApp({ localAuthBypass }) {
   const etfResults = activeTab === 'etf' ? etfsM.filter(row =>
     (etfIndex === 'all' || isCoreIndexProduct(row, etfIndex)) && matchesProductText(row, search)) : [];
   const etfSelection = (index, text) => JSON.stringify([index, text.trim()]);
-  const recordEtfResult = useQueryResult('etf', 'premium', etfSelection(etfIndex, search),
-    datasets.etfs.status === DATASET_STATE.FRESH && etfResults.some(row => {
-      const view = etfPremiumView(row);
-      const status = view.source === 'iopv' ? row.iopv_premium_status : row.premium_status;
-      return status === 'fresh' && view.available && view.quoteAsOf && view.referenceAsOf && view.alignment !== 'misaligned';
-    }));
+  const etfActive = activeTab === 'etf';
+  useEtfActivity(etfActive, compareList);
+  const outcome = etfActive ? etfOutcome(datasets.etfs.status, etfs.length, etfResults) : null;
+  const recordEtfResult = useQueryResult('etf', 'premium', etfActive ? etfSelection(etfIndex, search) : null,
+    outcome === 'etf_result_fresh', outcome);
 
   const totalFunds=nasdaqM.length+sp500M.length+activeM.length+etfsM.length;
   const openFunds=[...nasdaqM,...sp500M,...activeM].filter(f=>normalizeSubscriptionStatus(f).canSubscribe).length;
@@ -3183,9 +3188,7 @@ export default function MainApp({ localAuthBypass }) {
                     }}
                   </DeferredChart>
                   )}
-                  {!premHistLoading && premHistView.caption && (
-                    <div style={{fontSize:12,color:C.textDim,marginTop:10,lineHeight:1.65}}>{premHistView.caption}</div>
-                  )}
+                  {!premHistLoading && premHist.length>0 && <ClosingReading points={premHist} meta={premHistMeta}/>}
                 </Card>
               </Reveal>
             </div>
@@ -3316,34 +3319,42 @@ export default function MainApp({ localAuthBypass }) {
           <Reveal>
             <FundListHeader title="场内 ETF 对比" kind="etf" count={etfResults.length} timestamp={datasets.etfs.asOf} market={{...sentiment,fx:{rate:usdcny}}} onFavorites={()=>openUserCenter('favorites')} onCompare={()=>setShowCompare(true)} compareCount={compareList.length}/>
             <DataStatusBanner dataset={datasets.etfs} label="场内ETF"/>
-            <FundListToolbar search={<SearchBar value={search} onChange={text=>{
+            <FundListToolbar search={<SearchBar value={search} onCompositionEnd={event=>{
+              const text = event.currentTarget.value;
+              recordEtfResult('search', event.isTrusted && text.trim() && etfSelection(etfIndex, text));
+            }} onChange={(text,event)=>{
               setSearch(text);
-              recordEtfResult('search', text.trim() && etfSelection(etfIndex, text));
+              recordEtfResult('search', event?.isTrusted && !event.nativeEvent.isComposing && text.trim() && etfSelection(etfIndex, text));
             }} color={C.accent}/>} status={
               <div className="pm-status-filters etf-index-filter" role="group" aria-label="跟踪指数">
                 {[['all','全部'],['nasdaq','纳指 100'],['sp500','标普 500']].map(([id,label])=>
-                  <button type="button" key={id} aria-pressed={etfIndex===id} onClick={()=>{
+                  <button type="button" key={id} aria-pressed={etfIndex===id} onClick={event=>{
                     if (id === etfIndex) return;
                     setEtfIndex(id);
-                    recordEtfResult('filter', etfSelection(id, search));
+                    recordEtfResult('filter', event.isTrusted && etfSelection(id, search));
                   }}>{label}</button>)}
               </div>
             } onSettings={compactEtfTable?undefined:()=>setColumnSettings(true)} viewAction={isMobileEtfList&&<MarketTableViewButton compact={compactEtfTable} onClick={()=>setShowFullEtfTable(full=>!full)}/>}/>
             {datasets.etfs.status===DATASET_STATE.LOADING?<SkeletonTable rows={8} cols={compactEtfTable?2:8}/>:<>
-              <PremiumRanks rows={etfResults} hrefFor={productHref} historical={datasets.etfs.status===DATASET_STATE.STALE}/>
+              <PremiumRanks rows={etfResults} hrefFor={productHref} historical={datasets.etfs.status===DATASET_STATE.STALE}
+                compareList={compareList} onCompare={toggleCompare} onHistory={(code,event)=>{
+                  chooseHistory(code, 'rank', event);
+                  document.getElementById('premium-history-picker')?.focus({preventScroll:true});
+                  document.getElementById('premium-history-picker')?.parentElement.scrollIntoView({block:'start'});
+                }}/>
               {compactEtfTable
                 ? <MobileMarketTable rows={sortData(etfResults,"etf")} hrefFor={productHref} nameLabel="ETF" metricLabel="参考折溢价" metricKey="premium" sortKey={sortKey} sortDirection={sortDir} onSort={handleSort} renderReading={row=><EtfPremiumReading row={row}/>}/>
                 : <DataTable columns={etfColsF} data={sortData(etfResults,"etf")} sortKey={sortKey} sortDir={sortDir} onSort={handleSort}/>}
               {etfResults.length===0&&<EmptyResult query={search}/>}
             </>}
             <Card style={{marginTop:24,padding:"24px 26px"}}>
-              <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:4}}>
+              <div className="wt-history-head">
                 <div>
-                  <div style={{fontSize:15,fontWeight:700,color:C.text}}>溢价率历史走势（近90个交易日）</div>
-                  <div style={{fontSize:12,color:C.textDim,marginTop:2}}>同日收盘价 / 同日净值{premHistMeta.asOf?` · 截至 ${premHistMeta.asOf}`:""}{premHistMeta.source?` · ${premHistMeta.source}`:""}</div>
+                  <div style={{fontSize:15,fontWeight:700,color:C.text}}>历史折溢价率（最多 90 个交易日）</div>
+                  <div style={{fontSize:12,color:C.textDim,marginTop:2}}>同日收盘价 / 同日净值{premHistMeta.asOf?` · 截至 ${premHistMeta.asOf}`:""}{premHistMeta.source==='reference'?' · 参考快照':premHistMeta.status==='stale'?' · 历史存档':''}</div>
                 </div>
-                <select value={selETF} onChange={e=>setSelETF(e.target.value)}
-                  style={{background:C.bg,border:`1px solid ${C.border}`,color:C.text,borderRadius:8,padding:"5px 12px",fontSize:12,outline:"none"}}>
+                <select id="premium-history-picker" aria-label="历史折溢价产品" value={selETF} onChange={e=>chooseHistory(e.target.value,'list',e)}
+                  style={{background:C.bg,border:`1px solid ${C.border}`,color:C.text,borderRadius:8,padding:"5px 12px",fontSize:12}}>
                   {etfs.map(e=><option key={e.code} value={e.code}>{e.code} {e.name}</option>)}
                 </select>
               </div>
@@ -3385,9 +3396,7 @@ export default function MainApp({ localAuthBypass }) {
                 }}
               </DeferredChart>
               )}
-              {!premHistLoading && premHistView.caption && (
-                <div style={{fontSize:12,color:C.textDim,marginTop:12,lineHeight:1.65}}>{premHistView.caption}</div>
-              )}
+              {!premHistLoading && premHist.length>0 && <ClosingReading points={premHist} meta={premHistMeta}/>}
             </Card>
           </Reveal>
         )}
