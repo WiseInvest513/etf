@@ -1,3 +1,4 @@
+import releases from '../src/changelog/releases.json' with { type: 'json' };
 import { holdSitemapEntries } from './hold/seo.mjs';
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -27,7 +28,7 @@ export function buildSitemapXml({ catalog, ipoSnapshots = {}, holdEntries = [], 
   const entries = [
     ...holdEntries,
     ...corePaths.map((route) => contentEntry(route)),
-    ...PLATFORM_PAGE_META.filter(page=>!page.robots?.includes('noindex')).map((page) => contentEntry(page.path, page.updatedAt)),
+    ...PLATFORM_PAGE_META.filter(page=>!page.robots?.includes('noindex')).map((page) => contentEntry(page.path, page.path === '/changelog' ? releases[0].date : page.updatedAt)),
     ...LEARN_INDEX_PAGES.map(pageEntry),
     ...LEARNING_PAGES.filter((page) => !page.canonical).map(pageEntry),
     ...[...IPO_PAGE_META, ...getIpoDetailPages(ipoSnapshots)].map(page => ({ route: page.path, lastmod: formatLastmod(ipoPageLastmod(page, ipoSnapshots)) })),

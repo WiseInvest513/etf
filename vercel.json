@@ -26,6 +26,10 @@
   ],
   "rewrites": [
     {
+      "source": "/changelog",
+      "destination": "/changelog/index.html"
+    },
+    {
       "source": "/hold",
       "destination": "/hold/index.html"
     },

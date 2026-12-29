@@ -136,7 +136,7 @@ export default function UserCenter({ user, onClose, onLogout, favorites = [], al
       </aside>
       <div className="uc-content" ref={contentRef}>
         {active === 'overview' && <>
-          <div className="uc-page-heading"><div><h2>你好，{displayName}</h2><p>关注产品、比较差异，找到下一步要用的工具。</p></div><button className="uc-text-button" onClick={() => setTab('security')}>账号设置 <Arrow/></button></div>
+          <div className="uc-page-heading"><div><h2>你好，{displayName}</h2><p>关注产品、比较差异，找到下一步要用的工具。</p></div><a className="uc-inline-link" href="https://www.wise-invest.org/account?panel=inbox" target="_blank" rel="noopener noreferrer">站内信 <Arrow external/></a><button className="uc-text-button" onClick={() => setTab('security')}>账号设置 <Arrow/></button></div>
           <div className="uc-summary-strip">
             <button onClick={() => { setFilter('all'); setTab('favorites'); }}><Icon name="star"/><span>已关注产品</span><strong>{saved.length}<small>只</small></strong></button>
             <button onClick={() => { setFilter('etfs'); setTab('favorites'); }}><Icon name="layers"/><span>其中场内 ETF</span><strong>{saved.filter(fund => fund.categoryKey === 'etfs').length}<small>只</small></strong></button>

@@ -43,7 +43,7 @@ export default function PlatformLayout({children}) {
   const holdPath=pathname.startsWith('/hold/institutions')?'/hold/institutions'
     :/^\/hold\/(?:people|celebrities)(?:\/|$)/.test(pathname)?'/hold'
     :pathname.startsWith('/hold/companies')||pathname==='/hold'&&new URLSearchParams(location.search).has('symbol')?'/hold/companies':pathname;
-  const themed=section==='持仓'||section==='IPO';
+  const themed=section==='持仓'||section==='IPO'||section==='更新日志';
   const {dark,toggle}=useAppearance(themed);
   const themeButton=themed&&<button type="button" className="wt-icon-button wt-theme" onClick={toggle} aria-label={dark?'切换浅色':'切换深色'} title={dark?'切换浅色':'切换深色'}><PlatformIcon type={dark?'sun':'moon'}/></button>;
   const secondaryRef=useRef(null);

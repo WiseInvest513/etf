@@ -34,6 +34,7 @@
 .uc-dialog .uc-page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
 .uc-dialog .uc-page-heading h2{font-size:24px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
 .uc-dialog .uc-page-heading p{font-size:var(--wt-font-caption);color:var(--wt-ui-muted);margin-top:6px}
+.uc-dialog .uc-page-heading>.uc-inline-link{margin-left:auto;flex-shrink:0}
 .uc-dialog .uc-page-heading>.uc-text-button{flex-shrink:0}
 .uc-dialog .uc-text-button,.uc-dialog .uc-inline-link{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0;border:0;background:none;color:var(--wt-ui-accent);font-size:var(--wt-font-caption);font-weight:550}
 .uc-dialog .uc-text-button:hover,.uc-dialog .uc-inline-link:hover{text-decoration:underline;text-underline-offset:4px}

@@ -17,6 +17,7 @@ import "./etf/etf-research.css";
 import "./etf/etf-typography.css";
 import "./platform/platform-header.css";
 
+const Changelog = lazy(() => import('./changelog/Changelog.jsx'));
 const MainApp = lazy(() => import("./App.jsx"));
 const AdminPage = lazy(() => import("./App.jsx").then(({ AdminPage }) => ({ default: AdminPage })));
 const CryptoPage = lazy(() => import("./crypto/CryptoPage.jsx"));
@@ -96,6 +97,7 @@ function AppRoutes({initialStocksPage}) {
   const {pathname:path,visit}=useSyncExternalStore(pageVisits.subscribe,pageVisits.getSnapshot);
   const destination=legacyDestination(path,window.location.search);
   if(destination)return <LegacyPageRedirect destination={destination + window.location.hash}/>;
+  if(path==='/changelog')return <DeferredPage><Changelog/></DeferredPage>;
   if(path==='/etf/encyclopedia')return <DeferredPage><IndexEncyclopedia/></DeferredPage>;
   if(path==="/hold" || path.startsWith("/hold/"))return <DeferredPage><HoldPage key={visit}/></DeferredPage>;
   if(path==="/crypto" || cryptoAssetPageFromPath(path))return <DeferredPage><CryptoPage/></DeferredPage>;

@@ -13,6 +13,7 @@ export const CRYPTO_VIEWS=[['news','快讯'],['market','行情'],['analysis','�
 export const STOCK_VIEWS=[['news','快讯'],['macro','宏观'],['earnings','财报'],['sectors','赛道'],['companies','公司'],['observations','观察']];
 export const STOCK_CALENDAR_VIEW=['events','事件日历'];
 export const PLATFORM_PAGE_META=[
+  {path:'/changelog',title:'ETF、基金与市场工具更新日志 - WiseTicks',heading:'WiseTicks 更新日志',description:'按发布日期查看 WiseTicks 场内 ETF 折溢价、QDII 申购额度、美股财报、持仓与新股研究的功能和维护记录，直接进入对应工具。'},
   {path:'/etf/encyclopedia',title:'ETF百科：三大指数40年走势、回撤与回本时间 - WiseTicks',heading:'ETF 百科',description:'详细了解纳斯达克100、标普500、道琼斯，查看40年真实日线统计、累计涨幅、最大回撤、历史高点回本时间及参考ETF持仓。'},
   {path:'/indices',title:'ETF 总览：指数表现、估值与基金筛选 - WiseTicks',heading:'ETF 总览',description:'查看指数表现、估值、基金申购与场内溢价，从纳指、标普和主动基金进入产品比较。'},
   {path:'/crypto',title:'加密快讯、人物动态与市场状态 - WiseTicks',heading:'加密快讯与行情',description:'跟踪加密新闻、CZ 与何一、马斯克推文和理财提醒；查看市值矩阵、恐惧与贪婪指数、清算数据及有依据的市场阶段观察。'},
@@ -64,6 +65,7 @@ export const FOOTER_NAV_GROUPS=[
     {label:'产品对比',href:'/tools?view=compare',description:'比较基金与 ETF',separate:true},
     {label:'买入成本计算',href:COST_TOOL_SEO.path},
     {label:'学习中心',href:'/learn'},
+    {label:'更新日志',href:'/changelog'},
   ]},
   {id:'wise',title:'我的生态',links:[
     {label:'Wise 主站',href:'https://www.wise-invest.org/',description:'文章、教程与系统学习',icon:'/wiseticks/brands/wise-invest.svg?v=orbit-c1'},
@@ -80,6 +82,7 @@ export const FOOTER_NAV_GROUPS=[
 export function activeSection(path) {
   const destination=legacyDestination(path);
   if(destination)return activeSection(destination.split('?')[0]);
+  if(path==='/changelog')return '更新日志';
   if(path==='/'||path==='/overview')return '总览';
   if(path==='/lazy'||path.startsWith('/learn'))return '学习';
   if(path.startsWith('/crypto'))return 'Web3';

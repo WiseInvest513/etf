@@ -1,3 +1,4 @@
+import releases from '../changelog/releases.json' with { type: 'json' };
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { INDEX_CONTENT } from "../etf/index-content.js";
@@ -73,6 +74,12 @@ export function platformFallback({ page, navHtml, assets, escape = escapeHtml, n
   const pathName = page.path;
   if (stockCompanyPageFromPath(pathName)) return companyFallback(page, navHtml, escape);
   if (cryptoAssetPageFromPath(pathName)) return cryptoAssetFallback(page, navHtml, escape);
+  if (pathName === "/changelog") {
+    const rows = releases.map(({date,title,items}) =>
+      `<article id="${escape(date)}"><h2><time datetime="${escape(date)}">${escape(date)}</time> · ${escape(title)}</h2><ul>${items.map(([label,href,text]) =>
+        `<li><a href="${escape(href)}">${escape(label)}</a> ${escape(text)}</li>`).join('')}</ul></article>`).join('');
+    return `${navHtml}<h1>${escape(page.heading)}</h1><p>按北京时间记录功能上线与维护。2026 年 12 月 4 日前仅收录早期 ETF 站可核实的阶段性更新，链接指向现行入口。</p>${rows}`;
+  }
   if (pathName === "/stocks") return stocksFallback(page, navHtml, assets, escape, now);
   if (pathName === EARNINGS_SEO.path) return earningsFallback(page, navHtml, assets, escape, now);
   if (pathName === MACRO_SEO.path) return macroFallback(page, navHtml, assets?.macroCalendar, escape, now);

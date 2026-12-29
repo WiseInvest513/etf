@@ -1,3 +1,4 @@
+import releases from '../src/changelog/releases.json' with { type: 'json' };
 import { holdPages, holdSitemapEntries } from './hold/seo.mjs';
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -395,7 +396,7 @@ const guideMethods = [
     <h2>常用工具</h2>
     <div class="links"><a href="/guide">购买路径</a><a href="/tools?view=compare">产品对比</a><a href="${COST_TOOL_SEO.path}">买入成本</a><a href="/tools?view=dca">定投计算器</a><a href="/tools">全部工具</a></div>
     <h2>最近更新</h2>
-    <div class="links"><a href="${homeLearningHref("/articles")}">查看主站最近文章</a></div>
+    <div class="links"><a href="${homeLearningHref("/articles")}">查看主站最近文章</a><a href="/changelog">WiseTicks 更新日志</a></div>
     <h2>猜你想要学习</h2>
     <div class="links">${HOME_LEARNING_SERIES.map(({ slug, title }) => `<a href="${homeLearningHref(`/articles/series/${slug}`)}">${escapeHtml(title)}</a>`).join("")}<a href="/learn">WiseTicks 学习中心</a></div>`;
   const fallback = `${fallbackStyle}
@@ -439,6 +440,9 @@ for (const page of PLATFORM_PAGE_META) {
     marker: asset ? 'data-wise-asset-detail="true"' : 'data-wiseticks-platform="true"', robots: page.robots,
   });
   await writeRoute(page.path,withFallback(html,fallback));
+  if (page.path === '/changelog') {
+    await writeFile(path.join(dist,'changelog/releases.json'),JSON.stringify(releases));
+  }
 }
 
 // Generate from the same IPO snapshot files copied into dist by Vite.
