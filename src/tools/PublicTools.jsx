@@ -1,3 +1,4 @@
+import { wiseArrival } from '../navigation/wise-arrival.js';
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
 import { toolEntry, subscribeToolLocation, toolSearch } from './tool-routing.js';
@@ -182,7 +183,11 @@ function ProductCompare({ snapshot, initialSelection, onSelect }) {
   ];
   return <>
     <div className="wt-panel-header pt-compare-header"><div><h2><Emoji>🧺</Emoji>先看一组基金有什么不同</h2><p className="tl-description">已选 {products.length} 只{index==='nasdaq'?'纳指 100':'标普 500'}产品；换成你想比较的产品即可。</p></div><div className="pt-compare-toolbar"><div className="wt-tabs" role="group" aria-label="对比指数">{[['nasdaq','纳指 100'],['sp500','标普 500']].map(([key,label])=><button key={key} type="button" aria-pressed={index===key} onClick={()=>{setIndex(key);setCodes(defaultCodes[key]);}}>{label}</button>)}</div><button className="wt-text-button" type="button" onClick={snapshot.refresh} disabled={snapshot.loading}>{snapshot.loading?'读取公开数据…':'刷新数据'}</button></div></div>
-    <div className="pt-product-selectors">{codes.map((code,i)=><label key={i}><span>对比产品 {i+1}</span><select className="wt-input" aria-label={`对比产品 ${i+1}`} value={code} autoComplete="off" onChange={event=>setCodes(previous=>previous.map((item,j)=>i===j?event.target.value:item))}>{i===2?<option value="">不比较第三只</option>:null}{options.map(product=><option key={product.code} value={product.code} disabled={codes.some((selected,j)=>j!==i&&selected===product.code)}>{product.code} · {product.name}</option>)}</select></label>)}</div>
+    <div className="pt-product-selectors">{codes.map((code,i)=><label key={i}><span>对比产品 {i+1}</span><select className="wt-input" aria-label={`对比产品 ${i+1}`} value={code} autoComplete="off" onChange={event=>{
+      const value=event.target.value;
+      setCodes(previous=>previous.map((item,j)=>i===j?value:item));
+      if(event.isTrusted && value && !codes.includes(value)) wiseArrival?.record('compare_add');
+    }}>{i===2?<option value="">不比较第三只</option>:null}{options.map(product=><option key={product.code} value={product.code} disabled={codes.some((selected,j)=>j!==i&&selected===product.code)}>{product.code} · {product.name}</option>)}</select></label>)}</div>
     {snapshot.error&&<div className="pt-data-status" role="status">公开数据暂时无法刷新。已有数据保留原日期，缺失指标显示为 —。</div>}
     <div className="pt-fee-insight" aria-live="polite"><div><h3>{feeInsight?`这组产品，每 1 万元的年费用约差 ${number(feeInsight.annualDifference)} 元。`:snapshot.loading?'正在读取这组产品的数据…':'费率数据还不完整，暂不计算费用差。'}</h3><p>{feeInsight?`年费率相差 ${number(feeInsight.points)} 个百分点，按金额不变估算；费用低不代表跟踪更好。`:'你可以先查看已有指标，或点击刷新数据重试。'}</p></div>{feeInsight&&<button className="wt-button" type="button" onClick={()=>onSelect('fees',{feeA:String(feeInsight.low),feeB:String(feeInsight.high)})}>看看长期差多少<Arrow/></button>}</div>
     <p className="pt-table-hint">左右滑动查看完整对比</p>
@@ -276,6 +281,7 @@ function PublicToolsWorkspace({entry, limitsPage, costPage}) {
     const index=isCoreIndexProduct(row,'nasdaq')?'nasdaq':'sp500';
     const codes=[...new Set([row.code,...defaultCodes[index]])].slice(0,3);
     openRelatedTool('compare',{index,codes});
+    if (codes.length >= 2) wiseArrival?.record('compare_add');
   };
   // Browsers may restore a page from bfcache without remounting React.
   useEffect(()=>{

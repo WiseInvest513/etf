@@ -1,3 +1,5 @@
+import { wiseArrival } from '../navigation/wise-arrival.js';
+
 const opened = new Map([
   ['availability', 'query_opened'],
   ['compare', 'comparison_opened'],
@@ -33,6 +35,7 @@ export function trackQueryResult(source, mode, action) {
   if (mode !== 'premium' && (source !== 'tools' || mode !== 'quota')) return;
   if (action !== 'search' && action !== 'filter') return;
   track('query_success', { source, mode, action });
+  wiseArrival?.record('query_success');
 }
 
 const etfEvents = new Set([
@@ -46,8 +49,12 @@ const etfEvents = new Set([
 export function trackEtf(name, source) {
   if (!etfEvents.has(name)) return;
   if (name === 'etf_history_view') {
-    if (['rank','list','detail'].includes(source)) track(name,{source});
+    if (['rank','list','detail'].includes(source)) {
+      track(name,{source});
+      wiseArrival?.record('history_view');
+    }
     return;
   }
   track(name, {});
+  if (name === 'etf_compare_add') wiseArrival?.record('compare_add');
 }

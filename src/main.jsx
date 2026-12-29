@@ -5,7 +5,11 @@ import { Analytics } from '@vercel/analytics/react'
 import './index.css'
 import SiteApp from './SiteApp.jsx'
 import { normalizePagePath } from './navigation/page-navigation.js'
+import { wiseArrival } from './navigation/wise-arrival.js'
 import { EARNINGS_SEO } from './seo/seo-content.js'
+
+// Read an explicit handoff before legacy routing or tool normalization.
+wiseArrival.start()
 
 // The tracker stays mounted across public route changes. Skip account and authorization URLs.
 function publicAnalytics(event) {

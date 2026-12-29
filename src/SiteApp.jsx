@@ -95,7 +95,7 @@ function AppRoutes({initialStocksPage}) {
   const StockPage = initialStocksPage || StocksPage;
   const {pathname:path,visit}=useSyncExternalStore(pageVisits.subscribe,pageVisits.getSnapshot);
   const destination=legacyDestination(path,window.location.search);
-  if(destination)return <LegacyPageRedirect destination={destination}/>;
+  if(destination)return <LegacyPageRedirect destination={destination + window.location.hash}/>;
   if(path==='/etf/encyclopedia')return <DeferredPage><IndexEncyclopedia/></DeferredPage>;
   if(path==="/hold" || path.startsWith("/hold/"))return <DeferredPage><HoldPage key={visit}/></DeferredPage>;
   if(path==="/crypto" || cryptoAssetPageFromPath(path))return <DeferredPage><CryptoPage/></DeferredPage>;
