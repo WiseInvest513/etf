@@ -14,7 +14,10 @@ import { NAMES } from "../../stocks-preview/stock-content.js";
 import { STOCK_COMPANY_PAGES, companyFallback, getStockCompanyPage, stockCompanyPageFromPath } from "../../stocks-preview/company-seo.js";
 import { CRYPTO_ASSET_PAGES, cryptoAssetFallback, cryptoAssetPageFromPath } from "../crypto/crypto-seo.js";
 import { defaultMacroWeek, macroWeek, macroReleaseTime, macroTimestamp, releaseStatus, WEEK_OFFSETS } from "../../stocks-preview/macro-model.js";
+import { macroPageFromPath } from "../../stocks-preview/macro-pages.js";
+import { indicatorHtml, indicatorLinks } from "./macro-indicator-html.js";
 import { macroPrerenderRows } from "./market-lastmods.js";
+import { nextPce, pceHistory, PCE_SOURCES, pceValue } from "../../stocks-preview/macro-pce.js";
 import { humanPoint } from "../../stocks-preview/macro-insights.js";
 import { dateKey } from "../../stocks-preview/stock-data-helpers.js";
 
@@ -82,6 +85,7 @@ export function platformFallback({ page, navHtml, assets, escape = escapeHtml, n
   }
   if (pathName === "/stocks") return stocksFallback(page, navHtml, assets, escape, now);
   if (pathName === EARNINGS_SEO.path) return earningsFallback(page, navHtml, assets, escape, now);
+  if (macroPageFromPath(pathName)) return navHtml + indicatorHtml(page, assets?.macroCalendar?.data, escape, now);
   if (pathName === MACRO_SEO.path) return macroFallback(page, navHtml, assets?.macroCalendar, escape, now);
   if (pathName === "/crypto") return cryptoFallback(page, navHtml, escape);
   if (pathName === "/indices") return indicesFallback(page, navHtml, assets, escape);
@@ -133,6 +137,19 @@ function earningsFallback(page, navHtml, assets, escape, now) {
   return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section>${earningsSummary(assets, escape, now)}<div class="links"><a href="/stocks?view=companies">查看公司档案</a><a href="${MACRO_SEO.path}">美国经济数据日历</a><a href="/stocks?view=sectors">查看赛道重点公司</a><a href="/learn/stocks">美股学习入口</a></div>`;
 }
 
+function pceFallback(data, escape, now, zone) {
+  const { rows, checkedAt, archive } = pceHistory(data, now);
+  const latest = rows.at(-1);
+  const next = nextPce(data, now);
+  const time = next ? `<p>下次公布 <time datetime="${escape(next.at)}">${escape(macroTimestamp(next.at, zone))}</time> · <a href="${escape(next.url)}">BEA 官方日程</a>${next.checkedOn ? "（" + escape(next.checkedOn) + " 核对）" : ""}</p>` : "";
+  if (!latest && !time) return "";
+  const values = latest ? `<p>${escape(latest.period.slice(0,7))} 美国 PCE 同比 ${pceValue(latest.headline)}、环比 ${pceValue(latest.monthly)}，核心 PCE 同比 ${pceValue(latest.core)}、环比 ${pceValue(latest.coreMonthly)}。</p>
+    <details><summary>查看逐月记录</summary><table><thead><tr><th>数据月份</th><th>PCE 同比</th><th>核心同比</th><th>PCE 环比</th><th>核心环比</th></tr></thead><tbody>
+    ${[...rows].reverse().map(r => `<tr><th scope="row">${escape(r.period.slice(0,7))}</th>${[r.headline,r.core,r.monthly,r.coreMonthly].map(value => `<td>${pceValue(value)}</td>`).join("")}</tr>`).join("")}
+    </tbody></table></details><p>BEA 季调指数，FRED ${PCE_SOURCES.map(([name,url]) => `<a href="${url}">${name}</a>`).join("、")}。${checkedAt ? (archive ? "存档核对 " : "数据采集 ") + escape(macroTimestamp(checkedAt, zone)) + "。" : ""}历史含修订，与首次公布值可能有差异。缺失值记为 —。</p>` : "";
+  return `<section id="pce"><h2><a href="#pce">美国 PCE 与核心 PCE 走势</a></h2>${values}${time}</section>`;
+}
+
 function macroFallback(page, navHtml, snapshot, escape, now) {
   const zone = "Asia/Shanghai";
   const week = defaultMacroWeek(now, zone);
@@ -149,14 +166,17 @@ function macroFallback(page, navHtml, snapshot, escape, now) {
     const source = item.schedule_source || item.source || "来源待核验";
     const sourceLabel = href ? `<a href="${escape(href)}">${escape(source)}</a>` : escape(source);
     const period = item.referencePeriod ? ` · ${escape(item.referencePeriod)}` : "";
-    return `<li><b>${escape(item.title)}</b> · <time datetime="${escape(item.at || item.date)}">${escape(macroReleaseTime(item, zone))}</time>${period} · ${official} · 公布 ${escape(actual)} · ${escape(comparison)} · ${sourceLabel}</li>`;
+    const values = item.text_event || item.scheduleOnly ? escape(actual) : `${item.actual ? "公布值 " : ""}${escape(actual)} · ${escape(comparison)}`;
+    return `<li><b>${escape(item.title)}</b> · <time datetime="${escape(item.at || item.date)}">${escape(macroReleaseTime(item, zone))}</time>${period} · ${official} · ${values} · ${sourceLabel}</li>`;
   }).join("");
   const checkedAt = snapshot?.last_checked_at;
   const checked = Number.isFinite(Date.parse(checkedAt)) ? macroTimestamp(checkedAt, zone) : null;
   return `${navHtml}<section class="hero"><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.description)}</p></section>
-    <section data-us-macro-summary="true"><h2>${week}重点公布安排</h2><p>北京时间 ${from} 至 ${to}。${checked ? `最近采集检查 ${escape(checked)}。` : ""}</p>
-    ${snapshot?.collection_status === "stale" ? "<p>数据更新延迟，保留已收录日程和原日期。</p>" : ""}
+    <section data-us-macro-summary="true"><h2>${week}${rows.some(item => item.priority > 2) ? "已收录" : "重点"}公布安排</h2><p>北京时间 ${from} 至 ${to}。${checked ? `Nasdaq 日历最近成功读取 ${escape(checked)}。` : ""}</p>
+    ${snapshot?.collection_status === "stale" ? "<p>Nasdaq 日历更新延迟。官方日程与经济指标按各自的来源和日期展示。</p>" : ""}
     ${schedule ? `<ul>${schedule}</ul>` : "<p>本期暂未取得可核对的重点日程。未收录的事件请查看发布机构原始日程。</p>"}</section>
+    ${indicatorLinks()}
+    ${pceFallback(snapshot?.data, escape, now, zone)}
     <section><h2>怎样读美国经济数据</h2><p>CPI 和 PCE 分别跟踪不同口径的物价变化，非农就业与失业率反映不同的劳动力指标。比较公布值、预期和前值时，先核对统计参考期以及同比或环比口径。日历估计可能调整，时间以发布机构为准。</p>
     <div class="links"><a href="https://www.bls.gov/schedule/">美国劳工统计局日程</a><a href="https://www.bea.gov/news/schedule">美国经济分析局日程</a><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">美联储官方会议日历</a></div></section>
     <div class="links"><a href="${EARNINGS_SEO.path}">查看美股公司财报日历</a><a href="/learn/stocks">学习读懂美股数据</a></div>`;

@@ -61,3 +61,29 @@ export async function loadMacroCalendarSnapshot({ timeoutMs = 2500 } = {}) {
     return null;
   }
 }
+
+// Single read of the stored agency archive, never an individual provider request.
+export async function loadQuotaArchive({ timeoutMs = 4000, fetchSnapshot = fetch } = {}) {
+  try {
+    const response = await fetchSnapshot(snapshotOrigin() + '/api/subscription_history', {
+      signal: AbortSignal.timeout(timeoutMs), redirect: 'error', headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) return null;
+    const body = await response.json();
+    return body?.status === 'available' && body.data && Array.isArray(body.events) ? body : null;
+  } catch {
+    return null;
+  }
+}
+
+// Unlike /premium_history/{code}, this route never asks providers to fill a miss.
+export async function loadCloseArchive({ timeoutMs=4000, fetchSnapshot=fetch }={}) {
+  try {
+    const response=await fetchSnapshot(snapshotOrigin()+'/api/etf-close-archive',{
+      signal:AbortSignal.timeout(timeoutMs),redirect:'error',headers:{Accept:'application/json'},
+    });
+    return response.ok ? (await response.json())?.data ?? {} : {};
+  } catch {
+    return {};
+  }
+}

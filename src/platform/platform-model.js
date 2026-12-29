@@ -3,6 +3,7 @@ import {legacyDestination} from '../navigation/legacy-routes.js';
 import {COST_TOOL_SEO,EARNINGS_SEO,MACRO_SEO,TODAY_PAGE_META} from '../seo/seo-content.js';
 import {LEARNING_ROUTE_META} from '../learn/learning-route-meta.js';
 import {IPO_PAGE_META} from '../ipo/ipo-seo.js';
+import {MACRO_PAGES} from '../../stocks-preview/macro-pages.js';
 import {STOCK_COMPANY_PAGES} from '../../stocks-preview/company-seo.js';
 import {CRYPTO_ASSET_PAGES} from '../crypto/crypto-seo.js';
 export const PRIMARY_NAV=[['ETF','/indices'],['美股','/stocks'],['持仓','/hold'],['IPO','/ipo'],['Web3','/crypto'],['工具','/tools'],['学习','/learn']];
@@ -23,6 +24,7 @@ export const PLATFORM_PAGE_META=[
   {path:'/stocks',title:'美股快讯、财报与公司研究 - WiseTicks',heading:'美股研究',description:'查看美股快讯、宏观日程、财报、赛道、公司档案与持续观察。行情和新闻保留来源与快照日期，区分官方确认、日历估计和研究底稿。'},
   EARNINGS_SEO,
   MACRO_SEO,
+  ...MACRO_PAGES,
   ...STOCK_COMPANY_PAGES,
   ...CRYPTO_ASSET_PAGES,
 ];

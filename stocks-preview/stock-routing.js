@@ -2,10 +2,13 @@ import {STOCK_CALENDAR_VIEW,STOCK_VIEWS} from '../src/platform/platform-model.js
 import {EARNINGS_SEO,MACRO_SEO} from '../src/seo/seo-content.js';
 import {getStockCompanyPage,stockCompanyPageFromPath} from './company-seo.js';
 
+import {macroPageFromPath} from './macro-pages.js';
+
 const STOCKS_PATH = '/stocks';
 const dedicatedPaths = { earnings: EARNINGS_SEO.path, macro: MACRO_SEO.path };
 function dedicatedView(pathname) {
   const path = pathname.replace(/\/+$/, '');
+  if (macroPageFromPath(path)) return 'macro';
   return Object.keys(dedicatedPaths).find(view => dedicatedPaths[view] === path);
 }
 const views = new Set([...STOCK_VIEWS.map(([view]) => view), STOCK_CALENDAR_VIEW[0]]);
@@ -18,6 +21,7 @@ export function stockRoute(pathname, search = '') {
   const view = company ? 'companies' : dedicatedView(pathname) || (views.has(requested) ? requested : 'news');
   return {
     view,
+    indicator: macroPageFromPath(pathname),
     symbol: company?.symbol || params.get('symbol')?.toUpperCase() || '',
     tab: params.get('tab') || 'overview',
     sector: params.get('sector') || 'ai_chip',
@@ -54,5 +58,5 @@ export function canonicalStockHref(pathname, search, hash = '') {
   const view = path === STOCKS_PATH ? params.get('view') : dedicatedView(path);
   if (!params.has('view') || !Object.hasOwn(dedicatedPaths, view)) return null;
   params.delete('view');
-  return `${dedicatedPaths[view]}${params.size ? `?${params}` : ''}${hash}`;
+  return `${macroPageFromPath(path)?.path || dedicatedPaths[view]}${params.size ? `?${params}` : ''}${hash}`;
 }

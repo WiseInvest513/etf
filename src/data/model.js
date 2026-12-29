@@ -351,7 +351,7 @@ export function normalizeSubscriptionStatus(statusOrFund, dailyLimit) {
   };
 }
 
-function chinaCalendarDate(value) {
+export function chinaCalendarDate(value) {
   if (value == null || value === "") return "";
   if (typeof value === "string") {
     const text = value.trim();
@@ -520,14 +520,21 @@ export function etfPremiumView(row = {}, options = {}) {
   const status = iopvFresh
     ? row.iopv_premium_status
     : (row?.premium_status || row?.premium_snapshot_status);
-  const alignment = iopvFresh ? row.iopv_premium_alignment : row?.premium_alignment;
-  const model = premiumDisplayModel(value, { ...options, status, alignment });
+  const reported = iopvFresh ? row.iopv_premium_alignment : row?.premium_alignment;
   const quoteAsOf = iopvFresh
     ? (row.iopv_premium_quote_as_of || row.quote_as_of)
     : (row?.premium_quote_as_of || row?.quote_as_of);
   const referenceAsOf = iopvFresh
     ? (row.iopv_as_of || row.iopv_premium_as_of)
     : (row?.premium_nav_as_of || row?.nav_as_of || row?.nav_date);
+  const q = chinaCalendarDate(quoteAsOf);
+  const ref = chinaCalendarDate(referenceAsOf);
+  const quote = new Date(q);
+  const prior = Date.parse(q) - (quote.getUTCDay() === 1 ? 3 : 1) * 86400000;
+  const mismatch = reported === "misaligned" || status === "misaligned"
+    || (q && ref && q !== ref && (iopvFresh || Date.parse(ref) !== prior));
+  const alignment = mismatch ? "misaligned" : reported;
+  const model = premiumDisplayModel(value, { ...options, status: mismatch ? "misaligned" : status, alignment });
   return {
     ...model,
     source: iopvFresh ? "iopv" : "official_nav",

@@ -51,7 +51,7 @@ export function quotaHistory(payload, identities, index, search) {
     if (!from || !to || from === to) continue;
     const expected = before === 'suspended' ? 'resume' : status === 'suspended' ? 'pause' : 'limit_change';
     if (kind !== expected) continue;
-    changes.push({row, date, kind, from, to, direction:quotaDirection(item)});
+    changes.push({row, date, kind, from, to, direction:quotaDirection(item),event:item});
   }
   return changes.sort((a,b) => b.date.localeCompare(a.date) || a.row.code.localeCompare(b.row.code));
 }

@@ -1,0 +1,63 @@
+.mi-pce{--pce-core:#12847a;min-width:0;font-variant-numeric:tabular-nums}
+.wt-night .mi-pce{--pce-core:#69d2c1}
+.wt-platform .crypto-workspace.stocks-preview .mi-board:has(.mi-pce){background:var(--wt-ui-surface)}
+.mi-pce>header,.mi-pce-summary,.mi-pce-key,.mi-pce-key>div{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.mi-pce>header{padding:16px 22px;border-bottom:1px solid var(--cn-line)}
+.mi-pce h2,.mi-pce h3{margin:0;font-size:18px;line-height:1.5;font-weight:650}
+.mi-pce h2 span{margin-right:5px}
+.mi-pce a{color:var(--cn-blue);font-size:14px;text-decoration:none}
+.mi-pce a:hover{text-decoration:underline}
+.mi-pce-grid{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(310px,1fr)}
+.mi-pce-trend,.mi-pce-records{min-width:0;padding:16px 22px}
+.mi-pce-records{border-left:1px solid var(--cn-line)}
+.mi-pce-summary>time,.mi-pce p{margin:0;color:var(--cn-muted);font-size:14px;line-height:1.65}
+.mi-pce-summary>div{display:flex;background:var(--wt-ui-bg);border-radius:var(--wt-control-radius);padding:3px}
+.mi-pce-summary button{border:0;padding:0 16px;border-radius:7px;font:inherit;font-size:14px;color:var(--cn-text);background:none;min-height:36px;cursor:pointer}
+.mi-pce-summary button[aria-pressed=true]{background:var(--wt-ui-surface);box-shadow:var(--wt-shadow);color:var(--cn-blue);font-weight:600}
+.mi-pce-summary button:disabled{opacity:.45;cursor:default}
+.mi-pce-key{justify-content:flex-start;gap:8px 30px;margin:10px 0}
+.mi-pce-key>div{gap:8px;justify-content:flex-start}
+.mi-pce-key span{display:flex;gap:6px;align-items:center;font-size:15px}
+.mi-pce-key span:before{content:"";width:18px;border-top:3px solid var(--series)}
+.mi-pce-key>div+div span:before{border-top-style:dashed}
+.mi-pce-key strong{color:var(--series);font-size:28px;line-height:1.35;font-weight:650}
+.mi-pce-chart{height:228px;min-width:0;margin:8px 0}
+.mi-pce h3{font-size:16px;margin:4px 0 12px}
+.mi-pce table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:15px;line-height:1.5}
+.mi-pce :is(th,td){padding:8px;text-align:right;font-weight:400;border-bottom:1px solid var(--cn-line)}
+.mi-pce th:first-child{text-align:left}
+.mi-pce thead th{color:var(--cn-muted);background:var(--wt-ui-bg);font-size:14px}
+.mi-pce tbody tr:first-child :is(th,td){font-weight:650}
+.mi-pce .wt-text-button{display:block;min-height:44px;margin:4px auto 0;font-size:14px}
+.mi-pce>footer{border-top:1px solid var(--cn-line);padding:12px 22px}
+.mi-pce>footer a{margin-left:8px;white-space:nowrap}
+@media(max-width:900px){
+  .mi-pce-grid{grid-template-columns:minmax(0,1fr)}
+  .mi-pce-records{border-left:0;border-top:1px solid var(--cn-line)}
+}
+@media(max-width:640px){
+  .mi-pce>header,.mi-pce-trend,.mi-pce-records,.mi-pce>footer{padding:14px}
+  .mi-pce>header{gap:4px}
+  .mi-pce-summary button{font-size:15px;padding:0 12px;min-height:44px}
+  .mi-pce-key{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .mi-pce-key>div{display:block}
+  .mi-pce-key strong{display:block;font-size:26px;margin-top:2px}
+  .mi-pce :is(th,td){padding:8px 4px}
+}
+.mi-pce h1{font-size:20px;line-height:1.5;font-weight:650;margin:0}
+.mi-pce.is-wide .mi-pce-grid{grid-template-columns:minmax(0,1fr)}
+.mi-pce.is-wide .mi-pce-records{border-top:1px solid var(--cn-line);border-left:0}
+.mi-pce-key>div:only-child{grid-column:1/-1}
+.mi-plot-controls{display:flex;align-items:center;gap:8px;margin:4px 0 8px}
+.mi-plot-controls button{font:inherit;font-size:14px;min-height:36px;cursor:pointer;background:none;border:none;border-radius:var(--wt-control-radius);padding:5px 10px;color:var(--cn-muted)}
+.mi-plot-controls button[aria-pressed=true]{background:var(--wt-ui-bg);color:var(--cn-blue);font-weight:600}
+.mi-plot-controls button:last-child{margin-left:auto;color:var(--cn-blue)}
+.mi-pce>footer a:first-child{margin-left:0}
+.mi-pce>footer>p:first-child,.mi-forecast{color:var(--cn-text);margin-bottom:6px}
+.mi-forecast strong{color:var(--cn-text);font-size:15px}
+.mi-forecast summary{color:var(--cn-blue);font-size:14px;cursor:pointer}
+@media(max-width:640px){
+ .mi-plot-controls{gap:4px}
+ .mi-plot-controls button{padding:5px 6px;min-height:44px}
+ .mi-pce h1{font-size:18px}
+}

@@ -39,7 +39,7 @@ export default function StocksPreview() {
   const today=useMarketDate();
   const viewTabs=useRef(null);
   useLayoutEffect(()=>{const nav=viewTabs.current,selected=nav?.querySelector('[aria-pressed=true],[aria-current=page]');if(!selected)return;const n=nav.getBoundingClientRect(),s=selected.getBoundingClientRect();if(s.left<n.left||s.right>n.right)nav.scrollLeft+=s.left-n.left-(nav.clientWidth-s.width)/2;},[view]);
-  useEffect(()=>{const company=view==='companies'?getStockCompanyPage(route.symbol):undefined;document.title=company?.title||(view==='earnings'?EARNINGS_SEO.title:view==='macro'?MACRO_SEO.title:`${route.symbol?route.symbol+' · ':''}${VIEWS.find(([key])=>key===view)?.[1]||'事件日历'} · 美股 - WiseTicks`);},[view,route.symbol]);
+  useEffect(()=>{const company=view==='companies'?getStockCompanyPage(route.symbol):undefined;document.title=company?.title||(view==='earnings'?EARNINGS_SEO.title:view==='macro'?(route.indicator||MACRO_SEO).title:`${route.symbol?route.symbol+' · ':''}${VIEWS.find(([key])=>key===view)?.[1]||'事件日历'} · 美股 - WiseTicks`);},[view,route.symbol,route.indicator]);
   const [channel,setChannel]=useState('all');
   const [query,setQuery]=useState('');
   const [filterOpen,setFilterOpen]=useState(false);
@@ -124,7 +124,7 @@ export default function StocksPreview() {
       </aside>
     </div> : view==='earnings' ? <EarningsWorkspace openCompany={openCompany} openEarnings={(company,status)=>setDialog({type:'earnings',company,status})} goSector={goSector}/>
     : <DeferredPage compact>
-      {view==='macro' ? <MacroWorkspace openMacro={openMacro} go={go} snapshot={macroSnapshot}/>
+      {view==='macro' ? <MacroWorkspace key={route.indicator?.slug} indicator={route.indicator} openMacro={openMacro} go={go} snapshot={macroSnapshot}/>
       : view==='sectors' ? <SectorWorkspace sectorId={sectorId} productId={route.product} setSectorId={id=>go('sectors',{sector:id},{scroll:false,replace:true})} openCompany={openCompany} go={go} onNews={()=>{chooseChannel('company');go('news');}}/>
       : view==='companies' ? <CompaniesWorkspace route={route} go={go} goSector={goSector} openCompany={openCompany} openEvent={openEvent}/>
       : view==='events' ? <EventsWorkspace route={route} go={go} openEvent={openEvent} macroSnapshot={macroSnapshot}/>

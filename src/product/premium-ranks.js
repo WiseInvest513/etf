@@ -15,6 +15,7 @@ export function premiumRanks(rows, historical = false) {
     if (!index || !/^\d{6}$/.test(row.code)) continue;
     const v = etfPremiumView(row);
     const quote = day(v.quoteAsOf), ref = day(v.referenceAsOf);
+    if (v.alignment === 'misaligned' || v.kind === 'misaligned') continue;
     if (!quote || !ref || !v.available || v.kind === 'unavailable' || !Number.isFinite(v.value)) continue;
     const old = historical || ['misaligned','stale'].includes(v.kind) || v.alignment === 'misaligned'
       || (v.source === 'official_nav' && (row.premium_status || row.premium_snapshot_status) !== 'fresh');

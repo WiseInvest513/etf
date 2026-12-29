@@ -1,3 +1,4 @@
+import { referenceReading } from '../product/premium-reference.js';
 import { wiseArrival } from '../navigation/wise-arrival.js';
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
@@ -179,7 +180,11 @@ function ProductCompare({ snapshot, initialSelection, onSelect }) {
     ['近一年滚动收益',row=>value(row,'rolling_1y','%','rolling_1y_as_of')],
     ['跟踪误差',row=>value(row,'track_error','%','track_error_as_of')],
     ['代销申购额度',row=>row.product_type==='etf'?'不适用':<><b>{row.subscription_snapshot_status==='fresh'?'':'历史 / 待更新 · '}{subscriptionState(row)==='suspended'?'暂停申购':row.daily_limit||'待确认'}</b><small>{day(row.subscription_as_of)}</small></>],
-    ['场内折溢价参考',row=>row.product_type==='fund'?'不适用':<><b>{Number.isFinite(row.premium)?`${number(row.premium)}%`:'—'}</b><small>价格 {day(row.premium_quote_as_of||row.quote_as_of)}<br/>净值 {day(row.premium_nav_as_of||row.nav_as_of||row.nav_date)}</small></>],
+    ['场内折溢价参考',row=>{
+      if(row.product_type==='fund') return '不适用';
+      const r=referenceReading(row);
+      return <><b>{r.label} {r.available?`${number(r.value)}%`:'—'}</b><small>价格 {r.quote||'待确认'}<br/>{r.basis==='IOPV 参考'?'IOPV':'净值'} {r.ref||'待确认'}</small></>;
+    }],
   ];
   return <>
     <div className="wt-panel-header pt-compare-header"><div><h2><Emoji>🧺</Emoji>先看一组基金有什么不同</h2><p className="tl-description">已选 {products.length} 只{index==='nasdaq'?'纳指 100':'标普 500'}产品；换成你想比较的产品即可。</p></div><div className="pt-compare-toolbar"><div className="wt-tabs" role="group" aria-label="对比指数">{[['nasdaq','纳指 100'],['sp500','标普 500']].map(([key,label])=><button key={key} type="button" aria-pressed={index===key} onClick={()=>{setIndex(key);setCodes(defaultCodes[key]);}}>{label}</button>)}</div><button className="wt-text-button" type="button" onClick={snapshot.refresh} disabled={snapshot.loading}>{snapshot.loading?'读取公开数据…':'刷新数据'}</button></div></div>

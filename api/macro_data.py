@@ -14,7 +14,7 @@ import time
 from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Response
-from api.macro_calendar import CATALOG, fed_releases, releases_with_fed_schedule, with_fed_release_seed
+from api.macro_calendar import CATALOG, fed_releases, public_release, releases_with_fed_schedule, with_fed_release_seed
 
 PREFIX = "wiseticks:macro:v1:"
 KEY = PREFIX + "snapshot"
@@ -49,6 +49,17 @@ METRIC_SERIES = {
     "jobs": ["PAYEMS", "UNRATE"], "claims": ["ICSA", "IC4WSA"],
     "gdp": ["A191RL1Q225SBEA"], "retail": ["RSAFS"], "pmi": [],
 }
+
+# Calendar consumers retain 13 readings. Detail pages also receive a rolling
+# window computed from the same FRED response, including 12 prior YoY bases.
+DETAIL_SERIES = frozenset(symbol for key in ("pce", "cpi", "ppi", "jobs", "gdp")
+                          for symbol in METRIC_SERIES[key])
+DETAIL_MONTHS = 36
+DETAIL_QUARTERS = 16
+
+
+def detail_raw_limit(symbol):
+    return DETAIL_QUARTERS if SERIES[symbol][0] == "Quarterly" else DETAIL_MONTHS + 12
 
 
 class TableRows(HTMLParser):
@@ -112,7 +123,8 @@ def normalize_observations(symbol, rows, now):
     max_age = {"Daily": 10, "Weekly": 30, "Monthly": 120, "Quarterly": 200}[frequency]
     if (today-date.fromisoformat(result[-1][0])).days > max_age:
         raise ValueError("Source returned an obsolete or truncated series")
-    limit = {"Daily": 400, "Weekly": 64, "Monthly": 40, "Quarterly": 16}[frequency]
+    limit = detail_raw_limit(symbol) if symbol in DETAIL_SERIES else {
+        "Daily": 400, "Weekly": 64, "Monthly": 40, "Quarterly": 16}[frequency]
     return [list(row) for row in result[-limit:]]
 
 
@@ -192,11 +204,17 @@ def parse_bls_calendar(text, now):
     return rows
 
 
+class BeaNextYear(ValueError):
+    """The current-year page has rolled over to the linked next-year calendar."""
+
+
 def parse_bea_calendar(text, now):
     rows, year = [], None
     checked = iso_time(now)[:10]
     for token in re.findall(r"<th\b[^>]*>.*?</th>|<tr\b[^>]*>.*?</tr>", text, re.S | re.I):
-        match = re.search(r"Year\s+(\d{4})", plain(token))
+        # GDP titles include "4th Quarter and Year 2026" on the 2027 calendar.
+        # Only the column header identifies the year of the release.
+        match = re.search(r"<th\b[^>]*>\s*Year\s+(\d{4})\s*</th>", token, re.I)
         if match:
             year = int(match[1])
         if not year:
@@ -218,6 +236,8 @@ def parse_bea_calendar(text, now):
         rows.append(event(metric, dt.date().isoformat(), title_zh, "BEA", checked,
                           at=dt.astimezone(timezone.utc).isoformat(), reference=reference))
     if not rows:
+        if re.search(r'href="/news/schedule/next-year"[^>]*>\s*\d{4} schedule</a>\s*for upcoming releases', text, re.I):
+            raise BeaNextYear("BEA directs readers to next year")
         raise ValueError("BEA calendar changed")
     return rows
 
@@ -270,6 +290,7 @@ def parse_fed_release_calendar(text, now):
     releases = {
         "FOMC Meeting": (("Fed Interest Rate Decision", "decision"), ("FOMC Statement", "statement")),
         "FOMC Press Conference": (("FOMC Press Conference", "press_conference"),),
+        "FOMC Minutes": (("FOMC Meeting Minutes", "minutes"),),
     }
     rows = {}
     for card in re.split(r'<div class="[^"]*\bpanel-unstyled\b[^"]*">', section[1])[1:]:
@@ -364,9 +385,10 @@ def reading(records, symbol, label, mode="level", scale=1, unit="%", seasonal=No
     current, prior = output[-1], output[-2] if len(output) > 1 else None
     # Previous means the immediately preceding period, never a different year
     # after a gap. It is the current-vintage value, not an archived first release.
-    if prior and source["frequency"] == "Monthly" and prior["period"] != shifted_month(current["period"], -1):
+    stride = {"Monthly": 1, "Quarterly": 3}.get(source["frequency"])
+    if prior and stride and prior["period"] != shifted_month(current["period"], -stride):
         prior = None
-    return {"id": symbol, "label": label, **current, "previous": prior,
+    result = {"id": symbol, "label": label, **current, "previous": prior,
             "unit": unit, "frequency": source["frequency"], "seasonal": seasonal,
             "history": output[-13:], "source_urls": [source["source_url"]],
             "provider_updated_at": source.get("provider_updated_at"), "fetched_at": source.get("fetched_at"),
@@ -374,14 +396,28 @@ def reading(records, symbol, label, mode="level", scale=1, unit="%", seasonal=No
             "latest_observation_period": source["observations"][-1][0],
             "status": "stale" if source.get("retry_after") else "available",
             "vintage": "latest_revised", "method": mode}
+    if symbol in DETAIL_SERIES:
+        quarterly = source["frequency"] == "Quarterly"
+        periods, stride = (DETAIL_QUARTERS, 3) if quarterly else (DETAIL_MONTHS, 1)
+        # Older snapshots may start inside the requested range. Do not invent
+        # missing bases beyond their actual coverage. Internal holes stay null.
+        lag = {"yoy": 12, "mom": 1, "delta": 1}.get(mode, 0)
+        first = shifted_month(source["observations"][0][0], lag)
+        last = source["observations"][-1][0]
+        values = {row["period"]: row["value"] for row in output}
+        days = (shifted_month(last, -n * stride) for n in reversed(range(periods)))
+        result["detail_history"] = [{"period": day, "value": values.get(day)} for day in days if day >= first]
+    return result
 
 
 def metrics_from(records, now):
     specs = {
         "cpi": [("CPIAUCNS", "CPI 同比", "yoy", 1, "%", "未季调"), ("CPILFENS", "核心 CPI 同比", "yoy", 1, "%", "未季调"),
                 ("CPIAUCSL", "CPI 环比", "mom", 1, "%", "季调"), ("CPILFESL", "核心 CPI 环比", "mom", 1, "%", "季调")],
-        "ppi": [("PPIFIS", "最终需求环比", "mom", 1, "%", "季调")],
-        "pce": [("PCEPI", "PCE 同比", "yoy", 1, "%", "季调"), ("PCEPILFE", "核心 PCE 同比", "yoy", 1, "%", "季调")],
+        "ppi": [("PPIFIS", "最终需求环比", "mom", 1, "%", "季调"),
+                ("PPIFIS", "最终需求同比", "yoy", 1, "%", "季调")],
+        "pce": [("PCEPI", "PCE 同比", "yoy", 1, "%", "季调"), ("PCEPILFE", "核心 PCE 同比", "yoy", 1, "%", "季调"),
+                ("PCEPI", "PCE 环比", "mom", 1, "%", "季调"), ("PCEPILFE", "核心 PCE 环比", "mom", 1, "%", "季调")],
         "jobs": [("PAYEMS", "新增非农", "delta", .1, "万人", "季调"), ("UNRATE", "失业率", "level", 1, "%", "季调")],
         "claims": [("ICSA", "初请人数", "level", 1, "人", "季调"), ("IC4WSA", "四周均值", "level", 1, "人", "季调")],
         "gdp": [("A191RL1Q225SBEA", "实际 GDP", "level", 1, "%", "季调年化环比")],
@@ -389,6 +425,13 @@ def metrics_from(records, now):
     }
     result = {key: {"key": key, "readings": [r for args in values if (r := reading(records, *args))]}
               for key, values in specs.items()}
+    # Keep existing YoY identifiers stable. Both transforms use the same saved indices.
+    for item in result["pce"]["readings"]:
+        if item["method"] == "mom":
+            item["id"] += "_MOM"
+    for item in result["ppi"]["readings"]:
+        if item["method"] == "yoy":
+            item["id"] += "_YOY"
     low, high = records.get("DFEDTARL"), records.get("DFEDTARU")
     bands = []
     if low and high and low.get("observations") and high.get("observations"):
@@ -449,11 +492,14 @@ class MacroData:
         metrics = metrics_from(record.get("series", {}), self.clock())
         policy = (record.get("calendars", {}).get("fed_policy") or self.seed.get("calendars", {}).get("fed_policy") or {}).get("events", [])
         reading_fed = metrics.get("fomc", {}).get("readings", [])
-        if len(policy) >= 2 and reading_fed and all(policy[-1].get(k) == reading_fed[0].get(k) for k in ("value", "upper")):
+        if len(policy) >= 2 and reading_fed and (all(policy[-1].get(k) == reading_fed[0].get(k) for k in ("value", "upper"))
+                or policy[-1]["period"] > reading_fed[0].get("last_observed", "")):
             reading_fed[0].update(period=policy[-1]["period"], previous=policy[-2], history=policy,
+                value=policy[-1]["value"], upper=policy[-1]["upper"],
+                policy_checked_on=policy[-1].get("checkedOn"),
                 frequency="Policy", seasonal="官方公布的生效日期", vintage="official_policy_changes",
                 change_bps=policy[-1]["change_bps"], source_urls=[CALENDARS["fed_policy"], *reading_fed[0]["source_urls"]])
-        releases = releases_with_fed_schedule(record.get("releases", []), fed_releases(record))
+        releases = [public_release(row) for row in releases_with_fed_schedule(record.get("releases", []), fed_releases(record))]
         # Calendar releases supplement missing groups. These are release-dated
         # values, never disguised as a reference month or a FRED series.
         for spec in CATALOG.values():

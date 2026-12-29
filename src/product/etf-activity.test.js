@@ -49,3 +49,26 @@ test('modal dismissals, covered keyboard and wheel gestures are not market views
   assert.equal(marketBlocked({...clear,hidden:true}),true);
   assert.equal(marketBlocked(clear),false);
 });
+
+import { premiumOrder } from './etf-activity.js';
+import { etfPremiumView } from '../data/model.js';
+
+test('default and both numeric directions put mismatches last without ordering their raw percentages',()=>{
+  const bad={...row,code:'159509',premium:41.09,quote_as_of:'2026-12-29',premium_alignment:'misaligned',premium_status:'misaligned'};
+  const missing={...row,code:'159941',premium:null};
+  const reversed={...bad,code:'513650',premium:-32};
+  const a={...row,code:'513300',premium:18.01};
+  const b={...row,code:'513500',premium:10.59};
+  const history={...row,code:'159696',premium_status:'stale',premium:22};
+  const rows=[bad,missing,history,b,reversed,a];
+  assert.deepEqual(premiumOrder(rows),[b,a,history,bad,missing,reversed]);
+  assert.deepEqual(premiumOrder(rows,'asc'),[b,a,history,bad,missing,reversed]);
+  assert.deepEqual(premiumOrder(rows,'desc'),[a,b,history,bad,missing,reversed]);
+  const earlier={...b,premium_status:'stale'};
+  assert.deepEqual(premiumOrder([bad,history,earlier],'asc'),[earlier,history,bad]);
+  for (const override of [{premium_status:'fresh'}, {premium_status:'fresh',premium_alignment:'aligned'}]) {
+    const view=etfPremiumView({...bad,...override});
+    assert.equal(view.canAlert,false);
+    assert.equal(view.alignment,'misaligned');
+  }
+});

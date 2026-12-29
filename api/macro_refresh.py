@@ -13,7 +13,10 @@ from api.macro_calendar import (
     NASDAQ_API, NY, content_hash, due_days, fed_releases, merge_records, nasdaq_query_day,
     normalize_day, releases_with_fed_schedule, validate_release_day, with_fed_release_seed,
 )
-from api.macro_data import CALENDARS, KEY, METRIC_SERIES, PARSERS, SERIES, fed_release_month, fed_release_url, parse_fred_csv
+from api.macro_data import (
+    CALENDARS, DETAIL_SERIES, KEY, METRIC_SERIES, PARSERS, SERIES, detail_raw_limit,
+    fed_release_month, fed_release_url, parse_fred_csv, shifted_month,
+)
 
 LOCK_KEY = "wise:job-lock:macro"
 
@@ -39,7 +42,9 @@ def collect_day(day, now):
     if len(response.content) > 2_000_000:
         raise ValueError("Unexpected calendar payload size")
     payload = response.json()
-    stamp = datetime.fromtimestamp(now, timezone.utc).isoformat()
+    # A response crossing the deadline cannot be treated as a pre-release
+    # observation merely because the scheduled tick began before publication.
+    stamp = datetime.fromtimestamp(max(now, time.time()), timezone.utc).isoformat()
     rows, excluded = normalize_day(payload, day, stamp)
     # Future published results are a wrong-date or wrong-provider response.
     if any(r.get("actual") and r.get("at") and r["at"] > stamp for r in rows):
@@ -50,23 +55,41 @@ def collect_day(day, now):
 
 
 def _fetch_schedule(key, now):
+    next_year = key == "bea_next"
+    if next_year:
+        key = "bea"
     url = fed_release_url(fed_release_month(now)) if key == "fed_releases" else CALENDARS[key]
+    if next_year:
+        url += "/next-year"
     response = requests.get(url, timeout=(3, 8))
     response.raise_for_status()
-    return PARSERS[key](response.text, now)
+    rows = PARSERS[key](response.text, now)
+    if next_year:
+        for row in rows:
+            row["url"] = url
+    return rows
 
 
 def _fetch_series(symbol, record, now):
     old = record["series"].get(symbol, {})
+    today = datetime.fromtimestamp(now, timezone.utc).date()
+    # One CSV request, including reporting lag (120 days monthly, 200 days
+    # quarterly). Moving January must not remove an entire year of history.
+    start = shifted_month(today.isoformat(), -54) if symbol in DETAIL_SERIES else f"{today.year - 2}-01-01"
     response = requests.get(
         "https://fred.stlouisfed.org/graph/fredgraph.csv",
-        params={"id": symbol, "cosd": f"{datetime.fromtimestamp(now, timezone.utc).year - 2}-01-01"},
+        params={"id": symbol, "cosd": start},
         timeout=(3, 12),
     )
     response.raise_for_status()
     value = parse_fred_csv(symbol, response.text, now, old)
     if old.get("observations") and value["observations"][-1][0] < old["observations"][-1][0]:
         raise ValueError("Regressed reference period")
+    if symbol in DETAIL_SERIES:
+        rows = value["observations"]
+        stride = 3 if SERIES[symbol][0] == "Quarterly" else 1
+        if rows[0][0] > shifted_month(rows[-1][0], -(detail_raw_limit(symbol) - 1) * stride):
+            raise ValueError("Truncated FRED history")
     return value
 
 
@@ -74,6 +97,8 @@ def _attempt(function, *args):
     try:
         return function(*args), None
     except (requests.RequestException, ValueError, TypeError, KeyError) as error:
+        if isinstance(error, requests.HTTPError) and error.response is not None:
+            return None, f"HTTP {error.response.status_code}"
         return None, type(error).__name__
 
 
@@ -149,9 +174,12 @@ def collect_snapshot(record, state, now, *, bootstrap=None, cloud=False):
     calendars = record.setdefault("calendars", {})
     readings = record.setdefault("series", {})
     with ThreadPoolExecutor(max_workers=6 if cloud else 4) as pool:
-        schedule_jobs = {
-            key: pool.submit(_attempt, _fetch_schedule, key, now) for key in sorted(schedule_keys)
-        }
+        # Follow the official rollover link only on an already budgeted retry.
+        # No extra network call, new calendar provider or scheduler change.
+        schedule_jobs = {}
+        for key in sorted(schedule_keys):
+            rollover = key == "bea" and schedule_retries.get(key, {}).get("error") == "BeaNextYear"
+            schedule_jobs[key] = pool.submit(_attempt, _fetch_schedule, "bea_next" if rollover else key, now)
         date_jobs = {day: pool.submit(_attempt, collect_day, day, now) for day in days}
 
         # New official dates participate in validation before incoming vendor rows are merged.
@@ -201,6 +229,12 @@ def collect_snapshot(record, state, now, *, bootstrap=None, cloud=False):
             item["metric"] for item in releases_with_fed_schedule([*record.get("releases", []), *incoming], fed_releases(record))
             if item["date"] in days and item.get("at") and item["at"] <= stamp and not item.get("text_event")
         }
+        # A failed Nasdaq day can still have an official BEA/BLS release. Only
+        # use days already selected above and the existing per-tick series cap.
+        affected.update(
+            event["metric"] for agency in ("bea", "bls") for event in calendars.get(agency, {}).get("events", [])
+            if event["date"] in days and event.get("at") and event["at"] <= stamp
+        )
         series.update(symbol for key in affected for symbol in METRIC_SERIES.get(key, []))
         series = sorted(symbol for symbol in series if _ready(series_failures.get(symbol, {}), now))
         if cloud:
@@ -243,6 +277,12 @@ def collect_snapshot(record, state, now, *, bootstrap=None, cloud=False):
         "failed_days": failed_days,
         "series_failures": sorted(series_failures),
         "schedule_failures": sorted(schedule_failures),
+        # Private tick result only. Never log provider bodies, URLs or exception messages.
+        "attempt_issues": {
+            "days": {day: failures[day]["error"] for day in failed_days},
+            "schedules": {key: schedule_failures[key] for key in schedule_keys if key in schedule_failures},
+            "series": {key: series_failures[key]["error"] for key in series if key in series_failures},
+        },
     }
 
 

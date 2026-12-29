@@ -692,7 +692,17 @@ def normalize_subscription_history_point(raw: Any) -> Optional[Dict[str, Any]]:
     announced = raw.get("announced_at")
     announced_at = _valid_observation_date(announced) if isinstance(announced, str) else None
     display = raw.get("daily_limit") or format_purchase_limit(status, limit_cny)
+    first = raw.get("first_observed_at")
+    stamp = {}
+    if isinstance(first, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00", first):
+        try:
+            moment = datetime.fromisoformat(first)
+            if first[:10] == observed and (moment.hour, moment.minute) >= (9, 35):
+                stamp["first_observed_at"] = first
+        except ValueError:
+            pass
     return {
+        **stamp,
         "date": observed,
         "full_date": observed,
         "channel": channel,
@@ -736,7 +746,17 @@ def append_subscription_history(
         point = normalize_subscription_history_point(item)
         if not point:
             continue
-        by_key[_history_point_key(point)] = point
+        key = _history_point_key(point)
+        previous = by_key.get(key)
+        # An unchanged day keeps the first reading, even if legacy precision is date only.
+        if previous and all(previous[field] == point[field] for field in
+                            ("source", "status", "daily_limit_cny", "daily_limit")):
+            if "first_observed_at" in previous:
+                point["first_observed_at"] = min(previous["first_observed_at"],
+                                                 point.get("first_observed_at", previous["first_observed_at"]))
+            else:
+                point.pop("first_observed_at", None)
+        by_key[key] = point
     return [by_key[key] for key in sorted(by_key)]
 
 
@@ -756,6 +776,7 @@ def observation_from_agency_row(row: Optional[Mapping[str, Any]]) -> Optional[Di
         "source": row.get("subscription_source") or row.get("source") or AGENCY_SOURCE,
         "announced_at": None,
         "observed_at": row.get("subscription_as_of"),
+        "first_observed_at": row.get("subscription_observed_at"),
     })
 
 

@@ -189,3 +189,16 @@ flowchart LR
 验收关注：采集覆盖与报价时点、相对计划发布时间的更新延迟、每轮上游请求数/字节数、缓存命中、读接口耗时、队列年龄、归档大小、恢复成功率、AI 用量及重复处理次数。先用代表性流量压测确定容量；当前没有生产账单和并发实测，不能承诺具体月费或零故障。
 
 设计完成后已实现并验证本地价格保存器，使用既有快照做无网络归档；详见关联实施说明。生产方案中的云存储、调度和其他内容接入仍待落地，没有修改原有 cron 路径/时刻、运行生产采集、部署、采购、迁移或清理数据。
+
+## QDII 代销变化与公告核查
+
+静态构建复用已经取得的额度快照，在构建日志输出核查摘要。没有快照时明确显示不可用。以下命令只读本地文件，完整清单输出到终端。无需启动采集或新增定时任务。
+
+```sh
+node scripts/audit_quota_notices.mjs --history history.json
+node scripts/audit_quota_notices.mjs --history history.json --only-new --candidates 公告目录 --with-candidates
+```
+
+- `first` 只统计首次观察。变动以份额代码、代销渠道、日期和类型匹配 `src/tools/quota-notices.json`，再核对平台前后两笔同源记录和事件中的状态与额度。审核字段 `agencyBefore` 和 `agencyAfter` 为人民币限额数字、`suspended` 或 `open`。存档修订、来源冲突或证据不足均退回待查。公告日、生效日与平台记录日独立列出。
+- `reviewed` 表示有人工核对的对应文件。仍须检查 `issuerDifference` 发行方与代销差异、`early` 平台先变、`late` 平台后变、`futureEffective` 尚未生效、`unknownEffective` 生效日未定、`dateOnly` 缺少具体时分和 `gap` 非相邻工作日。同一记录可有多项提示。
+- `--only-new` 筛选没有审核映射的新变动，`--with-candidates` 进一步筛选有本地线索的记录。核查总数仍为全量。候选只取同份额 `lookup-代码`、`ll.json` 与 `nids.json` 的申购相关公告，限记录日前 14 天至当天或明确提到该日期的旧文件。编号 `N.pdf.txt` 只按 `nids.json` 中从 0 开始的序号对应。候选标题及正文仅供人工复查，脚本不下载、不写回、不自动认定生效或覆盖渠道差异。

@@ -1,3 +1,4 @@
+import { referenceReading } from '../product/premium-reference.js';
 import { subscriptionState } from '../product/product-detail-model.js';
 
 export function isCoreIndexProduct(row, index) {
@@ -25,10 +26,9 @@ export function quotaView(row) {
 }
 
 export function premiumView(row) {
-  const quoteDate = row.premium_quote_as_of || row.quote_as_of;
-  const navDate = row.premium_nav_as_of || row.nav_as_of || row.nav_date;
-  const crossDate = Boolean(quoteDate && navDate && String(quoteDate).slice(0, 10) !== String(navDate).slice(0, 10));
-  if (!Number.isFinite(row.premium) || row.premium_snapshot_status === 'unavailable') return { value: null, label: '待确认', quoteDate, navDate, crossDate };
-  const historical = row.premium_snapshot_status !== 'fresh' || row.premium_alignment === 'misaligned' || row.premium_status === 'misaligned' || !quoteDate || !navDate;
-  return { value: row.premium, fresh: !historical, label: historical ? '历史参考' : crossDate ? '跨日对照' : '价格 / 净值对照', quoteDate, navDate, crossDate };
+  // The export and tools table explicitly compare with official NAV, never IOPV.
+  const ref=referenceReading({...row,iopv_premium_status:null});
+  const crossDate=Boolean(ref.quote && ref.ref && ref.quote!==ref.ref);
+  return {value:ref.value,fresh:ref.available && ref.label===ref.basis,label:ref.label,
+    quoteDate:ref.quote,navDate:ref.ref,crossDate};
 }

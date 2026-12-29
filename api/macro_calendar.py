@@ -209,6 +209,61 @@ def normalize_day(payload, day, fetched_at):
     return result, dict(excluded)
 
 
+def _stamp(value):
+    try:
+        stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return stamp.timestamp() if stamp.tzinfo else None
+    except (TypeError, AttributeError, ValueError, OverflowError):
+        return None
+
+
+def pre_release_history(row):
+    """Only explicitly pre-release, dated observations of a known series.
+
+    Existing rows can contribute an original timestamp or their own pre-release
+    fetch. Old revisions lack a basis/timing flag, so never reconstruct from them.
+    """
+    if row.get("basis_status") != "identified" or row.get("text_event") or not row.get("basis"):
+        return []
+    basis = row["basis"]
+    candidates = list(row.get("pre_release_history") or [])
+    if row.get("consensus_timing") == "pre_release":
+        stamp = row.get("consensus_recorded_at") or (row.get("fetched_at") if not row.get("actual") else None)
+        candidates.append({"recorded_at": stamp, "at": row.get("at"), "consensus": row.get("consensus"),
+                           "basis": basis, "referencePeriod": row.get("referencePeriod")})
+    archive = []
+    for obs in sorted(candidates, key=lambda item: _stamp(item.get("recorded_at")) or 0):
+        at, recorded = _stamp(obs.get("at")), _stamp(obs.get("recorded_at"))
+        point = obs.get("consensus") or {}
+        value = point.get("value")
+        if not at or not recorded or recorded >= at or obs.get("basis") != basis:
+            continue
+        if not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value) or "unit" not in point:
+            continue
+        if archive and all(archive[-1].get(k) == obs.get(k) for k in ("at", "consensus", "referencePeriod")):
+            continue
+        archive.append(copy.deepcopy(obs))
+    return archive
+
+
+def public_release(row):
+    """Read-only projection. Keep raw source fields for older clients."""
+    archive = pre_release_history(row)
+    current = next((obs for obs in reversed(archive)
+                    if _stamp(obs["at"]) == _stamp(row.get("at")) and
+                    obs.get("referencePeriod") == row.get("referencePeriod")), None)
+    public = {**row}
+    if archive:
+        public["pre_release_history"] = archive
+    if current:
+        public.update(consensus=current["consensus"], consensus_recorded_at=current["recorded_at"],
+                      consensus_timing="pre_release", surprise=surprise(row.get("actual"), current["consensus"]))
+    else:
+        if public.get("consensus_timing") == "pre_release":
+            public["consensus_timing"] = None
+    return public
+
+
 def merge_records(existing, incoming, now):
     """Append revisions, freeze pre-release consensus, never erase good values."""
     merged = {r["id"]: copy.deepcopy(r) for r in existing}
@@ -220,6 +275,14 @@ def merge_records(existing, incoming, now):
             if len(matches) == 1:
                 item["id"] = matches[0]["id"]  # A retimed release is the same event.
         old = merged.get(item["id"])
+        # Archive changes before filling in missing values. A later provider
+        # response cannot move the observation timestamp or backfill a forecast.
+        prior = pre_release_history(old) if old else []
+        fresh = pre_release_history(item) if not old or not old.get("actual") else []
+        if prior or fresh:
+            item["pre_release_history"] = pre_release_history({
+                **item, "consensus_timing": None, "pre_release_history": [*prior, *fresh],
+            }) or prior
         if old:
             if old.get("fetched_at", "") > item.get("fetched_at", ""):
                 continue
@@ -228,12 +291,12 @@ def merge_records(existing, incoming, now):
                     item[key] = old[key]
             # Once a result is seen, do not substitute a later forecast.
             if old.get("consensus") is not None and old.get("consensus_timing") == "pre_release" and (
-                old.get("actual") or (old.get("at") and old["at"] <= now)
-            ):
+                old.get("actual") or not fresh or (old.get("at") and old["at"] <= now)
+            ) and old.get("at") == item.get("at") and old.get("referencePeriod") == item.get("referencePeriod"):
                 item["consensus"] = old.get("consensus")
                 item["consensus_timing"] = "pre_release"
                 item["consensus_recorded_at"] = old.get("consensus_recorded_at", old["fetched_at"])
-            fields = ("actual", "consensus", "previous", "at", "referencePeriod", "variants")
+            fields = ("actual", "consensus", "previous", "at", "referencePeriod", "variants", "basis_status")
             changed = any(item.get(k) != old.get(k) for k in fields)
             if not changed:
                 merged[item["id"]] = old  # Original data timestamps stay intact.
@@ -281,7 +344,10 @@ def releases_with_fed_schedule(releases, official):
             "schedule_checked_on": event["checkedOn"]}
         recorded = row.get("consensus_recorded_at") or row.get("fetched_at")
         if row.get("consensus") and recorded:
-            combined["consensus_timing"] = "pre_release" if recorded < event["at"] else "post_release"
+            # A vendor time can precede the official decision time. Only a
+            # genuinely outcome-free observation is eligible after correction.
+            before = _stamp(recorded) and _stamp(event["at"]) and _stamp(recorded) < _stamp(event["at"])
+            combined["consensus_timing"] = "pre_release" if before and (not row.get("actual") or row.get("consensus_recorded_at")) else "post_release"
         if row.get("actual") and row.get("fetched_at", "") < event["at"]:
             combined.update(actual=None, surprise=None)
         result.append(combined)
@@ -298,7 +364,9 @@ def due_days(snapshot, state, now):
         return [(today + timedelta(days=i)).isoformat() for i in range(-1, 22)]
     due = set()
     for item in releases_with_fed_schedule(snapshot.get("releases", []), fed_releases(snapshot)):
-        if not item.get("at"):
+        # Official minutes are a text-only calendar supplement. Preserve the
+        # existing release windows for Nasdaq rows, including vendor minutes.
+        if not item.get("at") or item.get("subtype") == "minutes":
             continue
         at = datetime.fromisoformat(item["at"]).timestamp()
         lag = now - at

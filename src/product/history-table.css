@@ -1,0 +1,24 @@
+.wt-history-days { margin:8px 0; color:var(--wt-ui-text); font-size:var(--wt-font-caption); }
+.wt-history-days summary { color:var(--wt-ui-accent); cursor:pointer; padding:10px 0; font-weight:600; }
+.wt-night .wt-history-days summary { color:#a4c2ff; }
+.wt-history-days > div { max-height:330px; overflow:auto; border:1px solid var(--wt-ui-border); border-radius:var(--wt-control-radius); }
+.wt-history-days table { width:100%; border-spacing:0; font:inherit; font-variant-numeric:tabular-nums; }
+.wt-history-days :is(th,td) { white-space:nowrap; text-align:right; padding:8px 12px; border-bottom:1px solid var(--wt-ui-border); }
+.wt-history-days thead th { position:sticky; top:0; background:var(--wt-ui-bg); }
+.wt-history-days th:first-child { text-align:left; }
+.wt-history-days tbody th { font-weight:400; }
+.wt-history-days .wt-history-priority,
+.wt-history-days caption { display:none; }
+@media(max-width:600px) {
+  .wt-history-days[data-series="etf"] :is(th,td) { padding-inline:5px; }
+  .wt-history-days[data-series="etf"] :is(th,td):last-child,
+  .wt-history-days[data-series="etf"] thead span,
+  .wt-history-days caption span { display:none; }
+  .wt-history-days .wt-history-priority { display:table-cell; font-weight:600; }
+  .wt-history-days caption { display:table-caption; text-align:left; padding:6px; }
+}
+@media(max-width:375px) {
+  .wt-history-days[data-series="etf"] :is(th,td) { padding-inline:2px; }
+  .wt-history-days time span { display:none; }
+  .wt-history-days caption span { display:inline; }
+}

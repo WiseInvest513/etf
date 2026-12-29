@@ -58,6 +58,7 @@ export function policyExpectation(release){
  return {bps,value:(bps>0?'+':'')+n(bps,2),title:bps===0?'日历隐含维持不变':'日历隐含'+(bps>0?'加息 ':'降息 ')+n(Math.abs(bps),2)+' 个基点',note:'按日历前值与预期的单值口径相减；不是官方决议或概率。'};
 }
 export function explainRelease(r){
+ if(r.name==='FOMC Meeting Minutes')return {headline:'关注委员对通胀和就业的分歧',detail:'纪要记录上次议息会议的讨论，可与当时的声明对照阅读。',tone:'neutral'};
  const guide=guideFor(r.metric),expected=policyExpectation(r),diff=difference(r.actual,r.consensus,r.metric);
  if(r.basis_status==='ambiguous')return {headline:'暂不判断预期差',detail:'来源尚未区分同比、环比或统计口径。查看原始条目后再比较。',tone:'neutral'};
  if(expected&&!r.actual)return {headline:expected.title,detail:'公布后先看实际幅度是否偏离预期，再看声明和后续政策路径。',tone:'neutral',expected};

@@ -54,3 +54,13 @@ test('missing price and date stay unavailable, old VIX remains historical and cr
  assert.equal(rows.find(i=>i.id==='BTC').change,-1.97);assert.match(rows.find(i=>i.id==='BTC').note,/24h/);
  assert.ok(rows.filter(i=>i.group!=='etf').every(i=>!i.kind));
 });
+
+test('the ETF ticker prioritizes dated comparable quotes and suppresses misaligned percentages',()=>{
+ const bad={...etf,code:'159509',premium:41.09,premium_status:'misaligned',premium_alignment:'misaligned'};
+ const previous={...etf,code:'159501',premium:1.23,premium_status:'stale'};
+ const rows=build({scope:'etf',path:'/etf',board:{etfs:{data:[bad,previous,etf]}}});
+ assert.deepEqual(rows.map(i=>i.id),[etf.code,previous.code,bad.code]);
+ assert.match(rows[1].value,/1.23%/);
+ assert.equal(rows[2].value,'日期错位');
+ assert.doesNotMatch(rows[2].note+rows[2].detail,/41.09/);
+});

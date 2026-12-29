@@ -1,5 +1,7 @@
 import { useQueryResult } from './useQueryResult.js';
-import { useEffect, useRef, useState } from 'react';
+import { useReadingEvents } from './useReadingEvents.js';
+import QuotaNoticeLink from './QuotaNoticeLink.jsx';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Arrow, Dialog } from '../platform/PlatformUI.jsx';
 import { FundListToolbar } from '../product/FundListControls.jsx';
 import MobileMarketTable, { MarketTableReading, MarketTableViewButton } from '../product/MobileMarketTable.jsx';
@@ -11,6 +13,9 @@ import { querySnapshotState, sortQueryRows } from './query-table-model.js';
 import { querySnapshotCsv } from './query-export.js';
 import { announcementFor, matchesProduct, quotaHistory, quotaRows, pendingQuotaChanges, chinaDay } from './quota-history.js';
 import { trackQueryAction } from './tool-events.js';
+
+import { quotaTrend, reviewQuotaChange, noticeSummary } from './quota-trend.js';
+const QuotaTrend=lazy(()=>import('./QuotaTrend.jsx'));
 
 const identities = new Map(catalog.products.map(row => [row.code, row]));
 const date = value => value ? String(value).slice(0,10) : '日期待确认';
@@ -41,15 +46,20 @@ function Change({value,asOf}) {
 
 function Announcement({code}) {
   const link = announcementFor(code);
-  return link && <a href={link.href} aria-label={code + ' ' + link.label} title={link.label}
-    target="_blank" rel="noopener noreferrer">查公告 ↗</a>;
+  return link && <QuotaNoticeLink href={link.href} aria-label={code + ' ' + link.label} title={link.label}>查公告 ↗</QuotaNoticeLink>;
 }
 
+const shortTypes={all:'全部',resume:'恢复',pause:'暂停',raise:'升额',lower:'降额',limit_change:'其他'};
 const changeTypes = {all:'全部变化',resume:'恢复申购',pause:'暂停申购',raise:'提高额度',lower:'降低额度',limit_change:'其他调整'};
 
 function QuotaChanges({history, index, search, onToggle, expanded, currentRows, today}) {
+  const trackRead=useReadingEvents();
+  const openDetail=event=>{
+    if(!event.currentTarget.parentElement.open)trackRead(event,'qdii_detail');
+  };
   const [filter, setFilter] = useState('all');
-  const [period, setPeriod] = useState(0);
+  const [period, setPeriod] = useState(30);
+  const [open,setOpen] = useState(false);
   const panel = useRef(null);
   useEffect(()=>{ if (expanded) panel.current.open = true; },[expanded]);
   const changes = quotaHistory(history, identities, index, search);
@@ -60,42 +70,59 @@ function QuotaChanges({history, index, search, onToggle, expanded, currentRows, 
     return age >= 0 && age < period;
   }) : changes;
   const visible = filter === 'all' ? within : within.filter(c=>c.direction === filter);
-  const row = ({row, date, from, to, kind, direction}) => (
-    <li key={row.code + date + kind}>
+  const row = ({row, date, from, to, kind, direction, event, pending=false}) => {
+    const notice = pending ? null : reviewQuotaChange(event,history.data?.[row.code]?.data,today,history.events).notice;
+    return <li key={row.code + date + kind}>
       <time dateTime={date}>{date}</time>
       <a href={productRoute(row)}>{row.code} · {row.name}</a>
       <span><strong>{changeTypes[direction]}</strong> {from} → {to}</span>
-      <Announcement code={row.code}/>
-    </li>
-  );
-  return <details className="pt-method pt-quota-history" ref={panel} onToggle={onToggle}>
-    <summary>近期额度变化与恢复申购、暂停申购{changes.length > 0 && <span> · 存档变化 {changes[0].date}</span>}</summary>
+      {notice ? <QuotaNoticeLink href={notice.href}>{notice.label} ↗</QuotaNoticeLink> : <Announcement code={row.code}/>}
+      {!pending && <small>{noticeSummary(notice,history.data?.[row.code]?.data,date)}{notice?.limitUrl && <> <QuotaNoticeLink href={notice.limitUrl}>同日限额公告 ↗</QuotaNoticeLink></>}</small>}
+    </li>;
+  };
+  return <details className="pt-method pt-quota-history" ref={panel} onToggle={event=>{setOpen(event.currentTarget.open);onToggle(event);}}>
+    <summary onClick={openDetail}>额度变化趋势与申购记录{changes.length > 0 && <span> · 最近变化 {changes[0].date}</span>}</summary>
     {history?.status === 'error' ? <p role="status">历史记录读取失败，收起再展开可重试。</p>
       : !history || history.status === 'loading' ? <p role="status">正在读取代销记录…</p>
       : history.status === 'empty' || (!history.events?.length && !history.series?.length) ? <p role="status">暂无代销历史存档，暂时无法判断哪些基金恢复了申购。</p>
       : <>
         {history.failed && <p role="status">本次存档更新失败，保留上次记录。重新展开可重试。</p>}
         {history.rechecking && <p role="status">正在核对代销存档…</p>}
-        {!history.failed && !history.rechecking && currentRows.length>0 && <section aria-label="当日临时对照">
-          <strong>{today} · {pending.recorded===currentRows.length ? '当日已完整存档' : '当日临时对照'}</strong>
-          <p>当日已存档 {pending.recorded} 只。{pending.recorded===currentRows.length ? '变化见下方存档。' : pending.compared
-            ? `其余有 ${pending.compared} 只可与 ${pending.previous} 同渠道存档比较，发现 ${pending.changes.length} 条变化。仅供核对，生效情况请查公告。`
-            : '暂无可比的未归档记录，不能据此判断当日有无变化。'}</p>
-          {pending.changes.length>0 && <ul>{pending.changes.map(row)}</ul>}
-        </section>}
-        <strong>已存档变化</strong>
-        <div className="pt-history-tabs" role="group" aria-label="代销变化类型">
-          {Object.entries(changeTypes).map(([key,label])=>
-            <button type="button" key={key} aria-pressed={filter===key} onClick={()=>setFilter(key)}>
-              {label} {key==='all'?within.length:within.filter(c=>c.direction===key).length}
-            </button>)}
-          <select aria-label="变化记录期间" value={period} onChange={e=>setPeriod(Number(e.target.value))}>
+        <div className="pt-history-head">
+          <strong>{history.as_of || '日期待核实'} · {currentRows.length && pending.recorded===currentRows.length && !history.failed && !history.rechecking
+            ? pending.recorded+' 只已存档' : '代销存档'}</strong>
+          <select aria-label="变化记录期间" value={period} onChange={event=>{
+            const next=Number(event.target.value);
+            if(period!==next)trackRead(event,'qdii_filter');
+            setPeriod(next);
+          }}>
             <option value={0}>全部存档</option><option value={7}>近 7 天</option><option value={30}>近 30 天</option>
           </select>
         </div>
-        <p>截至 {history.as_of || changes[0]?.date || '日期待核实'}，按代销记录日统计，随指数和搜索词筛选。缺失日期不补算，生效日与适用渠道请查公告。</p>
+        {!history.failed && !history.rechecking && pending.recorded<currentRows.length && <section aria-label="当日临时对照">
+          <p>{today} 已存档 {pending.recorded} 只。{pending.compared
+            ? `另有 ${pending.compared} 只可与 ${pending.previous} 同渠道存档比较，发现 ${pending.changes.length} 条临时变化。`
+            : '其余产品暂不可比，尚不能判断有无变化。'}</p>
+          {pending.changes.length>0 && <ul>{pending.changes.map(item=>row({...item,pending:true}))}</ul>}
+        </section>}
+        <div className="pt-history-tabs" role="group" aria-label="代销变化类型">
+          {Object.entries(changeTypes).map(([key,label])=>{
+            const count=key==='all'?within.length:within.filter(c=>c.direction===key).length;
+            return <button type="button" key={key} aria-label={label+' '+count} aria-pressed={filter===key} onClick={event=>{
+              if(filter!==key)trackRead(event,'qdii_filter');
+              setFilter(key);
+            }}>
+              <span>{shortTypes[key]}</span><span>{count}</span>
+            </button>;
+          })}
+        </div>
+        {open && <Suspense fallback={<p>正在绘制代销记录…</p>}>
+          <QuotaTrend points={quotaTrend(history,identities,{index,search,period,filter,today})} period={period} label={changeTypes[filter]}/>
+        </Suspense>}
+        <strong>已存档变化 · {visible.length} 条</strong>
+        <p>按代销记录日展示。未附原文的公告日、生效日与渠道待核实。</p>
         {visible.length ? <ul>{visible.slice(0,3).map(row)}</ul> : <p role="status">当前范围暂无{changeTypes[filter]}记录。</p>}
-        {visible.length > 3 && <details key={index+search+filter+period}><summary>查看其余 {visible.length-3} 条记录</summary>
+        {visible.length > 3 && <details key={index+search+filter+period}><summary onClick={openDetail}>查看其余 {visible.length-3} 条记录</summary>
           <ul>{visible.slice(3).map(row)}</ul></details>}
       </>}
   </details>;
@@ -120,7 +147,7 @@ function QueryCell({column,row,mode,onCompare}) {
     const label={open:'开放',limited:'限额',suspended:'暂停',unknown:'待确认'}[state];
     return <><span className={`pt-query-badge is-${state}`}>{label}{state!=='unknown'?(quota.fresh?'申购':' · 历史'):''}</span><small>{date(row.subscription_as_of)}</small></>;
   }
-  if(key==='premium')return <><span className={`pt-query-badge pt-query-premium is-${querySnapshotState(row,'premium')}`}>{pct(premium.value)}</span><small>{premium.label}{premium.crossDate&&premium.label!=='跨日对照'?' · 跨日':''}</small></>;
+  if(key==='premium')return <><span className={`pt-query-badge pt-query-premium is-${querySnapshotState(row,'premium')}`}>{pct(premium.value)}</span><small>{premium.label}</small></>;
   if(key==='market_price')return <><b>{number(row.market_price,4)}</b><small>{date(premium.quoteDate)}</small></>;
   if(key==='nav')return <><b>{number(row.nav,4)}</b><small>{date(mode==='premium'?premium.navDate:row.nav_as_of||row.nav_date)}</small></>;
   if(key==='turnover_cny_100m')return <span title={`成交额日期：${date(row.quote_as_of)}`}>{number(row.turnover_cny_100m??row.volume)}</span>;
@@ -141,13 +168,14 @@ function QueryReading({ row, mode }) {
 
   const premium = premiumView(row);
   const state = querySnapshotState(row, 'premium');
-  const label = premium.crossDate && premium.label === '历史参考' ? '跨日历史' : premium.label;
-  const tone = label === '价格 / 净值对照' ? { premium: 'caution', discount: 'positive' }[state] : undefined;
+  const label = premium.label;
+  const tone = label === '同日收盘' ? { premium: 'caution', discount: 'positive' }[state] : undefined;
   return <MarketTableReading value={pct(premium.value)} label={label} tone={tone} dates={[[ '价格', premium.quoteDate ], [ '净值', premium.navDate ]]}/>;
 }
 
 export default function PublicQueries({snapshot,onCompare,onCost,initialSelection,limitsLanding}) {
   const isNarrow = useMobileMarketTable();
+  const trackRead=useReadingEvents();
   const [showFullTable, setShowFullTable] = useState(false);
   const mobileLanding = Boolean(limitsLanding && isNarrow);
   const compact = mobileLanding && !showFullTable;
@@ -278,7 +306,9 @@ export default function PublicQueries({snapshot,onCompare,onCost,initialSelectio
     </div>}
     {!rows.length&&<div className="pt-empty">{snapshot.loading?'正在载入产品…':section?.data?.length?<><p>没有符合条件的产品。</p><button className="wt-text-button" type="button" onClick={clearFilters}>清除筛选</button></>:'暂无可用数据，请稍后刷新。'}</div>}
     <div className="pt-query-footer"><span>显示 {rows.length} / {scoped.length} 只 · 当前筛选仅在本页使用</span><span>点击表头排序 · 数值保留各自日期</span>{!compact&&<span className="pt-query-scroll-hint">左右滑动查看全部字段 →</span>}</div>
-    {mode==='quota'&&<details className="pt-method" onToggle={loadHistory}><summary>已存档的额度变化</summary><p>全站基金的存档统计，与当前表格筛选无关；历史状态不代表现在可买。</p>{history?.status==='loading'?<p role="status">正在读取历史记录…</p>:history?.status==='error'?<p role="status">历史记录暂时无法读取，收起后可重新展开。</p>:history?.series?.length?<div className="pt-query-scroll"><table className="pt-query-table"><thead><tr><th>存档日期</th><th>开放</th><th>限额</th><th>暂停</th></tr></thead><tbody>{history.series.slice(-15).map(item=><tr key={item.date}><td>{item.date}</td><td>{item.open??'—'}</td><td>{item.limited??'—'}</td><td>{item.suspended??'—'}</td></tr>)}</tbody></table></div>:<p>暂无已存档记录，不补造历史数据。</p>}</details>}
+    {mode==='quota'&&<details className="pt-method" onToggle={loadHistory}><summary onClick={event=>{
+      if(!event.currentTarget.parentElement.open)trackRead(event,'qdii_detail');
+    }}>已存档的额度变化</summary><p>全站基金的存档统计，与当前表格筛选无关；历史状态不代表现在可买。</p>{history?.status==='loading'?<p role="status">正在读取历史记录…</p>:history?.status==='error'?<p role="status">历史记录暂时无法读取，收起后可重新展开。</p>:history?.series?.length?<div className="pt-query-scroll"><table className="pt-query-table"><thead><tr><th>存档日期</th><th>开放</th><th>限额</th><th>暂停</th></tr></thead><tbody>{history.series.slice(-15).map(item=><tr key={item.date}><td>{item.date}</td><td>{item.open??'—'}</td><td>{item.limited??'—'}</td><td>{item.suspended??'—'}</td></tr>)}</tbody></table></div>:<p>暂无已存档记录，不补造历史数据。</p>}</details>}
     <details className="pt-method"><summary>数据口径与日期说明</summary><p>{mode==='quota'?'额度来自东方财富基金接口的代销平台快照，不代表基金公司直销或所有渠道。状态筛选依据快照当时记录，历史“开放 / 限额”不表示现在可买。':'场内价格与东方财富基金净值可能不在同一天。正值为价格高于净值，负值为折价；历史与跨日对照会在数值下方标明，不能作为实时交易状态。'}规模、费率、收益和跟踪误差沿用已披露数据；报告期或计算日期可查看数值提示，缺失显示“—”。</p></details>
     <div className="pt-next-step"><b>比较过产品，再算一笔买入成本</b><button className="wt-button wt-primary" type="button" onClick={onCost}>打开成本计算<Arrow/></button></div>
     {settings&&<Dialog title="查询列表显示字段" className="pm-columns-dialog pt-query-columns" onClose={()=>setSettings(false)}><p>代码、名称和操作固定展示，其余字段可按需调整。</p><div className="pm-columns-grid">{COLUMNS[mode].map(col=><label key={col.key}><input type="checkbox" checked={!hidden[mode].includes(col.key)} disabled={col.fixed} onChange={()=>setHidden(previous=>({...previous,[mode]:previous[mode].includes(col.key)?previous[mode].filter(key=>key!==col.key):[...previous[mode],col.key]}))}/>{col.label}</label>)}</div><button className="pm-button" type="button" onClick={()=>setHidden(previous=>({...previous,[mode]:[]}))}>显示全部字段</button></Dialog>}

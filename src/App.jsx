@@ -1,12 +1,15 @@
+import { referenceReading } from './product/premium-reference.js';
 import { ClosingReading } from './product/PremiumInsights.jsx';
 import { trackEtf } from './tools/tool-events.js';
-import { etfOutcome, premiumQuality } from './product/etf-activity.js';
+import { etfOutcome, premiumOrder, premiumQuality } from './product/etf-activity.js';
 import { useEtfActivity } from './product/useEtfActivity.js';
 import { matchesProductText } from './product/product-search.js';
 import PremiumRanks from './product/PremiumRanks.jsx';
 import { isCoreIndexProduct } from './tools/tool-public-data.js';
 import { useQueryResult } from './tools/useQueryResult.js';
 import WiseWordmark from "./platform/WiseWordmark.jsx";
+import { compareInstruments } from './etf/compare-history.js';
+import { useReadingEvents } from './tools/useReadingEvents.js';
 import CompareModal from './etf/ProductCompareDialog.jsx';
 import { lazy, Suspense, useState, useEffect, useMemo, useRef, useCallback, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
@@ -1119,7 +1122,8 @@ const StatusBadge = ({status,dailyLimit}) => {
 
 function PremiumBadge({value, status, alignment, row}) {
   const model=row?etfPremiumView(row,{warningAt:1,dangerAt:3}):premiumDisplayModel(value,{warningAt:1,dangerAt:3,status,alignment});
-  if(!model.available){
+  if(model.alignment==="misaligned") return <span title={model.dateNote} style={{color:C.textDim}}>日期错位</span>;
+  if(!model.available || (row && !referenceReading(row).available)){
     return <span style={{display:"inline-flex",padding:"3px 10px",borderRadius:20,fontSize:11,fontWeight:600,background:C.borderLight,color:C.textDim}}>{model.label==="待确认"?"待确认":"暂不可用"}</span>;
   }
   const danger = model.canAlert && model.severity==="danger";
@@ -1199,10 +1203,11 @@ function ColTip({tip,label}) {
 
 function EtfPremiumReading({ row }) {
   const view = etfPremiumView(row, { warningAt: 1, dangerAt: 3 });
-  const value = view.available && view.kind !== 'unavailable' ? formatPercent(view.value, { digits: 2, showPlus: true }) : '—';
-  const tone = view.kind === 'premium' ? 'caution' : view.kind === 'discount' ? 'positive' : undefined;
+  const reading=referenceReading(row);
+  const value = reading.available ? formatPercent(view.value, { digits: 2, showPlus: true }) : '—';
+  const tone = !reading.available ? undefined : view.kind === 'premium' ? 'caution' : view.kind === 'discount' ? 'positive' : undefined;
   const referenceLabel = view.source === 'iopv' ? 'IOPV' : '净值';
-  return <MarketTableReading validEtf={Boolean(premiumQuality(row))} value={value} label={view.label} tone={tone} dates={[[ '价格', view.quoteAsOf ], [ referenceLabel, view.referenceAsOf ]]}/>;
+  return <MarketTableReading validEtf={reading.available} value={value} label={reading.label} tone={tone} dates={[[ '价格', view.quoteAsOf ], [ referenceLabel, view.referenceAsOf ]]}/>;
 }
 
 // ─── Data Table ───────────────────────────────────────────────────────────────
@@ -1453,7 +1458,7 @@ function GalaxyCard({compact=false}) {
       </div>
 
       <div style={{padding:"9px 12px",borderRadius:10,background:C.accent+"10",border:`1px solid ${C.accent}25`,fontSize:11,color:C.textDim}}>
-        ⚠️ 建议关注溢价率，本站「场内ETF」标签页实时监控
+        ⚠️ 建议关注溢价率，本站「场内 ETF」页面可核对价格日与净值日
       </div>
     </Card>}
 
@@ -2503,6 +2508,13 @@ export default function MainApp({ localAuthBypass }) {
   const [aiLoading,setAiLoading]=useState(false);
   const [compareList,setCompareList]=useState([]);
   const [showCompare,setShowCompare]=useState(false);
+  const trackRead=useReadingEvents();
+  const [seenCloses,setSeenCloses]=useState({});
+  const openComparison=event=>{
+    if(showCompare || compareList.length<2) return;
+    setShowCompare(true);
+    if(compareInstruments(compareList)) trackRead(event,'etf_compare_view');
+  };
 
   useEffect(()=>{
     const meta=(pathname==="/indices"?INDEX_OVERVIEW_SEO:null)||MAIN_TAB_SEO[activeTab]||HOME_SEO;
@@ -2694,6 +2706,7 @@ export default function MainApp({ localAuthBypass }) {
     return Number.isFinite(model.limitAmount)?model.limitAmount:null;
   };
   const sortData = (data, kind="fund") => {
+    if(kind==="etf" && (!sortKey || sortKey==="premium")) return premiumOrder(data, sortKey ? sortDir : null);
     if(!sortKey) return kind==="fund" ? defaultSameIndexFundOrder(data) : data;
     const selector=sortKey==="daily_limit"?parseDailyLimit
       :sortKey==="subscription_status"?row=>fundPurchaseAvailabilityRank(row)
@@ -2724,12 +2737,18 @@ export default function MainApp({ localAuthBypass }) {
     setPremHistLoading(true);
     setPremHist([]);
     setPremHistMeta({status:"loading",source:null,asOf:null});
-    apiFetch(`/premium_history/${selETF}`,{signal:controller.signal}).then(d=>{
-      const rows=Array.isArray(d?.data)?d.data:[];
+    Promise.all([
+      import('./product/close-archive.js'),
+      apiFetch(`/premium_history/${selETF}`,{signal:controller.signal}).catch(()=>null),
+    ]).then(([{rankedHistory},payload])=>{
+      if(controller.signal.aborted) return;
+      const today=new Date(Date.now()+8*3600000).toISOString().slice(0,10);
+      const {rows,meta}=rankedHistory(selETF,today,payload);
+      if(rows.length) setSeenCloses(prev=>({...prev,[selETF]:rows}));
       setPremHist(rows);
-      setPremHistMeta({status:d?.status|| (rows.length?"fresh":"empty"),source:d?.source||null,asOf:d?.as_of||null});
+      setPremHistMeta(meta);
     }).catch(error=>{
-      if(error.name!=="AbortError")setPremHistMeta({status:"error",source:null,asOf:null});
+      if(!controller.signal.aborted && error.name!=="AbortError")setPremHistMeta({status:"error",source:null,asOf:null});
     }).finally(()=>{if(!controller.signal.aborted)setPremHistLoading(false);});
     return()=>controller.abort();
   },[selETF,showsPremiumHistory,startupReady]);
@@ -2787,7 +2806,7 @@ export default function MainApp({ localAuthBypass }) {
   const totalFunds=nasdaqM.length+sp500M.length+activeM.length+etfsM.length;
   const openFunds=[...nasdaqM,...sp500M,...activeM].filter(f=>normalizeSubscriptionStatus(f).canSubscribe).length;
   const activeRollingStats=finiteAverage(activeM,"rolling_1y");
-  const validPremiums=etfsM.filter(e=>e.premium_status==="fresh"&&Number.isFinite(e.premium));
+  const validPremiums=etfsM.filter(e=>e.premium_status==="fresh"&&premiumQuality(e)==="fresh"&&Number.isFinite(e.premium));
   const highestPremium=validPremiums.length
     ? [...validPremiums].sort(nullLastComparator("premium","desc"))[0]
     : null;
@@ -2887,7 +2906,14 @@ export default function MainApp({ localAuthBypass }) {
     {key:"market_change_pct",label:"场内涨跌",tip:"最新A股交易日场内价格涨跌",align:"right",render:(_,row)=>renderDayChange(row.market_change_pct??row.change_pct)},
     {key:"fee_rate",label:"运作费率",tip:"管理费+托管费（年化），以基金最新公告为准",align:"right",render:v=>v!=null?<span style={{color:v>=1.0?C.orange:C.textMuted,fontWeight:v>=1.0?600:400}}>{v}%</span>:"—"},
     {key:"track_error",label:"跟踪误差",tip:"年化跟踪误差，越小说明与指数越贴近",align:"right",render:v=>v!=null?<span style={{color:v>1.5?C.orange:C.textDim,fontWeight:v>1.5?600:400}}>{v}%</span>:"—"},
-    {key:"premium",label:"溢价率",tip:"最新场内价相对最新公布净值。官方净值常晚一天，仍按最新溢价展示，并注明两侧日期。净值过旧时才标历史参考。",align:"center",render:(v,row)=><PremiumBadge row={row}/>},
+    {key:"premium",label:"溢价率",tip:"价格与净值跨日时为估算，不参与收盘历史分位。日期错位不参与排行。",align:"center",render:(v,row)=>{
+      const r=referenceReading(row);
+      const sameYear=r.quote.slice(0,4)===r.ref.slice(0,4);
+      const date=d=>sameYear?d.slice(5):d;
+      return <><PremiumBadge row={row}/>{r.quote && r.ref && <small title={r.dates} style={{display:'block',fontSize:12,color:C.textDim}}>
+        {r.quote===r.ref ? r.basis+' '+r.quote : '价 '+date(r.quote)+' · 净 '+date(r.ref)}
+      </small>}</>;
+    }},
     {key:"turnover_cny_100m",label:"当日成交(亿)",tip:"最新A股交易日成交额（亿元）",align:"center",render:(v,row)=>v??row.volume??"—"},
     ...extraProductCols,
   ];
@@ -3139,7 +3165,7 @@ export default function MainApp({ localAuthBypass }) {
                   <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:4}}>
                     <div>
                       <div style={{fontSize:14,fontWeight:700,color:C.text}}>场内ETF溢价走势</div>
-                      <div style={{fontSize:12,color:C.textDim,marginTop:2}}>同日收盘价 / 同日净值，近90个交易日{premHistMeta.asOf?` · 截至 ${premHistMeta.asOf}`:""}</div>
+                      <div style={{fontSize:12,color:C.textDim,marginTop:2}}>同日收盘价与净值 · 最多 90 个交易日{premHistMeta.asOf?` · 截至 ${premHistMeta.asOf}`:""}</div>
                     </div>
                     <select value={selETF} onChange={e=>setSelETF(e.target.value)}
                       style={{background:C.bg,border:`1px solid ${C.border}`,color:C.text,borderRadius:8,padding:"5px 10px",fontSize:12,outline:"none",cursor:"pointer"}}>
@@ -3148,7 +3174,7 @@ export default function MainApp({ localAuthBypass }) {
                   </div>
                   {(premHistMeta.status==="stale"||premHistMeta.status==="partial")&&(
                     <div style={{fontSize:11,color:C.orange,margin:"6px 0 10px"}}>
-                      当前为上次有效/参考快照{premHistMeta.asOf?` · 截至 ${premHistMeta.asOf}`:""}，请勿视为今日溢价。
+                      历史存档，非实时折溢价。
                     </div>
                   )}
                   {premHistLoading?(
@@ -3177,7 +3203,7 @@ export default function MainApp({ localAuthBypass }) {
                               </linearGradient>
                             </defs>
                             <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
-                            <XAxis dataKey="date" tick={{fill:C.textDim,fontSize:10}} axisLine={false} tickLine={false}/>
+                            <XAxis dataKey="date" tickFormatter={date=>date.slice(5)} tick={{fill:C.textDim,fontSize:10}} axisLine={false} tickLine={false}/>
                             <YAxis tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false} unit="%"/>
                             <ReferenceLine y={1.5} stroke={C.orange} strokeDasharray="3 3" label={{value:"警戒线",fill:C.orange,fontSize:10,position:"right"}}/>
                             <Tooltip content={<ChartTooltip/>}/>
@@ -3188,7 +3214,7 @@ export default function MainApp({ localAuthBypass }) {
                     }}
                   </DeferredChart>
                   )}
-                  {!premHistLoading && premHist.length>0 && <ClosingReading points={premHist} meta={premHistMeta}/>}
+                  {!premHistLoading && premHist.length>0 && <ClosingReading points={premHist} meta={premHistMeta} quote={etfs.find(e=>e.code===selETF)}/>}
                 </Card>
               </Reveal>
             </div>
@@ -3230,11 +3256,11 @@ export default function MainApp({ localAuthBypass }) {
 
             {/* ETF warning */}
             <Reveal delay={0.1}>
-              <SectionHeader title="场内ETF溢价预警" subtitle="按最新场内价相对最新公布净值预警：>1% 注意 · >3% 极高。官方净值常晚一天，仍会标注；净值过旧时才标历史参考。" color={C.orange}/>
+              <SectionHeader title="场内ETF溢价预警" subtitle="价格与净值跨日时为估算。日期错位的记录不参与预警和排行。" color={C.orange}/>
               <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr 1fr":"repeat(4,1fr)",gap:isMobile?10:16}}>
-                {[...etfsM].sort(nullLastComparator("premium","desc")).map(e=>{
+                {premiumOrder(etfsM,"desc").map(e=>{
                   const view = etfPremiumView(e,{warningAt:1,dangerAt:3});
-                  const prem = view.available?view.value:null;
+                  const prem = view.available&&view.alignment!=="misaligned"?view.value:null;
                   const barColor = view.canAlert&&prem>3?C.red:view.canAlert&&prem>2?"#ff6b35":view.canAlert&&prem>1?C.orange:C.green;
                   return (
                   <Card key={e.code} style={{padding:isMobile?"14px 16px":"18px 22px",borderColor:view.canAlert&&prem>3?`${C.red}40`:view.canAlert&&prem>2?`#ff6b3530`:C.border}}>
@@ -3276,7 +3302,7 @@ export default function MainApp({ localAuthBypass }) {
         {/* ════ NASDAQ ════ */}
         {activeTab==="nasdaq"&&(
           <Reveal>
-            <FundListHeader title="纳斯达克100基金对比" kind="nasdaq" count={filterData(nasdaqM).length} timestamp={datasets.nasdaq.asOf} market={{...sentiment,fx:{rate:usdcny}}} onFavorites={()=>openUserCenter('favorites')} onCompare={()=>setShowCompare(true)} compareCount={compareList.length}/>
+            <FundListHeader title="纳斯达克100基金对比" kind="nasdaq" count={filterData(nasdaqM).length} timestamp={datasets.nasdaq.asOf} market={{...sentiment,fx:{rate:usdcny}}} onFavorites={()=>openUserCenter('favorites')} onCompare={openComparison} compareCount={compareList.length}/>
             <DataStatusBanner dataset={datasets.nasdaq} label="纳指被动基金"/>
             <FundListToolbar search={<SearchBar value={search} onChange={setSearch} color={C.accent}/>} status={<StatusFilterBar value={statusFilter} onChange={setStatusFilter} color={C.accent}/>} quality={<QualityFilterBar value={qualityFilters} onChange={toggleQualityFilter} color={C.accent}/>} onSettings={()=>setColumnSettings(true)}/>
             {datasets.nasdaq.status===DATASET_STATE.LOADING?<SkeletonTable rows={8} cols={9}/>:<><DataTable columns={passiveColsF} data={sortData(filterData(nasdaqM))} sortKey={sortKey} sortDir={sortDir} onSort={handleSort}/>{filterData(nasdaqM).length===0&&<EmptyResult query={search}/>}</>}
@@ -3288,7 +3314,7 @@ export default function MainApp({ localAuthBypass }) {
         {/* ════ SP500 ════ */}
         {activeTab==="sp500"&&(
           <Reveal>
-            <FundListHeader title="标普500基金对比" kind="sp500" count={filterData(sp500M).length} timestamp={datasets.sp500.asOf} market={{...sentiment,fx:{rate:usdcny}}} onFavorites={()=>openUserCenter('favorites')} onCompare={()=>setShowCompare(true)} compareCount={compareList.length}/>
+            <FundListHeader title="标普500基金对比" kind="sp500" count={filterData(sp500M).length} timestamp={datasets.sp500.asOf} market={{...sentiment,fx:{rate:usdcny}}} onFavorites={()=>openUserCenter('favorites')} onCompare={openComparison} compareCount={compareList.length}/>
             <DataStatusBanner dataset={datasets.sp500} label="标普被动基金"/>
             <FundListToolbar search={<SearchBar value={search} onChange={setSearch} color={C.accent}/>} status={<StatusFilterBar value={statusFilter} onChange={setStatusFilter} color={C.accent}/>} quality={<QualityFilterBar value={qualityFilters} onChange={toggleQualityFilter} color={C.accent}/>} onSettings={()=>setColumnSettings(true)}/>
             {datasets.sp500.status===DATASET_STATE.LOADING?<SkeletonTable rows={8} cols={9}/>:<><DataTable columns={passiveColsF} data={sortData(filterData(sp500M))} sortKey={sortKey} sortDir={sortDir} onSort={handleSort}/>{filterData(sp500M).length===0&&<EmptyResult query={search}/>}</>}
@@ -3300,7 +3326,7 @@ export default function MainApp({ localAuthBypass }) {
         {/* ════ ACTIVE ════ */}
         {activeTab==="active"&&(
           <Reveal>
-            <FundListHeader title="美股主动基金对比" kind="active" count={filterData(activeM).length} timestamp={datasets.active.asOf} market={{...sentiment,fx:{rate:usdcny}}} onFavorites={()=>openUserCenter('favorites')} onCompare={()=>setShowCompare(true)} compareCount={compareList.length}/>
+            <FundListHeader title="美股主动基金对比" kind="active" count={filterData(activeM).length} timestamp={datasets.active.asOf} market={{...sentiment,fx:{rate:usdcny}}} onFavorites={()=>openUserCenter('favorites')} onCompare={openComparison} compareCount={compareList.length}/>
             <DataStatusBanner dataset={datasets.active} label="主动基金"/>
             <FundListToolbar search={<SearchBar value={search} onChange={setSearch} color={C.accent}/>} status={<StatusFilterBar value={statusFilter} onChange={setStatusFilter} color={C.accent}/>} quality={<QualityFilterBar value={qualityFilters} onChange={toggleQualityFilter} color={C.accent}/>} onSettings={()=>setColumnSettings(true)}/>
             {datasets.active.status===DATASET_STATE.LOADING?<SkeletonTable rows={8} cols={8}/>:<><DataTable columns={activeColsF} data={sortData(filterData(activeM),"fund")} sortKey={sortKey} sortDir={sortDir} onSort={handleSort}/>{filterData(activeM).length===0&&<EmptyResult query={search}/>}</>}
@@ -3317,7 +3343,7 @@ export default function MainApp({ localAuthBypass }) {
         {/* ════ ETF ════ */}
         {activeTab==="etf"&&(
           <Reveal>
-            <FundListHeader title="场内 ETF 对比" kind="etf" count={etfResults.length} timestamp={datasets.etfs.asOf} market={{...sentiment,fx:{rate:usdcny}}} onFavorites={()=>openUserCenter('favorites')} onCompare={()=>setShowCompare(true)} compareCount={compareList.length}/>
+            <FundListHeader title="场内 ETF 对比" kind="etf" count={etfResults.length} timestamp={datasets.etfs.asOf} market={{...sentiment,fx:{rate:usdcny}}} onFavorites={()=>openUserCenter('favorites')} onCompare={openComparison} compareCount={compareList.length}/>
             <DataStatusBanner dataset={datasets.etfs} label="场内ETF"/>
             <FundListToolbar search={<SearchBar value={search} onCompositionEnd={event=>{
               const text = event.currentTarget.value;
@@ -3350,7 +3376,7 @@ export default function MainApp({ localAuthBypass }) {
             <Card style={{marginTop:24,padding:"24px 26px"}}>
               <div className="wt-history-head">
                 <div>
-                  <div style={{fontSize:15,fontWeight:700,color:C.text}}>历史折溢价率（最多 90 个交易日）</div>
+                  <div style={{fontSize:15,fontWeight:700,color:C.text}}>收盘折溢价率（最多 90 个交易日）</div>
                   <div style={{fontSize:12,color:C.textDim,marginTop:2}}>同日收盘价 / 同日净值{premHistMeta.asOf?` · 截至 ${premHistMeta.asOf}`:""}{premHistMeta.source==='reference'?' · 参考快照':premHistMeta.status==='stale'?' · 历史存档':''}</div>
                 </div>
                 <select id="premium-history-picker" aria-label="历史折溢价产品" value={selETF} onChange={e=>chooseHistory(e.target.value,'list',e)}
@@ -3384,7 +3410,7 @@ export default function MainApp({ localAuthBypass }) {
                           </linearGradient>
                         </defs>
                         <CartesianGrid strokeDasharray="2 4" stroke={C.borderLight} vertical={false}/>
-                        <XAxis dataKey="date" tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false}/>
+                        <XAxis dataKey="date" tickFormatter={date=>date.slice(5)} tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false}/>
                         <YAxis tick={{fill:C.textDim,fontSize:11}} axisLine={false} tickLine={false} unit="%" domain={["auto","auto"]}/>
                         <ReferenceLine y={1.5} stroke={C.orange} strokeDasharray="3 3" label={{value:"1.5%",fill:C.orange,fontSize:10,position:"right"}}/>
                         <ReferenceLine y={3} stroke={C.red} strokeDasharray="3 3" label={{value:"3%",fill:C.red,fontSize:10,position:"right"}}/>
@@ -3396,7 +3422,7 @@ export default function MainApp({ localAuthBypass }) {
                 }}
               </DeferredChart>
               )}
-              {!premHistLoading && premHist.length>0 && <ClosingReading points={premHist} meta={premHistMeta}/>}
+              {!premHistLoading && premHist.length>0 && <ClosingReading points={premHist} meta={premHistMeta} quote={etfs.find(e=>e.code===selETF)}/>}
             </Card>
           </Reveal>
         )}
@@ -3407,13 +3433,13 @@ export default function MainApp({ localAuthBypass }) {
       {/* ── Compare Bar & Modal ── */}
       <CompareBar
         list={compareList}
-        onOpen={()=>setShowCompare(true)}
+        onOpen={openComparison}
         onRemove={code=>setCompareList(p=>p.filter(f=>f.code!==code))}
         onClear={()=>setCompareList([])}
       />
       {columnSettings&&<Dialog title="列表显示字段" className="pm-columns-dialog" onClose={()=>setColumnSettings(false)}><p>默认展示全部字段；调整仅影响当前列表显示。</p><div className="pm-columns-grid">{(activeTab==='active'?activeCols:activeTab==='etf'?etfCols:passiveCols).filter(col=>col.key!=='_act').map(col=><label key={col.key}><input type="checkbox" checked={!hiddenColumns.includes(col.key)} disabled={['code','name'].includes(col.key)} onChange={()=>setHiddenColumns(previous=>previous.includes(col.key)?previous.filter(key=>key!==col.key):[...previous,col.key])}/>{col.label}</label>)}</div><button className="pm-button" onClick={()=>setHiddenColumns([])}>恢复全部字段</button></Dialog>}
       {showCompare&&compareList.length>=2&&(
-        <CompareModal list={compareList} onClose={()=>setShowCompare(false)}/>
+        <CompareModal list={compareList} seenCloses={seenCloses} onClose={()=>setShowCompare(false)}/>
       )}
 
       {["overview","guide","lazy"].includes(activeTab)&&(

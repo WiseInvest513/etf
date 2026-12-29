@@ -102,6 +102,34 @@
       "destination": "/stocks/earnings/index.html"
     },
     {
+      "source": "/stocks/macro/pce",
+      "destination": "/stocks/macro/pce/index.html"
+    },
+    {
+      "source": "/stocks/macro/cpi",
+      "destination": "/stocks/macro/cpi/index.html"
+    },
+    {
+      "source": "/stocks/macro/ppi",
+      "destination": "/stocks/macro/ppi/index.html"
+    },
+    {
+      "source": "/stocks/macro/nonfarm-payrolls",
+      "destination": "/stocks/macro/nonfarm-payrolls/index.html"
+    },
+    {
+      "source": "/stocks/macro/unemployment-rate",
+      "destination": "/stocks/macro/unemployment-rate/index.html"
+    },
+    {
+      "source": "/stocks/macro/fed-rate",
+      "destination": "/stocks/macro/fed-rate/index.html"
+    },
+    {
+      "source": "/stocks/macro/gdp",
+      "destination": "/stocks/macro/gdp/index.html"
+    },
+    {
       "source": "/stocks/macro",
       "destination": "/stocks/macro/index.html"
     },

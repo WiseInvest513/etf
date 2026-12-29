@@ -70,6 +70,7 @@ from api.macro_refresh import run_cloud_tick
 from api.job_monitor import JobRuns
 from api.storage_client import bounded_redis
 
+from api.wise_etf import etf_history
 from api.wise_etf import (
     append_subscription_history,
     attach_subscription_channels,
@@ -257,9 +258,9 @@ def _recovery_gate_active(cache_key: str) -> bool:
     return bool(_cache_get(f"{RECOVERY_GATE_PREFIX}{cache_key}"))
 
 
-def _cache_recovery_snapshot(cache_key: str, data: any) -> None:
-    """Publish a short-lived fallback and a same-length retry backoff marker."""
-    _cache_set(cache_key, data, RECOVERY_CACHE_TTL)
+def _cache_recovery_snapshot(cache_key: str, data: any, *, data_ttl: int = RECOVERY_CACHE_TTL) -> None:
+    """Retain data independently of the fixed provider retry backoff."""
+    _cache_set(cache_key, data, data_ttl)
     _cache_set(
         f"{RECOVERY_GATE_PREFIX}{cache_key}",
         {"active": True},
@@ -955,6 +956,7 @@ def _normalize_basic_information(code: str, data: dict) -> dict:
         "daily_limit_cny": purchase.daily_limit_cny,
         "subscription_as_of": observed_at.date().isoformat() if subscription_window else None,
         "subscription_source": "eastmoney_basic",
+        "subscription_observed_at": observed_at.isoformat(timespec="seconds") if subscription_window else None,
         "fund_company": str(data.get("JJGS") or "").strip() or None,
         "source": "eastmoney_basic",
         "daily_source_status": "full" if subscription_window else "partial",
@@ -1196,9 +1198,13 @@ def _latest_ac_nav_date(points: list) -> Optional[str]:
     return None
 
 
-def _parse_pingzhong_daily(code: str, script: str) -> Optional[dict]:
+def _parse_pingzhong_daily(code: str, script: str, *, verify_etf=False) -> Optional[dict]:
     """Parse Eastmoney's public NAV script without inferring purchase state."""
     try:
+        if verify_etf:
+            codes = re.findall(r"""\bvar\s+fS_code\s*=\s*["']([^"']*)["']\s*;""", script or "")
+            if codes != [code]:
+                return None
         trend_match = _NET_WORTH_TREND_RE.search(script or "")
         trend = json.loads(trend_match.group(1)) if trend_match else []
         latest = next(
@@ -1224,6 +1230,19 @@ def _parse_pingzhong_daily(code: str, script: str) -> Optional[dict]:
         if not nav_date:
             return None
 
+        if verify_etf:
+            # Never silently step back from an invalid latest point, or select
+            # an arbitrary value from contradictory same-day observations.
+            if latest is not trend[-1]:
+                return None
+            for point in reversed(trend[:-1]):
+                if not isinstance(point, dict):
+                    return None
+                observed = _china_date_from_timestamp_ms(point.get("x"))
+                if observed and observed < nav_date:
+                    break
+                if observed != nav_date or parse_number(point.get("y")) != nav:
+                    return None
         ac_match = _AC_WORTH_TREND_RE.search(script or "")
         ac_trend = json.loads(ac_match.group(1)) if ac_match else []
         rolling_1y = rolling_nav_return(ac_trend)
@@ -1247,23 +1266,55 @@ def _parse_pingzhong_daily(code: str, script: str) -> Optional[dict]:
         return None
 
 
-def _fetch_pingzhong_daily(code: str) -> Optional[dict]:
-    """Fallback for daily NAV fields when BasicInformation is unavailable."""
+def _fetch_pingzhong_daily(code: str, *, verify_etf=False, deadline=None) -> Optional[dict]:
+    """Existing NAV fallback. Optional ETF checks never queue, redirect or retry."""
+    options = {"timeout": (2, 4)}
+    if deadline is not None:
+        if deadline - time.monotonic() < 3:
+            return None
+        options = {"timeout": (0.8, 1.6), "_queue_timeout": 0, "retries": 0, "allow_redirects": False}
     try:
         resp = _get(
             f"https://fund.eastmoney.com/pingzhongdata/{code}.js",
             headers=HEADERS,
-            timeout=(2, 4),
+            **options,
         )
         if not (resp and resp.ok):
             return None
-        return _parse_pingzhong_daily(code, resp.text)
+        return _parse_pingzhong_daily(code, resp.text, verify_etf=verify_etf)
     except Exception as exc:
         logger.warning(f"[pingzhong_daily] {code}: {exc}")
         return None
 
 
-def _fetch_daily_snapshot(code: str) -> Optional[dict]:
+def _etf_nav_candidate(code, row, close, previous):
+    """A strictly identified official NAV; reject conflicting stored observations."""
+    if not isinstance(row, dict) or row.get("code") != code:
+        return False
+    stamp = row.get("nav_date")
+    value = parse_number(row.get("nav"))
+    if (not _valid_iso_date(stamp) or date.fromisoformat(stamp).isoformat() != stamp
+            or stamp > close or date.fromisoformat(stamp).weekday() >= 5
+            or not value or value <= 0):
+        return False
+    if previous and previous.get("nav_date") == stamp and previous.get("nav") is not None:
+        return parse_number(previous["nav"]) == value
+    return True
+
+
+def _etf_nav_update(code, primary, other, close, previous):
+    if (not _etf_nav_candidate(code, primary, close, previous)
+            or official_nav_alignment(close, primary["nav_date"]) != "misaligned"
+            or not _etf_nav_candidate(code, other, close, previous)
+            or other.get("source") != "eastmoney_pingzhongdata"
+            or other["nav_date"] <= primary["nav_date"]
+            or official_nav_alignment(close, other["nav_date"]) not in ("aligned", "expected_lag")):
+        return primary
+    return {**primary, "nav": other["nav"], "nav_date": other["nav_date"],
+            "nav_source": other["source"], "source": "eastmoney_basic+pingzhongdata"}
+
+
+def _fetch_daily_snapshot(code: str, *, etf_close=None, previous=None) -> Optional[dict]:
     """Fetch a daily product snapshot with a same-provider NAV fallback.
 
     BasicInformation remains the only source for purchase status and limits.
@@ -1271,17 +1322,38 @@ def _fetch_daily_snapshot(code: str) -> Optional[dict]:
     fields, so a stale limit cannot be presented as current.
     """
     basic = _fetch_basic_information(code)
+    if etf_close and basic and basic.get("FCODE", code) != code:
+        return None
     if basic:
         snapshot = _normalize_basic_information(code, basic)
+        if etf_close and not _etf_nav_candidate(code, snapshot, etf_close, previous):
+            if not _valid_iso_date(snapshot.get("nav_date")) or snapshot["nav_date"] > etf_close:
+                snapshot["day_change"] = snapshot["rolling_1y"] = None
+            snapshot["nav"] = snapshot["nav_date"] = None
         daily_groups = (
             ("nav", "nav_date"),
             ("day_change", "day_change_as_of"),
             ("rolling_1y", "rolling_1y_as_of"),
         )
-        if any(snapshot.get(value) is None or not _valid_iso_date(snapshot.get(as_of)) for value, as_of in daily_groups):
-            fallback = _fetch_pingzhong_daily(code)
-        else:
-            fallback = None
+        incomplete = any(snapshot.get(value) is None or not _valid_iso_date(snapshot.get(as_of))
+                         for value, as_of in daily_groups)
+        outdated = (etf_close and snapshot.get("nav_date")
+                    and official_nav_alignment(etf_close, snapshot["nav_date"]) == "misaligned")
+        fallback = None
+        if incomplete:
+            fallback = _fetch_pingzhong_daily(code, verify_etf=True) if etf_close else _fetch_pingzhong_daily(code)
+            if etf_close and fallback:
+                if (not _etf_nav_candidate(code, fallback, etf_close, previous)
+                        or fallback.get("source") != "eastmoney_pingzhongdata"):
+                    fallback = None
+                elif snapshot.get("nav_date") == fallback["nav_date"] and snapshot.get("nav") != fallback["nav"]:
+                    fallback = None
+                elif outdated:
+                    snapshot = _etf_nav_update(code, snapshot, fallback, etf_close, previous)
+                elif not snapshot.get("nav_date"):
+                    snapshot["nav_source"] = fallback["source"]
+        elif outdated:
+            snapshot["_check_close_nav"] = True
         if fallback:
             # Each value/date pair is indivisible.  Never attach a fallback
             # value to BasicInformation's date (or vice versa), and never let
@@ -1315,6 +1387,9 @@ def _fetch_daily_snapshot(code: str) -> Optional[dict]:
             and snapshot.get("subscription_status") != "unknown"
         ) else "partial"
         return snapshot
+    if etf_close:
+        fallback = _fetch_pingzhong_daily(code, verify_etf=True)
+        return fallback if _etf_nav_candidate(code, fallback, etf_close, previous) else None
     return _fetch_pingzhong_daily(code)
 
 
@@ -1323,7 +1398,7 @@ _VOLATILE_FUND_FIELDS = {
     "nav", "nav_date", "day_change", "day_change_as_of", "rolling_1y",
     "rolling_1y_as_of", "return_ytd",
     "buy_status", "subscription_status", "daily_limit", "daily_limit_cny",
-    "subscription_as_of", "subscription_status_status", "source", "fetched_at", "track_error",
+    "subscription_as_of", "subscription_observed_at", "subscription_status_status", "source", "fetched_at", "track_error",
     "track_error_as_of", "track_error_source", "track_error_fetched_at",
     "daily_source_status",
 }
@@ -2284,7 +2359,7 @@ def _build_funds(category: str) -> tuple:
         )
         subscription_fields = (
             "buy_status", "subscription_status", "subscription_status_status",
-            "daily_limit", "daily_limit_cny", "subscription_as_of",
+            "daily_limit", "daily_limit_cny", "subscription_as_of", "subscription_observed_at",
         )
         subscription_candidate_fresh = (
             live.get("subscription_status_status") == "fresh"
@@ -2380,7 +2455,7 @@ def _build_etfs() -> tuple:
     - 东方财富 Push2：市价、场内涨跌、成交额、行情时间（首选）
     - 新浪财经：仅补齐缺失市价
     - 东方财富 BasicInformation：最新已公布 NAV、净值日期、滚动一年
-    - 同站 pingzhongdata：BasicInformation 失败时补 NAV 派生字段
+    - 同站 pingzhongdata：缺字段时补齐，主源日期错位时仅在本轮剩余预算内核对
 
     任一侧缺失时 premium 必须为 ``None``，绝不沿用静态旧溢价。
     """
@@ -2392,7 +2467,7 @@ def _build_etfs() -> tuple:
     previous = _lkg_get("etfs") or []
     previous_map = {
         item.get("code"): item for item in previous
-        if isinstance(item, dict) and item.get("code")
+        if _etf_row_code(item)
     }
 
     ex = ThreadPoolExecutor(max_workers=min(16, _PROVIDER_MAX_CONCURRENCY))
@@ -2400,11 +2475,14 @@ def _build_etfs() -> tuple:
         # Sina is one bounded batch request and avoids a nested executor
         # competing with NAV tasks for the same provider semaphore.
         quote_fut = ex.submit(fetch_etfs_sina_batch, codes)
-        basic_futs: Dict = {ex.submit(_fetch_daily_snapshot, c): c for c in codes}
+        close = _expected_cn_close_date()
+        deadline = time.monotonic() + 24
+        basic_futs = {ex.submit(_fetch_daily_snapshot, c, etf_close=close, previous=previous_map.get(c)): c
+                      for c in codes}
         track_futs: Dict = {ex.submit(_fetch_tracking_error, c): c for c in codes}
 
         all_futs = [quote_fut] + list(basic_futs.keys()) + list(track_futs.keys())
-        done, not_done = wait(all_futs, timeout=24)
+        done, not_done = wait(all_futs, timeout=max(0, deadline - time.monotonic()))
 
         for fut in not_done:
             fut.cancel()
@@ -2430,6 +2508,26 @@ def _build_etfs() -> tuple:
                         track_map[code] = data
                 except Exception:
                     pass
+
+        # Give primary jobs priority. Reuse the pool and budget, reserving
+        # two seconds for cleanup. No extra round for an already tried code.
+        extra_deadline = deadline - 2
+        checks = {}
+        if not not_done and extra_deadline - time.monotonic() >= 3:
+            for code, primary in basic_map.items():
+                quote = quote_map.get(code) or {}
+                if (primary.get("_check_close_nav") and primary.get("code") == code
+                        and (parse_number(quote.get("market_price")) or 0) > 0
+                        and _is_publishable_cn_close_quote(quote.get("quote_as_of"))):
+                    checks[ex.submit(_fetch_pingzhong_daily, code, verify_etf=True, deadline=extra_deadline)] = code
+        if checks:
+            ready, late = wait(checks, timeout=max(0, extra_deadline - time.monotonic()))
+            for job in late:
+                job.cancel()
+            for job in ready:
+                code = checks[job]
+                if not job.cancelled() and not job.exception():
+                    basic_map[code] = _etf_nav_update(code, basic_map[code], job.result(), close, previous_map.get(code))
     finally:
         ex.shutdown(wait=True, cancel_futures=True)
 
@@ -2507,7 +2605,7 @@ def _build_etfs() -> tuple:
                 "nav": nav,
                 "nav_date": nav_date,
                 "nav_as_of": nav_date,
-                "nav_source": normalized_basic.get("source"),
+                "nav_source": normalized_basic.get("nav_source") or normalized_basic.get("source"),
             }
             nav_is_current = _apply_monotonic_group(
                 merged,
@@ -2755,6 +2853,14 @@ def _fund_cache_is_current(rows: list) -> bool:
     )
 
 
+def _etf_quote_date(value):
+    try:
+        instant = _as_of_instant(value)
+        return instant.astimezone(_CHINA_TZ).date().isoformat() if instant else None
+    except (ValueError, OverflowError):
+        return None
+
+
 def _etf_cache_is_current(rows: list) -> bool:
     expected = _expected_cn_close_date()
     if not rows:
@@ -2762,10 +2868,70 @@ def _etf_cache_is_current(rows: list) -> bool:
     for row in rows:
         if not isinstance(row, dict) or row.get("premium_status") != "fresh":
             return False
-        quote = _as_of_instant(row.get("premium_quote_as_of") or row.get("quote_as_of"))
-        if quote is None or quote.astimezone(_CHINA_TZ).date().isoformat() != expected:
+        if _etf_quote_date(row.get("premium_quote_as_of") or row.get("quote_as_of")) != expected:
             return False
     return True
+
+
+def _etf_row_code(row):
+    code = row.get("code") if isinstance(row, dict) else None
+    return code if isinstance(code, str) and re.fullmatch(r"[0-9]{6}", code) else None
+
+
+def _etf_close_key(row, expected):
+    """Only retain a verified, atomic close + official NAV observation."""
+    if (not _etf_row_code(row) or row.get("premium_status") != "fresh"
+            or row.get("quote_status") != "fresh" or row.get("nav_status") != "fresh"):
+        return None
+    try:
+        from math import isfinite
+        for field in ("market_price", "nav", "premium"):
+            value = row.get(field)
+            if type(value) not in (float, int) or not isfinite(value):
+                return None
+        if row["market_price"] <= 0 or row["nav"] <= 0:
+            return None
+        quote = _as_of_instant(row.get("quote_as_of"))
+        nav = row.get("nav_date") or row.get("nav_as_of")
+        if (not isinstance(nav, str) or date.fromisoformat(nav).isoformat() != nav
+                or not quote or quote.astimezone(_CHINA_TZ).date().isoformat() != expected
+                or quote != _as_of_instant(row.get("premium_quote_as_of"))
+                or nav != row.get("premium_nav_as_of") or row.get("nav_as_of", nav) != nav):
+            return None
+        checked = classify_etf_premium(row["market_price"], row["nav"], row["quote_as_of"], nav)
+        if (checked["premium_status"] != "fresh" or any(row.get(k) != checked[k]
+                for k in ("premium", "premium_basis", "premium_alignment"))):
+            return None
+        return nav, quote
+    except (ValueError, OverflowError):
+        return None
+
+
+def _retain_etf_partial(rows, previous):
+    """Called under the existing close lock. Never update the permanent snapshot."""
+    now = _china_now()
+    expected = _expected_cn_close_date(now)
+    prior = {r["code"]: r for r in previous or [] if _etf_close_key(r, expected)}
+    merged = []
+    for row in rows or []:
+        code = _etf_row_code(row)
+        if not code:
+            continue
+        old = prior.pop(code, None)
+        key = _etf_close_key(row, expected)
+        if old and (not key or _etf_close_key(old, expected) > key):
+            row = old
+        merged.append(row)
+    merged.extend(prior.values())
+    # Anchor the TTL to the market day, never to a later failed recovery.
+    cutoff = datetime.fromisoformat(expected).replace(hour=15, tzinfo=_CHINA_TZ) + timedelta(seconds=CACHE_TTL["etfs"])
+    remaining = int((cutoff - now).total_seconds())
+    if remaining > RECOVERY_CACHE_TTL and any(_etf_close_key(r, expected) for r in merged):
+        merged = [{**r, "etf_partial_close": True} for r in merged]
+        _cache_recovery_snapshot("etfs", merged, data_ttl=remaining)
+    else:
+        _cache_recovery_snapshot("etfs", merged)
+    return merged
 
 
 def _stale_etf_rows(rows: list) -> list:
@@ -2888,25 +3054,29 @@ def _daily_board_etf_rows(
 
     rows = []
     for original in cached or []:
+        if not isinstance(original, dict):
+            continue
         row = dict(original)
         quote_as_of = row.get("premium_quote_as_of") or row.get("quote_as_of")
-        quote = _as_of_instant(quote_as_of)
-        quote_date = quote.astimezone(_CHINA_TZ).date().isoformat() if quote else None
-        nav_date = china_calendar_date(
-            row.get("premium_nav_as_of") or row.get("nav_as_of") or row.get("nav_date")
-        )
+        quote_date = _etf_quote_date(quote_as_of)
+        nav_date = _etf_quote_date(row.get("premium_nav_as_of") or row.get("nav_as_of") or row.get("nav_date"))
         alignment = row.get("premium_alignment")
         if not alignment and quote_date and nav_date:
             alignment = official_nav_alignment(quote_date, nav_date)
             row["premium_alignment"] = alignment
-        usable_alignment = alignment in {"aligned", "expected_lag"}
-        is_misaligned = alignment == "misaligned" or row.get("premium_status") == "misaligned"
+        actual_alignment = official_nav_alignment(quote_date, nav_date)
+        usable_alignment = alignment == actual_alignment and alignment in {"aligned", "expected_lag"}
+        is_misaligned = "misaligned" in (alignment, actual_alignment, row.get("premium_status"))
+        if actual_alignment == "misaligned":
+            row["premium_alignment"] = actual_alignment
         # Official NAV may lag the quote by one weekday; that is still a dated fresh premium.
         is_fresh = (
             source != "catalog"
             and row.get("premium") is not None
             and quote_date == expected_close_date
-            and usable_alignment
+            and usable_alignment and not is_misaligned
+            and row.get("premium_status") not in ("stale", "unavailable")
+            and (not row.get("etf_partial_close") or _etf_close_key(row, expected_close_date) is not None)
         )
         has_historical = row.get("premium") is not None and bool(quote_date)
         if is_fresh:
@@ -3270,12 +3440,17 @@ def get_funds(category: str, response: Response):
 def get_etfs(response: Response):
     """Serve the official close snapshot, with one guarded after-close recovery."""
     cache_key = "etfs"
-    cached = _mem_get(cache_key, "etfs")
+    cached = [r for r in _mem_get(cache_key, "etfs") or [] if _etf_row_code(r)]
     if cached:
-        is_current = _etf_cache_is_current(cached)
-        results = cached if is_current else _stale_etf_rows(cached)
         source = "cache"
-        status = _dataset_status(results, source) if is_current else "stale"
+        expected = _expected_cn_close_date()
+        if any(row.get("etf_partial_close") and _etf_close_key(row, expected) for row in cached):
+            results, _ = _daily_board_etf_rows(expected, cached, source)
+            status = "partial"
+        else:
+            is_current = _etf_cache_is_current(cached)
+            results = cached if is_current else _stale_etf_rows(cached)
+            status = _dataset_status(results, source) if is_current else "stale"
     else:
         previous = _file_load(cache_key) or []
         if previous:
@@ -3307,15 +3482,14 @@ def get_etfs(response: Response):
                     source = "live"
                     status = "fresh"
                 elif candidate_source == "partial":
-                    results = candidate
+                    results = _retain_etf_partial(candidate, cached)
                     source = "partial"
                     status = "partial"
-                    _cache_recovery_snapshot(cache_key, candidate)
                 else:
-                    _cache_recovery_snapshot(cache_key, results)
+                    _retain_etf_partial(results, cached)
             except Exception as exc:
                 logger.error(f"[etfs:recovery] {exc}")
-                _cache_recovery_snapshot(cache_key, results)
+                _retain_etf_partial(results, cached)
             finally:
                 _release_job_lock(lock_key, token)
 
@@ -3721,7 +3895,10 @@ def _store_snapshot(cache_key: str, data: list, source: str, ttl: int) -> bool:
     if source == "live":
         return _publish_cache(cache_key, data, ttl)
     elif source == "partial":
-        _cache_recovery_snapshot(cache_key, data)
+        if cache_key == "etfs":
+            _retain_etf_partial(data, _cache_get(cache_key))
+        else:
+            _cache_recovery_snapshot(cache_key, data)
     return False
 
 
@@ -4058,7 +4235,7 @@ def cron_prem(authorization: Optional[str] = Header(default=None)):
     def _refresh_one(code: str):
         hist = fetch_premium_history(code)
         if hist:
-            if not _publish_cache(f"prem_hist_{code}", hist, CACHE_TTL["premium_history"]):
+            if not _persist_premium(code, hist)[1]:
                 raise ValueError("Premium history publish failed")
         return code, len(hist)
 
@@ -4304,7 +4481,12 @@ def _fetch_etf_daily_closes_sina(code: str, days: int) -> Dict[str, float]:
                 d, c = item.get("day", ""), item.get("close", "")
                 if d and c:
                     try:
-                        price_map[d] = float(c)
+                        if item.get("symbol", prefix + code) not in (code, prefix + code):
+                            return {}
+                        close = float(c)
+                        if d in price_map and price_map[d] != close:
+                            return {}
+                        price_map[d] = close
                     except Exception:
                         pass
     except Exception as exc:
@@ -4339,13 +4521,19 @@ def _fetch_etf_daily_closes_em(code: str, days: int) -> Dict[str, float]:
                 payload = resp.json()
             except Exception:
                 return price_map
-        klines = ((payload or {}).get("data") or {}).get("klines") or []
+        block = (payload or {}).get("data") or {}
+        if block.get("code", code) != code:
+            return {}
+        klines = block.get("klines") or []
         for item in klines:
             parts = str(item).split(",")
             if len(parts) < 3:
                 continue
             try:
-                price_map[parts[0]] = float(parts[2])
+                close = float(parts[2])
+                if parts[0] in price_map and price_map[parts[0]] != close:
+                    return {}
+                price_map[parts[0]] = close
             except Exception:
                 continue
     except Exception as exc:
@@ -4371,11 +4559,19 @@ def fetch_premium_history(code: str, days: int = 90) -> list:
             timeout=(3, 6),
         )
         if resp and resp.ok:
-            for item in resp.json().get("Data", {}).get("LSJZList", []):
+            info = resp.json().get("Data", {})
+            if info.get("FCODE", code) != code:
+                return []
+            for item in info.get("LSJZList", []):
+                if item.get("FCODE", code) != code:
+                    return []
                 d, v = item.get("FSRQ", ""), item.get("DWJZ", "")
                 if d and v:
                     try:
-                        nav_map[d] = float(v)
+                        value = float(v)
+                        if d in nav_map and nav_map[d] != value:
+                            return []
+                        nav_map[d] = value
                     except Exception:
                         pass
     except Exception as e:
@@ -4396,11 +4592,14 @@ def fetch_premium_history(code: str, days: int = 90) -> list:
     for full_date in common[-days:]:
         nav   = nav_map[full_date]
         price = price_map[full_date]
-        if nav <= 0:
-            continue
+        if not (0 < nav < 1e12 and 0 < price < 1e12):
+            return []
         premium = round((price - nav) / nav * 100, 2)
-        parts   = full_date.split("-")
-        label   = f"{int(parts[1])}/{int(parts[2])}" if len(parts) == 3 else full_date
+        try:
+            stamp = date.fromisoformat(full_date)
+        except (TypeError, ValueError):
+            return []
+        label = f"{stamp.month}/{stamp.day}"
         result.append({
             "date": label,
             "full_date": full_date,
@@ -4430,6 +4629,77 @@ STATIC_PREMIUM_HISTORY: Dict[str, list] = {
 }
 
 
+# A disconnected short series can rebuild independently without replacing a
+# longer permanent archive. Updating both versions is conditional on the exact
+# bytes read so competing cron / GET requests cannot undo each other's updates.
+_PREMIUM_CAS = """
+for i = 1, 3 do
+    if (redis.call('GET', KEYS[i]) or '') ~= ARGV[i] then return 0 end
+end
+if ARGV[6] == 'complete' then
+    redis.call('SET', KEYS[2], ARGV[4])
+    redis.call('DEL', KEYS[3])
+else
+    redis.call('SET', KEYS[3], ARGV[4], 'EX', 10368000)
+end
+redis.call('SET', KEYS[1], ARGV[4], 'EX', ARGV[5])
+return 1
+"""
+
+
+def _premium_keys(code):
+    hot = "prem_hist_" + code
+    return hot, LKG_PREFIX + hot, hot + ":tail"
+
+
+def _persist_premium(code, incoming):
+    """Return (rows, published). Never use a failed cache read as an empty archive."""
+    today = _china_now().date().isoformat()
+    fresh = etf_history.verified(incoming, code, today)
+    if not fresh:
+        return [], False
+    best = etf_history.rolling(etf_history.bundled(code, today), fresh)
+    client = _get_redis()
+    if not client:
+        return best, False
+    keys = [_storage_key(k) for k in _premium_keys(code)]
+    try:
+        for _ in range(2):
+            raw = client.mget(*keys)
+            if len(raw) != len(keys):
+                break
+            batches = []
+            for kind, value in zip(("hot", "lkg", "tail"), raw):
+                try:
+                    rows = json.loads(value) if value is not None else []
+                    checked = etf_history.verified(rows, code, today)
+                    if rows != [] and not checked:
+                        raise ValueError("invalid existing history")
+                except (ValueError, TypeError):
+                    logger.warning("[prem_hist] invalid %s archive for %s; retained unchanged", kind, code)
+                    return best, False
+                batches.append(checked)
+            hot, saved, tail = batches
+            old = etf_history.latest(code, today, saved, tail, hot)
+            best = etf_history.rolling(old, fresh)
+            if best[-1]["full_date"] > fresh[-1]["full_date"]:
+                return best, False
+            # Keep an independent tail until it reaches a full window if the
+            # latest observations overlap neither the archive nor the seed.
+            protected = max(len(saved), len(etf_history.bundled(code, today)), len(old))
+            mode = "complete" if len(best) >= protected else "tail"
+            data = json.dumps(etf_history.with_labels(best), separators=(",", ":"))
+            args = [v or "" for v in raw] + [data, str(CACHE_TTL["premium_history"]), mode]
+            result = client.eval(_PREMIUM_CAS, keys=keys, args=args)
+            if result == 1:
+                return best, True
+            if result != 0:
+                break
+    except Exception as exc:
+        logger.warning("[prem_hist] cache unavailable %s: %s", code, type(exc).__name__)
+    return best, False
+
+
 def _premium_history_payload(data, source: str) -> dict:
     usable = source in ("live", "cache", "lkg")
     status = "fresh" if source in ("live", "cache") else ("stale" if data else "empty")
@@ -4442,6 +4712,7 @@ def _premium_history_payload(data, source: str) -> dict:
         "source": source,
         "status": status,
         "as_of": as_of,
+        "sample_count": len(data) if usable else 0,
         "summary": summarize_premium_history(
             data,
             usable=usable,
@@ -4449,6 +4720,21 @@ def _premium_history_payload(data, source: str) -> dict:
         ),
     }
 
+
+
+@app.get("/api/etf-close-archive")
+def get_etf_close_archive(response: Response):
+    """Read only existing catalog history. A miss must never initiate a refresh."""
+    keys = {row["code"]: _premium_keys(row["code"]) for row in STATIC_ETFS}
+    saved = _cache_mget([key for group in keys.values() for key in group])
+    today = _china_now().date().isoformat()
+    output = {}
+    for code, (hot, lkg, tail) in keys.items():
+        rows = etf_history.latest(code, today, saved.get(lkg), saved.get(tail), saved.get(hot))
+        if rows:
+            output[code] = rows
+    _cache_header(response, 600)
+    return {"data": output}
 
 
 @app.get("/api/subscription_history")
@@ -4514,30 +4800,27 @@ def get_subscription_history(code: str, response: Response):
 @app.get("/api/premium_history/{code}")
 def get_premium_history(code: str, response: Response):
     """ETF历史溢价率（近90个交易日，同日收盘价对同日净值）"""
-    cache_key = f"prem_hist_{code}"
-
-    cached = _mem_get(cache_key, "premium_history")
-    if cached is not None:
-        _cache_header(response, 1800)
-        return _premium_history_payload(cached, "cache")
-
-    data = fetch_premium_history(code)
-    if data:
-        _publish_cache(cache_key, data, CACHE_TTL["premium_history"])
-        source = "live"
-    else:
-        data = _lkg_get(cache_key) or []
-        if data:
-            source = "lkg"
-        else:
-            # 最后才展示带明确日期的历史参考数据。
-            data = STATIC_PREMIUM_HISTORY.get(code, [])
-            source = "reference" if data else "empty"
-            if data:
-                logger.info(f"[prem_hist] {code} fallback to reference snapshot")
-
+    if not re.fullmatch(r"[0-9]{6}", code):
+        raise HTTPException(status_code=400, detail="Invalid ETF code")
+    today = _china_now().date().isoformat()
+    hot, lkg, tail = _premium_keys(code)
+    saved = _cache_mget([hot, lkg, tail])
+    cached = etf_history.verified(saved.get(hot), code, today)
+    rows = etf_history.latest(code, today, saved.get(lkg), saved.get(tail), cached)
+    source = "cache" if cached and rows[-1]["full_date"] == cached[-1]["full_date"] else "lkg"
+    # Preserve the previous miss policy. Malformed cache hits never trigger extra fetches.
+    if hot not in saved:
+        fresh = fetch_premium_history(code)
+        if fresh:
+            updated, _ = _persist_premium(code, fresh)
+            if updated and (not rows or updated[-1]["full_date"] >= rows[-1]["full_date"]):
+                rows = updated
+                source = "live" if rows[-1]["full_date"] == fresh[-1]["full_date"] else "lkg"
     _cache_header(response, 1800)
-    return _premium_history_payload(data, source)
+    if rows:
+        return _premium_history_payload(etf_history.with_labels(rows), source)
+    reference = STATIC_PREMIUM_HISTORY.get(code, [])
+    return _premium_history_payload(reference, "reference" if reference else "empty")
 
 
 @app.get("/api/debug_live/{code}")

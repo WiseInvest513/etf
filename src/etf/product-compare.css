@@ -1,4 +1,13 @@
 .etf-compare-dialog.wt-dialog{width:min(1100px,calc(100vw - 32px));max-width:1100px}
+/* Dialog is portaled outside .wt-platform. Follow the site theme, not the OS heading color. */
+.etf-compare-dialog.wt-dialog{color-scheme:light;color:var(--wt-ui-text);background:var(--wt-ui-surface);border-color:var(--wt-ui-border)}
+.etf-compare-dialog .wt-dialog-header h2{color:var(--wt-ui-text)}
+.etf-compare-dialog .wt-dialog-header .wt-icon-button{color:var(--wt-ui-muted)}
+body:has(.wt-platform.wt-night) .wt-dialog.etf-compare-dialog{
+  color-scheme:dark;
+  --wt-ui-bg:#10192b;--wt-ui-surface:#19243a;--wt-ui-text:#edf2fb;--wt-ui-muted:#adbbd3;
+  --wt-ui-border:#35435d;--wt-ui-accent:#9eb3ff;
+}
 .etf-compare-note{color:var(--wt-ui-muted);font-size:var(--wt-font-caption);line-height:1.65;margin:12px 0}
 .etf-compare-scroll{overflow-x:auto}
 .etf-compare-scroll table{width:100%;border-collapse:collapse;font-size:var(--wt-font-body)}
@@ -11,3 +20,31 @@
 .etf-compare-scroll a:hover{text-decoration:underline}
 
 .qdii-export-dialog.wt-dialog{width:min(680px,calc(100vw - 32px));max-width:680px}
+
+.etf-compare-history{--compare-0:#2870df;--compare-1:#c35412;--compare-2:#078677;--compare-3:#8b4dc3;margin:14px 0;min-width:0;color:var(--wt-ui-muted);font-size:var(--wt-font-caption);font-variant-numeric:tabular-nums}
+body:has(.wt-platform.wt-night) .etf-compare-history{--compare-0:#70acff;--compare-1:#ffab66;--compare-2:#55debc;--compare-3:#ce98ff}
+.etf-compare-history figcaption,.etf-compare-key,.etf-compare-key span{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.etf-compare-history figcaption{justify-content:space-between}
+.etf-compare-history strong,.etf-compare-key b{color:var(--wt-ui-text);font-size:var(--wt-font-body)}
+.etf-compare-key{margin:10px 0}
+.etf-compare-key span{gap:5px;flex-wrap:nowrap}
+.etf-compare-key i{width:18px;border-width:3px 0 0}
+.etf-compare-history .etf-compare-note{margin-top:2px}
+@media(max-width:480px){
+  .etf-compare-key{gap:6px 12px}
+  .etf-compare-key i{width:13px}
+  .etf-compare-key b{font-size:inherit}
+}
+
+.etf-compare-scroll th:first-child{position:sticky;left:0;z-index:1;background:var(--wt-ui-bg)}
+@media(max-width:768px){
+  .etf-compare-dialog.wt-dialog{padding-inline:clamp(10px,calc(5vw - 6px),20px)}
+  .etf-compare-scroll table{--label-width:72px;table-layout:fixed;min-width:calc(var(--label-width) + 96px * var(--compare-count));font-variant-numeric:tabular-nums}
+  .etf-compare-scroll :is(th,td){box-sizing:border-box;min-width:0;padding:9px 3px;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+  .etf-compare-scroll th:first-child{min-width:0;width:var(--label-width);font-size:var(--wt-font-caption);text-wrap:balance}
+  /* Override App's global 10px mobile table header only in this dialog. */
+  .etf-compare-scroll thead th{min-width:0;font-size:var(--wt-font-caption)!important;padding:9px 3px!important;vertical-align:top}
+  .etf-compare-scroll thead span{line-height:1.4;margin-top:4px}
+  .etf-compare-scroll thead a{font-size:var(--wt-font-body)}
+  .etf-compare-scroll small{line-height:1.4;text-wrap:balance}
+}

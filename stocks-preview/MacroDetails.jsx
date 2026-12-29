@@ -4,6 +4,7 @@ import {Arrow,Dialog} from '../src/platform/PlatformUI.jsx';
 import {macroReleaseTime,macroTimestamp,releaseStatus} from './macro-model.js';
 import {explainRelease,guideFor,humanPoint,importantUpcoming,latestMeaningful,policyExpectation,primaryReading,readingSummary,periodLabel} from './macro-insights.js';
 import {useCountdownClock} from './useCountdownClock.js';
+import {calendarReading} from './macro-expectations.js';
 import {Icon} from './StockPrimitives.jsx';
 
 const MacroHistory = lazy(() => import('./MacroHistory.jsx'));
@@ -13,7 +14,7 @@ function MeaningIcon(){return <svg viewBox="0 0 24 24" fill="none" aria-hidden="
 export default function MacroDetails({metricKey,release,snapshot,zone='Asia/Shanghai',onClose}){
  const [tab,setTab]=useState('数据与解读');
  const now=useCountdownClock(),readings=snapshot.data?.metrics?.[metricKey]?.readings||[];
- const guide=guideFor(metricKey),all=(snapshot.data?.releases||[]).filter(r=>r.metric===metricKey);
+ const guide=guideFor(metricKey),all=(snapshot.data?.releases||[]).filter(r=>r.metric===metricKey).map(r=>calendarReading(r,now));
  const next=importantUpcoming(all,now),recent=latestMeaningful(all,now);
  const target=release||(metricKey==='fomc'?next:recent),primary=primaryReading(metricKey,readings);
  const insight=target?explainRelease(target):primary?readingSummary(metricKey,primary):{headline:guide.question,detail:guide.meaning};

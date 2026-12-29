@@ -18,6 +18,18 @@ export function premiumQuality(row) {
   return status === 'fresh' && view.alignment !== 'unknown' ? 'fresh' : null;
 }
 
+// Stable within each quality band by default. A mismatched percentage has no
+// comparable numeric sort value, even when a provider supplies the raw ratio.
+export function premiumOrder(rows, direction) {
+  return rows.map(row=>{
+    const view=etfPremiumView(row);
+    const quality=view.alignment==='misaligned'?null:premiumQuality(row);
+    return {row,band:quality==='fresh'?0:quality==='history'?1:2,value:view.value};
+  }).sort((a,b)=>a.band-b.band ||
+    (a.band===2 || !direction ? 0 : (a.value-b.value)*(direction==='asc'?1:-1))
+  ).map(item=>item.row);
+}
+
 export function etfOutcome(status, total, matches) {
   if (status === 'loading') return 'loading';
   if (!total || !['fresh', 'stale', 'partial'].includes(status)) return 'etf_unavailable';

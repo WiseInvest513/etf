@@ -149,6 +149,17 @@ class SchedulerTests(unittest.TestCase):
         state["checked_days"]["2026-12-09"] = FOMC_AT + 1801
         self.assertEqual(due_days(snapshot, state, FOMC_AT + 1921), ["2026-12-09"])
 
+    def test_official_minutes_do_not_add_a_collection_window(self):
+        schedule = parse_fed_release_calendar(fed_monthly_calendar(), NOW)
+        stamp = datetime(2026, 12, 30, 19, 5, tzinfo=timezone.utc).timestamp()
+        state = {"calendar_day": "2026-12-30"}
+        snapshot = {"releases": [], "calendars": {"fed_releases": {"events": schedule}}}
+        self.assertEqual(due_days(snapshot, state, stamp), [])
+        snapshot["releases"] = normalize_day(
+            payload([row("FOMC Meeting Minutes", actual="", gmt="14:00")]), "2026-12-30", STAMP
+        )[0]
+        self.assertEqual(due_days(snapshot, state, stamp), ["2026-12-30"])
+
     def test_idle_does_not_poll_and_release_window_checks_are_bounded(self):
         release = normalize_day(payload([row(actual=" ")]), "2026-12-04", STAMP)[0][0]
         at = datetime.fromisoformat(release["at"]).timestamp()
@@ -187,6 +198,7 @@ class OfficialSeriesTests(unittest.TestCase):
             "decision": "2026-12-09T19:00:00+00:00",
             "statement": "2026-12-09T19:00:00+00:00",
             "press_conference": "2026-12-09T19:30:00+00:00",
+            "minutes": "2026-12-30T19:00:00+00:00",
         })
         self.assertTrue(all(row["confirmation"] == "confirmed" and not row["actual"] for row in releases))
         summer = datetime(2026, 7, 1, 14, tzinfo=timezone.utc).timestamp()
@@ -208,7 +220,7 @@ class OfficialSeriesTests(unittest.TestCase):
         result = MacroData(read=lambda key: cloud, clock=lambda: NOW, seed=seed).get()
         self.assertEqual(result["snapshot_source"], "cloud")
         self.assertEqual(result["data"]["events"], [meeting])
-        self.assertEqual(len(result["data"]["releases"]), 3)
+        self.assertEqual(len(result["data"]["releases"]), 4)
         decision = next(row for row in result["data"]["releases"] if row["name"] == "Fed Interest Rate Decision")
         self.assertEqual(decision["id"], vendor_rows[0]["id"])
         self.assertEqual(decision["at"], "2026-12-09T19:00:00+00:00")

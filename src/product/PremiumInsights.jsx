@@ -1,3 +1,5 @@
+import { referenceAgainstClose } from './premium-reference.js';
+import HistoryTable from './HistoryTable.jsx';
 import { closingHistory, premiumCost } from './premium-insights.js';
 import { premiumRanks } from './premium-ranks.js';
 import './premium-ranks.css';
@@ -21,15 +23,18 @@ export function PeerReading({rows,code,status}) {
   </div>;
 }
 
-export function ClosingReading({points,meta}) {
+export function ClosingReading({points,meta,quote}) {
   const model = closingHistory(points,meta);
   if (model.reason) return <p className="wt-premium-note">{model.reason}</p>;
   const {latest,stats,stale}=model;
+  const reference=referenceAgainstClose(quote,latest);
   return <div className="wt-premium-reading">
-    <strong>{stale?'历史存档':'最近同日记录'} · {latest.date} 收盘折溢价率 {latest.premium.toFixed(2)}%</strong>
-    {stats.map(s=><p key={s.window}>近 {s.window} 个交易日 · {s.start} 至 {latest.date} · {s.count} 个有效样本{ s.mean===null
+    {reference && <p>{reference}</p>}
+    <strong>{latest.date} 同日收盘 {latest.premium.toFixed(2)}% · 历史分位{stale?'（存档）':''}</strong>
+    {stats.map(s=><p key={s.window}>近 {s.window} 个交易日 · {s.start} 起 · {s.count} 个有效样本{ s.mean===null
       ? '，不足 '+s.minPoints+' 个，暂不计算均值与分位。'
       : <> · 均值 {s.mean.toFixed(2)}% · 第 {s.percentile} 百分位 · 区间 {s.min.toFixed(2)}% 至 {s.max.toFixed(2)}%</>}</p>)}
-    <p className="wt-premium-note">仅按同日收盘价与净值配对，取最近有效交易日样本，缺失日不补值。分位为不高于末日数值的样本占比，包含末日。跨日及盘中参考值不参与。</p>
+    <p className="wt-premium-note">{points.length<90 && `仅列可核实的 ${points.length} 个同日样本。`}{meta.provider && (meta.provider+'收盘价 · 天天基金净值。')}仅按同日收盘价与净值配对，取最近有效交易日样本，缺失日不补值。分位为不高于末日数值的样本占比，包含末日。跨日估算及盘中参考值不参与。</p>
+    {meta.provider && <HistoryTable rows={points} type="etf"/>}
   </div>;
 }

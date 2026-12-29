@@ -29,9 +29,13 @@ import {
   productSeoTitle,
 } from "../src/seo/seo-content.js";
 import { publicObservation, formatAsOf, formatLastmod, snapshotByCode } from "../src/seo/daily-snapshot.js";
+import { closeNote, closeSummary } from "../src/seo/etf-close.js";
 import { productBreadcrumb } from "../src/seo/product-breadcrumb.js";
 import { productEvidence } from "../src/seo/product-evidence.js";
-import { loadDailySnapshot, loadEarningsCalendarSnapshot, loadMacroCalendarSnapshot } from "./load-daily-snapshot.mjs";
+import { quotaSummary } from "../src/seo/quota-summary.js";
+import { quotaAuditSummary } from "./audit_quota_notices.mjs";
+import { etfHistoryHtml, quotaHistoryHtml } from "../src/seo/product-history.js";
+import { loadCloseArchive, loadQuotaArchive, loadDailySnapshot, loadEarningsCalendarSnapshot, loadMacroCalendarSnapshot } from "./load-daily-snapshot.mjs";
 import { buildSitemapXml, writeSitemap } from "./generate_sitemap.mjs";
 import { PLATFORM_PAGE_META } from "../src/platform/platform-model.js";
 import { getStockCompanyPage, stockCompanyPageFromPath } from "../stocks-preview/company-seo.js";
@@ -63,16 +67,19 @@ const template = builtHtml.includes("data-wise-home")
 if (template.includes("data-wise-home") || !template.includes('<div id="root"></div>')) {
   throw new Error("SEO generation needs the clean Vite index.html. Run the Vite build first.");
 }
-const [snapshot, earningsCalendar, macroCalendar] = await Promise.all([
+const [snapshot, earningsCalendar, macroCalendar, quotaArchive, etfArchive] = await Promise.all([
   loadDailySnapshot(),
   loadEarningsCalendarSnapshot(),
   loadMacroCalendarSnapshot(),
+  loadQuotaArchive(),
+  loadCloseArchive(),
 ]);
 const dailyByCode = snapshotByCode(snapshot);
 const fundAsOf = formatAsOf(snapshot.funds.as_of);
 const etfAsOf = formatAsOf(snapshot.etfs.as_of);
 const buildNow = new Date();
 const buildDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }).format(buildNow);
+console.log(quotaAuditSummary(quotaArchive, buildDate));
 
 
 const escapeHtml = (value) => String(value ?? "")
@@ -172,7 +179,11 @@ function productFallback(product, research) {
     ? productFact("跟踪指数", product.tracking_index)
     : productFact("收录分类", categoryLabel(product));
   const dateNote = isEtf
-    ? "场内价格和基金净值分别标注日期，比较溢价时请核对两者的披露时点。"
+    ? (publicObservation("etf", row, snapshot, buildDate).usable
+      ? (formatAsOf(row.premium_quote_as_of ?? row.quote_as_of) === formatAsOf(row.premium_nav_as_of ?? row.nav_as_of ?? row.nav_date)
+        ? "同日收盘折溢价率 =（收盘价 ÷ 同日净值 − 1）× 100%。"
+        : "跨日估算 =（场内价格 ÷ 已公布净值 − 1）× 100%。跨日估算不是实时行情，不参与下方历史分位。")
+      : closeNote(row, buildDate))
     : "净值和申购额度分别标注日期。额度反映已收录的代销渠道，申购前请核对实际销售平台。";
   return `${fallbackStyle}<main class="seo-fallback">
     ${siteNav()}
@@ -181,11 +192,14 @@ function productFallback(product, research) {
       ${productFact(isEtf ? "最近收录溢价" : "最近收录代销额度", snapshotText(product.product_type, row))}
       ${isEtf ? productFact("场内价格", datedProductValue(row?.market_price, row?.premium_quote_as_of ?? row?.quote_as_of, 4, " 元")) : ""}
       ${productFact("基金净值", datedProductValue(row?.nav, row?.premium_nav_as_of ?? row?.nav_as_of ?? row?.nav_date, 4))}
+      ${isEtf && Number.isFinite(row?.turnover_cny_100m) && row.turnover_cny_100m > 0
+        ? productFact("成交额", datedProductValue(row.turnover_cny_100m, row.quote_as_of, 2, " 亿元")) : ""}
       ${classification}
       ${productFact("基金规模", datedProductValue(snapshotData.scale, snapshotData.scale_as_of, 2, " 亿元"))}
       ${productFact("参考运作费率", display(snapshotData.fee, "%"))}
     </section>
     <p class="note">${dateNote}</p>
+    ${isEtf ? etfHistoryHtml(product.code,buildDate,etfArchive) : quotaHistoryHtml(product,quotaArchive,buildDate,escapeHtml)}
     ${productResearchFallback(research)}
     <div class="links"><a href="${escapeHtml(recentRoute)}">${recentLabel}</a><a href="/guide">比较购买路径</a></div>
     ${tutorialLinks()}
@@ -208,14 +222,28 @@ const categoryPages = Object.entries(CATEGORY_PAGE_META).map(([key, meta]) => ({
     : item.categories.includes(meta.category)),
 }));
 
-function categoryFallback(page) {
+function etfCloseFallback(sections) {
+  const groups = sections.map(({title,note,items}) => {
+    const links = items.map(({product,row,point}) => {
+      const facts = [point.usable ? point.text : closeNote(row, buildDate)];
+      if (point.usable && Number.isFinite(row.turnover_cny_100m) && row.turnover_cny_100m > 0 &&
+          formatAsOf(row.quote_as_of) === point.asOf) facts.push("成交额 " + row.turnover_cny_100m.toFixed(2) + " 亿元");
+      if (Number.isFinite(product.static_snapshot?.fee)) facts.push("参考运作费率 " + product.static_snapshot.fee.toFixed(2) + "%");
+      return `<li><a href="${productRoute(product)}">${escapeHtml(product.name)}（${escapeHtml(product.code)}）</a> · ${escapeHtml(facts.join(" · "))}</li>`;
+    }).join("");
+    return `<section><h2>${escapeHtml(title)}</h2><p>${escapeHtml(note)}</p><ul>${links}</ul></section>`;
+  }).join("");
+  return `<p>收盘参考折溢价率 =（场内价格 ÷ 已公布净值 − 1）× 100%。正值为溢价，负值为折价。跨日比较可能包含汇率与指数变动，非实时行情。</p>${groups}`;
+}
+
+function categoryFallback(page, sections) {
   const links = page.products.map(productSnapshotLink).join("");
   const asOf = page.productType === "etf" ? etfAsOf : formatAsOf(snapshot.funds.categories?.[page.category]?.as_of);
   return `${fallbackStyle}<main class="seo-fallback">
     ${siteNav()}
     <section class="hero"><span class="eyebrow">FUND COMPARISON${asOf ? ` · ${escapeHtml(asOf)}` : ""}</span><h1>${escapeHtml(page.heading)}</h1><p class="lead">${escapeHtml(page.lead)}</p></section>
     <p class="note">以下为最近收录的快照，每项按原始日期显示。较早的数据标记为历史快照，缺失数据标记为待确认。</p>
-    <h2>可比较的产品</h2><div class="links">${links}</div>
+    ${sections ? etfCloseFallback(sections) : `<h2>可比较的产品</h2><div class="links">${links}</div>`}
     ${tutorialLinks()}
   </main>`;
 }
@@ -263,6 +291,8 @@ for (const product of catalog.products) {
 }
 
 for (const page of categoryPages) {
+  const sections = page.productType === "etf" ? closeSummary(page.products, dailyByCode, snapshot, buildDate) : null;
+  const ordered = sections ? sections.flatMap(group => group.items.map(item => item.product)) : page.products;
   const url = `${origin}${page.path}`;
   const structured = {
     "@context": "https://schema.org",
@@ -274,7 +304,7 @@ for (const page of categoryPages) {
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: page.products.length,
-      itemListElement: page.products.map((product, index) => ({
+      itemListElement: ordered.map((product, index) => ({
         "@type": "ListItem",
         position: index + 1,
         name: `${product.name}（${product.code}）`,
@@ -289,7 +319,7 @@ for (const page of categoryPages) {
     structured,
     marker: `data-wise-category="${page.key}"`,
   });
-  html = withFallback(html, categoryFallback(page));
+  html = withFallback(html, categoryFallback(page, sections));
   await writeRoute(page.path, html);
 }
 
@@ -308,7 +338,7 @@ for (const page of todayPages) {
   const links = page.products.map(productSnapshotLink).join("");
   const faq = page.faqs.map((item) => `<article><h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p></article>`).join("");
   const eyebrow = asOf ? `DAILY DATA · ${asOf}` : "DAILY DATA";
-  const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">${escapeHtml(eyebrow)}</span><h1>${escapeHtml(page.heading)}</h1><p class="lead">${escapeHtml(page.lead)}</p></section><p class="note">${page.kind === 'limits' ? '以下为预生成的历史快照。加载后请按各基金的代销日期核对当日更新，缺失时显示“待确认”。' : '每项额度以标注日期和销售渠道为准。上一期数据标为历史快照，缺失时显示“待确认”。'}</p><div class="links">${links}</div><h2>常见问题</h2><section class="faq">${faq}</section>${tutorialLinks()}</main>`;
+  const fallback = `${fallbackStyle}<main class="seo-fallback">${siteNav()}<section class="hero"><span class="eyebrow">${escapeHtml(eyebrow)}</span><h1>${escapeHtml(page.heading)}</h1><p class="lead">${escapeHtml(page.lead)}</p></section><p class="note">${page.kind === 'limits' ? '以下为预生成的历史快照。加载后请按各基金的代销日期核对当日更新，缺失时显示“待确认”。' : '每项额度以标注日期和销售渠道为准。上一期数据标为历史快照，缺失时显示“待确认”。'}</p>${page.kind === "limits" ? quotaSummary(quotaArchive,page.products,buildDate,escapeHtml) : ""}<div class="links">${links}</div><h2>常见问题</h2><section class="faq">${faq}</section>${tutorialLinks()}</main>`;
   let html = replaceHead(template, {
     title: page.title,
     description: page.description,
@@ -430,7 +460,7 @@ for (const page of PLATFORM_PAGE_META) {
   if (page.path === EARNINGS_SEO.path && earningsSeed) {
     pageTemplate = withStockSnapshot(pageTemplate, { [EARNINGS_CALENDAR_API_PATH]: earningsSeed });
   }
-  if (page.path === MACRO_SEO.path && macroCalendar?.status !== 'unavailable' && macroCalendar?.data?.releases?.length) {
+  if ((page.path === MACRO_SEO.path || page.path.startsWith(MACRO_SEO.path+'/')) && macroCalendar?.status !== 'unavailable' && macroCalendar?.data?.releases?.length) {
     pageTemplate = withStockSnapshot(pageTemplate, { '/api/market/macro': macroCalendar });
   }
   const asset = stockCompanyPageFromPath(page.path) || cryptoAssetPageFromPath(page.path);

@@ -11,6 +11,7 @@ import { CATEGORY_PAGE_META, COST_TOOL_SEO, EARNINGS_SEO, GUIDE_SEO, HOME_SEO, M
 import { LEARNING_PAGES } from "../src/learn/learning-seo.js";
 import { LEARNING_ARTICLES, articlePath } from "../src/learn/learning-content.js";
 import { FUTURES_LEARNING_META, OPTIONS_LEARNING_META, STOCKS_LEARNING_META } from "../src/learn/learning-route-meta.js";
+import { MACRO_PAGES, macroPageFromPath } from '../stocks-preview/macro-pages.js';
 import { PLATFORM_PAGE_META, PLATFORM_ROUTE_META } from "../src/platform/platform-model.js";
 import { LEARN_INDEX_PAGES } from "../src/learn/learning-index-model.js";
 import { LEGACY_ROUTES } from "../src/navigation/legacy-routes.js";
@@ -70,7 +71,7 @@ for (const route of routes) {
   const snapshotScript = html.match(new RegExp(`<script type="application/json" id="${STOCK_SNAPSHOT_SEED_ID}">([^<]+)</script>`));
   if (snapshotScript) {
     const expectedPath = route === EARNINGS_SEO.path ? EARNINGS_CALENDAR_API_PATH
-      : route === MACRO_SEO.path ? '/api/market/macro' : null;
+      : route === MACRO_SEO.path || macroPageFromPath(route) ? '/api/market/macro' : null;
     const seeds = JSON.parse(snapshotScript[1]);
     if (!expectedPath || Object.keys(seeds).join() !== expectedPath || snapshotScript.index > html.indexOf('<div id="root">')) {
       throw new Error(`Unexpected or inaccessible stock snapshot seed: ${route}`);
@@ -79,7 +80,7 @@ for (const route of routes) {
     if (route === EARNINGS_SEO.path && (!formatLastmod(seed.data?.updatedAt) || !Array.isArray(seed.data?.coverage))) {
       throw new Error("Earnings seed must contain dated calendar coverage");
     }
-    if (route === MACRO_SEO.path && (seed.schema_version !== 2 || !seed.data?.releases?.length)) {
+    if (expectedPath === "/api/market/macro" && (seed.schema_version !== 2 || !seed.data?.releases?.length)) {
       throw new Error("Macro seed must contain published release entries");
     }
   }
@@ -568,6 +569,13 @@ const ipoHome = decodeHtml(await readFile(htmlFile("/ipo"), "utf8"));
 for (const guide of IPO_GUIDES) if (!ipoHome.includes(`href="${guide.href}"`)) throw new Error(`Missing official IPO tutorial link: ${guide.id}`);
 if (!ipoHome.includes(`href="${IPO_SERVICE_URL}"`)) throw new Error("Missing main-site IPO service link");
 const macroHtml = await readFile(htmlFile(MACRO_SEO.path), "utf8");
+for (const page of MACRO_PAGES) {
+  const html = await readFile(htmlFile(page.path), "utf8");
+  if (!html.includes('data-macro-indicator="'+page.slug+'"') || !html.includes('href="'+page.source+'"')
+      || !macroHtml.includes('href="'+page.path+'"') || !sitemap.includes('<loc>'+origin+page.path+'</loc>')) {
+    throw new Error('Incomplete macro indicator route or missing calendar entry: '+page.path);
+  }
+}
 if (!macroHtml.includes('data-us-macro-summary="true"') || !macroHtml.includes("怎样读美国经济数据")) {
   throw new Error("The US macro URL needs its own readable static calendar and explanation");
 }

@@ -1,3 +1,4 @@
+import { premiumOrder } from '../product/etf-activity.js';
 import { etfPremiumView, formatPercent } from '../data/model.js';
 import { fundOverview } from './overview-model.js';
 import { beijingTime, priceText } from '../crypto/crypto-model.js';
@@ -60,11 +61,11 @@ export function buildTickerItems({scope,path='/',quotes={},board,market,sentimen
     return {id:row.code,name:row.name,group:'etf',href:model.href,symbol:row.code,value:limit,kind:'quota',
       note:`${row.code} · 代销额度 · ${time(model.date)}${state}`,detail:`${row.name} · ${row.subscription_source_label||'东方财富基金接口'} · 代销 / 平台展示额度，非全部渠道 · ${time(model.date)}${state}`};
   });
-  const etfRows=(board?.etfs?.data||[]).slice().sort((a,b)=>a.code.localeCompare(b.code)).slice(0,6).map(row=>{
+  const etfRows=premiumOrder((board?.etfs?.data||[]).slice().sort((a,b)=>a.code.localeCompare(b.code))).slice(0,6).map(row=>{
     const view=etfPremiumView(row),available=view.available&&view.kind!=='unavailable'&&Boolean(view.quoteAsOf)&&Boolean(view.referenceAsOf);
     const stale=available&&(failed.board||['stale','misaligned'].includes(view.kind)||old(view.quoteAsOf,4,now));
     return {id:row.code,name:row.name,group:'etf',href:`/etf/${row.code}`,symbol:row.code,kind:'premium',
-      value:available?`${view.value<0?'折价':'溢价'} ${formatPercent(Math.abs(view.value),{showPlus:false})}`:'溢价待确认',
+      value:view.alignment==='misaligned'?'日期错位':available?`${view.value<0?'折价':'溢价'} ${formatPercent(Math.abs(view.value),{showPlus:false})}`:'溢价待确认',
       note:`${row.code} · 价 ${day(view.quoteAsOf)} / 净值 ${day(view.referenceAsOf)}${stale?' · 历史参考':''}`,detail:`${row.name} · ${row.source||'ETF 快照'} · ${view.basisLabel} · 价格 ${beijingTime(view.quoteAsOf,{full:true})} / 净值 ${time(view.referenceAsOf)}${stale?' · 历史参考':''}`};
   });
   const fear=data?.sentiment?.at(-1),vix=sentiment?.vix,cnn=sentiment?.fear_greed;

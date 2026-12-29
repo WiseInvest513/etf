@@ -1,4 +1,5 @@
-import { ClosingReading, PeerReading } from './PremiumInsights.jsx';
+import { referenceReading } from './premium-reference.js';
+import { PeerReading } from './PremiumInsights.jsx';
 import { trackEtf } from '../tools/tool-events.js';
 import WiseWordmark from "../platform/WiseWordmark.jsx";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
@@ -28,6 +29,7 @@ import {AssetPanel,HoldingsPanel,ProductSummary} from './ProductMonitoringPanels
 import "./product-detail.css";
 import './product-monitoring.css';
 
+const CloseHistoryPanel = lazy(() => import("./CloseHistoryPanel.jsx"));
 const SubscriptionHistoryChart = lazy(() => import("./SubscriptionHistoryChart.jsx"));
 
 const SHARE_IMAGE = `${SITE_ORIGIN}/@Wise%20%E6%8A%95%E8%B5%84%E6%9C%89%E6%9C%AF%20(2).png`;
@@ -121,10 +123,11 @@ function Metric({ label, value, note, tone = "neutral" }) {
 
 function MobileEtfMarketSummary({ row, premium, loading }) {
   const iopv = premium.source === "iopv";
-  const hasPremium = premium.available && premium.kind !== "unavailable";
+  const reading=referenceReading(row);
+  const hasPremium = reading.available;
   const metricLabel = !hasPremium || premium.value === 0 ? "折溢价" : premium.value < 0 ? "折价率" : "溢价率";
   const historical = premium.kind === "stale" || premium.kind === "misaligned";
-  const badge = historical ? "历史参考" : premium.alignment === "expected_lag" ? "价格与净值跨日" : premium.label;
+  const badge = reading.label;
   const quoteDate = hasNumber(row.market_price) ? row.quote_as_of : null;
   const navDate = hasNumber(row.nav) ? (row.nav_as_of || row.nav_date) : null;
   const differentDates = premium.quoteAsOf !== quoteDate || premium.referenceAsOf !== navDate;
@@ -136,8 +139,8 @@ function MobileEtfMarketSummary({ row, premium, loading }) {
     <div className="pd-mobile-market">
       <div className="pd-mobile-market-premium" data-state={historical ? "historical" : hasPremium ? "available" : "unavailable"}>
         <div className="pd-mobile-market-label">
-          <span>{iopv ? "IOPV " : "收盘参考"}{metricLabel}</span>
-          {!loading && hasPremium && <span className="pd-mobile-market-badge">{badge}</span>}
+          <span>{metricLabel}</span>
+          {!loading && <span className="pd-mobile-market-badge">{badge}</span>}
         </div>
         <strong>{loading ? "读取中…" : hasPremium ? signedPercent(premium.value) : "暂不可用"}</strong>
         {showPremiumDates && (
@@ -146,7 +149,7 @@ function MobileEtfMarketSummary({ row, premium, loading }) {
           </p>
         )}
         <p className="pd-mobile-market-note">
-          {iopv ? "以已收录价格与份额参考净值对照" : "以价格与公布净值快照计算，非实时折溢价"}
+          {iopv ? "以已收录价格与份额参考净值对照" : "按所列价格和净值计算，非实时。分位仅用同日收盘数据。"}
         </p>
       </div>
       <dl className="pd-mobile-market-quotes">
@@ -183,7 +186,7 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
   const [liveRows, setLiveRows] = useState([]);
   const [dataset, setDataset] = useState({ status: "loading", source: null, asOf: null, error: null });
   const [premiumHistory, setPremiumHistory] = useState({ points: [], status: "loading", source: null, asOf: null });
-  const [limitHistory, setLimitHistory] = useState({ payload: null, status: "loading" });
+  const [storedLimits, setLimitHistory] = useState({ payload: null, status: "loading" });
   const [favorite, setFavorite] = useState(() => {
     try {
       const saved = JSON.parse(localStorage.getItem("etf-favorites") || "[]");
@@ -229,12 +232,16 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
       if (product.tracking_index) return item.tracking_index === product.tracking_index;
       return item.categories.includes(category);
     }).map((item) => mergeProductData(item, liveMap.get(item.code)));
+    if (isEtf) {
+      const ref=referenceReading(liveMap.get(product.code));
+      const comparable=item=>{
+        const other=referenceReading(item);
+        return ref.available && other.available && ref.label===other.label && ref.quote===other.quote &&
+          ref.ref===other.ref ? other.value : Infinity;
+      };
+      return candidates.sort((a,b)=>comparable(a)-comparable(b) || a.code.localeCompare(b.code)).slice(0,4);
+    }
     return candidates.sort((a, b) => {
-      if (isEtf) {
-        const aPremium = hasNumber(a.premium) ? Math.abs(Number(a.premium)) : Infinity;
-        const bPremium = hasNumber(b.premium) ? Math.abs(Number(b.premium)) : Infinity;
-        return aPremium - bPremium || Number(a.fee_rate || Infinity) - Number(b.fee_rate || Infinity);
-      }
       const order = { open: 0, limited: 1, unknown: 2, suspended: 3 };
       return order[subscriptionState(a)] - order[subscriptionState(b)] || Number(a.fee_rate || Infinity) - Number(b.fee_rate || Infinity);
     }).slice(0, 4);
@@ -289,14 +296,14 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
       .then((payload) => {
         const points = Array.isArray(payload?.data) ? payload.data : [];
         setPremiumHistory({
-          points,
+          code:product.code, points,
           status: payload?.status || (points.length ? "fresh" : "empty"),
           source: payload?.source || null,
           asOf: payload?.as_of || null,
         });
       })
       .catch((error) => {
-        if (error.name !== "AbortError") setPremiumHistory({ points: [], status: "error", source: null, asOf: null });
+        if (error.name !== "AbortError") setPremiumHistory({ code:product.code, points: [], status: "error", source: null, asOf: null });
       });
     return () => controller.abort();
   }, [product]);
@@ -310,10 +317,11 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
         return response.json();
       })
       .then((payload) => {
-        setLimitHistory({ payload, status: payload?.status || (payload?.data?.length ? "available" : "empty") });
+        if (payload?.code && payload.code !== product.code) throw new Error("Unexpected product");
+        setLimitHistory({ code:product.code,payload, status: payload?.status || (payload?.data?.length ? "available" : "empty") });
       })
       .catch((error) => {
-        if (error.name !== "AbortError") setLimitHistory({ payload: null, status: "error" });
+        if (error.name !== "AbortError") setLimitHistory({ code:product.code,payload: null, status: "error" });
       });
     return () => controller.abort();
   }, [product]);
@@ -328,11 +336,12 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
 
   const subscription = subscriptionModel(row);
   const agency = agencyChannel(row);
+  const limitHistory=storedLimits.code===code ? storedLimits : {status:"loading"};
   const limitSplit = splitHistoryChannels(limitHistory.payload);
   const agencyEvents = historyEventsFromPayload(limitHistory.payload, { channel: "agency" });
   const premiumView = isEtf ? etfPremiumView(row, { warningAt: 1.5, dangerAt: 3 }) : null;
   const decision = isEtf
-    ? !premiumView.available
+    ? !referenceReading(row).available
       ? { tone: "neutral", title: "溢价暂不可用", text: "先核对场内价格与基金净值日期，再决定是否交易。" }
       : !premiumView.canAlert
         ? { tone: "neutral", title: "当前溢价仅供参考", text: "净值或行情过旧时，不会把这个数字当成高溢价预警。" }
@@ -402,7 +411,7 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
         )}
         {view==='trading' && !isEtf && (
           <section className="pd-panel pd-history">
-            <div className="pd-section-title"><span>限额是否变化</span><small>只画已存档的代销/平台工作日观察，没有存档的日期会留空{limitHistory.payload?.as_of ? ` · 截至 ${limitHistory.payload.as_of}` : ""}</small></div>
+            <div className="pd-section-title"><span>限额是否变化</span><small>暂停、开放和缺档均留空，节假日记录不表示可交易{limitHistory.payload?.as_of ? ` · 截至 ${limitHistory.payload.as_of}` : ""}</small></div>
             {limitHistory.status === "loading" ? (
               <p className="pd-history-copy">正在读取已存档的限额变化…</p>
             ) : limitHistory.status === "error" ? (
@@ -410,8 +419,8 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
             ) : (
               <Suspense fallback={<p className="pd-history-copy" role="status">正在加载限额图表…</p>}>
                 <SubscriptionHistoryChart
-                  title="代销 / 平台展示"
-                  caption="来自东方财富基金接口的观察记录"
+                  code={code}
+                  caption="东方财富基金接口 · 代销单日限额（元）"
                   points={limitSplit.agency}
                   events={agencyEvents}
                   channel="agency"
@@ -424,14 +433,9 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
 
         {view==='performance' && isEtf && (
           <section className="pd-panel pd-history">
-            <div className="pd-section-title"><span>溢价是否偏高</span><small>同日收盘价相对同日净值，近 30 / 90 个交易日{premiumHistory.asOf ? ` · 截至 ${premiumHistory.asOf}` : ""}</small></div>
-            {premiumHistory.status === "loading" ? (
-              <p className="pd-history-copy">正在读取同口径历史溢价…</p>
-            ) : premiumHistory.status === "error" ? (
-              <p className="pd-history-copy">历史溢价暂时读不到，本次先不判断分位。</p>
-            ) : (
-              <ClosingReading points={premiumHistory.points} meta={premiumHistory}/>
-            )}
+            <Suspense fallback={<p className="pd-history-copy">正在加载历史图表…</p>}>
+              <CloseHistoryPanel code={code} quote={liveRow?.code===code ? liveRow : null} history={premiumHistory.code===code ? premiumHistory : {status:'loading'}}/>
+            </Suspense>
           </section>
         )}
 
@@ -458,7 +462,7 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
               <>
                 <Metric label="场内价格" value={hasNumber(row.market_price) ? number(row.market_price, 4) : "—"} note={row.quote_as_of || "等待收盘快照"} />
                 <Metric label="最新净值" value={hasNumber(row.nav) ? number(row.nav, 4) : "—"} note={row.nav_as_of || row.nav_date || "等待基金净值"} />
-                <Metric label="当日成交" value={hasNumber(row.turnover_cny_100m ?? row.volume) ? `${number(row.turnover_cny_100m ?? row.volume)} 亿元` : "—"} note="最新 A 股交易日" />
+                <Metric label="当日成交" value={hasNumber(row.turnover_cny_100m ?? row.volume) ? `${number(row.turnover_cny_100m ?? row.volume)} 亿元` : "—"} note={row.quote_as_of || "日期待确认"} />
               </>
             ) : (
               <>
@@ -492,12 +496,14 @@ export default function ProductDetailPage({ type, code, embedded=false, initialV
         )}
         <section className="pm-learn-product"><span>📚 继续了解这只产品</span><a href={benchmarkFor(product)?.key?`/etf/encyclopedia?index=${benchmarkFor(product).key}`:'/learn/etf'}>认识指数与ETF →</a><a href="/guide">比较购买方式 →</a><a href="/learn/etf">费用、份额与风险 →</a></section>
         {alternatives.length > 0 && <section className="pd-panel pd-alternatives">
-          <div className="pd-section-title"><span>{isEtf ? "同指数 ETF 对比" : "同类产品选择"}</span><small>优先展示状态更明确、溢价更低或费率更低的产品</small></div>
+          <div className="pd-section-title"><span>{isEtf ? "同指数 ETF 对比" : "同类产品选择"}</span><small>{isEtf?'同日期、同口径的产品优先，日期错位不比价':'优先展示申购状态明确、费率较低的产品'}</small></div>
           <div className="pd-alt-grid">{alternatives.map((item) => {
             const itemStatus = subscriptionModel(item);
+            const reading = isEtf ? referenceReading(item) : null;
             return <a href={productRoute(item)} key={item.code}>
               <span>{item.code}</span><h3>{item.name}</h3>
-              <div><b>{isEtf ? hasNumber(item.premium) ? signedPercent(item.premium) : "溢价待确认" : itemStatus.label}</b><small>{isEtf ? `费率 ${hasNumber(item.fee_rate) ? `${number(item.fee_rate)}%` : "—"}` : item.daily_limit || `费率 ${hasNumber(item.fee_rate) ? `${number(item.fee_rate)}%` : "—"}`}</small></div>
+              <div><b>{isEtf ? reading.available ? reading.label+' '+signedPercent(reading.value) : reading.label : itemStatus.label}</b><small>{isEtf ? `费率 ${hasNumber(item.fee_rate) ? `${number(item.fee_rate)}%` : "—"}` : item.daily_limit || `费率 ${hasNumber(item.fee_rate) ? `${number(item.fee_rate)}%` : "—"}`}</small></div>
+              {reading?.quote && reading?.ref && <small>{reading.dates}</small>}
             </a>;
           })}</div>
         </section>}

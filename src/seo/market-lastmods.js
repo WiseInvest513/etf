@@ -1,6 +1,7 @@
 import { formatLastmod } from "./daily-snapshot.js";
 import { EARNINGS_SEO, MACRO_SEO } from "./seo-content.js";
 import { defaultMacroWeek, filterMacroReleases, WEEK_OFFSETS } from "../../stocks-preview/macro-model.js";
+import { calendarWithOfficialDates, pceHistory } from "../../stocks-preview/macro-pce.js";
 import { earningsWeekSummary } from "../../stocks-preview/earnings-calendar-model.js";
 import { OFFICIAL_EVENTS } from "../../stocks-preview/earnings-official-events.js";
 
@@ -21,10 +22,12 @@ function latestLastmod(...dates) {
 export function macroPrerenderRows(snapshot, now) {
   const zone = "Asia/Shanghai";
   const offset = WEEK_OFFSETS[defaultMacroWeek(now, zone)];
-  const releases = (Array.isArray(snapshot?.data?.releases) ? snapshot.data.releases : []).filter((item) =>
+  const releases = calendarWithOfficialDates(snapshot?.data, now).filter((item) =>
     typeof item?.title === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.date) &&
     (!item.at || Number.isFinite(Date.parse(item.at))));
-  return filterMacroReleases(releases, { now, offset, zone, priority: "2" }).slice(0, 12);
+  const weekly = filterMacroReleases(releases, { now, offset, zone });
+  const important = weekly.filter(item => item.priority <= 2);
+  return (important.length ? important : weekly).slice(0, 12);
 }
 
 // Only sources with a material revision timestamp may set lastmod. The public
@@ -34,7 +37,8 @@ export function marketContentLastmods({ hubAssets, now = new Date() }) {
   const dates = {};
   const macro = hubAssets?.macroCalendar;
   // The refresh job updates this field when its semantic content hash changes.
-  if (macro?.schema_version === 2 && macroPrerenderRows(macro, now).length) {
+  if (macro?.schema_version === 2 && (macroPrerenderRows(macro, now).some(item => item.priority <= 2 && !item.archive) ||
+      (macro.data?.metrics?.pce?.readings?.length && pceHistory(macro.data, now).rows.length))) {
     const lastmod = pastLastmod(macro.updated_at, now);
     if (lastmod) dates[MACRO_SEO.path] = lastmod;
   }

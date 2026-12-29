@@ -58,3 +58,27 @@ export function trackEtf(name, source) {
   track(name, {});
   if (name === 'etf_compare_add') wiseArrival?.record('compare_add');
 }
+
+// Only fixed actions, once per public page visit. Use the in-memory visit
+// object as a weak key: neither the route nor product or input values leave it.
+const readingActions = new Set([
+  'macro_basis', 'macro_range', 'macro_table',
+  'qdii_detail', 'qdii_notice', 'qdii_filter',
+  'etf_detail', 'etf_compare_view',
+]);
+const seenReads = new WeakMap();
+
+export function trackReading(visit, event, name) {
+  const action = event?.nativeEvent ?? event;
+  if (!visit || typeof visit !== 'object' || !readingActions.has(name)
+    || action?.isTrusted !== true || action.defaultPrevented || action.target?.ownerDocument?.hidden) return;
+  const primary = action.type === 'click' && action.button === 0;
+  const middle = action.type === 'auxclick' && action.button === 1 && name === 'qdii_notice';
+  const change = action.type === 'change' && (name === 'qdii_filter' || name === 'etf_compare_view');
+  if (!primary && !middle && !change) return;
+  const seen = seenReads.get(visit) || new Set();
+  if (seen.has(name)) return;
+  seen.add(name);
+  seenReads.set(visit, seen);
+  track(name, {});
+}
