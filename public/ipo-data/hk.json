@@ -3,7 +3,7 @@
   "source": "港交所上市报告及招股章程",
   "sourceUrl": "https://www2.hkexnews.hk/New-Listings/New-Listing-Information/Main-Board?sc_lang=en",
   "updatedAt": "2026-12-20T17:52:25+00:00",
-  "attemptedAt": "2026-12-30T08:05:56+00:00",
+  "attemptedAt": "2026-12-30T20:20:45+00:00",
   "status": "stale",
   "records": [
     {
@@ -22,14 +22,14 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 51.0,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
       "firstDayClose": 51.3,
       "firstDayGain": 94.318182,
       "firstDayAsOf": "2026-12-29",
       "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "latestPrice": 51.3,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
       "applyDate": "2026-12-18",
       "applyEndDate": "2026-12-23",
       "expectedPricingDate": "2026-12-24",
@@ -39,7 +39,7 @@
       "minApplicationShares": 100.0,
       "sharesOffered": 18935100.0,
       "prospectusSourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121800109.pdf",
-      "updatedAt": "2026-12-30T08:05:56+00:00"
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03917",
@@ -57,7 +57,10 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 6.905,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
       "applyDate": "2026-12-18",
       "applyEndDate": "2026-12-23",
       "priceLow": 9.03,
@@ -66,7 +69,7 @@
       "minApplicationShares": 500.0,
       "sharesOffered": 44684000.0,
       "prospectusSourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121800021.pdf",
-      "updatedAt": "2026-12-30T08:05:56+00:00"
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06800",
@@ -84,15 +87,15 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 444.6,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 434.0,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
       "firstDayClose": 313.0,
       "firstDayGain": 43.577982,
       "firstDayAsOf": "2026-12-18",
       "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261218e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "07682",
@@ -110,15 +113,15 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 1.05,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 1.085,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
       "firstDayClose": 1.235,
       "firstDayGain": -6.439394,
       "firstDayAsOf": "2026-12-16",
       "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261216e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02437",
@@ -136,15 +139,15 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 11.0,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 11.5,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
       "firstDayClose": 11.0,
       "firstDayGain": 0.0,
       "firstDayAsOf": "2026-12-15",
       "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261215e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "00977",
@@ -162,15 +165,15 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 294.0,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 295.0,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
       "firstDayClose": 283.0,
       "firstDayGain": 115.70122,
       "firstDayAsOf": "2026-12-08",
       "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261208e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03364",
@@ -188,15 +191,15 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 28.8,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 29.06,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
       "firstDayClose": 24.48,
       "firstDayGain": 0.0,
       "firstDayAsOf": "2026-12-07",
       "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261207e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03707",
@@ -214,15 +217,15 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 5.7,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 6.02,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
       "firstDayClose": 5.6,
       "firstDayGain": -10.4,
       "firstDayAsOf": "2026-12-07",
       "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261207e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03275",
@@ -240,15 +243,15 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 12.0,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 11.9,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
       "firstDayClose": 13.55,
       "firstDayGain": 12.261806,
       "firstDayAsOf": "2026-12-04",
       "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "09941",
@@ -266,15 +269,15 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 41.62,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 44.86,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
       "firstDayClose": 40.0,
       "firstDayGain": -23.076923,
       "firstDayAsOf": "2026-11-24",
       "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261124e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06935",
@@ -292,15 +295,15 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 33.98,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 30.26,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
       "firstDayClose": 24.02,
       "firstDayGain": -3.534137,
       "firstDayAsOf": "2026-11-13",
       "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261113e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02065",
@@ -318,15 +321,15 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 37.72,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 37.0,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
       "firstDayClose": 13.68,
       "firstDayGain": 38.181818,
       "firstDayAsOf": "2026-11-12",
       "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261112e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02681",
@@ -344,15 +347,15 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 76.8,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 75.7,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
       "firstDayClose": 72.8,
       "firstDayGain": -0.041192,
       "firstDayAsOf": "2026-11-12",
       "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261112e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02206",
@@ -370,15 +373,15 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 79.0,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 82.8,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
       "firstDayClose": 69.0,
       "firstDayGain": 71.641791,
       "firstDayAsOf": "2026-11-11",
       "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261111e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "07672",
@@ -396,15 +399,15 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 17.78,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 17.84,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
       "firstDayClose": 11.4,
       "firstDayGain": 28.378378,
       "firstDayAsOf": "2026-11-10",
       "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261110e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "09917",
@@ -422,15 +425,15 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 202.0,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 190.0,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
       "firstDayClose": 213.0,
       "firstDayGain": -7.792208,
       "firstDayAsOf": "2026-11-10",
       "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261110e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "09621",
@@ -448,15 +451,15 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 24.38,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 21.98,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
       "firstDayClose": 15.55,
       "firstDayGain": 58.997955,
       "firstDayAsOf": "2026-11-09",
       "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261109e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02384",
@@ -474,15 +477,15 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 71.2,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 71.75,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
       "firstDayClose": 86.15,
       "firstDayGain": -0.748848,
       "firstDayAsOf": "2026-10-28",
       "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261028e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02636",
@@ -500,11 +503,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 38.26,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 37.5,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "01256",
@@ -522,11 +525,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 1.225,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 1.2,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06802",
@@ -544,11 +547,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 103.0,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 96.05,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06731",
@@ -566,11 +569,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 32.64,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 33.12,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "09607",
@@ -588,11 +591,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 37.0,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 36.88,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03757",
@@ -610,11 +613,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 122.8,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 116.3,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03228",
@@ -632,11 +635,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 37.28,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 34.98,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "09856",
@@ -654,11 +657,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 18.2,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 17.59,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06727",
@@ -676,11 +679,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 16.72,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 17.11,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03231",
@@ -698,11 +701,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 45.6,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 42.96,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "09976",
@@ -720,11 +723,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 103.3,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 100.2,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02041",
@@ -742,11 +745,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 4.78,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 4.8,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "09615",
@@ -764,11 +767,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 81.3,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 77.0,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "00625",
@@ -786,11 +789,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 34.64,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 34.76,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03223",
@@ -808,11 +811,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 77.05,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 74.75,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02261",
@@ -830,11 +833,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 16.25,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 14.35,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03308",
@@ -852,11 +855,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 446.4,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 426.6,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02249",
@@ -874,11 +877,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 21.88,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 19.7,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06745",
@@ -896,11 +899,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 2.095,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 2.13,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "01770",
@@ -918,11 +921,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 130.0,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 133.0,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "00537",
@@ -940,11 +943,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 15.37,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 14.82,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "01377",
@@ -962,11 +965,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 92.65,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 85.8,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02475",
@@ -984,11 +987,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 41.8,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 41.28,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03752",
@@ -1006,11 +1009,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 42.94,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 42.0,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06951",
@@ -1028,11 +1031,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 50.65,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 47.62,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02797",
@@ -1050,11 +1053,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 76.3,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 76.0,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "07656",
@@ -1072,11 +1075,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 14.0,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 13.25,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "09971",
@@ -1094,11 +1097,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 15.3,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 14.4,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06880",
@@ -1116,11 +1119,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 150.0,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 134.4,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "07687",
@@ -1138,11 +1141,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 59.2,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 57.7,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "08090",
@@ -1161,7 +1164,7 @@
       "source": "港交所 GEM 新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/GEM/e_newlistings2026.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
       "updatedAt": "2026-12-18T06:22:17+00:00"
     },
     {
@@ -1180,11 +1183,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 1.35,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 1.255,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "00668",
@@ -1202,11 +1205,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 104.3,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 102.9,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02697",
@@ -1224,7 +1227,7 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
       "latestPrice": 35.02,
       "latestPriceAsOf": "2026-12-29",
       "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
@@ -1246,11 +1249,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 4.15,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 4.195,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03952",
@@ -1268,11 +1271,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 34.52,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 28.54,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06715",
@@ -1290,11 +1293,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 44.82,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 42.3,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "01191",
@@ -1312,11 +1315,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 51.85,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 47.72,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02672",
@@ -1334,11 +1337,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 15.17,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 13.05,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "09637",
@@ -1356,11 +1359,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 20.84,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 20.0,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "01688",
@@ -1378,11 +1381,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 4.35,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 4.375,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "01956",
@@ -1400,11 +1403,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 37.4,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 40.92,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02272",
@@ -1422,11 +1425,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 395.0,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 402.8,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "09630",
@@ -1444,11 +1447,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 138.7,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 140.2,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03661",
@@ -1466,11 +1469,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 53.75,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 56.15,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06228",
@@ -1488,11 +1491,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 17.36,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 18.0,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02335",
@@ -1510,11 +1513,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 24.54,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 18.3,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06106",
@@ -1532,11 +1535,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 57.0,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 49.54,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06067",
@@ -1554,11 +1557,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 4.465,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 4.67,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06132",
@@ -1576,11 +1579,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 21.3,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 20.0,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "01392",
@@ -1598,11 +1601,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 5.15,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 4.29,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06675",
@@ -1620,11 +1623,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 11.58,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 10.5,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06658",
@@ -1642,11 +1645,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 133.0,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 131.5,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "01081",
@@ -1664,11 +1667,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 15.77,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 15.16,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "01779",
@@ -1686,11 +1689,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 30.28,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 28.6,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02290",
@@ -1708,11 +1711,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 3.225,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 3.175,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02553",
@@ -1730,11 +1733,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 15.15,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 15.2,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03388",
@@ -1752,11 +1755,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 9.48,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 8.09,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "00901",
@@ -1774,11 +1777,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 66.45,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 66.95,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02723",
@@ -1796,11 +1799,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 23.16,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 10.56,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03310",
@@ -1818,11 +1821,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 13.87,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 12.89,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06872",
@@ -1840,11 +1843,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 41.8,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 33.58,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "01511",
@@ -1862,11 +1865,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 55.7,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 56.0,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "07688",
@@ -1884,11 +1887,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 8.615,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 7.9,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06871",
@@ -1906,11 +1909,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 8.91,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 7.895,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "07630",
@@ -1928,11 +1931,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 6.095,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 5.2,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "07666",
@@ -1950,11 +1953,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 6.785,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 6.65,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "01236",
@@ -1972,11 +1975,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 25.28,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 24.14,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "01187",
@@ -1994,11 +1997,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 29.42,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 29.06,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "01609",
@@ -2016,11 +2019,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 41.78,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 39.56,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06810",
@@ -2038,11 +2041,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 270.0,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 287.6,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "01879",
@@ -2060,11 +2063,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 156.4,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 152.9,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02493",
@@ -2082,11 +2085,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 13.3,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 13.4,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03296",
@@ -2104,11 +2107,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 47.8,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 45.88,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02476",
@@ -2126,11 +2129,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 92.4,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 88.35,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03277",
@@ -2148,11 +2151,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 49.62,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 47.9,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "00068",
@@ -2170,11 +2173,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 3.175,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 2.915,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06656",
@@ -2192,11 +2195,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 18.58,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 18.0,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "00664",
@@ -2214,11 +2217,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 13.6,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 14.0,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03625",
@@ -2236,11 +2239,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 28.22,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 19.58,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "01021",
@@ -2258,11 +2261,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 5.61,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 5.055,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02526",
@@ -2280,11 +2283,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 41.6,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 33.38,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02726",
@@ -2302,11 +2305,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 103.2,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 103.0,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06636",
@@ -2324,11 +2327,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 51.0,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 51.6,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02632",
@@ -2346,11 +2349,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 43.0,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 37.16,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02729",
@@ -2368,11 +2371,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 8.15,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 7.58,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02701",
@@ -2390,11 +2393,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 6.13,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 6.115,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03355",
@@ -2412,11 +2415,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 36.14,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 36.62,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "01989",
@@ -2434,11 +2437,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 41.04,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 39.4,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03268",
@@ -2456,11 +2459,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 13.2,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 12.56,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02649",
@@ -2478,7 +2481,7 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
       "updatedAt": "2026-12-18T11:54:22+00:00"
     },
     {
@@ -2497,11 +2500,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 12.7,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 12.12,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02692",
@@ -2519,11 +2522,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 37.0,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 35.02,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02706",
@@ -2541,11 +2544,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 20.84,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 19.7,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "09981",
@@ -2563,11 +2566,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 6.72,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 6.64,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "00470",
@@ -2585,11 +2588,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 18.24,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 18.61,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "00600",
@@ -2607,11 +2610,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 13.08,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 12.8,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02720",
@@ -2629,11 +2632,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 15.21,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 15.53,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06809",
@@ -2651,11 +2654,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 151.1,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 149.6,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02677",
@@ -2673,11 +2676,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 23.8,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 25.3,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02714",
@@ -2695,11 +2698,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 35.1,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 36.2,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03200",
@@ -2717,11 +2720,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 41.36,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 38.52,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02768",
@@ -2739,11 +2742,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 36.4,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 35.1,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "09980",
@@ -2761,11 +2764,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 103.8,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 106.1,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "01768",
@@ -2783,11 +2786,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 299.8,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 290.6,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "09611",
@@ -2805,11 +2808,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 17.81,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 17.21,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03986",
@@ -2827,11 +2830,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 215.6,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 205.6,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "01641",
@@ -2849,11 +2852,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 2.94,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 2.92,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "08610",
@@ -2872,7 +2875,7 @@
       "source": "港交所 GEM 新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/GEM/e_newlistings2026.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
       "updatedAt": "2026-12-18T06:22:17+00:00"
     },
     {
@@ -2891,11 +2894,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 56.2,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 55.65,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "00100",
@@ -2913,11 +2916,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 227.4,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 191.0,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06938",
@@ -2935,11 +2938,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 45.52,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 44.16,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "03636",
@@ -2957,11 +2960,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 3.86,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 3.765,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02513",
@@ -2979,11 +2982,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 396.4,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 349.0,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "09903",
@@ -3001,11 +3004,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 41.34,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 37.9,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "02675",
@@ -3023,11 +3026,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 22.32,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 22.02,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06082",
@@ -3045,11 +3048,11 @@
       "source": "港交所新上市报告",
       "sourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
       "sourceKind": "official",
-      "retrievedAt": "2026-12-30T08:05:56+00:00",
-      "latestPrice": 13.59,
-      "latestPriceAsOf": "2026-12-29",
-      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-      "updatedAt": "2026-12-29T20:54:09+00:00"
+      "retrievedAt": "2026-12-30T20:20:45+00:00",
+      "latestPrice": 12.5,
+      "latestPriceAsOf": "2026-12-30",
+      "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+      "updatedAt": "2026-12-30T20:20:45+00:00"
     },
     {
       "id": "06651",
@@ -5535,5 +5538,5 @@
     }
   ],
   "warning": "港股招股 03921 暂未取得可核验数据",
-  "partialUpdatedAt": "2026-12-30T08:05:56+00:00"
+  "partialUpdatedAt": "2026-12-30T20:20:45+00:00"
 }
