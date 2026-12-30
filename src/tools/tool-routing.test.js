@@ -71,3 +71,25 @@ test('the quota landing resolves old public category and status bookmarks', () =
   assert.deepEqual(toolEntry(active.search, 'limits'), active);
   assert.equal(toolEntry('?status=stale&direction=desc', 'limits').search, '?status=stale');
 });
+
+test('only an explicit limits change history can preselect resumed subscriptions', () => {
+  for (const index of ['nasdaq','sp500','all']) {
+    const entry = toolEntry('?change=resume&history=changes&index='+index, 'limits');
+    assert.equal(entry.seed.index, index);
+    assert.equal(entry.seed.status, 'all');
+    assert.equal(entry.seed.change, 'resume');
+    assert.equal(entry.seed.changes, true);
+    assert.deepEqual(toolEntry(entry.search, 'limits'), entry);
+  }
+  const active = toolEntry('?category=us_active&status=limited&history=changes&change=resume', 'limits');
+  assert.equal(active.seed.status, 'limited');
+  assert.equal(active.seed.change, 'resume');
+  assert.equal(active.seed.index, 'us_active');
+  for(const search of ['', '?status=open', '?history=unknown', '?index=nasdaq']) {
+    assert.deepEqual(toolEntry(search+(search?'&':'?')+'change=resume','limits'),toolEntry(search,'limits'));
+  }
+  for(const value of ['','unknown','open','pause','RESUME']) {
+    assert.deepEqual(toolEntry('?history=changes&change='+value,'limits'),toolEntry('?history=changes','limits'));
+  }
+  assert.deepEqual(toolEntry('?view=query&history=changes&change=resume'),toolEntry('?view=query'));
+});

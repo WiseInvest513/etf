@@ -52,12 +52,12 @@ function Announcement({code}) {
 const shortTypes={all:'全部',resume:'恢复',pause:'暂停',raise:'升额',lower:'降额',limit_change:'其他'};
 const changeTypes = {all:'全部变化',resume:'恢复申购',pause:'暂停申购',raise:'提高额度',lower:'降低额度',limit_change:'其他调整'};
 
-function QuotaChanges({history, index, search, onToggle, expanded, currentRows, today}) {
+function QuotaChanges({history, index, search, onToggle, expanded, initialChange, currentRows, today}) {
   const trackRead=useReadingEvents();
   const openDetail=event=>{
     if(!event.currentTarget.parentElement.open)trackRead(event,'qdii_detail');
   };
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState(initialChange || 'all');
   const [period, setPeriod] = useState(30);
   const [open,setOpen] = useState(false);
   const panel = useRef(null);
@@ -295,7 +295,7 @@ export default function PublicQueries({snapshot,onCompare,onCost,initialSelectio
     <p className="pt-query-notice" role="status">{snapshot.error?'公开数据暂时无法刷新，已有数据保留原日期。':onlyHistory
       ? `目前仅有历史快照（${date(section.as_of)}）。${lastObserved?'上次读取到当日数据：'+lastObserved+'。':''}当前额度待核实。`
       :snapshot.loading?'正在读取公开快照…':section?.status==='stale'?`历史快照（${date(section.as_of)}）仅供对照，不代表当前申购状态或实时交易溢价。`:mode==='quota'?'代销平台快照，历史数据保留原日期，实际额度请核对购买渠道。':'价格与净值可能不同日，请结合各自日期查看。'}</p>
-    {mode==='quota' && <QuotaChanges currentRows={scoped} today={today} expanded={initialSelection?.changes} history={history} index={index} search={search} onToggle={loadHistory}/>}
+    {mode==='quota' && <QuotaChanges currentRows={scoped} today={today} expanded={initialSelection?.changes} initialChange={initialSelection?.change} history={history} index={index} search={search} onToggle={loadHistory}/>}
     {compact ? <MobileMarketTable rows={rows} hrefFor={productRoute} nameLabel={mode==='quota'?'基金':'ETF'} metricLabel={mode==='quota'?'代销额度':'参考折溢价'} metricKey={mode==='quota'?'daily_limit':'premium'} sortKey={sort.key} sortDirection={sort.direction} onSort={sortColumn} renderReading={row=><QueryReading row={row} mode={mode}/>}/> :
     <div className="wt-data-table pt-query-scroll" role="region" tabIndex="0" aria-label={mode==='quota'?'公开申购额度表，可横向滚动':'公开折溢价表，可横向滚动'}>
       <table className={`pt-query-table is-${mode}`} style={{minWidth:tableWidth}}>

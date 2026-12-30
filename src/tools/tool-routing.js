@@ -47,7 +47,9 @@ function limitsEntry(params) {
   if (direction !== 'asc') safe.set('direction', direction);
   const changes = params.get('history') === 'changes';
   if (changes) safe.set('history','changes');
-  return { selected: 'availability', seed: { mode: 'quota', index, status, ...(changes ? {changes:true} : {}), sort: { key, direction } }, search: safe.size ? `?${safe}` : '' };
+  const resume = changes && params.get('change') === 'resume';
+  if (resume) safe.set('change','resume');
+  return { selected: 'availability', seed: { mode: 'quota', index, status, ...(changes ? {changes:true} : {}), ...(resume ? {change:'resume'} : {}), sort: { key, direction } }, search: safe.size ? `?${safe}` : '' };
 }
 
 // Accept only public choices; discard personal parameters from legacy links.
