@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T20:54:48+00:00",
+  "updatedAt": "2026-12-30T08:06:35+00:00",
   "markets": {
     "us": {
       "stats": {
@@ -13,7 +13,7 @@
         "checked": 12,
         "matched": 12,
         "errors": 0,
-        "lastSuccessAt": "2026-12-29T20:54:48+00:00",
+        "lastSuccessAt": "2026-12-30T08:06:35+00:00",
         "status": "partial"
       },
       "records": {
@@ -13790,56 +13790,56 @@
           "attempts": 2
         },
         "1382763-117739": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2027-01-03",
+          "attempts": 2
         },
         "1376523-117418": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2027-01-03",
+          "attempts": 2
         },
         "1356595-116066": {
           "next": "2026-12-27",
           "attempts": 2
         },
         "1370987-117259": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2027-01-03",
+          "attempts": 2
         },
         "1366016-116880": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2027-01-03",
+          "attempts": 2
         },
         "1349892-115439": {
           "next": "2026-12-27",
           "attempts": 2
         },
         "1383420-117802": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2027-01-03",
+          "attempts": 2
         },
         "962579-117536": {
           "next": "2026-12-27",
           "attempts": 2
         },
         "1383899-117833": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2027-01-03",
+          "attempts": 2
         },
         "1356572-116063": {
           "next": "2026-12-28",
           "attempts": 2
         },
         "1348894-115324": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2027-01-03",
+          "attempts": 2
         },
         "1381260-117656": {
           "next": "2026-12-28",
           "attempts": 2
         },
         "1350978-115538": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2027-01-03",
+          "attempts": 2
         },
         "1320825-112554": {
           "next": "2026-12-28",
@@ -13850,20 +13850,20 @@
           "attempts": 2
         },
         "1340481-114452": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2027-01-03",
+          "attempts": 2
         },
         "1369031-117094": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2027-01-03",
+          "attempts": 2
         },
         "1371156-117280": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2027-01-03",
+          "attempts": 2
         },
         "1379640-117580": {
-          "next": "2026-12-22",
-          "attempts": 1
+          "next": "2027-01-03",
+          "attempts": 2
         },
         "1379900-117588": {
           "next": "2026-12-23",
@@ -14533,16 +14533,16 @@
     },
     "hk": {
       "stats": {
-        "eligible": 247,
-        "listed": 247,
-        "firstDay": 247,
+        "eligible": 249,
+        "listed": 249,
+        "firstDay": 249,
         "day5": 247,
         "day30": 238,
         "day90": 212,
-        "checked": 5,
+        "checked": 2,
         "matched": 2,
         "errors": 0,
-        "lastSuccessAt": "2026-12-29T20:54:48+00:00",
+        "lastSuccessAt": "2026-12-30T08:06:35+00:00",
         "status": "ok"
       },
       "records": {
@@ -24161,6 +24161,50 @@
             }
           },
           "updatedAt": "2026-12-18T12:39:40+00:00"
+        },
+        "03917": {
+          "id": "03917",
+          "symbol": "03917",
+          "name": "Kunlun New Energy Materials Technology (Yichang) Co., Ltd. - H Shares",
+          "price": 9.03,
+          "currency": "HKD",
+          "listingDate": "2026-12-29",
+          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
+          "firstDayClose": 7.6,
+          "firstDayGain": -15.836102,
+          "firstDayAsOf": "2026-12-29",
+          "firstDaySourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk03917,day,2026-12-19,2026-12-29,185,",
+          "milestones": {
+            "1": {
+              "date": "2026-12-29",
+              "close": 7.6,
+              "gain": -15.836102,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk03917,day,2026-12-19,2026-12-29,185,"
+            }
+          },
+          "updatedAt": "2026-12-30T08:06:35+00:00"
+        },
+        "09875": {
+          "id": "09875",
+          "symbol": "09875",
+          "name": "Alkaidsemi (Shanghai) Technologies Corporation - H Shares",
+          "price": 26.4,
+          "currency": "HKD",
+          "listingDate": "2026-12-29",
+          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
+          "firstDayClose": 51.3,
+          "firstDayGain": 94.318182,
+          "firstDayAsOf": "2026-12-29",
+          "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
+          "milestones": {
+            "1": {
+              "date": "2026-12-29",
+              "close": 51.3,
+              "gain": 94.318182,
+              "sourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm"
+            }
+          },
+          "updatedAt": "2026-12-30T08:06:35+00:00"
         }
       },
       "retry": {
@@ -24303,6 +24347,14 @@
         "02613": {
           "next": "2027-01-03",
           "attempts": 3
+        },
+        "03917": {
+          "next": "2027-01-03",
+          "attempts": 0
+        },
+        "09875": {
+          "next": "2027-01-03",
+          "attempts": 0
         }
       }
     },
@@ -24314,8 +24366,8 @@
         "day5": 505,
         "day30": 497,
         "day90": 456,
-        "checked": 4,
-        "matched": 4,
+        "checked": 0,
+        "matched": 0,
         "errors": 0,
         "lastSuccessAt": "2026-12-29T20:54:48+00:00",
         "status": "ok"
