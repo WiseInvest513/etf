@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T20:21:22+00:00",
+  "updatedAt": "2026-12-31T08:07:44+00:00",
   "markets": {
     "us": {
       "stats": {
@@ -13,7 +13,7 @@
         "checked": 12,
         "matched": 12,
         "errors": 0,
-        "lastSuccessAt": "2026-12-30T20:21:22+00:00",
+        "lastSuccessAt": "2026-12-31T08:07:44+00:00",
         "status": "partial"
       },
       "records": {
@@ -13930,60 +13930,60 @@
           "attempts": 2
         },
         "1358667-116293": {
-          "next": "2026-12-23",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1367787-117007": {
-          "next": "2026-12-23",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1366150-116888": {
-          "next": "2026-12-23",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1366186-116901": {
-          "next": "2026-12-23",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1364157-116752": {
-          "next": "2026-12-23",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1352897-116781": {
           "next": "2026-12-28",
           "attempts": 2
         },
         "1361392-116512": {
-          "next": "2026-12-23",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1367575-116985": {
-          "next": "2026-12-23",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1365062-116823": {
-          "next": "2026-12-23",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1358272-116241": {
           "next": "2026-12-28",
           "attempts": 2
         },
         "1361556-116521": {
-          "next": "2026-12-23",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1365964-116866": {
-          "next": "2026-12-23",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1353693-115759": {
-          "next": "2026-12-23",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1353274-115726": {
-          "next": "2026-12-23",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1362521-116609": {
           "next": "2026-12-24",
@@ -14533,41 +14533,19 @@
     },
     "hk": {
       "stats": {
-        "eligible": 249,
-        "listed": 249,
-        "firstDay": 249,
+        "eligible": 250,
+        "listed": 250,
+        "firstDay": 250,
         "day5": 247,
         "day30": 238,
         "day90": 212,
-        "checked": 1,
+        "checked": 2,
         "matched": 1,
         "errors": 0,
-        "lastSuccessAt": "2026-12-30T20:21:22+00:00",
-        "status": "ok"
+        "lastSuccessAt": "2026-12-31T08:07:44+00:00",
+        "status": "partial"
       },
       "records": {
-        "09875": {
-          "id": "09875",
-          "symbol": "09875",
-          "name": "Alkaidsemi (Shanghai) Technologies Corporation - H Shares",
-          "price": 26.4,
-          "currency": "HKD",
-          "listingDate": "2026-12-29",
-          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
-          "firstDayClose": 51.3,
-          "firstDayGain": 94.318182,
-          "firstDayAsOf": "2026-12-29",
-          "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
-          "milestones": {
-            "1": {
-              "date": "2026-12-29",
-              "close": 51.3,
-              "gain": 94.318182,
-              "sourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm"
-            }
-          },
-          "updatedAt": "2026-12-30T08:06:35+00:00"
-        },
         "03917": {
           "id": "03917",
           "symbol": "03917",
@@ -24205,13 +24183,31 @@
             }
           },
           "updatedAt": "2026-12-18T12:39:40+00:00"
+        },
+        "06678": {
+          "id": "06678",
+          "symbol": "06678",
+          "name": "XTX Technology Inc. - H Shares",
+          "price": 37.88,
+          "currency": "HKD",
+          "listingDate": "2026-12-30",
+          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
+          "firstDayClose": 81.15,
+          "firstDayGain": 114.229145,
+          "firstDayAsOf": "2026-12-30",
+          "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+          "milestones": {
+            "1": {
+              "date": "2026-12-30",
+              "close": 81.15,
+              "gain": 114.229145,
+              "sourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm"
+            }
+          },
+          "updatedAt": "2026-12-31T08:07:44+00:00"
         }
       },
       "retry": {
-        "09875": {
-          "next": "2027-01-03",
-          "attempts": 0
-        },
         "03917": {
           "next": "2027-01-03",
           "attempts": 0
@@ -24355,6 +24351,14 @@
         "02613": {
           "next": "2027-01-03",
           "attempts": 3
+        },
+        "06678": {
+          "next": "2027-01-04",
+          "attempts": 0
+        },
+        "09875": {
+          "next": "2027-01-02",
+          "attempts": 1
         }
       }
     },
@@ -24362,12 +24366,12 @@
       "stats": {
         "eligible": 508,
         "listed": 508,
-        "firstDay": 506,
+        "firstDay": 507,
         "day5": 505,
         "day30": 497,
         "day90": 456,
-        "checked": 1,
-        "matched": 1,
+        "checked": 0,
+        "matched": 0,
         "errors": 0,
         "lastSuccessAt": "2026-12-30T20:21:22+00:00",
         "status": "partial"
