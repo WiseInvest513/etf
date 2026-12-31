@@ -1,6 +1,32 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {earningsUniverse,filterCalendarEvents,calendarEvents,initialCalendarDate,mergeCoverage,applyCalendarBackup,periodHealth,posterDays,earningsWeekSummary,emptyCalendarDayMessage} from './earnings-calendar-model.js';
+import {earningsUniverse,filterCalendarEvents,calendarEvents,initialCalendarDate,mergeCoverage,applyCalendarBackup,periodHealth,posterDays,earningsWeekSummary,emptyCalendarDayMessage,unmatchedCalendarCompany} from './earnings-calendar-model.js';
+
+import {STOCK_COMPANIES} from './company-catalog.js';
+import {stockViewHref} from './stock-routing.js';
+
+test('missing schedules link only a unique exact company to its existing earnings tab',()=>{
+  const state={loading:false,events:[]};
+  const lookup=(query,companies=STOCK_COMPANIES)=>unmatchedCalendarCompany(query,companies,state);
+  for(const [query,symbol] of [[' mu ','MU'],['英伟达','NVDA'],['美光科技','MU']]){
+    assert.equal(lookup(query).symbol,symbol);
+    assert.equal(stockViewHref('companies',{symbol,tab:'earnings'}),'/stocks/companies/'+symbol+'?tab=earnings');
+  }
+  for(const query of ['',' ','英伟','MU?tab=overview','NOT-A-SYMBOL'])assert.equal(lookup(query),null);
+  assert.equal(lookup('MU',[{name:'MU',symbol:'AAA'},{symbol:'MU'}]),null);
+  assert.equal(lookup('重名',[{symbol:'AAA',name:'重名'},{symbol:'BBB',name:'重名'}]),null);
+  assert.equal(unmatchedCalendarCompany('MU',STOCK_COMPANIES,{loading:true,events:[]}),null);
+  assert.equal(unmatchedCalendarCompany('MU',STOCK_COMPANIES,{loading:false,events:[{symbol:'MU'}]}),null);
+});
+
+test('a fuzzy name hit keeps its calendar row without obscuring an exact company lookup',()=>{
+  const community={symbol:'UCB',name:'United Community Banks'};
+  const events=filterCalendarEvents([community],{query:'MU'});
+  assert.deepEqual(events,[community]);
+  assert.equal(unmatchedCalendarCompany('MU',STOCK_COMPANIES,{loading:false,events}).symbol,'MU');
+  assert.deepEqual(events,[community]);
+  assert.equal(unmatchedCalendarCompany('美光科技',STOCK_COMPANIES,{loading:false,events:[community,{symbol:'MU'}]}),null);
+});
 
 test('the earnings focus roster uses the sector representatives and deduplicates cross-listed companies',()=>{
   const catalog={sectors:[

@@ -7,10 +7,12 @@ import {useReferencePortfolios} from '../src/etf/useReferencePortfolios.js';
 import {NAMES} from './stock-content.js';
 import {EXTRA_NAMES,OFFICIAL_EVENTS,MARKET_NOTES,addDays,weekDates,monthDates,dateTime} from './stock-model.js';
 import catalog from './taxonomy.json';
+import {STOCK_COMPANIES} from './company-catalog.js';
+import {stockViewHref} from './stock-routing.js';
 import EarningsCountdown from './EarningsCountdown.jsx';
 import {useMarketDate} from './useCountdownClock.js';
 import {useEarningsCalendar} from './useEarningsCalendar.js';
-import {calendarBackupSources,EARNINGS_SOURCE_URL,earningsUniverse,emptyCalendarDayMessage,filterCalendarEvents,initialCalendarDate,periodHealth,rankCalendarEvents,SESSION_LABELS} from './earnings-calendar-model.js';
+import {calendarBackupSources,EARNINGS_SOURCE_URL,earningsUniverse,emptyCalendarDayMessage,filterCalendarEvents,initialCalendarDate,periodHealth,rankCalendarEvents,SESSION_LABELS,unmatchedCalendarCompany} from './earnings-calendar-model.js';
 import {etfHoldingsBySymbol} from './earnings-research-model.js';
 import {EarningsCompanyMark} from './EarningsCompanyMark.jsx';
 import {EARNINGS_LOGO_ATTRIBUTION,getEarningsLogo} from './earnings-logo-sources.js';
@@ -106,6 +108,7 @@ export default function EarningsWorkspace({openCompany}){
  const dayList=useMemo(()=>rankCalendarEvents(
    filterCalendarEvents(period,{companies:catalog.companies,sector,session,query:search,nameFor:companyName}),TRACKED
  ),[period,sector,session,search]);
+ const alternative=unmatchedCalendarCompany(search,STOCK_COMPANIES,{loading:calendar.loading,events:dayList});
  const eventsByDay=useMemo(()=>{
    const grouped=new Map();
    for(const event of dayList){
@@ -135,6 +138,11 @@ export default function EarningsWorkspace({openCompany}){
       <select aria-label="财报赛道" value={sector} onChange={e=>setSector(e.target.value)}><option value="all">全部赛道</option>{catalog.sectors.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}</select>
       <select aria-label="详情时区" value={timezone} onChange={e=>setTimezone(e.target.value)}><option value="Asia/Shanghai">详情：北京时间</option><option value="America/New_York">详情：美东时间</option></select>
     </div>
+    {alternative&&<Note><span role="status">本期未匹配到 {alternative.symbol} 的日程。{' '}
+      <a className="wt-text-button" href={stockViewHref('companies',{symbol:alternative.symbol,tab:'earnings'})} target="_blank" rel="noopener noreferrer">
+        查看 {alternative.symbol} 历史财报资料<Arrow external/>
+      </a>
+    </span></Note>}
     <div className="sp-earnings-status" role="status">
       <span>本期已收录 <b>{period.length}</b> 家 · {search&&`搜索匹配 ${dayList.length} 家 · `}预览 {visibleMarks.length} 家 · 赛道重点 {focusCount} 家
         <span className="sp-earnings-updated">{calendar.loading?'读取日程…':health.oldest?`最早快照 ${dateTime(health.oldest)} 北京`:'批量日程尚未更新'}</span>
@@ -166,7 +174,7 @@ export default function EarningsWorkspace({openCompany}){
       </section>;
     })}
    </div>}
-  {view==='发布安排'&&period.length>0&&!dayList.length&&<Note>暂无匹配日程。可调整筛选或日期。</Note>}
+  {view==='发布安排'&&period.length>0&&!dayList.length&&!alternative&&<Note>暂无匹配日程。可调整筛选或日期。</Note>}
   {view==='发布安排'&&<div className="sp-calendar-legend"><span><i className="is-confirmed"/>公司官方确认</span><span><i/>日历估计，可能调整</span><span><a href="/stocks?view=sectors">赛道重点名单</a></span></div>}
   {view==='发布安排'&&<EarningsLogoCredit events={visibleMarks}/>}
   {view==='发布安排'&&OFFICIAL_EVENTS.some(e=>e.date>=today&&TRACKED.has(e.symbol))&&<Panel title="已确认的公司电话会议" tone="purple"><div className="sp-upcoming-events">{OFFICIAL_EVENTS.filter(e=>e.date>=today&&TRACKED.has(e.symbol)).map(e=><button key={e.symbol} onClick={()=>openEvent(e.symbol,'earnings',{...e,eventType:'call'})}><CompanyMark symbol={e.symbol}/><span><b>{e.symbol} {companyName(e.symbol)}</b><small>{dateTime(e.callAt,timezone)} {timezone==='Asia/Shanghai'?'北京':'美东'} · 电话会议 · 官方确认</small><CalendarEtfs holdings={etfHoldings.get(e.symbol)}/><EarningsCountdown event={{...e,eventType:'call'}} showTarget/></span><Arrow/></button>)}</div></Panel>}

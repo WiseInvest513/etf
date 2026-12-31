@@ -6,6 +6,15 @@ export const SESSION_LABELS={before:'盘前',after:'盘后',unknown:'时段待�
 export function earningsUniverse(catalog){
   return new Set(catalog.sectors.flatMap(sector=>sector.primary_symbols));
 }
+// The calendar is period-scoped. Offer a directory link only for one exact identity.
+export function unmatchedCalendarCompany(query,companies,{loading,events}){
+  const key=query.trim().toLowerCase();
+  if(loading||!key)return null;
+  const matches=companies.filter(company=>[company.symbol,company.name].some(value=>value?.toLowerCase()===key));
+  // A substring in another company's name (e.g. Community) is not a MU schedule.
+  if(matches.length!==1||events.some(event=>event.symbol===matches[0].symbol))return null;
+  return matches[0];
+}
 export function filterCalendarEvents(events,{companies=[],sector='all',session='all',query='',nameFor=s=>s}={}){
   const bySymbol=new Map(companies.map(c=>[c.symbol,c]));
   const search=query.trim().toLowerCase();
