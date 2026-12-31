@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T08:07:44+00:00",
+  "updatedAt": "2026-12-31T20:38:16+00:00",
   "markets": {
     "us": {
       "stats": {
@@ -11,9 +11,9 @@
         "day30": 355,
         "day90": 247,
         "checked": 12,
-        "matched": 12,
+        "matched": 11,
         "errors": 0,
-        "lastSuccessAt": "2026-12-31T08:07:44+00:00",
+        "lastSuccessAt": "2026-12-31T20:38:16+00:00",
         "status": "partial"
       },
       "records": {
@@ -13986,24 +13986,24 @@
           "attempts": 2
         },
         "1362521-116609": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1360085-116410": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1350857-115528": {
           "next": "2026-12-28",
           "attempts": 2
         },
         "1356721-116092": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1361335-116498": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1363953-116712": {
           "next": "2026-12-28",
@@ -14018,16 +14018,16 @@
           "attempts": 2
         },
         "1359603-116376": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1349641-115415": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1358295-116246": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1344340-114788": {
           "next": "2026-12-28",
@@ -14038,12 +14038,12 @@
           "attempts": 2
         },
         "1347468-115183": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1358294-116245": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1358162-116234": {
           "next": "2026-12-28",
@@ -14054,20 +14054,20 @@
           "attempts": 2
         },
         "1357769-116201": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1357924-116220": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1361333-116495": {
           "next": "2026-12-24",
           "attempts": 1
         },
         "1360538-116450": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-04",
+          "attempts": 2
         },
         "1054194-115411": {
           "next": "2026-12-28",
@@ -14539,13 +14539,35 @@
         "day5": 247,
         "day30": 238,
         "day90": 212,
-        "checked": 2,
-        "matched": 1,
+        "checked": 0,
+        "matched": 0,
         "errors": 0,
         "lastSuccessAt": "2026-12-31T08:07:44+00:00",
         "status": "partial"
       },
       "records": {
+        "06678": {
+          "id": "06678",
+          "symbol": "06678",
+          "name": "XTX Technology Inc. - H Shares",
+          "price": 37.88,
+          "currency": "HKD",
+          "listingDate": "2026-12-30",
+          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
+          "firstDayClose": 81.15,
+          "firstDayGain": 114.229145,
+          "firstDayAsOf": "2026-12-30",
+          "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+          "milestones": {
+            "1": {
+              "date": "2026-12-30",
+              "close": 81.15,
+              "gain": 114.229145,
+              "sourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm"
+            }
+          },
+          "updatedAt": "2026-12-31T08:07:44+00:00"
+        },
         "03917": {
           "id": "03917",
           "symbol": "03917",
@@ -24183,31 +24205,17 @@
             }
           },
           "updatedAt": "2026-12-18T12:39:40+00:00"
-        },
-        "06678": {
-          "id": "06678",
-          "symbol": "06678",
-          "name": "XTX Technology Inc. - H Shares",
-          "price": 37.88,
-          "currency": "HKD",
-          "listingDate": "2026-12-30",
-          "listingSourceUrl": "https://www2.hkexnews.hk/-/media/HKEXnews/Homepage/New-Listings/New-Listing-Information/New-Listing-Report/Main/NLR2026_Eng.xlsx",
-          "firstDayClose": 81.15,
-          "firstDayGain": 114.229145,
-          "firstDayAsOf": "2026-12-30",
-          "firstDaySourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
-          "milestones": {
-            "1": {
-              "date": "2026-12-30",
-              "close": 81.15,
-              "gain": 114.229145,
-              "sourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm"
-            }
-          },
-          "updatedAt": "2026-12-31T08:07:44+00:00"
         }
       },
       "retry": {
+        "09875": {
+          "next": "2027-01-02",
+          "attempts": 1
+        },
+        "06678": {
+          "next": "2027-01-04",
+          "attempts": 0
+        },
         "03917": {
           "next": "2027-01-03",
           "attempts": 0
@@ -24351,14 +24359,6 @@
         "02613": {
           "next": "2027-01-03",
           "attempts": 3
-        },
-        "06678": {
-          "next": "2027-01-04",
-          "attempts": 0
-        },
-        "09875": {
-          "next": "2027-01-02",
-          "attempts": 1
         }
       }
     },
@@ -24366,15 +24366,15 @@
       "stats": {
         "eligible": 508,
         "listed": 508,
-        "firstDay": 507,
-        "day5": 505,
+        "firstDay": 508,
+        "day5": 506,
         "day30": 497,
         "day90": 456,
-        "checked": 0,
-        "matched": 0,
+        "checked": 4,
+        "matched": 4,
         "errors": 0,
-        "lastSuccessAt": "2026-12-30T20:21:22+00:00",
-        "status": "partial"
+        "lastSuccessAt": "2026-12-31T20:38:16+00:00",
+        "status": "ok"
       },
       "records": {
         "688815": {
@@ -24388,16 +24388,22 @@
           "firstDayClose": 263.5,
           "firstDayGain": 197.068771,
           "firstDayAsOf": "2026-12-25",
-          "firstDaySourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh688815&scale=240&ma=no&datalen=1050",
+          "firstDaySourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh688815,day,2026-12-15,2026-12-31,185,",
           "milestones": {
             "1": {
               "date": "2026-12-25",
               "close": 263.5,
               "gain": 197.068771,
-              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sh688815&scale=240&ma=no&datalen=1050"
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh688815,day,2026-12-15,2026-12-31,185,"
+            },
+            "5": {
+              "date": "2026-12-31",
+              "close": 274.3,
+              "gain": 209.244645,
+              "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh688815,day,2026-12-15,2026-12-31,185,"
             }
           },
-          "updatedAt": "2026-12-25T19:24:07+00:00"
+          "updatedAt": "2026-12-31T20:38:16+00:00"
         },
         "301639": {
           "id": "301639",
@@ -44256,12 +44262,56 @@
             }
           },
           "updatedAt": "2026-12-18T12:39:40+00:00"
+        },
+        "301698": {
+          "id": "301698",
+          "symbol": "301698",
+          "name": "宇隆科技",
+          "price": 7.23,
+          "currency": "CNY",
+          "listingDate": "2026-12-31",
+          "listingSourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
+          "firstDayClose": 31.13,
+          "firstDayGain": 330.567082,
+          "firstDayAsOf": "2026-12-31",
+          "firstDaySourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz301698&scale=240&ma=no&datalen=1050",
+          "milestones": {
+            "1": {
+              "date": "2026-12-31",
+              "close": 31.13,
+              "gain": 330.567082,
+              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz301698&scale=240&ma=no&datalen=1050"
+            }
+          },
+          "updatedAt": "2026-12-31T20:38:16+00:00"
+        },
+        "920316": {
+          "id": "920316",
+          "symbol": "920316",
+          "name": "鑫巨宏",
+          "price": 74.35,
+          "currency": "CNY",
+          "listingDate": "2026-12-31",
+          "listingSourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
+          "firstDayClose": 185.0,
+          "firstDayGain": 148.823134,
+          "firstDayAsOf": "2026-12-31",
+          "firstDaySourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=bj920316&scale=240&ma=no&datalen=1050",
+          "milestones": {
+            "1": {
+              "date": "2026-12-31",
+              "close": 185.0,
+              "gain": 148.823134,
+              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=bj920316&scale=240&ma=no&datalen=1050"
+            }
+          },
+          "updatedAt": "2026-12-31T20:38:16+00:00"
         }
       },
       "retry": {
         "688815": {
-          "next": "2027-01-01",
-          "attempts": 1
+          "next": "2027-01-24",
+          "attempts": 0
         },
         "301639": {
           "next": "2027-01-22",
@@ -44284,8 +44334,8 @@
           "attempts": 0
         },
         "688845": {
-          "next": "2027-01-01",
-          "attempts": 0
+          "next": "2027-01-03",
+          "attempts": 1
         },
         "920067": {
           "next": "2027-01-06",
@@ -44458,6 +44508,14 @@
         "920107": {
           "next": "2027-01-03",
           "attempts": 3
+        },
+        "301698": {
+          "next": "2027-01-05",
+          "attempts": 0
+        },
+        "920316": {
+          "next": "2027-01-05",
+          "attempts": 0
         }
       }
     }

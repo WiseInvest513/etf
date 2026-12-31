@@ -3,7 +3,7 @@
   "source": "港交所上市报告及招股章程",
   "sourceUrl": "https://www2.hkexnews.hk/New-Listings/New-Listing-Information/Main-Board?sc_lang=en",
   "updatedAt": "2026-12-20T17:52:25+00:00",
-  "attemptedAt": "2026-12-31T08:07:07+00:00",
+  "attemptedAt": "2026-12-31T20:37:37+00:00",
   "status": "stale",
   "records": [
     {
@@ -5563,6 +5563,6 @@
       "latestPriceSourceUrl": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261217e.htm"
     }
   ],
-  "warning": "港股招股 02887 暂未取得可核验数据；港股招股 03921 暂未取得可核验数据",
+  "warning": "HK IPO 数据暂未取得可核验数据",
   "partialUpdatedAt": "2026-12-31T08:07:07+00:00"
 }
