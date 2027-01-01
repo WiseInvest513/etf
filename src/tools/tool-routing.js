@@ -1,5 +1,10 @@
 const views = {paths:'paths',compare:'compare',query:'availability',availability:'availability',cost:'entry',entry:'entry',dca:'dca',fees:'fees',stocks:'stocks',fx:'fx',crypto:'crypto',yield:'yield',risk:'risk',reward:'reward',leverage:'leverage'};
 const publicIndexes = ['nasdaq', 'sp500'];
+export function fundListAction(kind) {
+  if (kind === 'etf') return {label:'按溢价查看', href:'/etf?sort=premium&direction=desc'};
+  if (publicIndexes.includes(kind)) return {label:kind==='nasdaq'?'查纳指额度':'查标普额度', href:'/today/qdii-limits?index='+kind};
+  return {label:'跨分类查额度', href:'/tools?view=query&kind=funds'};
+}
 const limitsCategories = new Map([
   ['nasdaq', 'nasdaq'],
   ['nasdaq_passive', 'nasdaq'],

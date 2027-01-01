@@ -1,6 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { toolEntry } from './tool-routing.js';
+import { fundListAction, toolEntry } from './tool-routing.js';
+
+test('index-list quota actions preselect the same public index and preserve ETF and other actions',()=>{
+  for(const index of ['nasdaq','sp500']){
+    const {href,label}=fundListAction(index);
+    assert.equal(href,'/today/qdii-limits?index='+index);
+    assert.equal(toolEntry(href.slice(href.indexOf('?')),'limits').seed.index,index);
+    assert.match(label,index==='nasdaq'?/纳指/:/标普/);
+  }
+  assert.equal(fundListAction('active').href,'/tools?view=query&kind=funds');
+  assert.equal(fundListAction('etf').href,'/etf?sort=premium&direction=desc');
+});
 
 test('learning links select the public purchase category without restoring private inputs', () => {
   for (const category of ['stocks', 'crypto', 'indices']) {

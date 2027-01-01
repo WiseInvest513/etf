@@ -244,7 +244,16 @@
 .wt-platform .pt-page .pt-query-table td .pt-query-code {display:flex;align-items:center;min-height:44px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.3px;font-size:var(--wt-font-body,16px)!important;font-weight:700}
 .wt-platform .pt-page .pt-query-table td .pt-query-name {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:44px;color:var(--wt-ui-text);font-size:var(--wt-font-body,16px)!important;font-weight:600}
 .pt-query-table .pt-query-name:hover {color:var(--wt-blue)}
-.wt-platform .pt-page .pt-query-table td .pt-query-share {font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;color:#286998;background:#eaf2ff;padding:3px 5px;border-radius:4px;font-size:14px!important}
+.wt-platform .pt-page .pt-query-table td .pt-query-share {margin-left:6px;font-family:var(--wt-font-sans,inherit);font-weight:500;color:var(--wt-ui-muted);font-size:var(--wt-font-caption,14px)!important}
+.wt-platform .pt-page .pt-quota-announcement {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;
+  font-size:var(--wt-font-caption,14px)!important;color:var(--wt-blue);white-space:nowrap;
+}
+.pt-quota-announcement:hover {text-decoration:underline;text-underline-offset:3px}
+.pt-limits-landing .wm-market-table td .pt-quota-check {
+  display:flex;justify-content:flex-end;align-items:center;gap:0 8px;flex-wrap:wrap;white-space:nowrap;
+  margin-block:-6px;
+}
 .pt-query-table td b {font-weight:650}
 .pt-query-table td small {display:block;font-size:var(--wt-font-caption,14px);font-weight:400;color:#74839f;line-height:1.4;margin-top:1px;white-space:nowrap}
 .pt-query-muted {color:#73839e}.pt-query-warm {color:#be6b28}
@@ -355,6 +364,20 @@
     grid-column: 1 / -1;
     grid-row: 2;
   }
+  .pt-limits-landing .pm-list-status .pt-query-filters.is-quota {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px !important;
+  }
+  .wt-platform .pt-limits-landing .pt-query-controls .pt-query-filters.is-quota button {
+    min-height: 44px;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 2px 0 !important;
+    font-size: var(--wt-font-caption, 14px) !important;
+    line-height: 1.3;
+  }
   .pt-limits-landing .pt-query-controls .wm-table-toggle {
     grid-column: 2;
     grid-row: 1;
@@ -410,6 +433,15 @@
 .pt-quota-trend figcaption b { color: var(--wt-ui-accent); font-size: 18px; }
 .pt-quota-trend p { margin: 0; font-size: var(--wt-font-caption); line-height: 1.55; }
 .pt-trend-tip { padding: 6px 12px; background: var(--wt-ui-surface); border: 1px solid var(--wt-ui-border); border-radius: var(--wt-control-radius); }
+@media (max-width: 348px) {
+  .pt-limits-landing .pt-workspace:has(.pt-query-filters.is-quota) {padding-inline:8px}
+  .pt-limits-landing .pm-list-status .pt-query-filters.is-quota {gap:2px!important}
+  .pt-limits-landing .wm-market-table td:has(.pt-quota-check) {padding-inline:4px}
+  .pt-limits-landing .wm-market-table td .pt-quota-check {column-gap:3px}
+}
+@media (max-width: 319px) {
+  .pt-limits-landing .pm-list-status .pt-query-filters.is-quota {grid-template-columns:repeat(3, minmax(0, 1fr))}
+}
 .wt-night .pt-quota-history li a, .wt-night .pt-quota-history figcaption b, .wt-night .pt-query-table td small a { color: #a4c2ff; }
 .pt-quota-history li a, .pt-query-table td small a { color: #3158ac; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) {

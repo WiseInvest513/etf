@@ -223,6 +223,8 @@
 .wt-platform.wt-section-etf .wt-route .wt-data-table td[data-column=_act] :is(a,button){font-size:14px!important;min-height:28px;padding:2px!important}
 .wt-platform.wt-section-etf .wt-route .wt-data-table td[data-column=_act] button:first-child{font-size:20px!important}
 .wt-platform.wt-section-etf .wt-data-table td[data-column=max_drawdown_1y] small{display:block;font-size:14px!important;margin-left:0!important}
+.wt-platform.wt-section-etf .pm-quota-reading{line-height:1.4;font-variant-numeric:tabular-nums;white-space:normal}
+.wt-platform.wt-section-etf .pm-quota-reading small{display:block;white-space:nowrap;font-size:var(--wt-font-caption,14px)!important;color:var(--wt-ui-muted)}
 .wt-platform.wt-section-etf .wt-data-table .pm-estimate-cell{min-height:32px;padding:5px 6px;font-size:16px!important;gap:4px}
 .wt-platform.wt-section-etf .wt-data-table .pm-estimate-cell small{font-size:14px!important}
 .wt-platform.wt-section-etf .wt-data-table .pm-estimate-cell>span[aria-hidden=true]{display:none}

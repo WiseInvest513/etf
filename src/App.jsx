@@ -5,7 +5,8 @@ import { etfOutcome, premiumOrder, premiumQuality } from './product/etf-activity
 import { useEtfActivity } from './product/useEtfActivity.js';
 import { matchesProductText } from './product/product-search.js';
 import PremiumRanks from './product/PremiumRanks.jsx';
-import { isCoreIndexProduct } from './tools/tool-public-data.js';
+import { fundListQuota, isCoreIndexProduct } from './tools/tool-public-data.js';
+import { chinaDay } from './tools/quota-history.js';
 import { useQueryResult } from './tools/useQueryResult.js';
 import WiseWordmark from "./platform/WiseWordmark.jsx";
 import { compareInstruments } from './etf/compare-history.js';
@@ -1100,22 +1101,18 @@ function MiniBar({value, max, color}) {
 }
 
 // ─── Badges ───────────────────────────────────────────────────────────────────
-const StatusBadge = ({status,dailyLimit}) => {
-  const normalized = normalizeSubscriptionStatus(status,dailyLimit);
-  const canonical = status==="limited" ? "limited"
-    : normalized.isLimited ? "limited"
-    : normalized.status;
+const StatusBadge = ({quota}) => {
+  const canonical = quota.group;
   const styles = {
-    open:{color:C.green,bg:C.greenBg,label:"开放申购"},
-    limited:{color:C.orange,bg:C.orangeBg,label:"限额申购"},
-    suspended:{color:C.red,bg:C.redBg,label:"暂停申购"},
-    unknown:{color:C.textDim,bg:C.borderLight,label:"待确认"},
+    open:{color:C.green,bg:C.greenBg},
+    limited:{color:C.orange,bg:C.orangeBg},
+    suspended:{color:C.red,bg:C.redBg},
   };
-  const item=styles[canonical]||styles.unknown;
+  const item=styles[canonical]||{color:C.textMuted,bg:C.borderLight};
   return (
     <span style={{display:"inline-flex",alignItems:"center",gap:4,padding:"3px 10px",borderRadius:20,fontSize:11,fontWeight:600,background:item.bg,color:item.color,border:`1px solid ${item.color}22`}}>
       <span style={{width:5,height:5,borderRadius:"50%",background:item.color,animation:canonical==="open"?"statusPulse 2s infinite":"none"}}/>
-      {item.label}
+      {quota.label}
     </span>
   );
 };
@@ -1212,8 +1209,8 @@ function EtfPremiumReading({ row }) {
 
 // ─── Data Table ───────────────────────────────────────────────────────────────
 function DataTable({columns,data,sortKey,sortDir,onSort}) {
-  const widths={_act:90,code:70,name:148,code_c:76,fee_rate:68,scale:70,max_drawdown_1y:88,rolling_1y:88,day_change:82,market_change_pct:82,track_error:68,daily_limit:78,subscription_status:88,tracking_index:132,premium:106,turnover_cny_100m:88,nav:84,_estimate:116};
-  const compactLabels={fee_rate:'费率',rolling_1y:'1年收益',max_drawdown_1y:'1年回撤',day_change:'日涨跌',market_change_pct:'场内涨跌',track_error:'误差',daily_limit:'额度',subscription_status:'状态',nav:'净值',_estimate:'估算',turnover_cny_100m:'成交(亿)'};
+  const widths={_act:90,code:70,name:148,code_c:76,fee_rate:68,scale:70,max_drawdown_1y:88,rolling_1y:88,day_change:82,market_change_pct:82,track_error:68,daily_limit:116,subscription_status:108,tracking_index:132,premium:106,turnover_cny_100m:88,nav:84,_estimate:116};
+  const compactLabels={fee_rate:'费率',rolling_1y:'1年收益',max_drawdown_1y:'1年回撤',day_change:'日涨跌',market_change_pct:'场内涨跌',track_error:'误差',daily_limit:'代销额度',subscription_status:'快照状态',nav:'净值',_estimate:'估算',turnover_cny_100m:'成交(亿)'};
   const tableWidth=columns.reduce((n,col)=>n+(widths[col.key]||100),0);
   return (
     <div className="wt-data-table" role="region" aria-label="基金数据，可横向滚动" tabIndex={0} style={{'--pm-table-width':`${tableWidth}px`,overflowX:"auto",borderRadius:14,border:`1px solid ${C.border}`,background:C.card,boxShadow:"0 2px 16px rgba(0,0,0,0.06)"}}>
@@ -1552,7 +1549,7 @@ function QualityFilterBar({value, onChange, color}) {
 }
 
 function StatusFilterBar({value, onChange, color}) {
-  const opts=[{id:"all",label:"全部"},{id:"open",label:"开放"},{id:"limited",label:"限额"},{id:"suspended",label:"暂停"},{id:"unknown",label:"待确认"}];
+  const opts=[{id:"all",label:"全部"},{id:"open",label:"开放"},{id:"limited",label:"限额"},{id:"suspended",label:"暂停"},{id:"unknown",label:"待确认"},{id:"stale",label:"历史"}];
   return (
     <div className="pm-status-filters" style={{display:"flex",gap:8,marginBottom:12,flexWrap:"wrap"}}>
       {opts.map(o=>(
@@ -2755,16 +2752,15 @@ export default function MainApp({ localAuthBypass }) {
   const toggleQualityFilter = id => {
     setQualityFilters(prev=>prev.includes(id)?prev.filter(item=>item!==id):[...prev,id]);
   };
+  const today = chinaDay();
+  const listQuota = row => fundListQuota(row, today, datasets[activeTab]?.status===DATASET_STATE.STALE);
   const filterData = (data,applyStatus=true) => {
     let filtered = data;
     if(search.trim()){
       const q=search.trim().toLowerCase();
       filtered=filtered.filter(f=>(f.name||"").toLowerCase().includes(q)||(f.code||"").toLowerCase().includes(q));
     }
-    if(applyStatus&&statusFilter==="open") filtered=filtered.filter(f=>normalizeSubscriptionStatus(f).status==="open");
-    if(applyStatus&&statusFilter==="limited") filtered=filtered.filter(f=>normalizeSubscriptionStatus(f).isLimited);
-    if(applyStatus&&statusFilter==="suspended") filtered=filtered.filter(f=>normalizeSubscriptionStatus(f).isSuspended);
-    if(applyStatus&&statusFilter==="unknown") filtered=filtered.filter(f=>normalizeSubscriptionStatus(f).status==="unknown");
+    if(applyStatus&&statusFilter!=="all") filtered=filtered.filter(f=>listQuota(f).group===statusFilter);
     if(qualityFilters.length) filtered=filtered.filter(f=>fundMatchesQualityFilters(f, qualityFilters));
     return filtered;
   };
@@ -2866,11 +2862,19 @@ export default function MainApp({ localAuthBypass }) {
     {key:'nav',label:'最新净值',tip:'基金公司最新公布的单位净值；日期见悬停提示。场内价格与官方净值分开展示。',align:'right',render:(value,row)=><span title={`净值日 ${row.nav_as_of||row.nav_date||'待更新'}`} style={{fontWeight:700}}>{Number.isFinite(value)?value.toFixed(4):'—'}</span>},
     {key:'_estimate',label:'参考估算',sortable:false,tip:'点击查看持仓、行情、贡献及原始时间。基金估算和指数参考分别标明；旧快照不作为今日实时估值。',align:'right',render:(_,row)=>{const product=PRODUCTS_BY_CODE.get(row.code)||row;return <EstimateCell estimate={estimateForProduct(product,monitoring)} onOpen={()=>setPreviewProduct({type:product.product_type||'fund',code:row.code})}/>;}},
   ];
+  const quotaCols=[
+    {key:"daily_limit",label:"代销额度",tip:"东方财富代销快照，仅对应本行基金代码。其他份额和基金公司直销请另查公告。",align:"right",render:(_,row)=>{
+      const quota = listQuota(row);
+      return <div className="pm-quota-reading">{row.share_class==='A'||row.share_class==='C' ? row.share_class+'类 ' : ''}{quota.value}
+        <small>{quota.date || '日期待确认'}</small></div>;
+    }},
+    {key:"subscription_status",label:"快照状态",tip:"按代销记录日期区分当日申购状态和历史快照，缺少可核对的数据时显示待确认。",align:"center",render:(_,row)=><StatusBadge quota={listQuota(row)}/>},
+  ];
   const passiveCols=[
     actionsCol(C.accent),
     {key:"code",   label:"代码",    render:(v,row)=><a href={productHref(row)} style={{fontFamily:"monospace",color:C.accent,fontWeight:700,fontSize:12,textDecoration:"none"}}>{v}</a>},
     {key:"name",   label:"基金名称", render:(v,row)=><a href={productHref(row)} style={{fontSize:12,color:C.text,textDecoration:"none",fontWeight:600}}>{v}</a>},
-    {key:"code_c", label:"C类代码", sortable:false, tip:"同基金的C类份额：无申购费，有年化0.2%~0.4%销售服务费。持有≤1年选C类可省申购费，持有＞1年A类总费更低。",align:"center",
+    {key:"code_c", label:"C类代码", sortable:false, tip:"同一基金的关联 C 类份额。代销额度只对应左侧主代码，C 类额度需按其代码另查。",align:"center",
      render:v=>v?<span style={{fontFamily:"monospace",fontSize:11,color:C.cyan,background:C.cyan+"18",padding:"2px 7px",borderRadius:4,fontWeight:700,letterSpacing:"0.5px"}}>{v}</span>:<span style={{color:C.textDim,fontSize:11}}>—</span>},
     {key:"fee_rate",label:"运作费率",tip:"管理费+托管费（年化），不含申购赎回费，越低越好",align:"right",render:v=>v!=null?<span style={{color:v>1?C.orange:C.textMuted,fontWeight:v>1?600:400}}>{v}%</span>:"—"},
     {key:"scale",  label:"规模(亿)",tip:"最新报告期基金净资产，低频更新",align:"right",render:(v,row)=><span title={row.scale_as_of?`截至 ${row.scale_as_of}`:"未提供报告期"} style={{fontWeight:600}}>{v!=null?v:"—"}</span>},
@@ -2878,8 +2882,7 @@ export default function MainApp({ localAuthBypass }) {
     {key:"max_drawdown_1y",label:"近一年回撤",tip:"最近365天累计净值最大峰谷跌幅；与滚动收益不同。历史净值不足一年或不完整时不计算，日期与口径见数值提示。",align:"right",render:(v,row)=><span title={drawdownTitle(row._risk)} style={{fontWeight:Number.isFinite(v)?700:400,color:Number.isFinite(v)?C.red:C.textDim,fontSize:12}}>{Number.isFinite(v)?`${v.toFixed(2)}%`:'待更新'}{Number.isFinite(v)&&row._risk?.status==='stale'&&<small style={{fontSize:9,marginLeft:3}}>历史</small>}</span>},
     {key:"day_change",label:"昨日涨跌",tip:"绿色=上涨，红色=下跌",align:"right",render:(_,row)=>renderDayChange(row.day_change)},
     {key:"track_error",label:"跟踪误差",tip:"基金产品页披露的年化跟踪误差；每日检查",align:"right",render:(v,row)=>v!=null?<span title={row.track_error_as_of?`披露截至 ${row.track_error_as_of}`:""} style={{color:v>2?C.orange:C.textDim}}>{v}%</span>:"—"},
-    {key:"daily_limit",label:"申购上限",tip:"东方财富基金接口的代销/平台展示口径，不是全部渠道，尤其不是直销额度",align:"right",render:v=><span style={{fontSize:12,color:C.textMuted}}>{v}</span>},
-    {key:"subscription_status",label:"申购状态",tip:"开放、限额、暂停和待确认。默认排序不会把暂停或额度明显不足的产品排成可买首选",align:"center",render:(v,row)=><StatusBadge status={v||row.buy_status} dailyLimit={row.daily_limit}/>},
+    ...quotaCols,
     ...extraProductCols,
   ];
   const activeCols=[
@@ -2891,8 +2894,7 @@ export default function MainApp({ localAuthBypass }) {
     {key:"rolling_1y",label:"近一年滚动",tip:"截至最新净值日的最近365天滚动涨幅，每日更新",align:"right",render:(_,row)=>renderRolling1y(row.rolling_1y)},
     {key:"max_drawdown_1y",label:"近一年回撤",tip:"最近365天累计净值最大峰谷跌幅；与滚动收益不同。历史净值不足一年或不完整时不计算，日期与口径见数值提示。",align:"right",render:(v,row)=><span title={drawdownTitle(row._risk)} style={{fontWeight:Number.isFinite(v)?700:400,color:Number.isFinite(v)?C.red:C.textDim,fontSize:12}}>{Number.isFinite(v)?`${v.toFixed(2)}%`:'待更新'}{Number.isFinite(v)&&row._risk?.status==='stale'&&<small style={{fontSize:9,marginLeft:3}}>历史</small>}</span>},
     {key:"day_change",label:"昨日涨跌",tip:"绿色=上涨，红色=下跌",align:"right",render:(_,row)=>renderDayChange(row.day_change)},
-    {key:"daily_limit",label:"每日限额",tip:"东方财富基金接口的代销/平台展示口径，不是全部渠道，尤其不是直销额度",align:"right",render:v=><span style={{fontSize:12,color:C.textMuted}}>{v}</span>},
-    {key:"subscription_status",label:"申购状态",tip:"开放、限额、暂停和待确认。默认排序不会把暂停或额度明显不足的产品排成可买首选",align:"center",render:(v,row)=><StatusBadge status={v||row.buy_status} dailyLimit={row.daily_limit}/>},
+    ...quotaCols,
     ...extraProductCols,
   ];
   const etfCols=[

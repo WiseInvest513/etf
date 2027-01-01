@@ -100,7 +100,7 @@ export const TODAY_PAGE_META = {
     eyebrow: "QDII PURCHASE STATUS",
     title: "纳指100、标普500基金限购｜今日申购额度 - WiseTicks",
     heading: "今日纳指与标普500 QDII申购额度查询",
-    description: "查询纳指100、标普500和美股主动 QDII 基金的单日申购限额、开放或暂停状态。查看代销平台额度和数据日期，可按额度和状态排序。",
+    description: "按基金代码查纳指100、标普500和美股主动 QDII 的单日申购限额、开放或暂停状态。可按代销额度排序，逐只核对快照日期和基金公告。",
   },
 };
 

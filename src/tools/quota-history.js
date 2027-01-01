@@ -1,7 +1,7 @@
 import { matchesProductText } from '../product/product-search.js';
 import { historyEventsFromPayload } from '../data/subscription-history.js';
 import { PRODUCT_DISCLOSURE_LINKS } from '../product/product-disclosure-links.js';
-import { isCoreIndexProduct } from './tool-public-data.js';
+import { isCoreIndexProduct, quotaView } from './tool-public-data.js';
 
 export function announcementFor(code) {
   if (!/^[0-9]{6}$/.test(code)) return null;
@@ -14,6 +14,33 @@ export function matchesProduct(row, index, search) {
   const matchesIndex = index === 'us_active' ? row.categories?.includes(index)
     : index === 'all' || isCoreIndexProduct(row, index);
   return matchesIndex && matchesProductText(row, search);
+}
+
+// The board's legacy code_c is a related code, sometimes the A share of a C row.
+// Only the catalog identifies shares. Never copy a quote across this relationship.
+export function quotaProduct(row, identity) {
+  const product = identity?.code === row.code ? identity : null;
+  const share = product?.share_class;
+  const related = product?.related_share_codes?.includes(row.code_c) ? row.code_c : null;
+  return {
+    ...product, ...row, product_type: 'fund',
+    shareLabel: share === 'A' || share === 'C' ? share + '类' : '',
+    code_c: related,
+    relatedLabel: !related ? '' : share === 'A' ? 'C类' : product.master_code === related ? 'A类' : '',
+  };
+}
+
+export function missingQuotaShare(products, index, search) {
+  const code = search.normalize('NFKC').replace(/\s+/g, '');
+  if (!/^\d{6}$/.test(code) || products.some(row => row.code === code)) return null;
+  const match = products.find(row => row.code_c === code && matchesProduct(row, index, ''));
+  return match ? {code, label:match.relatedLabel, otherCode:match.code} : null;
+}
+
+export function historicalQuotaDates(rows) {
+  if (!rows.length || !rows.every(row => quotaView(row).group === 'stale')) return '';
+  const dates = new Set(rows.map(row => row.subscription_as_of));
+  return dates.size === 1 && rows[0].subscription_as_of ? rows[0].subscription_as_of : '日期见各行';
 }
 
 function describe(state, amount) {

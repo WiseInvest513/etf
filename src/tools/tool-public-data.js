@@ -18,11 +18,26 @@ export function feeDifference(products) {
 export function quotaView(row) {
   const state = subscriptionState(row);
   const value = state === 'suspended' ? '暂停申购' : row.daily_limit || (state === 'open' ? '未提供明确限额' : '—');
-  if (row.subscription_snapshot_status === 'unavailable' || state === 'unknown' || !row.subscription_as_of) {
-    return { value: '—', label: '待确认', fresh: false };
+  if (row.subscription_snapshot_status === 'unavailable' || row.subscription_status_status === 'unavailable' ||
+      (row.subscription_caliber && row.subscription_caliber !== 'eastmoney_agency') ||
+      state === 'unknown' || !row.subscription_as_of) {
+    return { value: '—', label: '待确认', fresh: false, group:'unknown' };
   }
-  if (row.subscription_snapshot_status !== 'fresh') return { value, label: '历史 / 待更新', fresh: false };
-  return { value, label: { open: '开放申购', limited: '限额申购', suspended: '暂停申购' }[state], fresh: true };
+  if (row.subscription_snapshot_status !== 'fresh') return { value, label: '历史 / 待更新', fresh: false, group:'stale' };
+  return { value, label: { open: '开放申购', limited: '限额申购', suspended: '暂停申购' }[state], fresh: true, group:state };
+}
+
+// The category endpoint may omit the board-only subscription_snapshot_status.
+// NAV dates and the age of other fields say nothing about the quota's date.
+export function fundListQuota(row, today, stale = false) {
+  const date = row.subscription_as_of;
+  const snapshot = row.subscription_snapshot_status ?? row.subscription_status_status;
+  const current = !stale && date === today && snapshot === 'fresh' &&
+    row.subscription_status_status === 'fresh' && row.subscription_snapshot_source !== 'lkg';
+  const view = quotaView({...row, subscription_snapshot_status: !current && snapshot === 'fresh' ? 'stale' : snapshot});
+  const label = view.group === 'stale'
+    ? {limited:'历史限额',open:'历史开放',suspended:'历史暂停'}[subscriptionState(row)] : view.label;
+  return {...view, date, label};
 }
 
 export function premiumView(row) {
