@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T08:38:05+00:00",
+  "updatedAt": "2027-01-01T20:57:17+00:00",
   "markets": {
     "us": {
       "stats": {
@@ -9,11 +9,11 @@
         "firstDay": 357,
         "day5": 356,
         "day30": 355,
-        "day90": 247,
+        "day90": 249,
         "checked": 12,
-        "matched": 12,
+        "matched": 11,
         "errors": 0,
-        "lastSuccessAt": "2027-01-01T08:38:05+00:00",
+        "lastSuccessAt": "2027-01-01T20:57:17+00:00",
         "status": "partial"
       },
       "records": {
@@ -9795,9 +9795,15 @@
               "close": 10.19,
               "gain": 1.9,
               "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/LATAU?range=2y&interval=1d&events=splits"
+            },
+            "90": {
+              "date": "2026-12-30",
+              "close": 10.35,
+              "gain": 3.5,
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/LATAU?range=2y&interval=1d&events=splits"
             }
           },
-          "updatedAt": "2026-12-18T12:39:40+00:00"
+          "updatedAt": "2027-01-01T20:57:17+00:00"
         },
         "1346651-115065": {
           "id": "1346651-115065",
@@ -11405,9 +11411,15 @@
               "close": 10.05,
               "gain": 0.5,
               "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/PAII-UN?range=2y&interval=1d&events=splits"
+            },
+            "90": {
+              "date": "2026-12-30",
+              "close": 10.5,
+              "gain": 5.0,
+              "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/PAII-UN?range=2y&interval=1d&events=splits"
             }
           },
-          "updatedAt": "2026-12-18T12:39:40+00:00"
+          "updatedAt": "2027-01-01T20:57:17+00:00"
         },
         "1335930-114022": {
           "id": "1335930-114022",
@@ -14194,8 +14206,8 @@
           "attempts": 2
         },
         "1346387-115041": {
-          "next": "2026-12-25",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1300986-110635": {
           "next": "2026-12-29",
@@ -14226,16 +14238,16 @@
           "attempts": 2
         },
         "1348322-115261": {
-          "next": "2026-12-25",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1321716-112627": {
           "next": "2026-12-29",
           "attempts": 2
         },
         "1346599-115057": {
-          "next": "2026-12-25",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1348407-115268": {
           "next": "2026-12-29",
@@ -14257,13 +14269,9 @@
           "next": "2026-12-30",
           "attempts": 2
         },
-        "1346860-115097": {
-          "next": "2026-12-25",
-          "attempts": 1
-        },
         "1341117-114508": {
-          "next": "2026-12-25",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1330722-113496": {
           "next": "2026-12-30",
@@ -14326,16 +14334,16 @@
           "attempts": 2
         },
         "1336966-114129": {
-          "next": "2026-12-25",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1338770-114299": {
           "next": "2026-12-30",
           "attempts": 2
         },
         "1335484-113986": {
-          "next": "2026-12-25",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "808233-114605": {
           "next": "2026-12-30",
@@ -14370,12 +14378,8 @@
           "attempts": 2
         },
         "1324913-112960": {
-          "next": "2026-12-25",
-          "attempts": 1
-        },
-        "1340437-114444": {
-          "next": "2026-12-25",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1314975-112049": {
           "next": "2026-12-31",
@@ -14398,8 +14402,8 @@
           "attempts": 2
         },
         "1320694-112547": {
-          "next": "2026-12-25",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1338409-114268": {
           "next": "2026-12-31",
@@ -14442,8 +14446,8 @@
           "attempts": 2
         },
         "1317250-112258": {
-          "next": "2026-12-25",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1307761-113622": {
           "next": "2026-12-31",
@@ -14454,8 +14458,8 @@
           "attempts": 2
         },
         "1334078-113848": {
-          "next": "2026-12-25",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1330102-113426": {
           "next": "2026-12-31",
@@ -14539,10 +14543,10 @@
         "day5": 247,
         "day30": 238,
         "day90": 212,
-        "checked": 0,
-        "matched": 0,
+        "checked": 6,
+        "matched": 5,
         "errors": 0,
-        "lastSuccessAt": "2026-12-31T08:07:44+00:00",
+        "lastSuccessAt": "2027-01-01T20:57:17+00:00",
         "status": "partial"
       },
       "records": {
@@ -24209,8 +24213,8 @@
       },
       "retry": {
         "09875": {
-          "next": "2027-01-02",
-          "attempts": 1
+          "next": "2027-01-06",
+          "attempts": 2
         },
         "06678": {
           "next": "2027-01-04",
@@ -24321,24 +24325,24 @@
           "attempts": 3
         },
         "03231": {
-          "next": "2027-01-02",
-          "attempts": 3
+          "next": "2027-01-18",
+          "attempts": 4
         },
         "09976": {
-          "next": "2027-01-02",
-          "attempts": 3
+          "next": "2027-01-18",
+          "attempts": 4
         },
         "02041": {
-          "next": "2027-01-02",
-          "attempts": 3
+          "next": "2027-01-18",
+          "attempts": 4
         },
         "09615": {
-          "next": "2027-01-02",
-          "attempts": 3
+          "next": "2027-01-18",
+          "attempts": 4
         },
         "00625": {
-          "next": "2027-01-02",
-          "attempts": 3
+          "next": "2027-01-18",
+          "attempts": 4
         },
         "03223": {
           "next": "2027-01-03",
@@ -24368,12 +24372,12 @@
         "listed": 508,
         "firstDay": 508,
         "day5": 506,
-        "day30": 497,
+        "day30": 498,
         "day90": 456,
-        "checked": 0,
-        "matched": 0,
+        "checked": 11,
+        "matched": 11,
         "errors": 0,
-        "lastSuccessAt": "2026-12-31T20:38:16+00:00",
+        "lastSuccessAt": "2027-01-01T20:57:17+00:00",
         "status": "ok"
       },
       "records": {
@@ -24669,9 +24673,15 @@
               "close": 35.8,
               "gain": 12.155388,
               "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=bj920309&scale=240&ma=no&datalen=1050"
+            },
+            "30": {
+              "date": "2026-12-28",
+              "close": 34.09,
+              "gain": 6.798246,
+              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=bj920309&scale=240&ma=no&datalen=1050"
             }
           },
-          "updatedAt": "2026-12-18T12:39:40+00:00"
+          "updatedAt": "2027-01-01T20:57:17+00:00"
         },
         "688827": {
           "id": "688827",
@@ -44338,8 +44348,8 @@
           "attempts": 0
         },
         "920319": {
-          "next": "2027-01-02",
-          "attempts": 0
+          "next": "2027-01-04",
+          "attempts": 1
         },
         "688845": {
           "next": "2027-01-03",
@@ -44350,8 +44360,8 @@
           "attempts": 3
         },
         "920309": {
-          "next": "2027-01-02",
-          "attempts": 3
+          "next": "2027-02-15",
+          "attempts": 0
         },
         "688827": {
           "next": "2027-02-08",
@@ -44430,40 +44440,40 @@
           "attempts": 3
         },
         "601091": {
-          "next": "2027-01-02",
-          "attempts": 3
+          "next": "2027-01-18",
+          "attempts": 4
         },
         "688837": {
-          "next": "2027-01-02",
-          "attempts": 3
+          "next": "2027-01-18",
+          "attempts": 4
         },
         "920298": {
-          "next": "2027-01-02",
-          "attempts": 3
+          "next": "2027-01-18",
+          "attempts": 4
         },
         "688801": {
-          "next": "2027-01-02",
-          "attempts": 3
+          "next": "2027-01-18",
+          "attempts": 4
         },
         "301689": {
-          "next": "2027-01-02",
-          "attempts": 3
+          "next": "2027-01-18",
+          "attempts": 4
         },
         "920268": {
-          "next": "2027-01-02",
-          "attempts": 3
+          "next": "2027-01-18",
+          "attempts": 4
         },
         "301699": {
-          "next": "2027-01-02",
-          "attempts": 3
+          "next": "2027-01-18",
+          "attempts": 4
         },
         "603448": {
-          "next": "2027-01-02",
-          "attempts": 3
+          "next": "2027-01-18",
+          "attempts": 4
         },
         "920269": {
-          "next": "2027-01-02",
-          "attempts": 3
+          "next": "2027-01-18",
+          "attempts": 4
         },
         "920289": {
           "next": "2027-01-03",
