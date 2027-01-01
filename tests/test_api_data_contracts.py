@@ -44,7 +44,7 @@ class CacheNamespaceTests(unittest.TestCase):
 class FundSubscriptionWindowTests(unittest.TestCase):
     def test_weekday_preopen_response_cannot_publish_suspended_status(self):
         monday = datetime(2026, 9, 7, 9, 10, tzinfo=api._CHINA_TZ)
-        upstream = {"SGZT": "暂停申购", "MAXSG": "10"}
+        upstream = {"FCODE": "019524", "SGZT": "暂停申购", "MAXSG": "10"}
         with patch.object(api, "_china_now", return_value=monday):
             result = api._normalize_basic_information("019524", upstream)
 
@@ -53,7 +53,7 @@ class FundSubscriptionWindowTests(unittest.TestCase):
 
     def test_weekday_evening_response_can_publish_same_day_status(self):
         monday = datetime(2026, 9, 7, 22, 10, tzinfo=api._CHINA_TZ)
-        upstream = {"SGZT": "限大额", "MAXSG": "10"}
+        upstream = {"FCODE": "019524", "SGZT": "限大额", "MAXSG": "10"}
         with patch.object(api, "_china_now", return_value=monday):
             result = api._normalize_basic_information("019524", upstream)
 
@@ -64,6 +64,7 @@ class FundSubscriptionWindowTests(unittest.TestCase):
     def test_weekend_basic_response_cannot_publish_suspended_status(self):
         saturday = datetime(2026, 9, 5, 9, 10, tzinfo=api._CHINA_TZ)
         upstream = {
+            "FCODE": "019172",
             "DWJZ": "1.7521",
             "FSRQ": "2026-09-03",
             "RZDF": "1.07",
@@ -186,7 +187,7 @@ class DailyBoardContractTests(unittest.TestCase):
         catalog = {cat: [{"code": str(n)}] for n, cat in enumerate(cats)}
         rows = [{"code": str(n), "subscription_as_of": "2026-12-24",
                  "subscription_status": "suspended", "daily_limit": "暂停申购",
-                 "subscription_status_status": "stale", "nav": 3} for n in range(3)]
+                 "subscription_status_status": "stale", "nav": 3, "nav_date": "2026-12-24"} for n in range(3)]
         point = {"date": "2026-12-25", "channel": "agency", "status": "limited",
                  "source": "eastmoney_basic", "daily_limit_cny": 50, "daily_limit": "50元"}
         cache = {"lkg:funds_" + cat: [rows[n]] for n, cat in enumerate(cats)}
@@ -251,7 +252,7 @@ class DailyBoardContractTests(unittest.TestCase):
         fresh = {"code": "000001", "subscription_as_of": today, "subscription_source": "eastmoney_basic",
                  "subscription_status": "suspended", "subscription_status_status": "fresh",
                  "daily_limit": "暂停申购", "daily_limit_cny": None}
-        missing = {**fresh, "code": "012920", "subscription_status": "unknown", "nav": 3}
+        missing = {**fresh, "code": "012920", "subscription_status": "unknown", "nav": 3, "nav_date": "2026-12-25"}
         old = {**fresh, "code": "012920", "subscription_as_of": "2026-12-24", "nav": 1}
         prior = {**old, "code": "000003"}
         point = {"date": today, "source": "eastmoney_basic", "channel": "agency",
@@ -423,7 +424,7 @@ class DailyBoardContractTests(unittest.TestCase):
         old = {"code": "F1", "subscription_status": "limited", "daily_limit": "50元",
                "daily_limit_cny": 50, "subscription_as_of": "2026-12-24",
                "subscription_status_status": "fresh", "nav": 1}
-        missing = {"code": "F1", "subscription_status": "unknown", "nav": 2,
+        missing = {"code": "F1", "subscription_status": "unknown", "nav": 2, "nav_date": "2026-12-24",
                    "subscription_status_status": "unavailable", "daily_limit_cny": 999}
         current = {**old, "code": "F2", "subscription_as_of": "2026-12-25"}
         data = {"funds_nasdaq_passive": [missing, current],
@@ -630,6 +631,7 @@ class DailyNavFallbackTests(unittest.TestCase):
         baseline = int(datetime(2025, 8, 18, tzinfo=china_tz).timestamp() * 1000)
         endpoint = int(datetime(2026, 8, 18, tzinfo=china_tz).timestamp() * 1000)
         script = f"""
+        var fS_code = "513100";
         var Data_netWorthTrend = [
           {{"x": {endpoint}, "y": 2.4, "equityReturn": -1.25}}
         ];
@@ -647,6 +649,7 @@ class DailyNavFallbackTests(unittest.TestCase):
 
     def test_partial_basic_and_fallback_keep_value_date_groups_atomic(self):
         basic = {
+            "FCODE": "160213",
             "DWJZ": None,
             "FSRQ": "2026-08-20",
             "RZDF": None,
@@ -680,6 +683,7 @@ class DailyNavFallbackTests(unittest.TestCase):
 
     def test_missing_day_change_only_uses_fallback_for_missing_group(self):
         basic = {
+            "FCODE": "160213",
             "DWJZ": "2.5",
             "FSRQ": "2026-08-20",
             "RZDF": None,
@@ -717,6 +721,7 @@ class DailyNavFallbackTests(unittest.TestCase):
         ac_endpoint = int(datetime(2026, 8, 17, tzinfo=china_tz).timestamp() * 1000)
         nav_endpoint = int(datetime(2026, 8, 18, tzinfo=china_tz).timestamp() * 1000)
         script = f"""
+        var fS_code = "513100";
         var Data_netWorthTrend = [
           {{"x": {nav_endpoint}, "y": 2.4, "equityReturn": -1.25}}
         ];
@@ -735,6 +740,7 @@ class DailyNavFallbackTests(unittest.TestCase):
             "nav": 2.4,
             "nav_date": "2026-08-18",
             "rolling_1y": 20.0,
+            "rolling_1y_as_of": "2026-08-18",
             "daily_source_status": "partial",
         }
         with (

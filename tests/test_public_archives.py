@@ -23,7 +23,7 @@ class ArchiveTest(unittest.TestCase):
     def test_keep_first_seen_only_for_same_observation(self):
         at = "2026-12-28T10:10:31+08:00"
         with patch.object(api, "_china_now", return_value=datetime.fromisoformat(at)):
-            row = api._normalize_basic_information("002891", {"SGZT":"暂停申购"})
+            row = api._normalize_basic_information("002891", {"FCODE":"002891", "SGZT":"暂停申购"})
         point = observation_from_agency_row(row)
         self.assertEqual(point["first_observed_at"], at)
         later = {**point, "first_observed_at":"2026-12-28T11:01:30+08:00"}

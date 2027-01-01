@@ -70,7 +70,7 @@ from api.macro_refresh import run_cloud_tick
 from api.job_monitor import JobRuns
 from api.storage_client import bounded_redis
 
-from api.wise_etf import etf_history
+from api.wise_etf import etf_history, fund_nav
 from api.wise_etf import (
     append_subscription_history,
     attach_subscription_channels,
@@ -870,7 +870,11 @@ def _fetch_basic_information(code: str) -> Optional[dict]:
             payload = resp.json()
             data = payload.get("Datas") if payload.get("ErrCode") == 0 else None
             if isinstance(data, dict) and data:
-                return data
+                # A successful response can contain an entirely different
+                # product, including its purchase status and limit.
+                if data.get("FCODE") == code:
+                    return data
+                logger.warning("[fund_basic] rejected response for %s: FCODE=%r", code, data.get("FCODE"))
         except Exception as exc:
             logger.warning(f"[fund_basic] {code} attempt={attempt + 1}: {exc}")
     return None
@@ -921,14 +925,20 @@ def _format_daily_limit(status: str, limit_cny: Optional[float]) -> str:
     return "待确认"
 
 
-def _normalize_basic_information(code: str, data: dict) -> dict:
+def _normalize_basic_information(code: str, data: Optional[dict]) -> Optional[dict]:
     """把东方财富字段投影成清晰字段，同时保留旧客户端所需字段。"""
+    if not isinstance(data, dict) or data.get("FCODE") != code:
+        return None
     nav = parse_number(data.get("DWJZ"))
     day_change = parse_number(data.get("RZDF"))
     rolling_1y = parse_number(data.get("SYL_1N"))
     return_ytd = parse_number(data.get("SYL_JN"))
     nav_date = str(data.get("FSRQ") or "").strip() or None
     observed_at = _china_now()
+    if not fund_nav.valid_day(nav_date, observed_at.date()):
+        nav_date = nav = day_change = rolling_1y = None
+    if not nav or nav <= 0:
+        nav = return_ytd = None
     subscription_window = _is_fund_subscription_window(observed_at)
     purchase = (
         normalize_purchase(data.get("SGZT"), data.get("MAXSG"))
@@ -943,9 +953,9 @@ def _normalize_basic_information(code: str, data: dict) -> dict:
     snapshot = {
         "code": code,
         "nav": nav,
-        "nav_date": nav_date,
-        "rolling_1y_as_of": nav_date,
-        "day_change_as_of": nav_date,
+        "nav_date": nav_date if nav is not None else None,
+        "rolling_1y_as_of": nav_date if rolling_1y is not None else None,
+        "day_change_as_of": nav_date if day_change is not None else None,
         "day_change": day_change,
         "rolling_1y": rolling_1y,
         "return_ytd": return_ytd,
@@ -959,14 +969,15 @@ def _normalize_basic_information(code: str, data: dict) -> dict:
         "subscription_observed_at": observed_at.isoformat(timespec="seconds") if subscription_window else None,
         "fund_company": str(data.get("JJGS") or "").strip() or None,
         "source": "eastmoney_basic",
-        "daily_source_status": "full" if subscription_window else "partial",
+        "daily_source_status": "full" if status != "unknown" and None not in (nav, day_change, rolling_1y) else "partial",
         "fetched_at": fetched_at,
     }
     return attach_subscription_channels(snapshot)
 
 
-_NET_WORTH_TREND_RE = re.compile(r"Data_netWorthTrend\s*=\s*(\[.*?\]);", re.DOTALL)
-_AC_WORTH_TREND_RE = re.compile(r"Data_ACWorthTrend\s*=\s*(\[.*?\]);", re.DOTALL)
+_NET_WORTH_TREND_RE = re.compile(r"\bData_netWorthTrend\s*=\s*(\[.*?\])\s*;", re.DOTALL)
+_AC_WORTH_TREND_RE = re.compile(r"\bData_ACWorthTrend\s*=\s*(\[.*?\])\s*;", re.DOTALL)
+_PUBLISHED_YEAR_RE = re.compile(r"""\bvar\s+syl_1n\s*=\s*([^;]*);""")
 
 
 def _valid_iso_date(value: object) -> bool:
@@ -1017,6 +1028,17 @@ def _expected_fund_subscription_date(now: Optional[datetime] = None) -> str:
     return candidate.isoformat()
 
 
+def _checked_fund_rows(rows, *, legacy=False):
+    masters = {r["code"]: r.get("master_code") or r["code"]
+               for category in STATIC_FUNDS.values() for r in category}
+    return fund_nav.checked_rows(rows, _china_now().date(), masters, legacy=legacy)
+
+
+_AGENCY_FIELDS = ("buy_status", "subscription_status", "subscription_status_status",
+                  "daily_limit", "daily_limit_cny", "subscription_as_of", "subscription_observed_at")
+_TRACK_FIELDS = ("track_error", "track_error_as_of", "track_error_source", "track_error_fetched_at")
+
+
 def _sanitize_fund_subscription_rows(rows: Optional[list]) -> Optional[list]:
     """Hide non-business-day purchase states from previously polluted caches."""
     if rows is None:
@@ -1029,10 +1051,11 @@ def _sanitize_fund_subscription_rows(rows: Optional[list]) -> Optional[list]:
             continue
         row = dict(original)
         as_of = row.get("subscription_as_of")
-        invalid = False
+        invalid = as_of is not None and not isinstance(as_of, str)
         try:
             observed = date.fromisoformat(as_of) if isinstance(as_of, str) else None
-            invalid = observed is not None and (observed.weekday() >= 5 or observed.isoformat() > expected)
+            if observed:
+                invalid = observed.weekday() >= 5 or observed.isoformat() != as_of or as_of > expected
         except ValueError:
             invalid = True
         if invalid:
@@ -1046,6 +1069,10 @@ def _sanitize_fund_subscription_rows(rows: Optional[list]) -> Optional[list]:
                 "data_status": "partial",
                 "daily_status": "partial",
             })
+        elif as_of and as_of < expected and row.get("subscription_status_status") == "fresh":
+            row["subscription_status_status"] = "stale"
+        if row.get("subscription_as_of") is None:
+            row.pop("subscription_observed_at", None)
         attach_subscription_channels(row)
         sanitized.append(row)
 
@@ -1068,11 +1095,65 @@ def _sanitize_fund_subscription_rows(rows: Optional[list]) -> Optional[list]:
                 "daily_limit": "待确认",
                 "daily_limit_cny": None,
                 "subscription_as_of": None,
+                "subscription_observed_at": None,
                 "data_status": "partial",
                 "daily_status": "partial",
             })
             attach_subscription_channels(row)
     return _product_metadata.enrich(sanitized)
+
+
+def _checked_live_data(data):
+    """Older projections identify the fund by the dictionary key alone."""
+    if not data:
+        return data
+    etfs = {row["code"] for row in STATIC_ETFS}
+    rows = [dict(row, code=code) for code, row in data.items()
+            if code not in etfs and isinstance(row, dict) and row.get("code", code) == code]
+    checked = {code: row for code, row in data.items() if code in etfs}
+    for row in _checked_fund_rows(rows, legacy=True):
+        code = row.pop("code")
+        checked[code] = row
+    return checked
+
+
+def _merge_live_data(previous, incoming):
+    """Keep valid dates and values together on the legacy code-keyed route."""
+    merged = _checked_live_data(previous) or {}
+    etfs = {r["code"] for r in STATIC_ETFS}
+    today = _china_now().date().isoformat()
+    for code, row in (_checked_live_data(incoming) or {}).items():
+        old = merged.get(code)
+        if not old or code in etfs:
+            merged[code] = row
+            continue
+        # Keep old projections without per-field timestamps readable, but
+        # never give one of their returns a newer NAV's date.
+        result = dict(row)
+        if not _board_subscription_valid(row, today) and _board_subscription_valid(old, today):
+            result.update({field: old.get(field) for field in _AGENCY_FIELDS})
+            result["subscription_status_status"] = "stale"
+            attach_subscription_channels(result)
+        conflict = (row.get("nav") is not None and old.get("nav") is not None
+                    and row.get("nav_date") == old.get("nav_date") and row["nav"] != old["nav"])
+        for field, stamp in fund_nav.GROUPS:
+            new_day = row.get(stamp, row.get("nav_date"))
+            old_day = old.get(stamp, old.get("nav_date"))
+            if conflict or (old_day and old.get(field) is not None and (
+                    row.get(field) is None or not new_day or new_day < old_day)):
+                result[field], result[stamp] = old.get(field), old_day
+                if field == "nav":
+                    for name in ("nav_source", "return_ytd", "source", "fetched_at"):
+                        result[name] = old.get(name)
+                result["daily_source_status"] = "partial"
+        merged[code] = result
+    return _checked_live_data(merged)
+
+
+def _live_fresh_codes(data, codes):
+    return sorted(code for code in set(codes).intersection(data)
+                  if data[code].get("daily_source_status") != "partial"
+                  and data[code].get("data_status") not in {"partial", "stale", "reference"})
 
 
 def _sanitize_fund_subscription_mapping(data: Optional[dict]) -> Optional[dict]:
@@ -1082,7 +1163,7 @@ def _sanitize_fund_subscription_mapping(data: Optional[dict]) -> Optional[dict]:
     codes = []
     rows = []
     passthrough = {}
-    for code, row in data.items():
+    for code, row in _checked_live_data(data).items():
         if isinstance(row, dict):
             codes.append(code)
             rows.append(row)
@@ -1098,6 +1179,7 @@ def _fund_projection_is_current(data: Optional[dict]) -> bool:
     return bool(rows) and all(
         row.get("subscription_status_status") == "fresh"
         and row.get("subscription_as_of") == expected
+        and row.get("daily_source_status") != "partial"
         for row in rows
     )
 
@@ -1183,77 +1265,91 @@ def _china_date_from_timestamp_ms(value: object) -> Optional[str]:
         return None
 
 
-def _latest_ac_nav_date(points: list) -> Optional[str]:
-    for point in reversed(points or []):
+def _pingzhong_year(script, nav_date, unit_navs, *, verify_etf):
+    """Use the provider's own one-year performance at the same endpoint.
+
+    A simple cumulative NAV ratio can include past distributions. Keep the
+    existing ETF calculation and the actual date of the cumulative series.
+    """
+    matches = _AC_WORTH_TREND_RE.findall(script)
+    if len(matches) != 1:
+        return None, None
+    try:
+        points = json.loads(matches[0])
+    except ValueError:
+        return None, None
+    last, last_nav = None, None
+    for point in points:
         if isinstance(point, dict):
-            timestamp, nav = point.get("x"), point.get("y")
-        elif isinstance(point, (list, tuple)) and len(point) >= 2:
-            timestamp, nav = point[0], point[1]
+            timestamp, cumulative = point.get("x"), point.get("y")
+        elif isinstance(point, list) and len(point) >= 2:
+            timestamp, cumulative = point[0], point[1]
         else:
-            continue
-        if (parse_number(nav) or 0) > 0:
-            as_of = _china_date_from_timestamp_ms(timestamp)
-            if as_of:
-                return as_of
-    return None
+            return None, None
+        day = _china_date_from_timestamp_ms(timestamp)
+        value = parse_number(cumulative)
+        if (not day or day > nav_date or (parse_number(timestamp) or 0) < 1e11
+                or (last and day < last) or (last == day and value != last_nav)):
+            return None, None
+        last, last_nav = day, value
+    if not last_nav or last_nav <= 0 or not fund_nav.valid_day(last, _china_now().date()):
+        return None, None
+    if not verify_etf and last == nav_date:
+        published = _PUBLISHED_YEAR_RE.findall(script)
+        raw = published[0].strip() if len(published) == 1 else ""
+        if len(raw) >= 2 and raw[0] in ("'", '"') and raw[0] == raw[-1]:
+            raw = raw[1:-1]
+        value = parse_number(raw) if re.fullmatch(r"[-+]?\d+(?:\.\d+)?%?", raw) else None
+        if value is not None and value > -100:
+            return value, last
+    # Compare the two series on the same date only, including when the
+    # cumulative series lags. A distribution makes the raw ratio unreliable.
+    if not verify_etf and last in unit_navs and last_nav != unit_navs[last]:
+        return None, None
+    value = rolling_nav_return(points)
+    return (value, last) if value is not None else (None, None)
 
 
 def _parse_pingzhong_daily(code: str, script: str, *, verify_etf=False) -> Optional[dict]:
     """Parse Eastmoney's public NAV script without inferring purchase state."""
     try:
-        if verify_etf:
-            codes = re.findall(r"""\bvar\s+fS_code\s*=\s*["']([^"']*)["']\s*;""", script or "")
-            if codes != [code]:
-                return None
-        trend_match = _NET_WORTH_TREND_RE.search(script or "")
-        trend = json.loads(trend_match.group(1)) if trend_match else []
-        latest = next(
-            (
-                point for point in reversed(trend)
-                if isinstance(point, dict)
-                and parse_number(point.get("x")) is not None
-                and (parse_number(point.get("y")) or 0) > 0
-            ),
-            None,
-        )
-        if not latest:
+        if not fund_nav.script_matches(code, script):
             return None
-
+        matches = _NET_WORTH_TREND_RE.findall(script)
+        trend = json.loads(matches[0]) if len(matches) == 1 else []
+        if not trend or not isinstance(trend[-1], dict):
+            return None
+        latest = trend[-1]
         timestamp_ms = parse_number(latest.get("x"))
         nav = parse_number(latest.get("y"))
-        if timestamp_ms is None or nav is None or timestamp_ms <= 0 or nav <= 0:
+        if timestamp_ms is None or nav is None or timestamp_ms < 1e11 or nav <= 0:
             return None
         # Eastmoney serializes a China-local midnight as epoch milliseconds.
         # Interpreting it as a UTC calendar date shifts the observation back
         # one day, so convert the instant to UTC+8 before extracting the date.
         nav_date = _china_date_from_timestamp_ms(timestamp_ms)
-        if not nav_date:
+        if not fund_nav.valid_day(nav_date, _china_now().date()):
             return None
-
-        if verify_etf:
-            # Never silently step back from an invalid latest point, or select
-            # an arbitrary value from contradictory same-day observations.
-            if latest is not trend[-1]:
+        change = parse_number(latest.get("equityReturn"))
+        unit_navs = {nav_date: nav}
+        # Never step back past an invalid endpoint or select one of two
+        # contradictory observations for the most recent day.
+        for point in trend[:-1]:
+            observed = _china_date_from_timestamp_ms(point.get("x")) if isinstance(point, dict) else None
+            if not observed or observed > nav_date:
                 return None
-            for point in reversed(trend[:-1]):
-                if not isinstance(point, dict):
+            unit_navs[observed] = parse_number(point.get("y"))
+            if observed == nav_date:
+                if unit_navs[observed] != nav or parse_number(point.get("equityReturn")) != change:
                     return None
-                observed = _china_date_from_timestamp_ms(point.get("x"))
-                if observed and observed < nav_date:
-                    break
-                if observed != nav_date or parse_number(point.get("y")) != nav:
-                    return None
-        ac_match = _AC_WORTH_TREND_RE.search(script or "")
-        ac_trend = json.loads(ac_match.group(1)) if ac_match else []
-        rolling_1y = rolling_nav_return(ac_trend)
-        rolling_as_of = _latest_ac_nav_date(ac_trend) if rolling_1y is not None else None
+        rolling_1y, rolling_as_of = _pingzhong_year(script, nav_date, unit_navs, verify_etf=verify_etf)
         return {
             "code": code,
             "nav": nav,
             "nav_date": nav_date,
             "rolling_1y_as_of": rolling_as_of,
-            "day_change_as_of": nav_date,
-            "day_change": parse_number(latest.get("equityReturn")),
+            "day_change_as_of": nav_date if change is not None else None,
+            "day_change": change,
             "rolling_1y": rolling_1y,
             "source": "eastmoney_pingzhongdata",
             # This source has current NAV history, but deliberately has no
@@ -1321,20 +1417,13 @@ def _fetch_daily_snapshot(code: str, *, etf_close=None, previous=None) -> Option
     The fallback is allowed to fill NAV-derived fields, never subscription
     fields, so a stale limit cannot be presented as current.
     """
-    basic = _fetch_basic_information(code)
-    if etf_close and basic and basic.get("FCODE", code) != code:
-        return None
-    if basic:
-        snapshot = _normalize_basic_information(code, basic)
+    snapshot = _normalize_basic_information(code, _fetch_basic_information(code))
+    if snapshot:
         if etf_close and not _etf_nav_candidate(code, snapshot, etf_close, previous):
             if not _valid_iso_date(snapshot.get("nav_date")) or snapshot["nav_date"] > etf_close:
                 snapshot["day_change"] = snapshot["rolling_1y"] = None
-            snapshot["nav"] = snapshot["nav_date"] = None
-        daily_groups = (
-            ("nav", "nav_date"),
-            ("day_change", "day_change_as_of"),
-            ("rolling_1y", "rolling_1y_as_of"),
-        )
+            snapshot["nav"] = snapshot["nav_date"] = snapshot["return_ytd"] = None
+        daily_groups = fund_nav.GROUPS
         incomplete = any(snapshot.get(value) is None or not _valid_iso_date(snapshot.get(as_of))
                          for value, as_of in daily_groups)
         outdated = (etf_close and snapshot.get("nav_date")
@@ -1342,7 +1431,9 @@ def _fetch_daily_snapshot(code: str, *, etf_close=None, previous=None) -> Option
         fallback = None
         if incomplete:
             fallback = _fetch_pingzhong_daily(code, verify_etf=True) if etf_close else _fetch_pingzhong_daily(code)
-            if etf_close and fallback:
+            if not etf_close:
+                fallback = _checked_fund_fallback(code, fallback, snapshot)
+            elif fallback:
                 if (not _etf_nav_candidate(code, fallback, etf_close, previous)
                         or fallback.get("source") != "eastmoney_pingzhongdata"):
                     fallback = None
@@ -1370,6 +1461,9 @@ def _fetch_daily_snapshot(code: str, *, etf_close=None, previous=None) -> Option
                 ):
                     snapshot[value] = fallback[value]
                     snapshot[as_of] = fallback[as_of]
+                    if value == "nav":
+                        snapshot["nav_source"] = "eastmoney_pingzhongdata"
+                        snapshot["return_ytd"] = None
             snapshot["source"] = "eastmoney_basic+pingzhongdata"
         # Remove half-valid groups rather than publishing a value with the
         # wrong or missing observation date.
@@ -1390,13 +1484,26 @@ def _fetch_daily_snapshot(code: str, *, etf_close=None, previous=None) -> Option
     if etf_close:
         fallback = _fetch_pingzhong_daily(code, verify_etf=True)
         return fallback if _etf_nav_candidate(code, fallback, etf_close, previous) else None
-    return _fetch_pingzhong_daily(code)
+    return _checked_fund_fallback(code, _fetch_pingzhong_daily(code))
+
+
+def _checked_fund_fallback(code, row, primary=None):
+    if (not isinstance(row, dict) or row.get("code") != code
+            or row.get("source", "eastmoney_pingzhongdata") != "eastmoney_pingzhongdata"):
+        return None
+    if (primary and primary.get("nav_date") == row.get("nav_date")
+            and primary.get("nav") != row.get("nav")):
+        return None
+    fields = {"code", "source", "fetched_at", "daily_source_status"}
+    fields.update(key for group in fund_nav.GROUPS for key in group)
+    checked = fund_nav.checked_rows([{k: v for k, v in row.items() if k in fields}], _china_now().date(), {})[0]
+    return checked if checked.get("nav") is not None else None
 
 
 # 每日会变的字段；规模、费率和自然年度收益由低频元数据任务维护。
 _VOLATILE_FUND_FIELDS = {
     "nav", "nav_date", "day_change", "day_change_as_of", "rolling_1y",
-    "rolling_1y_as_of", "return_ytd",
+    "rolling_1y_as_of", "return_ytd", "nav_source",
     "buy_status", "subscription_status", "daily_limit", "daily_limit_cny",
     "subscription_as_of", "subscription_observed_at", "subscription_status_status", "source", "fetched_at", "track_error",
     "track_error_as_of", "track_error_source", "track_error_fetched_at",
@@ -2245,7 +2352,33 @@ def _yf_monthly(symbol: str) -> dict:
 
 # ─── 核心数据构建（可被 cron 直接调用）────────────────────────────────────────
 
-def _build_funds(category: str) -> tuple:
+def _previous_funds(previous, cached):
+    """Retain independently dated fields from existing reads of both tiers."""
+    previous_map = {
+        item["code"]: item for item in _checked_fund_rows(_sanitize_fund_subscription_rows(previous)) or []
+        if isinstance(item, dict) and item.get("code")
+    }
+    today = _china_now().date().isoformat()
+    for item in _checked_fund_rows(cached) or []:
+        if not isinstance(item, dict) or not item.get("code"):
+            continue
+        code = item["code"]
+        old = previous_map.get(code)
+        if not old:
+            previous_map[code] = item
+            continue
+        merged = old.copy()
+        if "nav" in fund_nav.merge_quotes(merged, item, old):
+            merged.update(source=item.get("source"), fetched_at=item.get("fetched_at"))
+        if (_board_subscription_valid(item, today)
+                and _candidate_not_older(item["subscription_as_of"], old.get("subscription_as_of"))):
+            merged.update({field: item.get(field) for field in _AGENCY_FIELDS})
+        _apply_monotonic_group(merged, item, old, _TRACK_FIELDS, "track_error_as_of", "track_error")
+        previous_map[code] = merged
+    return previous_map
+
+
+def _build_funds(category: str, *, cached=None) -> tuple:
     """并发抓取基金日更数据，返回 (results, source)"""
     static = STATIC_FUNDS.get(category, [])
     if not static:
@@ -2254,11 +2387,7 @@ def _build_funds(category: str) -> tuple:
     codes = [f["code"] for f in static]
     live_map: Dict[str, dict] = {}
     track_map: Dict[str, dict] = {}
-    previous = _lkg_get(f"funds_{category}") or []
-    previous_map = {
-        item.get("code"): item for item in previous
-        if isinstance(item, dict) and item.get("code")
-    }
+    previous_map = _previous_funds(_lkg_get(f"funds_{category}"), cached)
 
     needs_tracking = category in ("nasdaq_passive", "sp500_passive")
     ex = ThreadPoolExecutor(
@@ -2274,8 +2403,8 @@ def _build_funds(category: str) -> tuple:
             if fut in fs:
                 try:
                     item = fut.result()
-                    if item:
-                        live_map[item["code"]] = item
+                    if isinstance(item, dict) and item.get("code") == fs[fut]:
+                        live_map[fs[fut]] = item
                 except Exception:
                     pass
             elif fut in track_fs:
@@ -2290,6 +2419,9 @@ def _build_funds(category: str) -> tuple:
         # timeouts so the next sequential cron category cannot overlap them.
         ex.shutdown(wait=True, cancel_futures=True)
 
+    # Validate both sides *before* comparing dates. A polluted previous
+    # date must not block a genuine correction for the same or an older day.
+    live_map = {row["code"]: row for row in _checked_fund_rows(list(live_map.values()))}
     success_rate = len(live_map) / len(codes)
     logger.info(f"[{category}] {len(live_map)}/{len(codes)} live ({success_rate:.0%})")
 
@@ -2316,6 +2448,7 @@ def _build_funds(category: str) -> tuple:
 
     # 目录静态元数据始终优先；LKG 只补日更字段，不能把旧规模/费率覆盖回来。
     results = []
+    today = _china_now().date().isoformat()
     for fb in static:
         live = live_map.get(fb["code"]) or {}
         track = track_map.get(fb["code"]) or {}
@@ -2333,64 +2466,43 @@ def _build_funds(category: str) -> tuple:
             for key in ("track_error", "track_error_as_of", "track_error_source"):
                 previous_dynamic.pop(key, None)
         merged = {**fb, **previous_dynamic}
-        nav_accepted = _apply_monotonic_group(
-            merged,
-            live,
-            previous_row,
-            ("nav", "nav_date", "return_ytd"),
-            "nav_date",
-            "nav",
-        )
-        day_accepted = _apply_monotonic_group(
-            merged,
-            live,
-            previous_row,
-            ("day_change", "day_change_as_of"),
-            "day_change_as_of",
-            "day_change",
-        )
-        rolling_accepted = _apply_monotonic_group(
-            merged,
-            live,
-            previous_row,
-            ("rolling_1y", "rolling_1y_as_of"),
-            "rolling_1y_as_of",
-            "rolling_1y",
-        )
-        subscription_fields = (
-            "buy_status", "subscription_status", "subscription_status_status",
-            "daily_limit", "daily_limit_cny", "subscription_as_of", "subscription_observed_at",
-        )
+        accepted = fund_nav.merge_quotes(merged, live, previous_row)
         subscription_candidate_fresh = (
             live.get("subscription_status_status") == "fresh"
             and live.get("subscription_status") != "unknown"
-            and live.get("subscription_as_of") == _china_now().date().isoformat()
+            and live.get("subscription_as_of") == today
         )
         subscription_accepted = subscription_candidate_fresh and _apply_monotonic_group(
             merged,
             live,
             previous_row,
-            subscription_fields,
+            _AGENCY_FIELDS,
             "subscription_as_of",
             "subscription_status",
         )
         if subscription_accepted:
             # Purchase state is one atomic group. In particular, a real
             # suspension must clear a numeric limit retained by an older LKG.
-            for field in subscription_fields:
+            for field in _AGENCY_FIELDS:
                 merged[field] = live.get(field)
+        elif (live and previous_row.get("subscription_as_of") == today
+              and _board_subscription_valid(previous_row, today)):
+            merged["subscription_status_status"] = "stale"
+        elif live:
+            merged.update(buy_status="unknown", subscription_status="unknown",
+                          subscription_status_status="unavailable", daily_limit="待确认",
+                          daily_limit_cny=None, subscription_as_of=None, subscription_observed_at=None)
         track_accepted = _apply_monotonic_group(
             merged,
             track,
             previous_row,
-            ("track_error", "track_error_as_of", "track_error_source", "track_error_fetched_at"),
+            _TRACK_FIELDS,
             "track_error_as_of",
             "track_error",
         )
-        if live:
-            merged["source"] = live.get("source")
+        if "nav" in accepted or subscription_accepted:
+            merged["source"] = live.get("source") or live.get("subscription_source")
             merged["fetched_at"] = live.get("fetched_at")
-            merged["daily_source_status"] = live.get("daily_source_status")
         merged.setdefault("annual_return_2025", merged.get("ytd_return"))
         if "subscription_status" not in merged:
             if merged.get("buy_status") == "suspended":
@@ -2408,18 +2520,8 @@ def _build_funds(category: str) -> tuple:
             merged["track_error_status"] = "unavailable"
 
         if live:
-            daily_full = nav_accepted and day_accepted and rolling_accepted and subscription_accepted
-            if not subscription_accepted:
-                # A NAV-only fallback must never make a retained purchase
-                # limit look current.
-                merged.update({
-                    "buy_status": "unknown",
-                    "subscription_status": "unknown",
-                    "subscription_status_status": "unavailable",
-                    "daily_limit": "待确认",
-                    "daily_limit_cny": None,
-                    "subscription_as_of": None,
-                })
+            daily_full = len(accepted) == len(fund_nav.GROUPS) and subscription_accepted
+            merged["daily_source_status"] = "full" if daily_full else "partial"
             # Tracking error has its own low-frequency disclosure date.  A
             # provider failure there must not block today's NAV/subscription
             # snapshot from becoming the new LKG.
@@ -2434,7 +2536,7 @@ def _build_funds(category: str) -> tuple:
         results.append(merged)
 
     results = safe_sort(
-        results,
+        _checked_fund_rows(results),
         key=lambda row: row.get("rolling_1y"),
         reverse=True,
     )
@@ -3012,7 +3114,7 @@ def _daily_board_fund_rows(
     history = {item["code"]: item for item in prior or []
                if isinstance(item, dict) and item.get("code") and _board_subscription_valid(item, today)}
     rows = []
-    for original in cached or []:
+    for original in _checked_fund_rows(cached) or []:
         row = {**original, "daily_board_category": category}
         valid = source != "catalog" and _board_subscription_valid(row, today)
         old = history.get(row.get("code")) if source == "cache" else None
@@ -3311,10 +3413,14 @@ def get_funds(category: str, response: Response):
     if cached_status == "fresh" and not _fund_cache_is_current(cached):
         cached = [{**row, "data_status": "stale", "daily_status": "stale"} for row in cached]
         cached_status = "stale"
+    # A quarantined quote changes what is shown, not the recovery schedule.
+    warm = cached_status == "fresh"
+    cached = _checked_fund_rows(cached)
+    cached_status = _dataset_status(cached, "cache")
     if not _is_fund_subscription_window():
         source = "cache"
         if cached is None:
-            cached = _sanitize_fund_subscription_rows(_file_load(cache_key))
+            cached = _checked_fund_rows(_sanitize_fund_subscription_rows(_file_load(cache_key)))
             source = "lkg"
         if cached is None:
             cached = [attach_subscription_channels({
@@ -3338,7 +3444,7 @@ def get_funds(category: str, response: Response):
             "as_of": _latest_field_date(cached, ("nav_date", "subscription_as_of", "track_error_as_of")),
             "schema_version": "2.0",
         }
-    if cached is not None and cached_status == "fresh":
+    if warm:
         _cache_header(response, 3600)
         return {
             "data": cached,
@@ -3375,7 +3481,7 @@ def get_funds(category: str, response: Response):
                 "as_of": _latest_field_date(cached, ("nav_date", "subscription_as_of", "track_error_as_of")),
                 "schema_version": "2.0",
             }
-        previous = _file_load(cache_key) or []
+        previous = _checked_fund_rows(_sanitize_fund_subscription_rows(_file_load(cache_key))) or []
         reference = (
             [attach_subscription_channels({**row, "data_status": "stale", "daily_status": "stale"}) for row in previous]
             if previous else
@@ -3393,7 +3499,7 @@ def get_funds(category: str, response: Response):
 
     try:
         # 2. 实时抓取
-        results, source = _build_funds(category)
+        results, source = _build_funds(category, cached=cached) if cached else _build_funds(category)
 
         if source == "live":
             _publish_cache(cache_key, results, CACHE_TTL["funds"])
@@ -3404,7 +3510,9 @@ def get_funds(category: str, response: Response):
             # 3. 永久 Last-Known-Good（上次成功数据）
             file_data = _file_load(cache_key)
             if file_data:
-                results = [attach_subscription_channels({**row, "data_status": "stale", "daily_status": "stale"}) for row in file_data]
+                retained = _previous_funds(file_data, cached)
+                results = [attach_subscription_channels({**row, "data_status": "stale", "daily_status": "stale"})
+                           for row in _checked_fund_rows(list(retained.values()))]
                 _cache_recovery_snapshot(cache_key, results)
                 source  = "lkg"
             elif cached is not None:
@@ -4137,9 +4245,10 @@ def _publish_live_projection(rows: list) -> dict:
             continue
         projected = {
             key: row.get(key) for key in (
-                "day_change", "rolling_1y", "return_ytd", "buy_status",
-                "subscription_status", "daily_limit", "daily_limit_cny",
-                "nav", "nav_date", "subscription_as_of", "fetched_at",
+                "day_change", "day_change_as_of", "rolling_1y", "rolling_1y_as_of",
+                "return_ytd", "buy_status", "subscription_status", "subscription_status_status",
+                "daily_limit", "daily_limit_cny", "nav", "nav_date", "nav_source",
+                "subscription_as_of", "fetched_at",
             ) if row.get(key) is not None
         }
         if projected:
@@ -4149,17 +4258,17 @@ def _publish_live_projection(rows: list) -> dict:
         return {"status": "empty", "fresh_count": 0, "total_count": len(set(_ALL_CODES))}
 
     previous = _cache_get("live_data") or _lkg_get("live_data") or {}
-    merged = {**previous, **fresh_rows}
+    merged = _merge_live_data(previous, fresh_rows)
     cycle_date = datetime.now(_CHINA_TZ).date().isoformat()
     previous_meta = _cache_get("live_data:meta") or {}
     prior_codes = set(previous_meta.get("fresh_codes") or []) if previous_meta.get("cycle_date") == cycle_date else set()
-    fresh_codes = sorted(prior_codes | set(fresh_rows))
-    is_complete = len(fresh_codes) == len(set(_ALL_CODES))
+    fresh_codes = _live_fresh_codes(merged, prior_codes | set(fresh_rows))
+    is_complete = set(fresh_codes) == set(_ALL_CODES)
     meta = {
         "status": "fresh" if is_complete else "partial",
         "fresh_count": len(fresh_codes),
         "total_count": len(set(_ALL_CODES)),
-        "as_of": _latest_field_date(list(fresh_rows.values()), ("nav_date", "subscription_as_of")) or previous_meta.get("as_of"),
+        "as_of": _latest_field_date(list(merged.values()), ("nav_date", "subscription_as_of")),
         "cycle_date": cycle_date,
         "fresh_codes": fresh_codes,
     }
@@ -4456,7 +4565,7 @@ def _fetch_live_one(code: str) -> tuple:
     data = _fetch_basic_information(code)
     if not data:
         return code, {}
-    return code, _normalize_basic_information(code, data)
+    return code, _normalize_basic_information(code, data) or {}
 
 
 # ─── ETF 溢价率历史 ──────────────────────────────────────────────────────────────
@@ -4857,12 +4966,14 @@ def _build_live_data() -> dict:
         for f in futures:
             try:
                 code, data = f.result(timeout=10)
+                if code != futures[f] or data.get("code") != code:
+                    continue
                 cleaned = {k: v for k, v in data.items() if v is not None and k != "code"}
                 if cleaned:
                     result[code] = cleaned
             except Exception:
                 pass
-    return result
+    return _checked_live_data(result)
 
 
 @app.get("/api/live_data")
@@ -4870,8 +4981,17 @@ def get_live_data(response: Response):
     """昨日涨跌(day_change) + 近1年滚动涨幅(rolling_1y) + 申购状态
     缓存策略：服务端内存+文件缓存12h，cron 每日 09:30 预热
     """
-    cached = _sanitize_fund_subscription_mapping(_mem_get("live_data", "live_data"))
+    raw_cache = _mem_get("live_data", "live_data")
+    cached = _sanitize_fund_subscription_mapping(raw_cache)
     cached_meta = (_cache_get("live_data:meta") or {}) if cached is not None else {}
+    warm = cached_meta.get("status") == "fresh"
+    if cached is not None:
+        codes = cached_meta.get("fresh_codes") or raw_cache
+        checked = _live_fresh_codes(cached, codes)
+        if len(checked) < len(codes) or (warm and not cached):
+            cached_meta = {**cached_meta, "status": "partial",
+                           "fresh_count": min(len(checked), cached_meta.get("fresh_count") or 0),
+                           "as_of": _latest_field_date(list(cached.values()), ("nav_date", "subscription_as_of"))}
     if not _is_fund_subscription_window():
         source = "cache"
         data = cached
@@ -4889,7 +5009,7 @@ def get_live_data(response: Response):
             "total_count": cached_meta.get("total_count", len(_ALL_CODES)),
             "schema_version": "2.0",
         }
-    if cached is not None and cached_meta.get("status") == "fresh":
+    if cached is not None and warm:
         _cache_header(response, 43200)
         return {
             "data": cached,
@@ -4925,14 +5045,14 @@ def get_live_data(response: Response):
                 "total_count": cached_meta.get("total_count", len(_ALL_CODES)),
                 "schema_version": "2.0",
             }
-        lkg_data = _lkg_get("live_data") or {}
+        lkg_data = _sanitize_fund_subscription_mapping(_lkg_get("live_data")) or {}
         lkg_meta = _lkg_get("live_data:meta") or {}
         _cache_header(response, 43200)
         return {
             "data": lkg_data,
             "source": "lkg" if lkg_data else "refresh_in_progress",
             "status": "stale" if lkg_data else "unavailable",
-            "as_of": lkg_meta.get("as_of") or _latest_field_date(list(lkg_data.values()), ("nav_date", "subscription_as_of")),
+            "as_of": _latest_field_date(list(lkg_data.values()), ("nav_date", "subscription_as_of")),
             "fresh_count": 0,
             "total_count": lkg_meta.get("total_count", len(_ALL_CODES)),
             "schema_version": "2.0",
@@ -4941,16 +5061,17 @@ def get_live_data(response: Response):
     try:
         fresh_data = _build_live_data()
         if fresh_data:
-            previous = {**(_lkg_get("live_data") or {}), **(cached or {})}
-            data = {**previous, **fresh_data}
-            is_complete = len(fresh_data) == len(set(_ALL_CODES))
+            previous = _merge_live_data(_lkg_get("live_data"), cached)
+            data = _merge_live_data(previous, fresh_data)
+            fresh_codes = _live_fresh_codes(data, fresh_data)
+            is_complete = set(fresh_codes) == set(_ALL_CODES)
             meta = {
                 "status": "fresh" if is_complete else "partial",
-                "fresh_count": len(fresh_data),
+                "fresh_count": len(fresh_codes),
                 "total_count": len(set(_ALL_CODES)),
-                "as_of": _latest_field_date(list(fresh_data.values()), ("nav_date", "subscription_as_of")),
+                "as_of": _latest_field_date(list(data.values()), ("nav_date", "subscription_as_of")),
                 "cycle_date": datetime.now(_CHINA_TZ).date().isoformat(),
-                "fresh_codes": sorted(fresh_data),
+                "fresh_codes": fresh_codes,
             }
             if is_complete:
                 _publish_cache("live_data", data, CACHE_TTL["live_data"])
@@ -4963,9 +5084,11 @@ def get_live_data(response: Response):
                 meta_ttl = RECOVERY_CACHE_TTL
             _cache_set("live_data:meta", meta, meta_ttl)
         else:
-            lkg_data = _lkg_get("live_data") or {}
-            data = lkg_data or cached or {}
+            lkg_data = _sanitize_fund_subscription_mapping(_lkg_get("live_data")) or {}
+            data = _merge_live_data(lkg_data, cached)
             meta = _lkg_get("live_data:meta") or cached_meta
+            meta = {**meta, "fresh_count": 0,
+                    "as_of": _latest_field_date(list(data.values()), ("nav_date", "subscription_as_of"))}
             source = "lkg" if lkg_data else ("cache" if data else "empty")
             if data:
                 _cache_recovery_snapshot("live_data", data)
@@ -6562,7 +6685,8 @@ def _qdii_v3_snapshot_from_quotes(quotes: Dict[str, dict], holdings_payload: dic
         default=None,
     )
 
-    fund_rows = _sanitize_fund_subscription_rows(_cache_get("funds_us_active") or _lkg_get("funds_us_active") or [])
+    fund_rows = _checked_fund_rows(_sanitize_fund_subscription_rows(
+        _cache_get("funds_us_active") or _lkg_get("funds_us_active") or []))
     live_funds = {str(row.get("code")): row for row in fund_rows if isinstance(row, dict)}
     products = {row["code"]: row for row in QDII_V3_PRODUCTS}
     funds = []
@@ -6845,7 +6969,7 @@ def api_qdii_holdings(code: str, response: Response, request: Request = None, fo
 def _qdii_snapshot_for_membership(snapshot: dict, request: Optional[Request]) -> dict:
     """Apply the QDII entitlement before serialized data leaves the server."""
     tier, is_vip = _qdii_request_membership(request)
-    all_funds = _product_metadata.enrich(snapshot.get("funds")) if isinstance(snapshot.get("funds"), list) else []
+    all_funds = _product_metadata.enrich(_checked_fund_rows(snapshot.get("funds"))) if isinstance(snapshot.get("funds"), list) else []
     visible_funds = all_funds if is_vip else all_funds[:QDII_FREE_FUND_LIMIT]
     total_count = len(all_funds)
     visible_codes = [str(fund.get("code") or "") for fund in visible_funds if isinstance(fund, dict)]
