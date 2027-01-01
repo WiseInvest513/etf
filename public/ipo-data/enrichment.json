@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T20:38:16+00:00",
+  "updatedAt": "2027-01-01T08:38:05+00:00",
   "markets": {
     "us": {
       "stats": {
@@ -11,9 +11,9 @@
         "day30": 355,
         "day90": 247,
         "checked": 12,
-        "matched": 11,
+        "matched": 12,
         "errors": 0,
-        "lastSuccessAt": "2026-12-31T20:38:16+00:00",
+        "lastSuccessAt": "2027-01-01T08:38:05+00:00",
         "status": "partial"
       },
       "records": {
@@ -14062,8 +14062,8 @@
           "attempts": 2
         },
         "1361333-116495": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1360538-116450": {
           "next": "2027-01-04",
@@ -14082,8 +14082,8 @@
           "attempts": 2
         },
         "1350026-115449": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1352881-115697": {
           "next": "2026-12-28",
@@ -14102,12 +14102,12 @@
           "attempts": 2
         },
         "1355883-115977": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1351024-115543": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1356765-116098": {
           "next": "2026-12-29",
@@ -14122,36 +14122,36 @@
           "attempts": 2
         },
         "1331227-113552": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1345378-114948": {
           "next": "2026-12-29",
           "attempts": 2
         },
         "1347943-115211": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "92034-115992": {
           "next": "2026-12-29",
           "attempts": 2
         },
         "1355759-115968": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1355419-115918": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1346638-115063": {
           "next": "2026-12-29",
           "attempts": 2
         },
         "1353112-115711": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1352502-115662": {
           "next": "2026-12-29",
@@ -14174,16 +14174,16 @@
           "attempts": 2
         },
         "1340216-114430": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1345299-114942": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1337380-114158": {
-          "next": "2026-12-24",
-          "attempts": 1
+          "next": "2027-01-05",
+          "attempts": 2
         },
         "1343167-114669": {
           "next": "2026-12-29",
@@ -24370,13 +24370,57 @@
         "day5": 506,
         "day30": 497,
         "day90": 456,
-        "checked": 4,
-        "matched": 4,
+        "checked": 0,
+        "matched": 0,
         "errors": 0,
         "lastSuccessAt": "2026-12-31T20:38:16+00:00",
         "status": "ok"
       },
       "records": {
+        "920316": {
+          "id": "920316",
+          "symbol": "920316",
+          "name": "鑫巨宏",
+          "price": 74.35,
+          "currency": "CNY",
+          "listingDate": "2026-12-31",
+          "listingSourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
+          "firstDayClose": 185.0,
+          "firstDayGain": 148.823134,
+          "firstDayAsOf": "2026-12-31",
+          "firstDaySourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=bj920316&scale=240&ma=no&datalen=1050",
+          "milestones": {
+            "1": {
+              "date": "2026-12-31",
+              "close": 185.0,
+              "gain": 148.823134,
+              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=bj920316&scale=240&ma=no&datalen=1050"
+            }
+          },
+          "updatedAt": "2026-12-31T20:38:16+00:00"
+        },
+        "301698": {
+          "id": "301698",
+          "symbol": "301698",
+          "name": "宇隆科技",
+          "price": 7.23,
+          "currency": "CNY",
+          "listingDate": "2026-12-31",
+          "listingSourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
+          "firstDayClose": 31.13,
+          "firstDayGain": 330.567082,
+          "firstDayAsOf": "2026-12-31",
+          "firstDaySourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz301698&scale=240&ma=no&datalen=1050",
+          "milestones": {
+            "1": {
+              "date": "2026-12-31",
+              "close": 31.13,
+              "gain": 330.567082,
+              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz301698&scale=240&ma=no&datalen=1050"
+            }
+          },
+          "updatedAt": "2026-12-31T20:38:16+00:00"
+        },
         "688815": {
           "id": "688815",
           "symbol": "688815",
@@ -44262,53 +44306,17 @@
             }
           },
           "updatedAt": "2026-12-18T12:39:40+00:00"
-        },
-        "301698": {
-          "id": "301698",
-          "symbol": "301698",
-          "name": "宇隆科技",
-          "price": 7.23,
-          "currency": "CNY",
-          "listingDate": "2026-12-31",
-          "listingSourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-          "firstDayClose": 31.13,
-          "firstDayGain": 330.567082,
-          "firstDayAsOf": "2026-12-31",
-          "firstDaySourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz301698&scale=240&ma=no&datalen=1050",
-          "milestones": {
-            "1": {
-              "date": "2026-12-31",
-              "close": 31.13,
-              "gain": 330.567082,
-              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz301698&scale=240&ma=no&datalen=1050"
-            }
-          },
-          "updatedAt": "2026-12-31T20:38:16+00:00"
-        },
-        "920316": {
-          "id": "920316",
-          "symbol": "920316",
-          "name": "鑫巨宏",
-          "price": 74.35,
-          "currency": "CNY",
-          "listingDate": "2026-12-31",
-          "listingSourceUrl": "https://data.eastmoney.com/xg/xg/default.html",
-          "firstDayClose": 185.0,
-          "firstDayGain": 148.823134,
-          "firstDayAsOf": "2026-12-31",
-          "firstDaySourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=bj920316&scale=240&ma=no&datalen=1050",
-          "milestones": {
-            "1": {
-              "date": "2026-12-31",
-              "close": 185.0,
-              "gain": 148.823134,
-              "sourceUrl": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=bj920316&scale=240&ma=no&datalen=1050"
-            }
-          },
-          "updatedAt": "2026-12-31T20:38:16+00:00"
         }
       },
       "retry": {
+        "920316": {
+          "next": "2027-01-05",
+          "attempts": 0
+        },
+        "301698": {
+          "next": "2027-01-05",
+          "attempts": 0
+        },
         "688815": {
           "next": "2027-01-24",
           "attempts": 0
@@ -44508,14 +44516,6 @@
         "920107": {
           "next": "2027-01-03",
           "attempts": 3
-        },
-        "301698": {
-          "next": "2027-01-05",
-          "attempts": 0
-        },
-        "920316": {
-          "next": "2027-01-05",
-          "attempts": 0
         }
       }
     }
