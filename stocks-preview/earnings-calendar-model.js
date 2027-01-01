@@ -10,7 +10,9 @@ export function earningsUniverse(catalog){
 export function unmatchedCalendarCompany(query,companies,{loading,events}){
   const key=query.trim().toLowerCase();
   if(loading||!key)return null;
-  const matches=companies.filter(company=>[company.symbol,company.name].some(value=>value?.toLowerCase()===key));
+  const matches=companies.filter(company=>
+    (key==='美光'&&company.symbol==='MU')||
+    [company.symbol,company.name].some(value=>value?.toLowerCase()===key));
   // A substring in another company's name (e.g. Community) is not a MU schedule.
   if(matches.length!==1||events.some(event=>event.symbol===matches[0].symbol))return null;
   return matches[0];

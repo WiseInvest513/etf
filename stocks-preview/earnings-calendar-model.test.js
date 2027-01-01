@@ -19,6 +19,19 @@ test('missing schedules link only a unique exact company to its existing earning
   assert.equal(unmatchedCalendarCompany('MU',STOCK_COMPANIES,{loading:false,events:[{symbol:'MU'}]}),null);
 });
 
+test('only the exact 美光 alias can offer MU when its schedule is missing and the identity is unique',()=>{
+  const lookup=(query,companies=STOCK_COMPANIES,events=[],loading=false)=>
+    unmatchedCalendarCompany(query,companies,{events,loading});
+  const fuzzy=[{symbol:'OTHER',name:'美光设备'}];
+  assert.equal(lookup(' 美光 ',STOCK_COMPANIES,fuzzy).symbol,'MU');
+  assert.deepEqual(fuzzy,[{symbol:'OTHER',name:'美光设备'}]);
+  assert.equal(lookup('美光',[...STOCK_COMPANIES,{symbol:'OTHER',name:'美光'}]),null);
+  assert.equal(lookup('美光',[]),null);
+  assert.equal(lookup('美光',STOCK_COMPANIES,[{symbol:'MU'}]),null);
+  assert.equal(lookup('美光',STOCK_COMPANIES,[],true),null);
+  for(const term of ['美','美光科','美光财报','英伟'])assert.equal(lookup(term),null);
+});
+
 test('a fuzzy name hit keeps its calendar row without obscuring an exact company lookup',()=>{
   const community={symbol:'UCB',name:'United Community Banks'};
   const events=filterCalendarEvents([community],{query:'MU'});
